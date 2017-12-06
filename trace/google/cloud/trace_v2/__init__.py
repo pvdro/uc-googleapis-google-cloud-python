@@ -27,4 +27,4 @@ class TraceServiceClient(trace_service_client.TraceServiceClient):
 __all__ = (
     'enums',
     'types',
-    'TraceServiceClient', )
+    'TraceServiceClient',)
