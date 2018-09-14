@@ -1,3 +1,5 @@
+# -*- coding: utf-8 -*-
+#
 # Copyright 2018 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,9 +15,11 @@
 # limitations under the License.
 """Wrappers for protocol buffer enum types."""
 
+import enum
+
 
 class Instance(object):
-    class State(object):
+    class State(enum.IntEnum):
         """
         Represents the different states of a Redis instance.
 
@@ -39,7 +43,7 @@ class Instance(object):
         REPAIRING = 5
         MAINTENANCE = 6
 
-    class Tier(object):
+    class Tier(enum.IntEnum):
         """
         Available service tiers to choose from
 
