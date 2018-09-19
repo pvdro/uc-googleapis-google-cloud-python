@@ -12,4 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""This is ``ndb``."""
+"""``ndb`` is a library for Google Cloud Datastore.
+
+It was originally included in the Google App Engine runtime as a "new"
+version of the ``db`` API (hence ``ndb``).
+"""
+
+__version__ = "0.0.1.dev1"
+__all__ = []
