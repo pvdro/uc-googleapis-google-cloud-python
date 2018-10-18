@@ -1,9 +1,9 @@
-#################################
-``google.cloud.ndb.model`` module
-#################################
+##################
+Model and Property
+##################
 
 .. automodule:: google.cloud.ndb.model
     :members:
-    :exclude-members: Key
+    :exclude-members: Key, Rollback
     :undoc-members:
     :show-inheritance:

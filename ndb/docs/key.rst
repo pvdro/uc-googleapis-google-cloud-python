@@ -1,6 +1,6 @@
-###############################
-``google.cloud.ndb.key`` module
-###############################
+###
+Key
+###
 
 .. automodule:: google.cloud.ndb.key
     :members:
