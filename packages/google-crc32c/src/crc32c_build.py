@@ -20,10 +20,7 @@ uint32_t crc32c_value(const uint8_t* data, size_t count);
 FFIBUILDER = cffi.FFI()
 FFIBUILDER.cdef(_HEADER)
 FFIBUILDER.set_source(
-    "_crc32c_cffi",
-    '#include "crc32c/crc32c.h"',
-    libraries=["crc32c"],
-    include_dirs=["/usr/local/include"],
+    "crc32c._crc32c_cffi", '#include "crc32c/crc32c.h"', libraries=["crc32c"]
 )
 
 
