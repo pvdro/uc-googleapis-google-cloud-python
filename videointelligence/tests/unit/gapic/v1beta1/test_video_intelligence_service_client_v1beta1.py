@@ -1,10 +1,12 @@
-# Copyright 2017, Google LLC All rights reserved.
+# -*- coding: utf-8 -*-
+#
+# Copyright 2018 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
 #
-#     http://www.apache.org/licenses/LICENSE-2.0
+#     https://www.apache.org/licenses/LICENSE-2.0
 #
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
@@ -13,6 +15,7 @@
 # limitations under the License.
 """Unit tests."""
 
+import mock
 import pytest
 
 from google.rpc import status_pb2
@@ -74,8 +77,10 @@ class TestVideoIntelligenceServiceClient(object):
 
         # Mock the API response
         channel = ChannelStub(responses=[operation])
-        client = videointelligence_v1beta1.VideoIntelligenceServiceClient(
-            channel=channel)
+        patch = mock.patch('google.api_core.grpc_helpers.create_channel')
+        with patch as create_channel:
+            create_channel.return_value = channel
+            client = videointelligence_v1beta1.VideoIntelligenceServiceClient()
 
         # Setup Request
         input_uri = 'gs://demomaker/cat.mp4'
@@ -101,8 +106,10 @@ class TestVideoIntelligenceServiceClient(object):
 
         # Mock the API response
         channel = ChannelStub(responses=[operation])
-        client = videointelligence_v1beta1.VideoIntelligenceServiceClient(
-            channel=channel)
+        patch = mock.patch('google.api_core.grpc_helpers.create_channel')
+        with patch as create_channel:
+            create_channel.return_value = channel
+            client = videointelligence_v1beta1.VideoIntelligenceServiceClient()
 
         # Setup Request
         input_uri = 'gs://demomaker/cat.mp4'
