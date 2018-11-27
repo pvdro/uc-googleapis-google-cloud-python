@@ -206,6 +206,62 @@ class TestWorkflowTemplateServiceClient(object):
         exception = response.exception()
         assert exception.errors[0] == error
 
+    def test_instantiate_inline_workflow_template(self):
+        # Setup Expected Response
+        expected_response = {}
+        expected_response = empty_pb2.Empty(**expected_response)
+        operation = operations_pb2.Operation(
+            name='operations/test_instantiate_inline_workflow_template',
+            done=True)
+        operation.response.Pack(expected_response)
+
+        # Mock the API response
+        channel = ChannelStub(responses=[operation])
+        patch = mock.patch('google.api_core.grpc_helpers.create_channel')
+        with patch as create_channel:
+            create_channel.return_value = channel
+            client = dataproc_v1beta2.WorkflowTemplateServiceClient()
+
+        # Setup Request
+        parent = client.region_path('[PROJECT]', '[REGION]')
+        template = {}
+
+        response = client.instantiate_inline_workflow_template(
+            parent, template)
+        result = response.result()
+        assert expected_response == result
+
+        assert len(channel.requests) == 1
+        expected_request = workflow_templates_pb2.InstantiateInlineWorkflowTemplateRequest(
+            parent=parent, template=template)
+        actual_request = channel.requests[0][1]
+        assert expected_request == actual_request
+
+    def test_instantiate_inline_workflow_template_exception(self):
+        # Setup Response
+        error = status_pb2.Status()
+        operation = operations_pb2.Operation(
+            name=
+            'operations/test_instantiate_inline_workflow_template_exception',
+            done=True)
+        operation.error.CopyFrom(error)
+
+        # Mock the API response
+        channel = ChannelStub(responses=[operation])
+        patch = mock.patch('google.api_core.grpc_helpers.create_channel')
+        with patch as create_channel:
+            create_channel.return_value = channel
+            client = dataproc_v1beta2.WorkflowTemplateServiceClient()
+
+        # Setup Request
+        parent = client.region_path('[PROJECT]', '[REGION]')
+        template = {}
+
+        response = client.instantiate_inline_workflow_template(
+            parent, template)
+        exception = response.exception()
+        assert exception.errors[0] == error
+
     def test_update_workflow_template(self):
         # Setup Expected Response
         id_ = 'id3355'
