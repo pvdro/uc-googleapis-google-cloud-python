@@ -14,16 +14,19 @@
 # limitations under the License.
 
 set -e -x
-
+echo "BUILDING ON LINUX"
 
 MANYLINUX_DIR=$(echo $(cd $(dirname ${0}); pwd))
 SCRIPTS_DIR=$(dirname ${MANYLINUX_DIR})
 REPO_ROOT=$(dirname ${SCRIPTS_DIR})
 
-docker pull quay.io/pypa/manylinux2010_x86_64
+docker pull quay.io/pypa/manylinux2010_x86_64	
+
+cd $REPO_ROOT
+git submodule update --init --recursive 
+
 docker run \
     --rm \
-    --tty \
     --interactive \
     --volume ${REPO_ROOT}:/var/code/py-crc32c/ \
     quay.io/pypa/manylinux2010_x86_64 \
