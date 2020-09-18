@@ -55,6 +55,7 @@ class firestoreCallTransformer(cst.CSTTransformer):
     'run_query': ('parent', 'structured_query', 'transaction', 'new_transaction', 'read_time', ),
     'update_document': ('document', 'update_mask', 'mask', 'current_document', ),
     'write': ('database', 'stream_id', 'writes', 'stream_token', 'labels', ),
+
     }
 
     def leave_Call(self, original: cst.Call, updated: cst.Call) -> cst.CSTNode:
