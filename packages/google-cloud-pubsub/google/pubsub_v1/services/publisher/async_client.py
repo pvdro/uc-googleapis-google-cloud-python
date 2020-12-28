@@ -48,6 +48,8 @@ class PublisherAsyncClient:
     DEFAULT_ENDPOINT = PublisherClient.DEFAULT_ENDPOINT
     DEFAULT_MTLS_ENDPOINT = PublisherClient.DEFAULT_MTLS_ENDPOINT
 
+    schema_path = staticmethod(PublisherClient.schema_path)
+    parse_schema_path = staticmethod(PublisherClient.parse_schema_path)
     subscription_path = staticmethod(PublisherClient.subscription_path)
     parse_subscription_path = staticmethod(PublisherClient.parse_subscription_path)
     topic_path = staticmethod(PublisherClient.topic_path)
@@ -149,9 +151,9 @@ class PublisherAsyncClient:
         timeout: float = None,
         metadata: Sequence[Tuple[str, str]] = (),
     ) -> pubsub.Topic:
-        r"""Creates the given topic with the given name. See the `resource
-        name
-        rules <https://cloud.google.com/pubsub/docs/admin#resource_names>`__.
+        r"""Creates the given topic with the given name. See the [resource
+        name rules]
+        (https://cloud.google.com/pubsub/docs/admin#resource_names).
 
         Args:
             request (:class:`~.pubsub.Topic`):

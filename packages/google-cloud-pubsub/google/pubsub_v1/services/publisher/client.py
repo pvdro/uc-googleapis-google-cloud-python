@@ -155,6 +155,19 @@ class PublisherClient(metaclass=PublisherClientMeta):
         return self._transport
 
     @staticmethod
+    def schema_path(project: str, schema: str,) -> str:
+        """Return a fully-qualified schema string."""
+        return "projects/{project}/schemas/{schema}".format(
+            project=project, schema=schema,
+        )
+
+    @staticmethod
+    def parse_schema_path(path: str) -> Dict[str, str]:
+        """Parse a schema path into its component segments."""
+        m = re.match(r"^projects/(?P<project>.+?)/schemas/(?P<schema>.+?)$", path)
+        return m.groupdict() if m else {}
+
+    @staticmethod
     def subscription_path(project: str, subscription: str,) -> str:
         """Return a fully-qualified subscription string."""
         return "projects/{project}/subscriptions/{subscription}".format(
@@ -366,9 +379,9 @@ class PublisherClient(metaclass=PublisherClientMeta):
         timeout: float = None,
         metadata: Sequence[Tuple[str, str]] = (),
     ) -> pubsub.Topic:
-        r"""Creates the given topic with the given name. See the `resource
-        name
-        rules <https://cloud.google.com/pubsub/docs/admin#resource_names>`__.
+        r"""Creates the given topic with the given name. See the [resource
+        name rules]
+        (https://cloud.google.com/pubsub/docs/admin#resource_names).
 
 
         Args:
