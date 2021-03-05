@@ -18,9 +18,10 @@ import unittest
 import google.cloud.logging
 
 from ..common.common import Common
+from ..common.appengine import CommonAppEngine
 
 
-class TestAppEngineFlex(Common, unittest.TestCase):
+class TestAppEngineFlex(Common, CommonAppEngine, unittest.TestCase):
 
     environment = "appengine_flex_python"
     language = "python"
