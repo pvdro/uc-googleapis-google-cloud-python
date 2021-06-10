@@ -82,9 +82,6 @@ build_go_container(){
 }
 
 deploy() {
-#   local SCRIPT="${1:-router.py}"
-#   TODO: double check this doesn't print impt otkens/pws
-  set -x
   attach_or_create_gke_cluster
   build_go_container
   cat <<EOF > $TMP_DIR/gke.yaml
