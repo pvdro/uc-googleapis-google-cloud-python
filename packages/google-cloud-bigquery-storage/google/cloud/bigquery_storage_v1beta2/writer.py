@@ -33,7 +33,6 @@ from google.cloud.bigquery_storage_v1beta2 import types as gapic_types
 from google.cloud.bigquery_storage_v1beta2.services import big_query_write
 
 _LOGGER = logging.getLogger(__name__)
-_REGULAR_SHUTDOWN_THREAD_NAME = "Thread-RegularStreamShutdown"
 _RPC_ERROR_THREAD_NAME = "Thread-OnRpcTerminated"
 
 # _open() takes between 0.25 and 0.4 seconds to be ready. Wait each loop before
