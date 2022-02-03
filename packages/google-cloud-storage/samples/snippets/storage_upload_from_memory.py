@@ -22,10 +22,13 @@ from google.cloud import storage
 
 def upload_blob_from_memory(bucket_name, contents, destination_blob_name):
     """Uploads a file to the bucket."""
+
     # The ID of your GCS bucket
     # bucket_name = "your-bucket-name"
+
     # The contents to upload to the file
     # contents = "these are my contents"
+
     # The ID of your GCS object
     # destination_blob_name = "storage-object-name"
 
@@ -37,12 +40,12 @@ def upload_blob_from_memory(bucket_name, contents, destination_blob_name):
 
     print(
         "{} with contents {} uploaded to {}.".format(
-            destination_blob_name, contents, destination_blob_name
+            destination_blob_name, contents, bucket_name
         )
     )
 
-
 # [END storage_file_upload_from_memory]
+
 
 if __name__ == "__main__":
     upload_blob_from_memory(
