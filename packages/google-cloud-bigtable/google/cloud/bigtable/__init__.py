@@ -14,11 +14,10 @@
 
 """Google Cloud Bigtable API package."""
 
-
 from typing import Optional
 import pkg_resources
-
 from google.cloud.bigtable.client import Client
+
 
 __version__: Optional[str]
 try:
