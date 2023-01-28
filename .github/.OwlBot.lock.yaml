@@ -13,4 +13,4 @@
 # limitations under the License.
 docker:
   image: gcr.io/cloud-devrel-public-resources/owlbot-python-mono-repo:latest
-  digest: sha256:9f9050e25149b9ecf6c41c5b07924982fe6ef026ce3317afe1f4df4279e8e4db
+  digest: sha256:d6729369ae31e03f91082694f1e2492f9d2e30946a29b3ef262d30f085b2ef55
