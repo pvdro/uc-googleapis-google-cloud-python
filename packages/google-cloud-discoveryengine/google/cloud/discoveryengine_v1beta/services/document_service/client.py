@@ -532,11 +532,11 @@ class DocumentServiceClient(metaclass=DocumentServiceClientMeta):
                 If the caller does not have permission to access the
                 [Document][google.cloud.discoveryengine.v1beta.Document],
                 regardless of whether or not it exists, a
-                PERMISSION_DENIED error is returned.
+                ``PERMISSION_DENIED`` error is returned.
 
                 If the requested
                 [Document][google.cloud.discoveryengine.v1beta.Document]
-                does not exist, a NOT_FOUND error is returned.
+                does not exist, a ``NOT_FOUND`` error is returned.
 
                 This corresponds to the ``name`` field
                 on the ``request`` instance; if ``request`` is provided, this
@@ -648,8 +648,8 @@ class DocumentServiceClient(metaclass=DocumentServiceClientMeta):
 
                 If the caller does not have permission to list
                 [Documents][]s under this branch, regardless of whether
-                or not this branch exists, a PERMISSION_DENIED error is
-                returned.
+                or not this branch exists, a ``PERMISSION_DENIED`` error
+                is returned.
 
                 This corresponds to the ``parent`` field
                 on the ``request`` instance; if ``request`` is provided, this
@@ -791,18 +791,18 @@ class DocumentServiceClient(metaclass=DocumentServiceClientMeta):
                 If the caller does not have permission to create the
                 [Document][google.cloud.discoveryengine.v1beta.Document],
                 regardless of whether or not it exists, a
-                PERMISSION_DENIED error is returned.
+                ``PERMISSION_DENIED`` error is returned.
 
                 This field must be unique among all
                 [Document][google.cloud.discoveryengine.v1beta.Document]s
                 with the same
                 [parent][google.cloud.discoveryengine.v1beta.CreateDocumentRequest.parent].
-                Otherwise, an ALREADY_EXISTS error is returned.
+                Otherwise, an ``ALREADY_EXISTS`` error is returned.
 
                 This field must conform to
                 `RFC-1034 <https://tools.ietf.org/html/rfc1034>`__
                 standard with a length limit of 63 characters.
-                Otherwise, an INVALID_ARGUMENT error is returned.
+                Otherwise, an ``INVALID_ARGUMENT`` error is returned.
 
                 This corresponds to the ``document_id`` field
                 on the ``request`` instance; if ``request`` is provided, this
@@ -1000,11 +1000,12 @@ class DocumentServiceClient(metaclass=DocumentServiceClientMeta):
                 If the caller does not have permission to delete the
                 [Document][google.cloud.discoveryengine.v1beta.Document],
                 regardless of whether or not it exists, a
-                PERMISSION_DENIED error is returned.
+                ``PERMISSION_DENIED`` error is returned.
 
                 If the
                 [Document][google.cloud.discoveryengine.v1beta.Document]
-                to delete does not exist, a NOT_FOUND error is returned.
+                to delete does not exist, a ``NOT_FOUND`` error is
+                returned.
 
                 This corresponds to the ``name`` field
                 on the ``request`` instance; if ``request`` is provided, this

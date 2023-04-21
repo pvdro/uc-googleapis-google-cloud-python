@@ -2913,7 +2913,13 @@ def test_create_document_rest(request_type):
         "name": "name_value",
         "id": "id_value",
         "schema_id": "schema_id_value",
+        "content": {
+            "raw_bytes": b"raw_bytes_blob",
+            "uri": "uri_value",
+            "mime_type": "mime_type_value",
+        },
         "parent_document_id": "parent_document_id_value",
+        "derived_struct_data": {},
     }
     request = request_type(**request_init)
 
@@ -3138,7 +3144,13 @@ def test_create_document_rest_bad_request(
         "name": "name_value",
         "id": "id_value",
         "schema_id": "schema_id_value",
+        "content": {
+            "raw_bytes": b"raw_bytes_blob",
+            "uri": "uri_value",
+            "mime_type": "mime_type_value",
+        },
         "parent_document_id": "parent_document_id_value",
+        "derived_struct_data": {},
     }
     request = request_type(**request_init)
 
@@ -3263,7 +3275,13 @@ def test_update_document_rest(request_type):
         "name": "projects/sample1/locations/sample2/dataStores/sample3/branches/sample4/documents/sample5",
         "id": "id_value",
         "schema_id": "schema_id_value",
+        "content": {
+            "raw_bytes": b"raw_bytes_blob",
+            "uri": "uri_value",
+            "mime_type": "mime_type_value",
+        },
         "parent_document_id": "parent_document_id_value",
+        "derived_struct_data": {},
     }
     request = request_type(**request_init)
 
@@ -3461,7 +3479,13 @@ def test_update_document_rest_bad_request(
         "name": "projects/sample1/locations/sample2/dataStores/sample3/branches/sample4/documents/sample5",
         "id": "id_value",
         "schema_id": "schema_id_value",
+        "content": {
+            "raw_bytes": b"raw_bytes_blob",
+            "uri": "uri_value",
+            "mime_type": "mime_type_value",
+        },
         "parent_document_id": "parent_document_id_value",
+        "derived_struct_data": {},
     }
     request = request_type(**request_init)
 
