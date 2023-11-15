@@ -15,9 +15,9 @@
 """Google Cloud Runtime Configurator API package."""
 
 
-from pkg_resources import get_distribution
+from google.cloud.runtimeconfig import version as runtimeconfig_version
 
-__version__ = get_distribution("google-cloud-runtimeconfig").version
+__version__ = runtimeconfig_version.__version__
 
 from google.cloud.runtimeconfig.client import Client
 
