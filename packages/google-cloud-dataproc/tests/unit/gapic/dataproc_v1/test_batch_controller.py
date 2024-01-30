@@ -1930,10 +1930,16 @@ def test_create_batch_rest(request_type):
             "approximate_usage": {
                 "milli_dcu_seconds": 1792,
                 "shuffle_storage_gb_seconds": 2743,
+                "milli_accelerator_seconds": 2633,
+                "accelerator_type": "accelerator_type_value",
             },
             "current_usage": {
                 "milli_dcu": 946,
                 "shuffle_storage_gb": 1897,
+                "milli_dcu_premium": 1808,
+                "shuffle_storage_gb_premium": 2759,
+                "milli_accelerator": 1787,
+                "accelerator_type": "accelerator_type_value",
                 "snapshot_time": {},
             },
         },
@@ -1946,6 +1952,9 @@ def test_create_batch_rest(request_type):
             "version": "version_value",
             "container_image": "container_image_value",
             "properties": {},
+            "repository_config": {
+                "pypi_repository_config": {"pypi_repository": "pypi_repository_value"}
+            },
         },
         "environment_config": {
             "execution_config": {
@@ -1954,7 +1963,8 @@ def test_create_batch_rest(request_type):
                 "subnetwork_uri": "subnetwork_uri_value",
                 "network_tags": ["network_tags_value1", "network_tags_value2"],
                 "kms_key": "kms_key_value",
-                "ttl": {"seconds": 751, "nanos": 543},
+                "idle_ttl": {"seconds": 751, "nanos": 543},
+                "ttl": {},
                 "staging_bucket": "staging_bucket_value",
             },
             "peripherals_config": {
