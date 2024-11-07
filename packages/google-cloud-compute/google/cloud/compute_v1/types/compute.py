@@ -123,7 +123,6 @@ __protobuf__ = proto.module(
         "AttachedDiskInitializeParams",
         "AuditConfig",
         "AuditLogConfig",
-        "AuthorizationLoggingOptions",
         "Autoscaler",
         "AutoscalerAggregatedList",
         "AutoscalerList",
@@ -142,6 +141,7 @@ __protobuf__ = proto.module(
         "BackendBucketCdnPolicyCacheKeyPolicy",
         "BackendBucketCdnPolicyNegativeCachingPolicy",
         "BackendBucketList",
+        "BackendBucketUsedBy",
         "BackendService",
         "BackendServiceAggregatedList",
         "BackendServiceCdnPolicy",
@@ -150,6 +150,7 @@ __protobuf__ = proto.module(
         "BackendServiceConnectionTrackingPolicy",
         "BackendServiceFailoverPolicy",
         "BackendServiceGroupHealth",
+        "BackendServiceHttpCookie",
         "BackendServiceIAP",
         "BackendServiceList",
         "BackendServiceListUsable",
@@ -182,8 +183,8 @@ __protobuf__ = proto.module(
         "Commitment",
         "CommitmentAggregatedList",
         "CommitmentList",
+        "CommitmentResourceStatus",
         "CommitmentsScopedList",
-        "Condition",
         "ConfidentialInstanceConfig",
         "ConnectionDraining",
         "ConsistentHashLoadBalancerSettings",
@@ -193,6 +194,8 @@ __protobuf__ = proto.module(
         "CreateInstancesRegionInstanceGroupManagerRequest",
         "CreateSnapshotDiskRequest",
         "CreateSnapshotRegionDiskRequest",
+        "CustomErrorResponsePolicy",
+        "CustomErrorResponsePolicyCustomErrorResponseRule",
         "CustomerEncryptionKey",
         "CustomerEncryptionKeyProtectedDisk",
         "Data",
@@ -631,6 +634,8 @@ __protobuf__ = proto.module(
         "InstanceGroupManagerAggregatedList",
         "InstanceGroupManagerAllInstancesConfig",
         "InstanceGroupManagerAutoHealingPolicy",
+        "InstanceGroupManagerInstanceFlexibilityPolicy",
+        "InstanceGroupManagerInstanceFlexibilityPolicyInstanceSelection",
         "InstanceGroupManagerInstanceLifecyclePolicy",
         "InstanceGroupManagerList",
         "InstanceGroupManagerResizeRequest",
@@ -860,11 +865,6 @@ __protobuf__ = proto.module(
         "LocationPolicy",
         "LocationPolicyLocation",
         "LocationPolicyLocationConstraints",
-        "LogConfig",
-        "LogConfigCloudAuditOptions",
-        "LogConfigCounterOptions",
-        "LogConfigCounterOptionsCustomField",
-        "LogConfigDataAccessOptions",
         "MachineImage",
         "MachineImageList",
         "MachineType",
@@ -874,6 +874,7 @@ __protobuf__ = proto.module(
         "ManagedInstance",
         "ManagedInstanceInstanceHealth",
         "ManagedInstanceLastAttempt",
+        "ManagedInstancePropertiesFromFlexibilityPolicy",
         "ManagedInstanceVersion",
         "Metadata",
         "MetadataFilter",
@@ -1129,6 +1130,7 @@ __protobuf__ = proto.module(
         "ResourcePolicyWeeklyCycle",
         "ResourcePolicyWeeklyCycleDayOfWeek",
         "ResourceStatus",
+        "ResourceStatusScheduling",
         "ResumeInstanceRequest",
         "Route",
         "RouteAsPath",
@@ -1155,13 +1157,13 @@ __protobuf__ = proto.module(
         "RouterStatusResponse",
         "RoutersPreviewResponse",
         "RoutersScopedList",
-        "Rule",
         "SSLHealthCheck",
         "SavedAttachedDisk",
         "SavedDisk",
         "ScalingScheduleStatus",
         "Scheduling",
         "SchedulingNodeAffinity",
+        "SchedulingOnInstanceStopAction",
         "ScratchDisks",
         "Screenshot",
         "SecurityPoliciesAggregatedList",
@@ -1172,6 +1174,7 @@ __protobuf__ = proto.module(
         "SecurityPolicyAdaptiveProtectionConfig",
         "SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfig",
         "SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfig",
+        "SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigTrafficGranularityConfig",
         "SecurityPolicyAdvancedOptionsConfig",
         "SecurityPolicyAdvancedOptionsConfigJsonCustomConfig",
         "SecurityPolicyDdosProtectionConfig",
@@ -4086,6 +4089,12 @@ class AdvancedMachineFeatures(proto.Message):
             instance creation.
 
             This field is a member of `oneof`_ ``_enable_uefi_networking``.
+        performance_monitoring_unit (str):
+            Type of Performance Monitoring Unit requested
+            on instance. Check the PerformanceMonitoringUnit
+            enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_performance_monitoring_unit``.
         threads_per_core (int):
             The number of threads per physical core. To
             disable simultaneous multithreading (SMT) set
@@ -4094,6 +4103,13 @@ class AdvancedMachineFeatures(proto.Message):
             processor is assumed.
 
             This field is a member of `oneof`_ ``_threads_per_core``.
+        turbo_mode (str):
+            Turbo frequency mode to use for the instance. Supported
+            modes include: \* ALL_CORE_MAX Using empty string or not
+            setting this field will use the platform-specific default
+            turbo mode.
+
+            This field is a member of `oneof`_ ``_turbo_mode``.
         visible_core_count (int):
             The number of physical cores to expose to an
             instance. Multiply by the number of threads per
@@ -4106,6 +4122,28 @@ class AdvancedMachineFeatures(proto.Message):
             This field is a member of `oneof`_ ``_visible_core_count``.
     """
 
+    class PerformanceMonitoringUnit(proto.Enum):
+        r"""Type of Performance Monitoring Unit requested on instance.
+
+        Values:
+            UNDEFINED_PERFORMANCE_MONITORING_UNIT (0):
+                A value indicating that the enum field is not
+                set.
+            ARCHITECTURAL (155113693):
+                Architecturally defined non-LLC events.
+            ENHANCED (476873590):
+                Most documented core/L2 and LLC events.
+            PERFORMANCE_MONITORING_UNIT_UNSPECIFIED (429210692):
+                No description available.
+            STANDARD (484642493):
+                Most documented core/L2 events.
+        """
+        UNDEFINED_PERFORMANCE_MONITORING_UNIT = 0
+        ARCHITECTURAL = 155113693
+        ENHANCED = 476873590
+        PERFORMANCE_MONITORING_UNIT_UNSPECIFIED = 429210692
+        STANDARD = 484642493
+
     enable_nested_virtualization: bool = proto.Field(
         proto.BOOL,
         number=16639365,
@@ -4116,9 +4154,19 @@ class AdvancedMachineFeatures(proto.Message):
         number=334485668,
         optional=True,
     )
+    performance_monitoring_unit: str = proto.Field(
+        proto.STRING,
+        number=533618956,
+        optional=True,
+    )
     threads_per_core: int = proto.Field(
         proto.INT32,
         number=352611671,
+        optional=True,
+    )
+    turbo_mode: str = proto.Field(
+        proto.STRING,
+        number=432965412,
         optional=True,
     )
     visible_core_count: int = proto.Field(
@@ -10983,16 +11031,22 @@ class AllocationAggregateReservation(proto.Message):
             UNDEFINED_VM_FAMILY (0):
                 A value indicating that the enum field is not
                 set.
+            VM_FAMILY_CLOUD_TPU_DEVICE_CT3 (42845948):
+                No description available.
             VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L (108020067):
                 No description available.
             VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP (18705267):
+                No description available.
+            VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P (517384376):
                 No description available.
             VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P (517384407):
                 No description available.
         """
         UNDEFINED_VM_FAMILY = 0
+        VM_FAMILY_CLOUD_TPU_DEVICE_CT3 = 42845948
         VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L = 108020067
         VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP = 18705267
+        VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P = 517384376
         VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P = 517384407
 
     class WorkloadType(proto.Enum):
@@ -11849,10 +11903,13 @@ class AttachedDisk(proto.Message):
             instance. If you do not provide an encryption
             key, then the disk will be encrypted using an
             automatically generated key and you do not need
-            to provide a key to use the disk later. Instance
-            templates do not store customer-supplied
-            encryption keys, so you cannot use your own keys
-            to encrypt disks in a managed instance group.
+            to provide a key to use the disk later. Note:
+            Instance templates do not store
+            customer-supplied encryption keys, so you cannot
+            use your own keys to encrypt disks in a managed
+            instance group. You cannot create VMs that have
+            disks with customer-supplied keys using the bulk
+            insert method.
 
             This field is a member of `oneof`_ ``_disk_encryption_key``.
         disk_size_gb (int):
@@ -11927,13 +11984,13 @@ class AttachedDisk(proto.Message):
         source (str):
             Specifies a valid partial or full URL to an
             existing Persistent Disk resource. When creating
-            a new instance, one of
+            a new instance boot disk, one of
             initializeParams.sourceImage or
             initializeParams.sourceSnapshot or disks.source
-            is required except for local SSD. If desired,
-            you can also attach existing non-root persistent
-            disks using this property. This field is only
-            applicable for persistent disks. Note that for
+            is required. If desired, you can also attach
+            existing non-root persistent disks using this
+            property. This field is only applicable for
+            persistent disks. Note that for
             InstanceTemplate, specify the disk name for
             zonal disk, and the URL for regional disk.
 
@@ -12257,14 +12314,14 @@ class AttachedDiskInitializeParams(proto.Message):
             specify only the resource policy name.
         source_image (str):
             The source image to create this disk. When
-            creating a new instance, one of
+            creating a new instance boot disk, one of
             initializeParams.sourceImage or
             initializeParams.sourceSnapshot or disks.source
-            is required except for local SSD. To create a
-            disk with one of the public operating system
-            images, specify the image by its family name.
-            For example, specify family/debian-9 to use the
-            latest Debian 9 image:
+            is required. To create a disk with one of the
+            public operating system images, specify the
+            image by its family name. For example, specify
+            family/debian-9 to use the latest Debian 9
+            image:
             projects/debian-cloud/global/images/family/debian-9
             Alternatively, use a specific version of a
             public operating system image:
@@ -12294,15 +12351,14 @@ class AttachedDiskInitializeParams(proto.Message):
             This field is a member of `oneof`_ ``_source_image_encryption_key``.
         source_snapshot (str):
             The source snapshot to create this disk. When
-            creating a new instance, one of
+            creating a new instance boot disk, one of
             initializeParams.sourceSnapshot or
             initializeParams.sourceImage or disks.source is
-            required except for local SSD. To create a disk
-            with a snapshot that you created, specify the
-            snapshot name in the following format:
-            global/snapshots/my-backup If the source
-            snapshot is deleted later, this field will not
-            be set.
+            required. To create a disk with a snapshot that
+            you created, specify the snapshot name in the
+            following format: global/snapshots/my-backup If
+            the source snapshot is deleted later, this field
+            will not be set.
 
             This field is a member of `oneof`_ ``_source_snapshot``.
         source_snapshot_encryption_key (google.cloud.compute_v1.types.CustomerEncryptionKey):
@@ -12480,8 +12536,8 @@ class AuditConfig(proto.Message):
     "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [
     "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy
     enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also
-    exempts jose@example.com from DATA_READ logging, and
-    aliya@example.com from DATA_WRITE logging.
+    exempts ``jose@example.com`` from DATA_READ logging, and
+    ``aliya@example.com`` from DATA_WRITE logging.
 
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
@@ -12491,8 +12547,7 @@ class AuditConfig(proto.Message):
             The configuration for logging of each type of
             permission.
         exempted_members (MutableSequence[str]):
-            This is deprecated and has no effect. Do not
-            use.
+
         service (str):
             Specifies a service that will be enabled for audit logging.
             For example, ``storage.googleapis.com``,
@@ -12534,8 +12589,6 @@ class AuditLogConfig(proto.Message):
             logging for this type of permission. Follows the
             same format of Binding.members.
         ignore_child_exemptions (bool):
-            This is deprecated and has no effect. Do not
-            use.
 
             This field is a member of `oneof`_ ``_ignore_child_exemptions``.
         log_type (str):
@@ -12580,57 +12633,6 @@ class AuditLogConfig(proto.Message):
     log_type: str = proto.Field(
         proto.STRING,
         number=403115861,
-        optional=True,
-    )
-
-
-class AuthorizationLoggingOptions(proto.Message):
-    r"""This is deprecated and has no effect. Do not use.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        permission_type (str):
-            This is deprecated and has no effect. Do not
-            use. Check the PermissionType enum for the list
-            of possible values.
-
-            This field is a member of `oneof`_ ``_permission_type``.
-    """
-
-    class PermissionType(proto.Enum):
-        r"""This is deprecated and has no effect. Do not use.
-
-        Values:
-            UNDEFINED_PERMISSION_TYPE (0):
-                A value indicating that the enum field is not
-                set.
-            ADMIN_READ (128951462):
-                This is deprecated and has no effect. Do not
-                use.
-            ADMIN_WRITE (244412079):
-                This is deprecated and has no effect. Do not
-                use.
-            DATA_READ (305224971):
-                This is deprecated and has no effect. Do not
-                use.
-            DATA_WRITE (340181738):
-                This is deprecated and has no effect. Do not
-                use.
-            PERMISSION_TYPE_UNSPECIFIED (440313346):
-                This is deprecated and has no effect. Do not
-                use.
-        """
-        UNDEFINED_PERMISSION_TYPE = 0
-        ADMIN_READ = 128951462
-        ADMIN_WRITE = 244412079
-        DATA_READ = 305224971
-        DATA_WRITE = 340181738
-        PERMISSION_TYPE_UNSPECIFIED = 440313346
-
-    permission_type: str = proto.Field(
-        proto.STRING,
-        number=525978538,
         optional=True,
     )
 
@@ -14097,6 +14099,9 @@ class BackendBucket(proto.Message):
             [Output Only] Server-defined URL for the resource.
 
             This field is a member of `oneof`_ ``_self_link``.
+        used_by (MutableSequence[google.cloud.compute_v1.types.BackendBucketUsedBy]):
+            [Output Only] List of resources referencing that backend
+            bucket.
     """
 
     class CompressionMode(proto.Enum):
@@ -14179,6 +14184,11 @@ class BackendBucket(proto.Message):
         proto.STRING,
         number=456214797,
         optional=True,
+    )
+    used_by: MutableSequence["BackendBucketUsedBy"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=389320729,
+        message="BackendBucketUsedBy",
     )
 
 
@@ -14605,6 +14615,26 @@ class BackendBucketList(proto.Message):
     )
 
 
+class BackendBucketUsedBy(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        reference (str):
+            [Output Only] Server-defined URL for UrlMaps referencing
+            that BackendBucket.
+
+            This field is a member of `oneof`_ ``_reference``.
+    """
+
+    reference: str = proto.Field(
+        proto.STRING,
+        number=148586315,
+        optional=True,
+    )
+
+
 class BackendService(proto.Message):
     r"""Represents a Backend Service resource. A backend service defines how
     Google Cloud load balancers distribute traffic. The backend service
@@ -14758,6 +14788,34 @@ class BackendService(proto.Message):
             identifier is defined by the server.
 
             This field is a member of `oneof`_ ``_id``.
+        ip_address_selection_policy (str):
+            Specifies a preference for traffic sent from the proxy to
+            the backend (or from the client to the backend for proxyless
+            gRPC). The possible values are: - IPV4_ONLY: Only send IPv4
+            traffic to the backends of the backend service (Instance
+            Group, Managed Instance Group, Network Endpoint Group),
+            regardless of traffic from the client to the proxy. Only
+            IPv4 health checks are used to check the health of the
+            backends. This is the default setting. - PREFER_IPV6:
+            Prioritize the connection to the endpoint's IPv6 address
+            over its IPv4 address (provided there is a healthy IPv6
+            address). - IPV6_ONLY: Only send IPv6 traffic to the
+            backends of the backend service (Instance Group, Managed
+            Instance Group, Network Endpoint Group), regardless of
+            traffic from the client to the proxy. Only IPv6 health
+            checks are used to check the health of the backends. This
+            field is applicable to either: - Advanced global external
+            Application Load Balancer (load balancing scheme
+            EXTERNAL_MANAGED), - Regional external Application Load
+            Balancer, - Internal proxy Network Load Balancer (load
+            balancing scheme INTERNAL_MANAGED), - Regional internal
+            Application Load Balancer (load balancing scheme
+            INTERNAL_MANAGED), - Traffic Director with Envoy proxies and
+            proxyless gRPC (load balancing scheme
+            INTERNAL_SELF_MANAGED). Check the IpAddressSelectionPolicy
+            enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_ip_address_selection_policy``.
         kind (str):
             [Output Only] Type of resource. Always
             compute#backendService for backend services.
@@ -14810,13 +14868,16 @@ class BackendService(proto.Message):
             load_balancing_scheme set to INTERNAL_MANAGED. - A global
             backend service with the load_balancing_scheme set to
             INTERNAL_SELF_MANAGED, INTERNAL_MANAGED, or
-            EXTERNAL_MANAGED. If sessionAffinity is not NONE, and this
-            field is not set to MAGLEV or RING_HASH, session affinity
-            settings will not take effect. Only ROUND_ROBIN and
-            RING_HASH are supported when the backend service is
-            referenced by a URL map that is bound to target gRPC proxy
-            that has validateForProxyless field set to true. Check the
-            LocalityLbPolicy enum for the list of possible values.
+            EXTERNAL_MANAGED. If sessionAffinity is not configured—that
+            is, if session affinity remains at the default value of
+            NONE—then the default value for localityLbPolicy is
+            ROUND_ROBIN. If session affinity is set to a value other
+            than NONE, then the default value for localityLbPolicy is
+            MAGLEV. Only ROUND_ROBIN and RING_HASH are supported when
+            the backend service is referenced by a URL map that is bound
+            to target gRPC proxy that has validateForProxyless field set
+            to true. Check the LocalityLbPolicy enum for the list of
+            possible values.
 
             This field is a member of `oneof`_ ``_locality_lb_policy``.
         log_config (google.cloud.compute_v1.types.BackendServiceLogConfig):
@@ -14972,6 +15033,12 @@ class BackendService(proto.Message):
             values.
 
             This field is a member of `oneof`_ ``_session_affinity``.
+        strong_session_affinity_cookie (google.cloud.compute_v1.types.BackendServiceHttpCookie):
+            Describes the HTTP cookie used for stateful session
+            affinity. This field is applicable and required if the
+            sessionAffinity is set to STRONG_COOKIE_AFFINITY.
+
+            This field is a member of `oneof`_ ``_strong_session_affinity_cookie``.
         subsetting (google.cloud.compute_v1.types.Subsetting):
 
             This field is a member of `oneof`_ ``_subsetting``.
@@ -14991,7 +15058,8 @@ class BackendService(proto.Message):
 
             This field is a member of `oneof`_ ``_timeout_sec``.
         used_by (MutableSequence[google.cloud.compute_v1.types.BackendServiceUsedBy]):
-
+            [Output Only] List of resources referencing given backend
+            service.
     """
 
     class CompressionMode(proto.Enum):
@@ -15014,6 +15082,60 @@ class BackendService(proto.Message):
         UNDEFINED_COMPRESSION_MODE = 0
         AUTOMATIC = 165298699
         DISABLED = 516696700
+
+    class IpAddressSelectionPolicy(proto.Enum):
+        r"""Specifies a preference for traffic sent from the proxy to the
+        backend (or from the client to the backend for proxyless gRPC). The
+        possible values are: - IPV4_ONLY: Only send IPv4 traffic to the
+        backends of the backend service (Instance Group, Managed Instance
+        Group, Network Endpoint Group), regardless of traffic from the
+        client to the proxy. Only IPv4 health checks are used to check the
+        health of the backends. This is the default setting. - PREFER_IPV6:
+        Prioritize the connection to the endpoint's IPv6 address over its
+        IPv4 address (provided there is a healthy IPv6 address). -
+        IPV6_ONLY: Only send IPv6 traffic to the backends of the backend
+        service (Instance Group, Managed Instance Group, Network Endpoint
+        Group), regardless of traffic from the client to the proxy. Only
+        IPv6 health checks are used to check the health of the backends.
+        This field is applicable to either: - Advanced global external
+        Application Load Balancer (load balancing scheme EXTERNAL_MANAGED),
+        - Regional external Application Load Balancer, - Internal proxy
+        Network Load Balancer (load balancing scheme INTERNAL_MANAGED), -
+        Regional internal Application Load Balancer (load balancing scheme
+        INTERNAL_MANAGED), - Traffic Director with Envoy proxies and
+        proxyless gRPC (load balancing scheme INTERNAL_SELF_MANAGED).
+
+        Values:
+            UNDEFINED_IP_ADDRESS_SELECTION_POLICY (0):
+                A value indicating that the enum field is not
+                set.
+            IPV4_ONLY (22373798):
+                Only send IPv4 traffic to the backends of the
+                Backend Service (Instance Group, Managed
+                Instance Group, Network Endpoint Group)
+                regardless of traffic from the client to the
+                proxy. Only IPv4 health-checks are used to check
+                the health of the backends. This is the default
+                setting.
+            IPV6_ONLY (79632100):
+                Only send IPv6 traffic to the backends of the
+                Backend Service (Instance Group, Managed
+                Instance Group, Network Endpoint Group)
+                regardless of traffic from the client to the
+                proxy. Only IPv6 health-checks are used to check
+                the health of the backends.
+            IP_ADDRESS_SELECTION_POLICY_UNSPECIFIED (36210144):
+                Unspecified IP address selection policy.
+            PREFER_IPV6 (408601302):
+                Prioritize the connection to the endpoints
+                IPv6 address over its IPv4 address (provided
+                there is a healthy IPv6 address).
+        """
+        UNDEFINED_IP_ADDRESS_SELECTION_POLICY = 0
+        IPV4_ONLY = 22373798
+        IPV6_ONLY = 79632100
+        IP_ADDRESS_SELECTION_POLICY_UNSPECIFIED = 36210144
+        PREFER_IPV6 = 408601302
 
     class LoadBalancingScheme(proto.Enum):
         r"""Specifies the load balancer type. A backend service created
@@ -15078,8 +15200,10 @@ class BackendService(proto.Message):
         INTERNAL_MANAGED. - A global backend service with the
         load_balancing_scheme set to INTERNAL_SELF_MANAGED,
         INTERNAL_MANAGED, or EXTERNAL_MANAGED. If sessionAffinity is not
-        NONE, and this field is not set to MAGLEV or RING_HASH, session
-        affinity settings will not take effect. Only ROUND_ROBIN and
+        configured—that is, if session affinity remains at the default value
+        of NONE—then the default value for localityLbPolicy is ROUND_ROBIN.
+        If session affinity is set to a value other than NONE, then the
+        default value for localityLbPolicy is MAGLEV. Only ROUND_ROBIN and
         RING_HASH are supported when the backend service is referenced by a
         URL map that is bound to target gRPC proxy that has
         validateForProxyless field set to true.
@@ -15243,6 +15367,11 @@ class BackendService(proto.Message):
                 No session affinity. Connections from the
                 same client IP may go to any instance in the
                 pool.
+            STRONG_COOKIE_AFFINITY (438628091):
+                Strong cookie-based affinity. Connections
+                bearing the same cookie will be served by the
+                same backend VM while that VM remains healthy,
+                as long as the cookie has not expired.
         """
         UNDEFINED_SESSION_AFFINITY = 0
         CLIENT_IP = 345665051
@@ -15253,6 +15382,7 @@ class BackendService(proto.Message):
         HEADER_FIELD = 200737960
         HTTP_COOKIE = 494981627
         NONE = 2402104
+        STRONG_COOKIE_AFFINITY = 438628091
 
     affinity_cookie_ttl_sec: int = proto.Field(
         proto.INT32,
@@ -15351,6 +15481,11 @@ class BackendService(proto.Message):
     id: int = proto.Field(
         proto.UINT64,
         number=3355,
+        optional=True,
+    )
+    ip_address_selection_policy: str = proto.Field(
+        proto.STRING,
+        number=77600840,
         optional=True,
     )
     kind: str = proto.Field(
@@ -15457,6 +15592,12 @@ class BackendService(proto.Message):
         proto.STRING,
         number=463888561,
         optional=True,
+    )
+    strong_session_affinity_cookie: "BackendServiceHttpCookie" = proto.Field(
+        proto.MESSAGE,
+        number=238195722,
+        optional=True,
+        message="BackendServiceHttpCookie",
     )
     subsetting: "Subsetting" = proto.Field(
         proto.MESSAGE,
@@ -16141,6 +16282,44 @@ class BackendServiceGroupHealth(proto.Message):
     )
 
 
+class BackendServiceHttpCookie(proto.Message):
+    r"""The HTTP cookie used for stateful session affinity.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        name (str):
+            Name of the cookie.
+
+            This field is a member of `oneof`_ ``_name``.
+        path (str):
+            Path to set for the cookie.
+
+            This field is a member of `oneof`_ ``_path``.
+        ttl (google.cloud.compute_v1.types.Duration):
+            Lifetime of the cookie.
+
+            This field is a member of `oneof`_ ``_ttl``.
+    """
+
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+    path: str = proto.Field(
+        proto.STRING,
+        number=3433509,
+        optional=True,
+    )
+    ttl: "Duration" = proto.Field(
+        proto.MESSAGE,
+        number=115180,
+        optional=True,
+        message="Duration",
+    )
+
+
 class BackendServiceIAP(proto.Message):
     r"""Identity-Aware Proxy
 
@@ -16621,6 +16800,9 @@ class BackendServiceUsedBy(proto.Message):
 
     Attributes:
         reference (str):
+            [Output Only] Server-defined URL for resources referencing
+            given BackendService like UrlMaps, TargetTcpProxies,
+            TargetSslProxies and ForwardingRule.
 
             This field is a member of `oneof`_ ``_reference``.
     """
@@ -17193,8 +17375,6 @@ class Binding(proto.Message):
 
     Attributes:
         binding_id (str):
-            This is deprecated and has no effect. Do not
-            use.
 
             This field is a member of `oneof`_ ``_binding_id``.
         condition (google.cloud.compute_v1.types.Expr):
@@ -17464,8 +17644,8 @@ class BulkInsertInstanceResource(proto.Message):
 
             This field is a member of `oneof`_ ``_instance_properties``.
         location_policy (google.cloud.compute_v1.types.LocationPolicy):
-            Policy for chosing target zone. For more
-            information, see Create VMs in bulk .
+            Policy for choosing target zone. For more
+            information, see Create VMs in bulk.
 
             This field is a member of `oneof`_ ``_location_policy``.
         min_count (int):
@@ -18243,6 +18423,13 @@ class Commitment(proto.Message):
             [Output Only] Creation timestamp in RFC3339 text format.
 
             This field is a member of `oneof`_ ``_creation_timestamp``.
+        custom_end_timestamp (str):
+            [Input Only] Optional, specifies the CUD end time requested
+            by the customer in RFC3339 text format. Needed when the
+            customer wants CUD's end date is later than the start date +
+            term duration.
+
+            This field is a member of `oneof`_ ``_custom_end_timestamp``.
         description (str):
             An optional description of this resource.
             Provide this property when you create the
@@ -18306,6 +18493,10 @@ class Commitment(proto.Message):
         reservations (MutableSequence[google.cloud.compute_v1.types.Reservation]):
             List of create-on-create reservations for
             this commitment.
+        resource_status (google.cloud.compute_v1.types.CommitmentResourceStatus):
+            [Output Only] Status information for Commitment resource.
+
+            This field is a member of `oneof`_ ``_resource_status``.
         resources (MutableSequence[google.cloud.compute_v1.types.ResourceCommitment]):
             A list of commitment amounts for particular
             resources. Note that VCPU and MEMORY resource
@@ -18450,6 +18641,8 @@ class Commitment(proto.Message):
                 No description available.
             GENERAL_PURPOSE (299793543):
                 No description available.
+            GENERAL_PURPOSE_C4 (301911817):
+                No description available.
             GENERAL_PURPOSE_E2 (301911877):
                 No description available.
             GENERAL_PURPOSE_N2 (301912156):
@@ -18481,6 +18674,7 @@ class Commitment(proto.Message):
         COMPUTE_OPTIMIZED_C3D = 383246484
         COMPUTE_OPTIMIZED_H3 = 428004939
         GENERAL_PURPOSE = 299793543
+        GENERAL_PURPOSE_C4 = 301911817
         GENERAL_PURPOSE_E2 = 301911877
         GENERAL_PURPOSE_N2 = 301912156
         GENERAL_PURPOSE_N2D = 232471400
@@ -18505,6 +18699,11 @@ class Commitment(proto.Message):
     creation_timestamp: str = proto.Field(
         proto.STRING,
         number=30525366,
+        optional=True,
+    )
+    custom_end_timestamp: str = proto.Field(
+        proto.STRING,
+        number=181770852,
         optional=True,
     )
     description: str = proto.Field(
@@ -18560,6 +18759,12 @@ class Commitment(proto.Message):
         proto.MESSAGE,
         number=399717927,
         message="Reservation",
+    )
+    resource_status: "CommitmentResourceStatus" = proto.Field(
+        proto.MESSAGE,
+        number=249429315,
+        optional=True,
+        message="CommitmentResourceStatus",
     )
     resources: MutableSequence["ResourceCommitment"] = proto.RepeatedField(
         proto.MESSAGE,
@@ -18754,6 +18959,28 @@ class CommitmentList(proto.Message):
     )
 
 
+class CommitmentResourceStatus(proto.Message):
+    r"""[Output Only] Contains output only fields.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        custom_term_eligibility_end_timestamp (str):
+            [Output Only] Indicates the end time of customer's
+            eligibility to send custom term requests in RFC3339 text
+            format. Term extension requests that (not the end time in
+            the request) after this time will be rejected.
+
+            This field is a member of `oneof`_ ``_custom_term_eligibility_end_timestamp``.
+    """
+
+    custom_term_eligibility_end_timestamp: str = proto.Field(
+        proto.STRING,
+        number=363976187,
+        optional=True,
+    )
+
+
 class CommitmentsScopedList(proto.Message):
     r"""
 
@@ -18782,174 +19009,19 @@ class CommitmentsScopedList(proto.Message):
     )
 
 
-class Condition(proto.Message):
-    r"""This is deprecated and has no effect. Do not use.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        iam (str):
-            This is deprecated and has no effect. Do not
-            use. Check the Iam enum for the list of possible
-            values.
-
-            This field is a member of `oneof`_ ``_iam``.
-        op (str):
-            This is deprecated and has no effect. Do not
-            use. Check the Op enum for the list of possible
-            values.
-
-            This field is a member of `oneof`_ ``_op``.
-        svc (str):
-            This is deprecated and has no effect. Do not
-            use.
-
-            This field is a member of `oneof`_ ``_svc``.
-        sys (str):
-            This is deprecated and has no effect. Do not
-            use. Check the Sys enum for the list of possible
-            values.
-
-            This field is a member of `oneof`_ ``_sys``.
-        values (MutableSequence[str]):
-            This is deprecated and has no effect. Do not
-            use.
-    """
-
-    class Iam(proto.Enum):
-        r"""This is deprecated and has no effect. Do not use. Additional
-        supported values which may be not listed in the enum directly due to
-        technical reasons: NO_ATTR
-
-        Values:
-            UNDEFINED_IAM (0):
-                A value indicating that the enum field is not
-                set.
-            APPROVER (357258949):
-                This is deprecated and has no effect. Do not
-                use.
-            ATTRIBUTION (232465503):
-                This is deprecated and has no effect. Do not
-                use.
-            AUTHORITY (504108835):
-                This is deprecated and has no effect. Do not
-                use.
-            CREDENTIALS_TYPE (348222141):
-                This is deprecated and has no effect. Do not
-                use.
-            CREDS_ASSERTION (332343272):
-                This is deprecated and has no effect. Do not
-                use.
-            JUSTIFICATION_TYPE (206147719):
-                This is deprecated and has no effect. Do not
-                use.
-            SECURITY_REALM (526269616):
-                This is deprecated and has no effect. Do not
-                use.
-        """
-        UNDEFINED_IAM = 0
-        APPROVER = 357258949
-        ATTRIBUTION = 232465503
-        AUTHORITY = 504108835
-        CREDENTIALS_TYPE = 348222141
-        CREDS_ASSERTION = 332343272
-        JUSTIFICATION_TYPE = 206147719
-        SECURITY_REALM = 526269616
-
-    class Op(proto.Enum):
-        r"""This is deprecated and has no effect. Do not use.
-
-        Values:
-            UNDEFINED_OP (0):
-                A value indicating that the enum field is not
-                set.
-            DISCHARGED (266338274):
-                This is deprecated and has no effect. Do not
-                use.
-            EQUALS (442201023):
-                This is deprecated and has no effect. Do not
-                use.
-            IN (2341):
-                This is deprecated and has no effect. Do not
-                use.
-            NOT_EQUALS (19718859):
-                This is deprecated and has no effect. Do not
-                use.
-            NOT_IN (161144369):
-                This is deprecated and has no effect. Do not
-                use.
-            NO_OP (74481951):
-                This is deprecated and has no effect. Do not
-                use.
-        """
-        UNDEFINED_OP = 0
-        DISCHARGED = 266338274
-        EQUALS = 442201023
-        IN = 2341
-        NOT_EQUALS = 19718859
-        NOT_IN = 161144369
-        NO_OP = 74481951
-
-    class Sys(proto.Enum):
-        r"""This is deprecated and has no effect. Do not use. Additional
-        supported values which may be not listed in the enum directly due to
-        technical reasons: NO_ATTR
-
-        Values:
-            UNDEFINED_SYS (0):
-                A value indicating that the enum field is not
-                set.
-            IP (2343):
-                This is deprecated and has no effect. Do not
-                use.
-            NAME (2388619):
-                This is deprecated and has no effect. Do not
-                use.
-            REGION (266017524):
-                This is deprecated and has no effect. Do not
-                use.
-            SERVICE (17781397):
-                This is deprecated and has no effect. Do not
-                use.
-        """
-        UNDEFINED_SYS = 0
-        IP = 2343
-        NAME = 2388619
-        REGION = 266017524
-        SERVICE = 17781397
-
-    iam: str = proto.Field(
-        proto.STRING,
-        number=104021,
-        optional=True,
-    )
-    op: str = proto.Field(
-        proto.STRING,
-        number=3553,
-        optional=True,
-    )
-    svc: str = proto.Field(
-        proto.STRING,
-        number=114272,
-        optional=True,
-    )
-    sys: str = proto.Field(
-        proto.STRING,
-        number=114381,
-        optional=True,
-    )
-    values: MutableSequence[str] = proto.RepeatedField(
-        proto.STRING,
-        number=249928994,
-    )
-
-
 class ConfidentialInstanceConfig(proto.Message):
     r"""A set of Confidential Instance options.
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        confidential_instance_type (str):
+            Defines the type of technology used by the
+            confidential instance. Check the
+            ConfidentialInstanceType enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_confidential_instance_type``.
         enable_confidential_compute (bool):
             Defines whether the instance should have
             confidential compute enabled.
@@ -18957,6 +19029,35 @@ class ConfidentialInstanceConfig(proto.Message):
             This field is a member of `oneof`_ ``_enable_confidential_compute``.
     """
 
+    class ConfidentialInstanceType(proto.Enum):
+        r"""Defines the type of technology used by the confidential
+        instance.
+
+        Values:
+            UNDEFINED_CONFIDENTIAL_INSTANCE_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            CONFIDENTIAL_INSTANCE_TYPE_UNSPECIFIED (115021829):
+                No type specified. Do not use this value.
+            SEV (81988):
+                AMD Secure Encrypted Virtualization.
+            SEV_SNP (21753562):
+                AMD Secure Encrypted Virtualization - Secure
+                Nested Paging.
+            TDX (82920):
+                Intel Trust Domain eXtension.
+        """
+        UNDEFINED_CONFIDENTIAL_INSTANCE_TYPE = 0
+        CONFIDENTIAL_INSTANCE_TYPE_UNSPECIFIED = 115021829
+        SEV = 81988
+        SEV_SNP = 21753562
+        TDX = 82920
+
+    confidential_instance_type: str = proto.Field(
+        proto.STRING,
+        number=43484717,
+        optional=True,
+    )
     enable_confidential_compute: bool = proto.Field(
         proto.BOOL,
         number=102135228,
@@ -19426,6 +19527,122 @@ class CreateSnapshotRegionDiskRequest(proto.Message):
         proto.MESSAGE,
         number=481319977,
         message="Snapshot",
+    )
+
+
+class CustomErrorResponsePolicy(proto.Message):
+    r"""Specifies the custom error response policy that must be
+    applied when the backend service or backend bucket responds with
+    an error.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        error_response_rules (MutableSequence[google.cloud.compute_v1.types.CustomErrorResponsePolicyCustomErrorResponseRule]):
+            Specifies rules for returning error
+            responses. In a given policy, if you specify
+            rules for both a range of error codes as well as
+            rules for specific error codes then rules with
+            specific error codes have a higher priority. For
+            example, assume that you configure a rule for
+            401 (Un-authorized) code, and another for all 4
+            series error codes (4XX). If the backend service
+            returns a 401, then the rule for 401 will be
+            applied. However if the backend service returns
+            a 403, the rule for 4xx takes effect.
+        error_service (str):
+            The full or partial URL to the BackendBucket resource that
+            contains the custom error content. Examples are: -
+            https://www.googleapis.com/compute/v1/projects/project/global/backendBuckets/myBackendBucket
+            -
+            compute/v1/projects/project/global/backendBuckets/myBackendBucket
+            - global/backendBuckets/myBackendBucket If errorService is
+            not specified at lower levels like pathMatcher, pathRule and
+            routeRule, an errorService specified at a higher level in
+            the UrlMap will be used. If
+            UrlMap.defaultCustomErrorResponsePolicy contains one or more
+            errorResponseRules[], it must specify errorService. If load
+            balancer cannot reach the backendBucket, a simple Not Found
+            Error will be returned, with the original response code (or
+            overrideResponseCode if configured). errorService is not
+            supported for internal or regional HTTP/HTTPS load
+            balancers.
+
+            This field is a member of `oneof`_ ``_error_service``.
+    """
+
+    error_response_rules: MutableSequence[
+        "CustomErrorResponsePolicyCustomErrorResponseRule"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=14620304,
+        message="CustomErrorResponsePolicyCustomErrorResponseRule",
+    )
+    error_service: str = proto.Field(
+        proto.STRING,
+        number=164214654,
+        optional=True,
+    )
+
+
+class CustomErrorResponsePolicyCustomErrorResponseRule(proto.Message):
+    r"""Specifies the mapping between the response code that will be
+    returned along with the custom error content and the response
+    code returned by the backend service.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        match_response_codes (MutableSequence[str]):
+            Valid values include: - A number between 400
+            and 599: For example 401 or 503, in which case
+            the load balancer applies the policy if the
+            error code exactly matches this value. - 5xx:
+            Load Balancer will apply the policy if the
+            backend service responds with any response code
+            in the range of 500 to 599. - 4xx: Load Balancer
+            will apply the policy if the backend service
+            responds with any response code in the range of
+            400 to 499. Values must be unique within
+            matchResponseCodes and across all
+            errorResponseRules of CustomErrorResponsePolicy.
+        override_response_code (int):
+            The HTTP status code returned with the
+            response containing the custom error content. If
+            overrideResponseCode is not supplied, the same
+            response code returned by the original backend
+            bucket or backend service is returned to the
+            client.
+
+            This field is a member of `oneof`_ ``_override_response_code``.
+        path (str):
+            The full path to a file within backendBucket
+            . For example: /errors/defaultError.html path
+            must start with a leading slash. path cannot
+            have trailing slashes. If the file is not
+            available in backendBucket or the load balancer
+            cannot reach the BackendBucket, a simple Not
+            Found Error is returned to the client. The value
+            must be from 1 to 1024 characters
+
+            This field is a member of `oneof`_ ``_path``.
+    """
+
+    match_response_codes: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=104973410,
+    )
+    override_response_code: int = proto.Field(
+        proto.INT32,
+        number=530328568,
+        optional=True,
+    )
+    path: str = proto.Field(
+        proto.STRING,
+        number=3433509,
+        optional=True,
     )
 
 
@@ -20244,7 +20461,8 @@ class DeleteGlobalOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to delete.
+            Name of the Operations resource to delete, or
+            its unique numeric identifier.
         project (str):
             Project ID for this request.
     """
@@ -20275,7 +20493,8 @@ class DeleteGlobalOrganizationOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to delete.
+            Name of the Operations resource to delete, or
+            its unique numeric identifier.
         parent_id (str):
             Parent ID for this request.
 
@@ -22342,7 +22561,8 @@ class DeleteRegionOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to delete.
+            Name of the Operations resource to delete, or
+            its unique numeric identifier.
         project (str):
             Project ID for this request.
         region (str):
@@ -23960,7 +24180,8 @@ class DeleteZoneOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to delete.
+            Name of the Operations resource to delete, or
+            its unique numeric identifier.
         project (str):
             Project ID for this request.
         zone (str):
@@ -24537,6 +24758,17 @@ class Disk(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        access_mode (str):
+            The access mode of the disk. - READ_WRITE_SINGLE: The
+            default AccessMode, means the disk can be attached to single
+            instance in RW mode. - READ_WRITE_MANY: The AccessMode means
+            the disk can be attached to multiple instances in RW mode. -
+            READ_ONLY_MANY: The AccessMode means the disk can be
+            attached to multiple instances in RO mode. The AccessMode is
+            only valid for Hyperdisk disk types. Check the AccessMode
+            enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_access_mode``.
         architecture (str):
             The architecture of the disk. Valid values are ARM64 or
             X86_64. Check the Architecture enum for the list of possible
@@ -24900,6 +25132,33 @@ class Disk(proto.Message):
             This field is a member of `oneof`_ ``_zone``.
     """
 
+    class AccessMode(proto.Enum):
+        r"""The access mode of the disk. - READ_WRITE_SINGLE: The default
+        AccessMode, means the disk can be attached to single instance in RW
+        mode. - READ_WRITE_MANY: The AccessMode means the disk can be
+        attached to multiple instances in RW mode. - READ_ONLY_MANY: The
+        AccessMode means the disk can be attached to multiple instances in
+        RO mode. The AccessMode is only valid for Hyperdisk disk types.
+
+        Values:
+            UNDEFINED_ACCESS_MODE (0):
+                A value indicating that the enum field is not
+                set.
+            READ_ONLY_MANY (63460265):
+                The AccessMode means the disk can be attached
+                to multiple instances in RO mode.
+            READ_WRITE_MANY (488743208):
+                The AccessMode means the disk can be attached
+                to multiple instances in RW mode.
+            READ_WRITE_SINGLE (99323089):
+                The default AccessMode, means the disk can be
+                attached to single instance in RW mode.
+        """
+        UNDEFINED_ACCESS_MODE = 0
+        READ_ONLY_MANY = 63460265
+        READ_WRITE_MANY = 488743208
+        READ_WRITE_SINGLE = 99323089
+
     class Architecture(proto.Enum):
         r"""The architecture of the disk. Valid values are ARM64 or X86_64.
 
@@ -24952,6 +25211,11 @@ class Disk(proto.Message):
         RESTORING = 404263851
         UNAVAILABLE = 413756464
 
+    access_mode: str = proto.Field(
+        proto.STRING,
+        number=41155486,
+        optional=True,
+    )
     architecture: str = proto.Field(
         proto.STRING,
         number=302803283,
@@ -28017,7 +28281,10 @@ class FirewallPolicyRule(proto.Message):
     Attributes:
         action (str):
             The Action to perform when the client connection triggers
-            the rule. Valid actions are "allow", "deny" and "goto_next".
+            the rule. Valid actions for firewall rules are: "allow",
+            "deny", "apply_security_profile_group" and "goto_next".
+            Valid actions for packet mirroring rules are: "mirror",
+            "do_not_mirror" and "goto_next".
 
             This field is a member of `oneof`_ ``_action``.
         description (str):
@@ -28047,8 +28314,9 @@ class FirewallPolicyRule(proto.Message):
 
             This field is a member of `oneof`_ ``_enable_logging``.
         kind (str):
-            [Output only] Type of the resource. Always
-            compute#firewallPolicyRule for firewall policy rules
+            [Output only] Type of the resource. Returns
+            compute#firewallPolicyRule for firewall rules and
+            compute#packetMirroringRule for packet mirroring rules.
 
             This field is a member of `oneof`_ ``_kind``.
         match (google.cloud.compute_v1.types.FirewallPolicyRuleMatcher):
@@ -28063,7 +28331,7 @@ class FirewallPolicyRule(proto.Message):
             value between 0 and 2147483647. Rules are
             evaluated from highest to lowest priority where
             0 is the highest priority and 2147483647 is the
-            lowest prority.
+            lowest priority.
 
             This field is a member of `oneof`_ ``_priority``.
         rule_name (str):
@@ -28080,8 +28348,9 @@ class FirewallPolicyRule(proto.Message):
             A fully-qualified URL of a SecurityProfile resource
             instance. Example:
             https://networksecurity.googleapis.com/v1/projects/{project}/locations/{location}/securityProfileGroups/my-security-profile-group
-            Must be specified if action = 'apply_security_profile_group'
-            and cannot be specified for other actions.
+            Must be specified if action is one of
+            'apply_security_profile_group' or 'mirror'. Cannot be
+            specified for other actions.
 
             This field is a member of `oneof`_ ``_security_profile_group``.
         target_resources (MutableSequence[str]):
@@ -30124,7 +30393,8 @@ class GetGlobalOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to return.
+            Name of the Operations resource to return, or
+            its unique numeric identifier.
         project (str):
             Project ID for this request.
     """
@@ -30148,7 +30418,8 @@ class GetGlobalOrganizationOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to return.
+            Name of the Operations resource to return, or
+            its unique numeric identifier.
         parent_id (str):
             Parent ID for this request.
 
@@ -32568,7 +32839,8 @@ class GetRegionOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to return.
+            Name of the Operations resource to return, or
+            its unique numeric identifier.
         project (str):
             Project ID for this request.
         region (str):
@@ -33884,7 +34156,8 @@ class GetZoneOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to return.
+            Name of the Operations resource to return, or
+            its unique numeric identifier.
         project (str):
             Project ID for this request.
         zone (str):
@@ -34290,6 +34563,8 @@ class GuestOsFeature(proto.Message):
                 No description available.
             SEV_SNP_CAPABLE (426919):
                 No description available.
+            TDX_CAPABLE (240446133):
+                No description available.
             UEFI_COMPATIBLE (195865408):
                 No description available.
             VIRTIO_SCSI_MULTIQUEUE (201597069):
@@ -34307,6 +34582,7 @@ class GuestOsFeature(proto.Message):
         SEV_LIVE_MIGRATABLE = 392039820
         SEV_LIVE_MIGRATABLE_V2 = 168551983
         SEV_SNP_CAPABLE = 426919
+        TDX_CAPABLE = 240446133
         UEFI_COMPATIBLE = 195865408
         VIRTIO_SCSI_MULTIQUEUE = 201597069
         WINDOWS = 456863331
@@ -34946,6 +35222,24 @@ class HealthCheck(proto.Message):
             [Output Only] Server-defined URL for the resource.
 
             This field is a member of `oneof`_ ``_self_link``.
+        source_regions (MutableSequence[str]):
+            The list of cloud regions from which health
+            checks are performed. If any regions are
+            specified, then exactly 3 regions should be
+            specified. The region names must be valid names
+            of Google Cloud regions. This can only be set
+            for global health check. If this list is
+            non-empty, then there are restrictions on what
+            other health check fields are supported and what
+            other resources can use this health check: -
+            SSL, HTTP2, and GRPC protocols are not
+            supported. - The TCP request field is not
+            supported. - The proxyHeader field for HTTP,
+            HTTPS, and TCP is not supported. - The
+            checkIntervalSec field must be at least 30. -
+            The health check cannot be used with
+            BackendService nor with managed instance group
+            auto-healing.
         ssl_health_check (google.cloud.compute_v1.types.SSLHealthCheck):
 
             This field is a member of `oneof`_ ``_ssl_health_check``.
@@ -35084,6 +35378,10 @@ class HealthCheck(proto.Message):
         proto.STRING,
         number=456214797,
         optional=True,
+    )
+    source_regions: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=405568475,
     )
     ssl_health_check: "SSLHealthCheck" = proto.Field(
         proto.MESSAGE,
@@ -35675,6 +35973,15 @@ class HealthStatus(proto.Message):
             ip.
 
             This field is a member of `oneof`_ ``_ip_address``.
+        ipv6_address (str):
+
+            This field is a member of `oneof`_ ``_ipv6_address``.
+        ipv6_health_state (str):
+            Health state of the IPv6 address of the
+            instance. Check the Ipv6HealthState enum for the
+            list of possible values.
+
+            This field is a member of `oneof`_ ``_ipv6_health_state``.
         port (int):
             The named port of the instance group, not
             necessarily the port that is health-checked.
@@ -35692,6 +35999,11 @@ class HealthStatus(proto.Message):
 
     class HealthState(proto.Enum):
         r"""Health state of the IPv4 address of the instance.
+        Additional supported values which may be not listed in the enum
+        directly due to technical reasons:
+
+        HEALTHY
+        UNHEALTHY
 
         Values:
             UNDEFINED_HEALTH_STATE (0):
@@ -35705,6 +36017,21 @@ class HealthStatus(proto.Message):
         UNDEFINED_HEALTH_STATE = 0
         HEALTHY = 439801213
         UNHEALTHY = 462118084
+
+    class Ipv6HealthState(proto.Enum):
+        r"""Health state of the IPv6 address of the instance.
+        Additional supported values which may be not listed in the enum
+        directly due to technical reasons:
+
+        HEALTHY
+        UNHEALTHY
+
+        Values:
+            UNDEFINED_IPV6_HEALTH_STATE (0):
+                A value indicating that the enum field is not
+                set.
+        """
+        UNDEFINED_IPV6_HEALTH_STATE = 0
 
     class WeightError(proto.Enum):
         r"""
@@ -35776,6 +36103,16 @@ class HealthStatus(proto.Message):
         number=406272220,
         optional=True,
     )
+    ipv6_address: str = proto.Field(
+        proto.STRING,
+        number=341563804,
+        optional=True,
+    )
+    ipv6_health_state: str = proto.Field(
+        proto.STRING,
+        number=190316614,
+        optional=True,
+    )
     port: int = proto.Field(
         proto.INT32,
         number=3446913,
@@ -35826,30 +36163,60 @@ class HealthStatusForNetworkEndpoint(proto.Message):
             list of possible values.
 
             This field is a member of `oneof`_ ``_health_state``.
+        ipv6_health_state (str):
+            Health state of the ipv6 network endpoint
+            determined based on the health checks
+            configured. Check the Ipv6HealthState enum for
+            the list of possible values.
+
+            This field is a member of `oneof`_ ``_ipv6_health_state``.
     """
 
     class HealthState(proto.Enum):
         r"""Health state of the network endpoint determined based on the
-        health checks configured.
+        health checks configured. Additional supported values which may
+        be not listed in the enum directly due to technical reasons:
+
+        DRAINING
+        HEALTHY
+        UNHEALTHY
+        UNKNOWN
 
         Values:
             UNDEFINED_HEALTH_STATE (0):
                 A value indicating that the enum field is not
                 set.
             DRAINING (480455402):
-                Endpoint is being drained.
+                No description available.
             HEALTHY (439801213):
-                Endpoint is healthy.
+                No description available.
             UNHEALTHY (462118084):
-                Endpoint is unhealthy.
+                No description available.
             UNKNOWN (433141802):
-                Health status of the endpoint is unknown.
+                No description available.
         """
         UNDEFINED_HEALTH_STATE = 0
         DRAINING = 480455402
         HEALTHY = 439801213
         UNHEALTHY = 462118084
         UNKNOWN = 433141802
+
+    class Ipv6HealthState(proto.Enum):
+        r"""Health state of the ipv6 network endpoint determined based on
+        the health checks configured. Additional supported values which
+        may be not listed in the enum directly due to technical reasons:
+
+        DRAINING
+        HEALTHY
+        UNHEALTHY
+        UNKNOWN
+
+        Values:
+            UNDEFINED_IPV6_HEALTH_STATE (0):
+                A value indicating that the enum field is not
+                set.
+        """
+        UNDEFINED_IPV6_HEALTH_STATE = 0
 
     backend_service: "BackendServiceReference" = proto.Field(
         proto.MESSAGE,
@@ -35878,6 +36245,11 @@ class HealthStatusForNetworkEndpoint(proto.Message):
     health_state: str = proto.Field(
         proto.STRING,
         number=324007150,
+        optional=True,
+    )
+    ipv6_health_state: str = proto.Field(
+        proto.STRING,
+        number=190316614,
         optional=True,
     )
 
@@ -36737,6 +37109,40 @@ class HttpRouteRule(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        custom_error_response_policy (google.cloud.compute_v1.types.CustomErrorResponsePolicy):
+            customErrorResponsePolicy specifies how the Load Balancer
+            returns error responses when BackendServiceor BackendBucket
+            responds with an error. If a policy for an error code is not
+            configured for the RouteRule, a policy for the error code
+            configured in pathMatcher.defaultCustomErrorResponsePolicy
+            is applied. If one is not specified in
+            pathMatcher.defaultCustomErrorResponsePolicy, the policy
+            configured in UrlMap.defaultCustomErrorResponsePolicy takes
+            effect. For example, consider a UrlMap with the following
+            configuration: - UrlMap.defaultCustomErrorResponsePolicy are
+            configured with policies for 5xx and 4xx errors - A
+            RouteRule for /coming_soon/ is configured for the error code
+            404. If the request is for www.myotherdomain.com and a 404
+            is encountered, the policy under
+            UrlMap.defaultCustomErrorResponsePolicy takes effect. If a
+            404 response is encountered for the request
+            www.example.com/current_events/, the pathMatcher's policy
+            takes effect. If however, the request for
+            www.example.com/coming_soon/ encounters a 404, the policy in
+            RouteRule.customErrorResponsePolicy takes effect. If any of
+            the requests in this example encounter a 500 error code, the
+            policy at UrlMap.defaultCustomErrorResponsePolicy takes
+            effect. When used in conjunction with
+            routeRules.routeAction.retryPolicy, retries take precedence.
+            Only once all retries are exhausted, the
+            customErrorResponsePolicy is applied. While attempting a
+            retry, if load balancer is successful in reaching the
+            service, the customErrorResponsePolicy is ignored and the
+            response from the service is returned to the client.
+            customErrorResponsePolicy is supported only for global
+            external Application Load Balancers.
+
+            This field is a member of `oneof`_ ``_custom_error_response_policy``.
         description (str):
             The short description conveying the intent of
             this routeRule. The description can have a
@@ -36825,6 +37231,12 @@ class HttpRouteRule(proto.Message):
             This field is a member of `oneof`_ ``_url_redirect``.
     """
 
+    custom_error_response_policy: "CustomErrorResponsePolicy" = proto.Field(
+        proto.MESSAGE,
+        number=202816619,
+        optional=True,
+        message="CustomErrorResponsePolicy",
+    )
     description: str = proto.Field(
         proto.STRING,
         number=422937596,
@@ -42804,12 +43216,18 @@ class InstanceGroupManager(proto.Message):
             The autohealing policy for this managed
             instance group. You can specify only one value.
         base_instance_name (str):
-            The base instance name to use for instances
-            in this group. The value must be 1-58 characters
-            long. Instances are named by appending a hyphen
-            and a random four-character string to the base
-            instance name. The base instance name must
-            comply with RFC1035.
+            The base instance name is a prefix that you want to attach
+            to the names of all VMs in a MIG. The maximum character
+            length is 58 and the name must comply with RFC1035 format.
+            When a VM is created in the group, the MIG appends a hyphen
+            and a random four-character string to the base instance
+            name. If you want the MIG to assign sequential numbers
+            instead of a random string, then end the base instance name
+            with a hyphen followed by one or more hash symbols. The hash
+            symbols indicate the number of digits. For example, a base
+            instance name of "vm-###" results in "vm-001" as a VM name.
+            @pattern
+            `a-z <([-a-z0-9]{0,57})|([-a-z0-9]{0,51}-#{1,10}(\[[0-9]{1,10}\])?)>`__
 
             This field is a member of `oneof`_ ``_base_instance_name``.
         creation_timestamp (str):
@@ -42850,6 +43268,13 @@ class InstanceGroupManager(proto.Message):
             The server generates this identifier.
 
             This field is a member of `oneof`_ ``_id``.
+        instance_flexibility_policy (google.cloud.compute_v1.types.InstanceGroupManagerInstanceFlexibilityPolicy):
+            Instance flexibility allowing MIG to create
+            VMs from multiple types of machines. Instance
+            flexibility configuration on MIG overrides
+            instance template configuration.
+
+            This field is a member of `oneof`_ ``_instance_flexibility_policy``.
         instance_group (str):
             [Output Only] The URL of the Instance Group resource.
 
@@ -42890,14 +43315,21 @@ class InstanceGroupManager(proto.Message):
 
             This field is a member of `oneof`_ ``_name``.
         named_ports (MutableSequence[google.cloud.compute_v1.types.NamedPort]):
-            Named ports configured for the Instance
-            Groups complementary to this Instance Group
-            Manager.
+            [Output Only] Named ports configured on the Instance Groups
+            complementary to this Instance Group Manager.
         region (str):
             [Output Only] The URL of the region where the managed
             instance group resides (for regional resources).
 
             This field is a member of `oneof`_ ``_region``.
+        satisfies_pzi (bool):
+            [Output Only] Reserved for future use.
+
+            This field is a member of `oneof`_ ``_satisfies_pzi``.
+        satisfies_pzs (bool):
+            [Output Only] Reserved for future use.
+
+            This field is a member of `oneof`_ ``_satisfies_pzs``.
         self_link (str):
             [Output Only] The URL for this managed instance group. The
             server defines this URL.
@@ -43023,6 +43455,14 @@ class InstanceGroupManager(proto.Message):
         number=3355,
         optional=True,
     )
+    instance_flexibility_policy: "InstanceGroupManagerInstanceFlexibilityPolicy" = (
+        proto.Field(
+            proto.MESSAGE,
+            number=26937090,
+            optional=True,
+            message="InstanceGroupManagerInstanceFlexibilityPolicy",
+        )
+    )
     instance_group: str = proto.Field(
         proto.STRING,
         number=81095253,
@@ -43064,6 +43504,16 @@ class InstanceGroupManager(proto.Message):
     region: str = proto.Field(
         proto.STRING,
         number=138946292,
+        optional=True,
+    )
+    satisfies_pzi: bool = proto.Field(
+        proto.BOOL,
+        number=480964257,
+        optional=True,
+    )
+    satisfies_pzs: bool = proto.Field(
+        proto.BOOL,
+        number=480964267,
         optional=True,
     )
     self_link: str = proto.Field(
@@ -43427,6 +43877,58 @@ class InstanceGroupManagerAutoHealingPolicy(proto.Message):
     )
 
 
+class InstanceGroupManagerInstanceFlexibilityPolicy(proto.Message):
+    r"""
+
+    Attributes:
+        instance_selections (MutableMapping[str, google.cloud.compute_v1.types.InstanceGroupManagerInstanceFlexibilityPolicyInstanceSelection]):
+            Named instance selections configuring
+            properties that the group will use when creating
+            new VMs.
+    """
+
+    instance_selections: MutableMapping[
+        str, "InstanceGroupManagerInstanceFlexibilityPolicyInstanceSelection"
+    ] = proto.MapField(
+        proto.STRING,
+        proto.MESSAGE,
+        number=22954577,
+        message="InstanceGroupManagerInstanceFlexibilityPolicyInstanceSelection",
+    )
+
+
+class InstanceGroupManagerInstanceFlexibilityPolicyInstanceSelection(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        machine_types (MutableSequence[str]):
+            Full machine-type names, e.g.
+            "n1-standard-16".
+        rank (int):
+            Preference of this instance selection. Lower
+            number means higher preference. MIG will first
+            try to create a VM based on the machine-type
+            with lowest rank and fallback to next rank based
+            on availability. Machine types and instance
+            selections with the same rank have the same
+            preference.
+
+            This field is a member of `oneof`_ ``_rank``.
+    """
+
+    machine_types: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=79720065,
+    )
+    rank: int = proto.Field(
+        proto.INT32,
+        number=3492908,
+        optional=True,
+    )
+
+
 class InstanceGroupManagerInstanceLifecyclePolicy(proto.Message):
     r"""
 
@@ -43639,7 +44141,8 @@ class InstanceGroupManagerResizeRequest(proto.Message):
         resize_by (int):
             The number of instances to be created by this
             resize request. The group's target size will be
-            increased by this number.
+            increased by this number. This field cannot be
+            used together with 'instances'.
 
             This field is a member of `oneof`_ ``_resize_by``.
         self_link (str):
@@ -45546,8 +46049,12 @@ class InstanceProperties(proto.Message):
             Labels to apply to instances that are created
             from these properties.
         machine_type (str):
-            The machine type to use for instances that
-            are created from these properties.
+            The machine type to use for instances that are created from
+            these properties. This field only accepts a machine type
+            name, for example ``n2-standard-4``. If you use the machine
+            type full or partial URL, for example
+            ``projects/my-l7ilb-project/zones/us-central1-a/machineTypes/n2-standard-4``,
+            the request will result in an ``INTERNAL_ERROR``.
 
             This field is a member of `oneof`_ ``_machine_type``.
         metadata (google.cloud.compute_v1.types.Metadata):
@@ -46373,7 +46880,7 @@ class InstancesGetEffectiveFirewallsResponse(proto.Message):
 
     Attributes:
         firewall_policys (MutableSequence[google.cloud.compute_v1.types.InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy]):
-            Effective firewalls from firewall policies.
+            [Output Only] Effective firewalls from firewall policies.
         firewalls (MutableSequence[google.cloud.compute_v1.types.Firewall]):
             Effective firewalls on the instance.
     """
@@ -46407,8 +46914,16 @@ class InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Messag
             [Output Only] The name of the firewall policy.
 
             This field is a member of `oneof`_ ``_name``.
+        priority (int):
+            [Output only] Priority of firewall policy association. Not
+            applicable for type=HIERARCHY.
+
+            This field is a member of `oneof`_ ``_priority``.
         rules (MutableSequence[google.cloud.compute_v1.types.FirewallPolicyRule]):
-            The rules that apply to the network.
+            [Output Only] The rules that apply to the instance. Only
+            rules that target the specific VM instance are returned if
+            target service accounts or target secure tags are specified
+            in the rules.
         short_name (str):
             [Output Only] The short name of the firewall policy.
 
@@ -46437,6 +46952,10 @@ class InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Messag
                 No description available.
             NETWORK_REGIONAL (190804272):
                 No description available.
+            SYSTEM_GLOBAL (60099507):
+                No description available.
+            SYSTEM_REGIONAL (161777199):
+                No description available.
             UNSPECIFIED (526786327):
                 No description available.
         """
@@ -46444,6 +46963,8 @@ class InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Messag
         HIERARCHY = 69902869
         NETWORK = 413984270
         NETWORK_REGIONAL = 190804272
+        SYSTEM_GLOBAL = 60099507
+        SYSTEM_REGIONAL = 161777199
         UNSPECIFIED = 526786327
 
     display_name: str = proto.Field(
@@ -46454,6 +46975,11 @@ class InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Messag
     name: str = proto.Field(
         proto.STRING,
         number=3373707,
+        optional=True,
+    )
+    priority: int = proto.Field(
+        proto.INT32,
+        number=445151652,
         optional=True,
     )
     rules: MutableSequence["FirewallPolicyRule"] = proto.RepeatedField(
@@ -47254,12 +47780,12 @@ class Interconnect(proto.Message):
         available_features (MutableSequence[str]):
             [Output only] List of features available for this
             Interconnect connection, which can take one of the following
-            values: - MACSEC If present then the Interconnect connection
-            is provisioned on MACsec capable hardware ports. If not
-            present then the Interconnect connection is provisioned on
-            non-MACsec capable ports and MACsec isn't supported and
-            enabling MACsec fails. Check the AvailableFeatures enum for
-            the list of possible values.
+            values: - IF_MACSEC If present then the Interconnect
+            connection is provisioned on MACsec capable hardware ports.
+            If not present then the Interconnect connection is
+            provisioned on non-MACsec capable ports and MACsec isn't
+            supported and enabling MACsec fails. Check the
+            AvailableFeatures enum for the list of possible values.
         circuit_infos (MutableSequence[google.cloud.compute_v1.types.InterconnectCircuitInfo]):
             [Output Only] A list of CircuitInfo objects, that describe
             the individual circuits in this LAG.
@@ -47420,16 +47946,14 @@ class Interconnect(proto.Message):
 
             This field is a member of `oneof`_ ``_remote_location``.
         requested_features (MutableSequence[str]):
-            Optional. List of features requested for this
-            Interconnect connection, which can take one of
-            the following values: - MACSEC If specified then
-            the connection is created on MACsec capable
-            hardware ports. If not specified, the default
-            value is false, which allocates non-MACsec
-            capable ports first if available. This parameter
-            can be provided only with Interconnect INSERT.
-            It isn't valid for Interconnect PATCH. Check the
-            RequestedFeatures enum for the list of possible
+            Optional. List of features requested for this Interconnect
+            connection, which can take one of the following values: -
+            IF_MACSEC If specified then the connection is created on
+            MACsec capable hardware ports. If not specified, the default
+            value is false, which allocates non-MACsec capable ports
+            first if available. This parameter can be provided only with
+            Interconnect INSERT. It isn't valid for Interconnect PATCH.
+            Check the RequestedFeatures enum for the list of possible
             values.
         requested_link_count (int):
             Target number of physical links in the link
@@ -66360,212 +66884,6 @@ class LocationPolicyLocationConstraints(proto.Message):
     )
 
 
-class LogConfig(proto.Message):
-    r"""This is deprecated and has no effect. Do not use.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        cloud_audit (google.cloud.compute_v1.types.LogConfigCloudAuditOptions):
-            This is deprecated and has no effect. Do not
-            use.
-
-            This field is a member of `oneof`_ ``_cloud_audit``.
-        counter (google.cloud.compute_v1.types.LogConfigCounterOptions):
-            This is deprecated and has no effect. Do not
-            use.
-
-            This field is a member of `oneof`_ ``_counter``.
-        data_access (google.cloud.compute_v1.types.LogConfigDataAccessOptions):
-            This is deprecated and has no effect. Do not
-            use.
-
-            This field is a member of `oneof`_ ``_data_access``.
-    """
-
-    cloud_audit: "LogConfigCloudAuditOptions" = proto.Field(
-        proto.MESSAGE,
-        number=412852561,
-        optional=True,
-        message="LogConfigCloudAuditOptions",
-    )
-    counter: "LogConfigCounterOptions" = proto.Field(
-        proto.MESSAGE,
-        number=420959740,
-        optional=True,
-        message="LogConfigCounterOptions",
-    )
-    data_access: "LogConfigDataAccessOptions" = proto.Field(
-        proto.MESSAGE,
-        number=286633881,
-        optional=True,
-        message="LogConfigDataAccessOptions",
-    )
-
-
-class LogConfigCloudAuditOptions(proto.Message):
-    r"""This is deprecated and has no effect. Do not use.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        authorization_logging_options (google.cloud.compute_v1.types.AuthorizationLoggingOptions):
-            This is deprecated and has no effect. Do not
-            use.
-
-            This field is a member of `oneof`_ ``_authorization_logging_options``.
-        log_name (str):
-            This is deprecated and has no effect. Do not
-            use. Check the LogName enum for the list of
-            possible values.
-
-            This field is a member of `oneof`_ ``_log_name``.
-    """
-
-    class LogName(proto.Enum):
-        r"""This is deprecated and has no effect. Do not use.
-
-        Values:
-            UNDEFINED_LOG_NAME (0):
-                A value indicating that the enum field is not
-                set.
-            ADMIN_ACTIVITY (427503135):
-                This is deprecated and has no effect. Do not
-                use.
-            DATA_ACCESS (238070681):
-                This is deprecated and has no effect. Do not
-                use.
-            UNSPECIFIED_LOG_NAME (410515182):
-                This is deprecated and has no effect. Do not
-                use.
-        """
-        UNDEFINED_LOG_NAME = 0
-        ADMIN_ACTIVITY = 427503135
-        DATA_ACCESS = 238070681
-        UNSPECIFIED_LOG_NAME = 410515182
-
-    authorization_logging_options: "AuthorizationLoggingOptions" = proto.Field(
-        proto.MESSAGE,
-        number=217861624,
-        optional=True,
-        message="AuthorizationLoggingOptions",
-    )
-    log_name: str = proto.Field(
-        proto.STRING,
-        number=402913958,
-        optional=True,
-    )
-
-
-class LogConfigCounterOptions(proto.Message):
-    r"""This is deprecated and has no effect. Do not use.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        custom_fields (MutableSequence[google.cloud.compute_v1.types.LogConfigCounterOptionsCustomField]):
-            This is deprecated and has no effect. Do not
-            use.
-        field (str):
-            This is deprecated and has no effect. Do not
-            use.
-
-            This field is a member of `oneof`_ ``_field``.
-        metric (str):
-            This is deprecated and has no effect. Do not
-            use.
-
-            This field is a member of `oneof`_ ``_metric``.
-    """
-
-    custom_fields: MutableSequence[
-        "LogConfigCounterOptionsCustomField"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=249651015,
-        message="LogConfigCounterOptionsCustomField",
-    )
-    field: str = proto.Field(
-        proto.STRING,
-        number=97427706,
-        optional=True,
-    )
-    metric: str = proto.Field(
-        proto.STRING,
-        number=533067184,
-        optional=True,
-    )
-
-
-class LogConfigCounterOptionsCustomField(proto.Message):
-    r"""This is deprecated and has no effect. Do not use.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        name (str):
-            This is deprecated and has no effect. Do not
-            use.
-
-            This field is a member of `oneof`_ ``_name``.
-        value (str):
-            This is deprecated and has no effect. Do not
-            use.
-
-            This field is a member of `oneof`_ ``_value``.
-    """
-
-    name: str = proto.Field(
-        proto.STRING,
-        number=3373707,
-        optional=True,
-    )
-    value: str = proto.Field(
-        proto.STRING,
-        number=111972721,
-        optional=True,
-    )
-
-
-class LogConfigDataAccessOptions(proto.Message):
-    r"""This is deprecated and has no effect. Do not use.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        log_mode (str):
-            This is deprecated and has no effect. Do not
-            use. Check the LogMode enum for the list of
-            possible values.
-
-            This field is a member of `oneof`_ ``_log_mode``.
-    """
-
-    class LogMode(proto.Enum):
-        r"""This is deprecated and has no effect. Do not use.
-
-        Values:
-            UNDEFINED_LOG_MODE (0):
-                A value indicating that the enum field is not
-                set.
-            LOG_FAIL_CLOSED (360469778):
-                This is deprecated and has no effect. Do not
-                use.
-            LOG_MODE_UNSPECIFIED (88160822):
-                This is deprecated and has no effect. Do not
-                use.
-        """
-        UNDEFINED_LOG_MODE = 0
-        LOG_FAIL_CLOSED = 360469778
-        LOG_MODE_UNSPECIFIED = 88160822
-
-    log_mode: str = proto.Field(
-        proto.STRING,
-        number=402897342,
-        optional=True,
-    )
-
-
 class MachineImage(proto.Message):
     r"""Represents a machine image resource. A machine image is a
     Compute Engine resource that stores all the configuration,
@@ -66900,6 +67218,11 @@ class MachineType(proto.Message):
         accelerators (MutableSequence[google.cloud.compute_v1.types.Accelerators]):
             [Output Only] A list of accelerator configurations assigned
             to this machine type.
+        architecture (str):
+            [Output Only] The architecture of the machine type. Check
+            the Architecture enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_architecture``.
         creation_timestamp (str):
             [Output Only] Creation timestamp in RFC3339 text format.
 
@@ -66972,10 +67295,35 @@ class MachineType(proto.Message):
             This field is a member of `oneof`_ ``_zone``.
     """
 
+    class Architecture(proto.Enum):
+        r"""[Output Only] The architecture of the machine type.
+
+        Values:
+            UNDEFINED_ARCHITECTURE (0):
+                A value indicating that the enum field is not
+                set.
+            ARCHITECTURE_UNSPECIFIED (394750507):
+                Default value indicating Architecture is not
+                set.
+            ARM64 (62547450):
+                Machines with architecture ARM64
+            X86_64 (425300551):
+                Machines with architecture X86_64
+        """
+        UNDEFINED_ARCHITECTURE = 0
+        ARCHITECTURE_UNSPECIFIED = 394750507
+        ARM64 = 62547450
+        X86_64 = 425300551
+
     accelerators: MutableSequence["Accelerators"] = proto.RepeatedField(
         proto.MESSAGE,
         number=269577064,
         message="Accelerators",
+    )
+    architecture: str = proto.Field(
+        proto.STRING,
+        number=302803283,
+        optional=True,
     )
     creation_timestamp: str = proto.Field(
         proto.STRING,
@@ -67312,6 +67660,11 @@ class ManagedInstance(proto.Message):
             policy for this instance.
 
             This field is a member of `oneof`_ ``_preserved_state_from_policy``.
+        properties_from_flexibility_policy (google.cloud.compute_v1.types.ManagedInstancePropertiesFromFlexibilityPolicy):
+            [Output Only] Instance properties selected for this instance
+            resulting from InstanceFlexibilityPolicy.
+
+            This field is a member of `oneof`_ ``_properties_from_flexibility_policy``.
         version (google.cloud.compute_v1.types.ManagedInstanceVersion):
             [Output Only] Intended version of this instance.
 
@@ -67510,6 +67863,12 @@ class ManagedInstance(proto.Message):
         optional=True,
         message="PreservedState",
     )
+    properties_from_flexibility_policy: "ManagedInstancePropertiesFromFlexibilityPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=155525825,
+        optional=True,
+        message="ManagedInstancePropertiesFromFlexibilityPolicy",
+    )
     version: "ManagedInstanceVersion" = proto.Field(
         proto.MESSAGE,
         number=351608024,
@@ -67604,6 +67963,26 @@ class ManagedInstanceLastAttempt(proto.Message):
         number=315977579,
         optional=True,
         message="Errors",
+    )
+
+
+class ManagedInstancePropertiesFromFlexibilityPolicy(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        machine_type (str):
+            The machine type to be used for this
+            instance.
+
+            This field is a member of `oneof`_ ``_machine_type``.
+    """
+
+    machine_type: str = proto.Field(
+        proto.STRING,
+        number=227711026,
+        optional=True,
     )
 
 
@@ -69188,6 +69567,12 @@ class NetworkEndpoint(proto.Message):
         annotations (MutableMapping[str, str]):
             Metadata defined as annotations on the
             network endpoint.
+        client_destination_port (int):
+            Represents the port number to which PSC consumer sends
+            packets. Only valid for network endpoint groups created with
+            GCE_VM_IP_PORTMAP endpoint type.
+
+            This field is a member of `oneof`_ ``_client_destination_port``.
         fqdn (str):
             Optional fully qualified domain name of network endpoint.
             This can only be specified when
@@ -69222,6 +69607,10 @@ class NetworkEndpoint(proto.Message):
             subnetwork.
 
             This field is a member of `oneof`_ ``_ip_address``.
+        ipv6_address (str):
+            Optional IPv6 address of network endpoint.
+
+            This field is a member of `oneof`_ ``_ipv6_address``.
         port (int):
             Optional port number of network endpoint. If not specified,
             the defaultPort for the network endpoint group will be used.
@@ -69236,6 +69625,11 @@ class NetworkEndpoint(proto.Message):
         proto.STRING,
         number=112032548,
     )
+    client_destination_port: int = proto.Field(
+        proto.INT32,
+        number=123765766,
+        optional=True,
+    )
     fqdn: str = proto.Field(
         proto.STRING,
         number=3150485,
@@ -69249,6 +69643,11 @@ class NetworkEndpoint(proto.Message):
     ip_address: str = proto.Field(
         proto.STRING,
         number=406272220,
+        optional=True,
+    )
+    ipv6_address: str = proto.Field(
+        proto.STRING,
+        number=341563804,
         optional=True,
     )
     port: int = proto.Field(
@@ -69395,6 +69794,9 @@ class NetworkEndpointGroup(proto.Message):
             GCE_VM_IP_PORT (501838375):
                 The network endpoint is represented by IP
                 address and port pair.
+            GCE_VM_IP_PORTMAP (22819253):
+                The network endpoint is represented by an IP,
+                Port and Client Destination Port.
             INTERNET_FQDN_PORT (404154477):
                 The network endpoint is represented by fully
                 qualified domain name and port.
@@ -69417,6 +69819,7 @@ class NetworkEndpointGroup(proto.Message):
         UNDEFINED_NETWORK_ENDPOINT_TYPE = 0
         GCE_VM_IP = 401880793
         GCE_VM_IP_PORT = 501838375
+        GCE_VM_IP_PORTMAP = 22819253
         INTERNET_FQDN_PORT = 404154477
         INTERNET_IP_PORT = 477719963
         NON_GCP_PRIVATE_IP_PORT = 336447968
@@ -69862,6 +70265,12 @@ class NetworkEndpointGroupPscData(proto.Message):
             it to act as an endpoint in L7 PSC-XLB.
 
             This field is a member of `oneof`_ ``_consumer_psc_address``.
+        producer_port (int):
+            The psc producer port is used to connect PSC NEG with
+            specific port on the PSC Producer side; should only be used
+            for the PRIVATE_SERVICE_CONNECT NEG type
+
+            This field is a member of `oneof`_ ``_producer_port``.
         psc_connection_id (int):
             [Output Only] The PSC connection id of the PSC Network
             Endpoint Group Consumer.
@@ -69914,6 +70323,11 @@ class NetworkEndpointGroupPscData(proto.Message):
     consumer_psc_address: str = proto.Field(
         proto.STRING,
         number=452646572,
+        optional=True,
+    )
+    producer_port: int = proto.Field(
+        proto.INT32,
+        number=410021134,
         optional=True,
     )
     psc_connection_id: int = proto.Field(
@@ -70301,6 +70715,8 @@ class NetworkInterface(proto.Message):
                 set.
             GVNIC (68209305):
                 GVNIC
+            IDPF (2242641):
+                IDPF
             UNSPECIFIED_NIC_TYPE (67411801):
                 No type specified.
             VIRTIO_NET (452123481):
@@ -70308,6 +70724,7 @@ class NetworkInterface(proto.Message):
         """
         UNDEFINED_NIC_TYPE = 0
         GVNIC = 68209305
+        IDPF = 2242641
         UNSPECIFIED_NIC_TYPE = 67411801
         VIRTIO_NET = 452123481
 
@@ -70326,14 +70743,18 @@ class NetworkInterface(proto.Message):
                 The network interface can have both IPv4 and
                 IPv6 addresses.
             IPV4_ONLY (22373798):
-                The network interface will be assigned IPv4
-                address.
+                The network interface will only be assigned
+                IPv4 addresses.
+            IPV6_ONLY (79632100):
+                The network interface will only be assigned
+                IPv6 addresses.
             UNSPECIFIED_STACK_TYPE (298084569):
                 No description available.
         """
         UNDEFINED_STACK_TYPE = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
+        IPV6_ONLY = 79632100
         UNSPECIFIED_STACK_TYPE = 298084569
 
     access_configs: MutableSequence["AccessConfig"] = proto.RepeatedField(
@@ -70849,7 +71270,11 @@ class NetworksGetEffectiveFirewallsResponse(proto.Message):
 
     Attributes:
         firewall_policys (MutableSequence[google.cloud.compute_v1.types.NetworksGetEffectiveFirewallsResponseEffectiveFirewallPolicy]):
-            Effective firewalls from firewall policy.
+            [Output Only] Effective firewalls from firewall policy. It
+            returns Global Network Firewall Policies and Hierarchical
+            Firewall Policies. Use
+            regionNetworkFirewallPolicies.getEffectiveFirewalls to get
+            Regional Network Firewall Policies as well.
         firewalls (MutableSequence[google.cloud.compute_v1.types.Firewall]):
             Effective firewalls on the network.
     """
@@ -70883,8 +71308,13 @@ class NetworksGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Message
             [Output Only] The name of the firewall policy.
 
             This field is a member of `oneof`_ ``_name``.
+        priority (int):
+            [Output only] Priority of firewall policy association. Not
+            applicable for type=HIERARCHY.
+
+            This field is a member of `oneof`_ ``_priority``.
         rules (MutableSequence[google.cloud.compute_v1.types.FirewallPolicyRule]):
-            The rules that apply to the network.
+            [Output Only] The rules that apply to the network.
         short_name (str):
             [Output Only] The short name of the firewall policy.
 
@@ -70907,12 +71337,15 @@ class NetworksGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Message
                 No description available.
             NETWORK (413984270):
                 No description available.
+            SYSTEM (313484847):
+                No description available.
             UNSPECIFIED (526786327):
                 No description available.
         """
         UNDEFINED_TYPE = 0
         HIERARCHY = 69902869
         NETWORK = 413984270
+        SYSTEM = 313484847
         UNSPECIFIED = 526786327
 
     display_name: str = proto.Field(
@@ -70923,6 +71356,11 @@ class NetworksGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Message
     name: str = proto.Field(
         proto.STRING,
         number=3373707,
+        optional=True,
+    )
+    priority: int = proto.Field(
+        proto.INT32,
+        number=445151652,
         optional=True,
     )
     rules: MutableSequence["FirewallPolicyRule"] = proto.RepeatedField(
@@ -73046,8 +73484,7 @@ class Operation(proto.Message):
         target_link (str):
             [Output Only] The URL of the resource that the operation
             modifies. For operations related to creating a snapshot,
-            this points to the persistent disk that the snapshot was
-            created from.
+            this points to the disk that the snapshot was created from.
 
             This field is a member of `oneof`_ ``_target_link``.
         user (str):
@@ -77313,6 +77750,42 @@ class PathMatcher(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        default_custom_error_response_policy (google.cloud.compute_v1.types.CustomErrorResponsePolicy):
+            defaultCustomErrorResponsePolicy specifies how the Load
+            Balancer returns error responses when BackendServiceor
+            BackendBucket responds with an error. This policy takes
+            effect at the PathMatcher level and applies only when no
+            policy has been defined for the error code at lower levels
+            like RouteRule and PathRule within this PathMatcher. If an
+            error code does not have a policy defined in
+            defaultCustomErrorResponsePolicy, then a policy defined for
+            the error code in UrlMap.defaultCustomErrorResponsePolicy
+            takes effect. For example, consider a UrlMap with the
+            following configuration: -
+            UrlMap.defaultCustomErrorResponsePolicy is configured with
+            policies for 5xx and 4xx errors - A RouteRule for
+            /coming_soon/ is configured for the error code 404. If the
+            request is for www.myotherdomain.com and a 404 is
+            encountered, the policy under
+            UrlMap.defaultCustomErrorResponsePolicy takes effect. If a
+            404 response is encountered for the request
+            www.example.com/current_events/, the pathMatcher's policy
+            takes effect. If however, the request for
+            www.example.com/coming_soon/ encounters a 404, the policy in
+            RouteRule.customErrorResponsePolicy takes effect. If any of
+            the requests in this example encounter a 500 error code, the
+            policy at UrlMap.defaultCustomErrorResponsePolicy takes
+            effect. When used in conjunction with
+            pathMatcher.defaultRouteAction.retryPolicy, retries take
+            precedence. Only once all retries are exhausted, the
+            defaultCustomErrorResponsePolicy is applied. While
+            attempting a retry, if load balancer is successful in
+            reaching the service, the defaultCustomErrorResponsePolicy
+            is ignored and the response from the service is returned to
+            the client. defaultCustomErrorResponsePolicy is supported
+            only for global external Application Load Balancers.
+
+            This field is a member of `oneof`_ ``_default_custom_error_response_policy``.
         default_route_action (google.cloud.compute_v1.types.HttpRouteAction):
             defaultRouteAction takes effect when none of
             the pathRules or routeRules match. The load
@@ -77410,6 +77883,12 @@ class PathMatcher(proto.Message):
             pathRules or routeRules.
     """
 
+    default_custom_error_response_policy: "CustomErrorResponsePolicy" = proto.Field(
+        proto.MESSAGE,
+        number=81266089,
+        optional=True,
+        message="CustomErrorResponsePolicy",
+    )
     default_route_action: "HttpRouteAction" = proto.Field(
         proto.MESSAGE,
         number=378919466,
@@ -77464,6 +77943,33 @@ class PathRule(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        custom_error_response_policy (google.cloud.compute_v1.types.CustomErrorResponsePolicy):
+            customErrorResponsePolicy specifies how the Load Balancer
+            returns error responses when BackendServiceor BackendBucket
+            responds with an error. If a policy for an error code is not
+            configured for the PathRule, a policy for the error code
+            configured in pathMatcher.defaultCustomErrorResponsePolicy
+            is applied. If one is not specified in
+            pathMatcher.defaultCustomErrorResponsePolicy, the policy
+            configured in UrlMap.defaultCustomErrorResponsePolicy takes
+            effect. For example, consider a UrlMap with the following
+            configuration: - UrlMap.defaultCustomErrorResponsePolicy are
+            configured with policies for 5xx and 4xx errors - A PathRule
+            for /coming_soon/ is configured for the error code 404. If
+            the request is for www.myotherdomain.com and a 404 is
+            encountered, the policy under
+            UrlMap.defaultCustomErrorResponsePolicy takes effect. If a
+            404 response is encountered for the request
+            www.example.com/current_events/, the pathMatcher's policy
+            takes effect. If however, the request for
+            www.example.com/coming_soon/ encounters a 404, the policy in
+            PathRule.customErrorResponsePolicy takes effect. If any of
+            the requests in this example encounter a 500 error code, the
+            policy at UrlMap.defaultCustomErrorResponsePolicy takes
+            effect. customErrorResponsePolicy is supported only for
+            global external Application Load Balancers.
+
+            This field is a member of `oneof`_ ``_custom_error_response_policy``.
         paths (MutableSequence[str]):
             The list of path patterns to match. Each must start with /
             and the only place a \* is allowed is at the end following a
@@ -77510,6 +78016,12 @@ class PathRule(proto.Message):
             This field is a member of `oneof`_ ``_url_redirect``.
     """
 
+    custom_error_response_policy: "CustomErrorResponsePolicy" = proto.Field(
+        proto.MESSAGE,
+        number=202816619,
+        optional=True,
+        message="CustomErrorResponsePolicy",
+    )
     paths: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=106438894,
@@ -77813,9 +78325,6 @@ class Policy(proto.Message):
         iam_owned (bool):
 
             This field is a member of `oneof`_ ``_iam_owned``.
-        rules (MutableSequence[google.cloud.compute_v1.types.Rule]):
-            This is deprecated and has no effect. Do not
-            use.
         version (int):
             Specifies the format of the policy. Valid values are ``0``,
             ``1``, and ``3``. Requests that specify an invalid value are
@@ -77860,11 +78369,6 @@ class Policy(proto.Message):
         proto.BOOL,
         number=450566203,
         optional=True,
-    )
-    rules: MutableSequence["Rule"] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=108873975,
-        message="Rule",
     )
     version: int = proto.Field(
         proto.INT32,
@@ -81924,7 +82428,11 @@ class RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponse(proto.Message):
 
     Attributes:
         firewall_policys (MutableSequence[google.cloud.compute_v1.types.RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewallPolicy]):
-            Effective firewalls from firewall policy.
+            [Output only] Effective firewalls from firewall policy. It
+            applies to Regional Network Firewall Policies in the
+            specified region, Global Network Firewall Policies and
+            Hierachial Firewall Policies which are associated with the
+            network.
         firewalls (MutableSequence[google.cloud.compute_v1.types.Firewall]):
             Effective firewalls on the network.
     """
@@ -81960,7 +82468,7 @@ class RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewal
 
             This field is a member of `oneof`_ ``_name``.
         rules (MutableSequence[google.cloud.compute_v1.types.FirewallPolicyRule]):
-            The rules that apply to the network.
+            [Output only] The rules that apply to the network.
         type_ (str):
             [Output Only] The type of the firewall policy. Can be one of
             HIERARCHY, NETWORK, NETWORK_REGIONAL, SYSTEM_GLOBAL,
@@ -83088,8 +83596,13 @@ class Reservation(proto.Message):
 
             This field is a member of `oneof`_ ``_specific_reservation_required``.
         status (str):
-            [Output Only] The status of the reservation. Check the
-            Status enum for the list of possible values.
+            [Output Only] The status of the reservation. - CREATING:
+            Reservation resources are being allocated. - READY:
+            Reservation resources have been allocated, and the
+            reservation is ready for use. - DELETING: Reservation
+            deletion is in progress. - UPDATING: Reservation update is
+            in progress. Check the Status enum for the list of possible
+            values.
 
             This field is a member of `oneof`_ ``_status``.
         zone (str):
@@ -83101,23 +83614,27 @@ class Reservation(proto.Message):
     """
 
     class Status(proto.Enum):
-        r"""[Output Only] The status of the reservation.
+        r"""[Output Only] The status of the reservation. - CREATING: Reservation
+        resources are being allocated. - READY: Reservation resources have
+        been allocated, and the reservation is ready for use. - DELETING:
+        Reservation deletion is in progress. - UPDATING: Reservation update
+        is in progress.
 
         Values:
             UNDEFINED_STATUS (0):
                 A value indicating that the enum field is not
                 set.
             CREATING (455564985):
-                Resources are being allocated for the
-                reservation.
+                Reservation resources are being allocated.
             DELETING (528602024):
-                Reservation is currently being deleted.
+                Reservation deletion is in progress.
             INVALID (530283991):
                 No description available.
             READY (77848963):
-                Reservation has allocated all its resources.
+                Reservation resources have been allocated,
+                and the reservation is ready for use.
             UPDATING (494614342):
-                Reservation is currently being resized.
+                Reservation update is in progress.
         """
         UNDEFINED_STATUS = 0
         CREATING = 455564985
@@ -84914,6 +85431,9 @@ class ResourceStatus(proto.Message):
             running.
 
             This field is a member of `oneof`_ ``_physical_host``.
+        scheduling (google.cloud.compute_v1.types.ResourceStatusScheduling):
+
+            This field is a member of `oneof`_ ``_scheduling``.
         upcoming_maintenance (google.cloud.compute_v1.types.UpcomingMaintenance):
 
             This field is a member of `oneof`_ ``_upcoming_maintenance``.
@@ -84924,11 +85444,40 @@ class ResourceStatus(proto.Message):
         number=464370704,
         optional=True,
     )
+    scheduling: "ResourceStatusScheduling" = proto.Field(
+        proto.MESSAGE,
+        number=386688404,
+        optional=True,
+        message="ResourceStatusScheduling",
+    )
     upcoming_maintenance: "UpcomingMaintenance" = proto.Field(
         proto.MESSAGE,
         number=227348592,
         optional=True,
         message="UpcomingMaintenance",
+    )
+
+
+class ResourceStatusScheduling(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        availability_domain (int):
+            Specifies the availability domain to place
+            the instance in. The value must be a number
+            between 1 and the number of availability domains
+            specified in the spread placement policy
+            attached to the instance.
+
+            This field is a member of `oneof`_ ``_availability_domain``.
+    """
+
+    availability_domain: int = proto.Field(
+        proto.INT32,
+        number=252514344,
+        optional=True,
     )
 
 
@@ -85060,10 +85609,19 @@ class Route(proto.Message):
             loadBalancingScheme=INTERNAL that should handle
             matching packets or the IP address of the
             forwarding Rule. For example, the following are
-            all valid URLs: - 10.128.0.56 -
+            all valid URLs: -
             https://www.googleapis.com/compute/v1/projects/project/regions/region
             /forwardingRules/forwardingRule -
-            regions/region/forwardingRules/forwardingRule
+            regions/region/forwardingRules/forwardingRule If
+            an IP address is provided, must specify an IPv4
+            address in dot-decimal notation or an IPv6
+            address in RFC 4291 format. For example, the
+            following are all valid IP addresses: -
+            10.128.0.56 - 2001:db8::2d9:51:0:0 -
+            2001:db8:0:0:2d9:51:0:0 IPv6 addresses will be
+            displayed using RFC 5952 compressed format (e.g.
+            2001:db8::2d9:51:0:0). Should never be an
+            IPv4-mapped IPv6 address.
 
             This field is a member of `oneof`_ ``_next_hop_ilb``.
         next_hop_instance (str):
@@ -87092,12 +87650,12 @@ class RouterNatRule(proto.Message):
             egress traffic from a VM is evaluated against. If it
             evaluates to true, the corresponding ``action`` is enforced.
             The following examples are valid match expressions for
-            public NAT: "inIpRange(destination.ip, '1.1.0.0/16') \|\|
-            inIpRange(destination.ip, '2.2.0.0/16')" "destination.ip ==
-            '1.1.0.1' \|\| destination.ip == '8.8.8.8'" The following
-            example is a valid match expression for private NAT:
-            "nexthop.hub ==
-            '//networkconnectivity.googleapis.com/projects/my-project/locations/global/hubs/hub-1'".
+            public NAT:
+            ``inIpRange(destination.ip, '1.1.0.0/16') || inIpRange(destination.ip, '2.2.0.0/16')``
+            ``destination.ip == '1.1.0.1' || destination.ip == '8.8.8.8'``
+            The following example is a valid match expression for
+            private NAT:
+            ``nexthop.hub == '//networkconnectivity.googleapis.com/projects/my-project/locations/global/hubs/hub-1'``
 
             This field is a member of `oneof`_ ``_match``.
         rule_number (int):
@@ -87247,9 +87805,22 @@ class RouterStatus(proto.Message):
 
     Attributes:
         best_routes (MutableSequence[google.cloud.compute_v1.types.Route]):
-            Best routes for this router's network.
+            A list of the best dynamic routes for this
+            Cloud Router's Virtual Private Cloud (VPC)
+            network in the same region as this Cloud Router.
+            Lists all of the best routes per prefix that are
+            programmed into this region's VPC data plane.
+            When global dynamic routing mode is turned on in
+            the VPC network, this list can include
+            cross-region dynamic routes from Cloud Routers
+            in other regions.
         best_routes_for_router (MutableSequence[google.cloud.compute_v1.types.Route]):
-            Best routes learned by this router.
+            A list of the best BGP routes learned by this
+            Cloud Router. It is possible that routes listed
+            might not be programmed into the data plane, if
+            the Google Cloud control plane finds a more
+            optimal route for a prefix than a route learned
+            by this Cloud Router.
         bgp_peer_status (MutableSequence[google.cloud.compute_v1.types.RouterStatusBgpPeerStatus]):
 
         nat_status (MutableSequence[google.cloud.compute_v1.types.RouterStatusNatStatus]):
@@ -87756,108 +88327,6 @@ class RoutersScopedList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
-    )
-
-
-class Rule(proto.Message):
-    r"""This is deprecated and has no effect. Do not use.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        action (str):
-            This is deprecated and has no effect. Do not
-            use. Check the Action enum for the list of
-            possible values.
-
-            This field is a member of `oneof`_ ``_action``.
-        conditions (MutableSequence[google.cloud.compute_v1.types.Condition]):
-            This is deprecated and has no effect. Do not
-            use.
-        description (str):
-            This is deprecated and has no effect. Do not
-            use.
-
-            This field is a member of `oneof`_ ``_description``.
-        ins (MutableSequence[str]):
-            This is deprecated and has no effect. Do not
-            use.
-        log_configs (MutableSequence[google.cloud.compute_v1.types.LogConfig]):
-            This is deprecated and has no effect. Do not
-            use.
-        not_ins (MutableSequence[str]):
-            This is deprecated and has no effect. Do not
-            use.
-        permissions (MutableSequence[str]):
-            This is deprecated and has no effect. Do not
-            use.
-    """
-
-    class Action(proto.Enum):
-        r"""This is deprecated and has no effect. Do not use.
-
-        Values:
-            UNDEFINED_ACTION (0):
-                A value indicating that the enum field is not
-                set.
-            ALLOW (62368553):
-                This is deprecated and has no effect. Do not
-                use.
-            ALLOW_WITH_LOG (76034177):
-                This is deprecated and has no effect. Do not
-                use.
-            DENY (2094604):
-                This is deprecated and has no effect. Do not
-                use.
-            DENY_WITH_LOG (351433982):
-                This is deprecated and has no effect. Do not
-                use.
-            LOG (75556):
-                This is deprecated and has no effect. Do not
-                use.
-            NO_ACTION (260643444):
-                This is deprecated and has no effect. Do not
-                use.
-        """
-        UNDEFINED_ACTION = 0
-        ALLOW = 62368553
-        ALLOW_WITH_LOG = 76034177
-        DENY = 2094604
-        DENY_WITH_LOG = 351433982
-        LOG = 75556
-        NO_ACTION = 260643444
-
-    action: str = proto.Field(
-        proto.STRING,
-        number=187661878,
-        optional=True,
-    )
-    conditions: MutableSequence["Condition"] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=142882488,
-        message="Condition",
-    )
-    description: str = proto.Field(
-        proto.STRING,
-        number=422937596,
-        optional=True,
-    )
-    ins: MutableSequence[str] = proto.RepeatedField(
-        proto.STRING,
-        number=104430,
-    )
-    log_configs: MutableSequence["LogConfig"] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=152873846,
-        message="LogConfig",
-    )
-    not_ins: MutableSequence[str] = proto.RepeatedField(
-        proto.STRING,
-        number=518443138,
-    )
-    permissions: MutableSequence[str] = proto.RepeatedField(
-        proto.STRING,
-        number=59962500,
     )
 
 
@@ -88472,6 +88941,14 @@ class Scheduling(proto.Message):
             restarted if it is terminated by Compute Engine.
 
             This field is a member of `oneof`_ ``_automatic_restart``.
+        availability_domain (int):
+            Specifies the availability domain to place
+            the instance in. The value must be a number
+            between 1 and the number of availability domains
+            specified in the spread placement policy
+            attached to the instance.
+
+            This field is a member of `oneof`_ ``_availability_domain``.
         instance_termination_action (str):
             Specifies the termination action for the
             instance. Check the InstanceTerminationAction
@@ -88493,6 +88970,13 @@ class Scheduling(proto.Message):
             API.
 
             This field is a member of `oneof`_ ``_location_hint``.
+        max_run_duration (google.cloud.compute_v1.types.Duration):
+            Specifies the max run duration for the given
+            instance. If specified, the instance termination
+            action will be performed at the end of the run
+            duration.
+
+            This field is a member of `oneof`_ ``_max_run_duration``.
         min_node_cpus (int):
             The minimum number of virtual CPUs this
             instance will consume when running on a
@@ -88514,6 +88998,9 @@ class Scheduling(proto.Message):
             enum for the list of possible values.
 
             This field is a member of `oneof`_ ``_on_host_maintenance``.
+        on_instance_stop_action (google.cloud.compute_v1.types.SchedulingOnInstanceStopAction):
+
+            This field is a member of `oneof`_ ``_on_instance_stop_action``.
         preemptible (bool):
             Defines whether the instance is preemptible. This can only
             be set during instance creation or while the instance is
@@ -88528,6 +89015,13 @@ class Scheduling(proto.Message):
             the list of possible values.
 
             This field is a member of `oneof`_ ``_provisioning_model``.
+        termination_time (str):
+            Specifies the timestamp, when the instance
+            will be terminated, in RFC3339 text format. If
+            specified, the instance termination action will
+            be performed at the termination time.
+
+            This field is a member of `oneof`_ ``_termination_time``.
     """
 
     class InstanceTerminationAction(proto.Enum):
@@ -88600,6 +89094,11 @@ class Scheduling(proto.Message):
         number=350821371,
         optional=True,
     )
+    availability_domain: int = proto.Field(
+        proto.INT32,
+        number=252514344,
+        optional=True,
+    )
     instance_termination_action: str = proto.Field(
         proto.STRING,
         number=107380667,
@@ -88616,6 +89115,12 @@ class Scheduling(proto.Message):
         number=350519505,
         optional=True,
     )
+    max_run_duration: "Duration" = proto.Field(
+        proto.MESSAGE,
+        number=430839747,
+        optional=True,
+        message="Duration",
+    )
     min_node_cpus: int = proto.Field(
         proto.INT32,
         number=317231675,
@@ -88631,6 +89136,12 @@ class Scheduling(proto.Message):
         number=64616796,
         optional=True,
     )
+    on_instance_stop_action: "SchedulingOnInstanceStopAction" = proto.Field(
+        proto.MESSAGE,
+        number=529876681,
+        optional=True,
+        message="SchedulingOnInstanceStopAction",
+    )
     preemptible: bool = proto.Field(
         proto.BOOL,
         number=324203169,
@@ -88639,6 +89150,11 @@ class Scheduling(proto.Message):
     provisioning_model: str = proto.Field(
         proto.STRING,
         number=494423,
+        optional=True,
+    )
+    termination_time: str = proto.Field(
+        proto.STRING,
+        number=428082984,
         optional=True,
     )
 
@@ -88702,6 +89218,31 @@ class SchedulingNodeAffinity(proto.Message):
     values: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=249928994,
+    )
+
+
+class SchedulingOnInstanceStopAction(proto.Message):
+    r"""Defines the behaviour for instances with the
+    instance_termination_action STOP.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        discard_local_ssd (bool):
+            If true, the contents of any attached Local
+            SSD disks will be discarded else, the Local SSD
+            data will be preserved when the instance is
+            stopped at the end of the run
+            duration/termination time.
+
+            This field is a member of `oneof`_ ``_discard_local_ssd``.
+    """
+
+    discard_local_ssd: bool = proto.Field(
+        proto.BOOL,
+        number=319517903,
+        optional=True,
     )
 
 
@@ -89286,12 +89827,25 @@ class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConf
         auto_deploy_load_threshold (float):
 
             This field is a member of `oneof`_ ``_auto_deploy_load_threshold``.
+        detection_absolute_qps (float):
+
+            This field is a member of `oneof`_ ``_detection_absolute_qps``.
+        detection_load_threshold (float):
+
+            This field is a member of `oneof`_ ``_detection_load_threshold``.
+        detection_relative_to_baseline_qps (float):
+
+            This field is a member of `oneof`_ ``_detection_relative_to_baseline_qps``.
         name (str):
             The name must be 1-63 characters long, and
             comply with RFC1035. The name must be unique
             within the security policy.
 
             This field is a member of `oneof`_ ``_name``.
+        traffic_granularity_configs (MutableSequence[google.cloud.compute_v1.types.SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigTrafficGranularityConfig]):
+            Configuration options for enabling Adaptive
+            Protection to operate on specified granular
+            traffic units.
     """
 
     auto_deploy_confidence_threshold: float = proto.Field(
@@ -89314,9 +89868,96 @@ class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConf
         number=522227738,
         optional=True,
     )
+    detection_absolute_qps: float = proto.Field(
+        proto.FLOAT,
+        number=383123174,
+        optional=True,
+    )
+    detection_load_threshold: float = proto.Field(
+        proto.FLOAT,
+        number=430499148,
+        optional=True,
+    )
+    detection_relative_to_baseline_qps: float = proto.Field(
+        proto.FLOAT,
+        number=291343749,
+        optional=True,
+    )
     name: str = proto.Field(
         proto.STRING,
         number=3373707,
+        optional=True,
+    )
+    traffic_granularity_configs: MutableSequence[
+        "SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigTrafficGranularityConfig"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=85367358,
+        message="SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigTrafficGranularityConfig",
+    )
+
+
+class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigTrafficGranularityConfig(
+    proto.Message
+):
+    r"""Configurations to specifc granular traffic units processed by
+    Adaptive Protection.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        enable_each_unique_value (bool):
+            If enabled, traffic matching each unique value for the
+            specified type constitutes a separate traffic unit. It can
+            only be set to true if ``value`` is empty.
+
+            This field is a member of `oneof`_ ``_enable_each_unique_value``.
+        type_ (str):
+            Type of this configuration.
+            Check the Type enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_type``.
+        value (str):
+            Requests that match this value constitute a
+            granular traffic unit.
+
+            This field is a member of `oneof`_ ``_value``.
+    """
+
+    class Type(proto.Enum):
+        r"""Type of this configuration.
+
+        Values:
+            UNDEFINED_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            HTTP_HEADER_HOST (374321891):
+                No description available.
+            HTTP_PATH (311503228):
+                No description available.
+            UNSPECIFIED_TYPE (53933922):
+                No description available.
+        """
+        UNDEFINED_TYPE = 0
+        HTTP_HEADER_HOST = 374321891
+        HTTP_PATH = 311503228
+        UNSPECIFIED_TYPE = 53933922
+
+    enable_each_unique_value: bool = proto.Field(
+        proto.BOOL,
+        number=469206341,
+        optional=True,
+    )
+    type_: str = proto.Field(
+        proto.STRING,
+        number=3575610,
+        optional=True,
+    )
+    value: str = proto.Field(
+        proto.STRING,
+        number=111972721,
         optional=True,
     )
 
@@ -91079,6 +91720,21 @@ class ServiceAttachment(proto.Message):
             service attachment.
 
             This field is a member of `oneof`_ ``_producer_forwarding_rule``.
+        propagated_connection_limit (int):
+            The number of consumer spokes that connected Private Service
+            Connect endpoints can be propagated to through Network
+            Connectivity Center. This limit lets the service producer
+            limit how many propagated Private Service Connect
+            connections can be established to this service attachment
+            from a single consumer. If the connection preference of the
+            service attachment is ACCEPT_MANUAL, the limit applies to
+            each project or network that is listed in the consumer
+            accept list. If the connection preference of the service
+            attachment is ACCEPT_AUTOMATIC, the limit applies to each
+            project that contains a connected endpoint. If unspecified,
+            the default propagated connection limit is 250.
+
+            This field is a member of `oneof`_ ``_propagated_connection_limit``.
         psc_service_attachment_id (google.cloud.compute_v1.types.Uint128):
             [Output Only] An 128-bit global unique ID of the PSC service
             attachment.
@@ -91211,6 +91867,11 @@ class ServiceAttachment(proto.Message):
         number=247927889,
         optional=True,
     )
+    propagated_connection_limit: int = proto.Field(
+        proto.UINT32,
+        number=332719230,
+        optional=True,
+    )
     psc_service_attachment_id: "Uint128" = proto.Field(
         proto.MESSAGE,
         number=527695214,
@@ -91334,6 +91995,12 @@ class ServiceAttachmentConnectedEndpoint(proto.Message):
             The url of a connected endpoint.
 
             This field is a member of `oneof`_ ``_endpoint``.
+        propagated_connection_count (int):
+            The number of consumer Network Connectivity
+            Center spokes that the connected Private Service
+            Connect endpoint has propagated to.
+
+            This field is a member of `oneof`_ ``_propagated_connection_count``.
         psc_connection_id (int):
             The PSC connection id of the connected
             endpoint.
@@ -91391,6 +92058,11 @@ class ServiceAttachmentConnectedEndpoint(proto.Message):
     endpoint: str = proto.Field(
         proto.STRING,
         number=130489749,
+        optional=True,
+    )
+    propagated_connection_count: int = proto.Field(
+        proto.UINT32,
+        number=324594130,
         optional=True,
     )
     psc_connection_id: int = proto.Field(
@@ -99165,7 +99837,9 @@ class StoragePool(proto.Message):
 
             This field is a member of `oneof`_ ``_performance_provisioning_type``.
         pool_provisioned_capacity_gb (int):
-            Size, in GiB, of the storage pool.
+            Size, in GiB, of the storage pool. For more
+            information about the size limits, see
+            https://cloud.google.com/compute/docs/disks/storage-pools.
 
             This field is a member of `oneof`_ ``_pool_provisioned_capacity_gb``.
         pool_provisioned_iops (int):
@@ -99809,9 +100483,10 @@ class StoragePoolResourceStatus(proto.Message):
 
             This field is a member of `oneof`_ ``_pool_used_capacity_bytes``.
         pool_used_iops (int):
-            Sum of all the disks' provisioned IOPS, minus
-            some amount that is allowed per disk that is not
-            counted towards pool's IOPS capacity.
+            [Output Only] Sum of all the disks' provisioned IOPS, minus
+            some amount that is allowed per disk that is not counted
+            towards pool's IOPS capacity. For more information, see
+            https://cloud.google.com/compute/docs/disks/storage-pools.
 
             This field is a member of `oneof`_ ``_pool_used_iops``.
         pool_used_throughput (int):
@@ -100331,8 +101006,8 @@ class Subnetwork(proto.Message):
 
             This field is a member of `oneof`_ ``_id``.
         internal_ipv6_prefix (str):
-            [Output Only] The internal IPv6 address range that is
-            assigned to this subnetwork.
+            The internal IPv6 address range that is owned
+            by this subnetwork.
 
             This field is a member of `oneof`_ ``_internal_ipv6_prefix``.
         ip_cidr_range (str):
@@ -100616,12 +101291,16 @@ class Subnetwork(proto.Message):
             IPV4_ONLY (22373798):
                 New VMs in this subnet will only be assigned
                 IPv4 addresses.
+            IPV6_ONLY (79632100):
+                New VMs in this subnet will only be assigned
+                IPv6 addresses.
             UNSPECIFIED_STACK_TYPE (298084569):
                 No description available.
         """
         UNDEFINED_STACK_TYPE = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
+        IPV6_ONLY = 79632100
         UNSPECIFIED_STACK_TYPE = 298084569
 
     class State(proto.Enum):
@@ -102256,9 +102935,12 @@ class TargetHttpsProxy(proto.Message):
         certificate_map (str):
             URL of a certificate map that identifies a
             certificate map associated with the given target
-            proxy. This field can only be set for global
-            target proxies. If set, sslCertificates will be
-            ignored. Accepted format is
+            proxy. This field can only be set for Global
+            external Application Load Balancer or Classic
+            Application Load Balancer. For other products
+            use Certificate Manager Certificates instead. If
+            set, sslCertificates will be ignored. Accepted
+            format is
             //certificatemanager.googleapis.com/projects/{project
             }/locations/{location}/certificateMaps/{resourceName}.
 
@@ -102376,9 +103058,21 @@ class TargetHttpsProxy(proto.Message):
             URLs to SslCertificate resources that are used to
             authenticate connections between users and the load
             balancer. At least one SSL certificate must be specified.
-            Currently, you may specify up to 15 SSL certificates.
-            sslCertificates do not apply when the load balancing scheme
-            is set to INTERNAL_SELF_MANAGED.
+            SslCertificates do not apply when the load balancing scheme
+            is set to INTERNAL_SELF_MANAGED. The URLs should refer to a
+            SSL Certificate resource or Certificate Manager Certificate
+            resource. Mixing Classic Certificates and Certificate
+            Manager Certificates is not allowed. Certificate Manager
+            Certificates must include the certificatemanager API.
+            Certificate Manager Certificates are not supported by Global
+            external Application Load Balancer or Classic Application
+            Load Balancer, use certificate_map instead. Currently, you
+            may specify up to 15 Classic SSL Certificates. Certificate
+            Manager Certificates accepted formats are: -
+            //certificatemanager.googleapis.com/projects/{project}/locations/{
+            location}/certificates/{resourceName}. -
+            https://certificatemanager.googleapis.com/v1alpha1/projects/{project
+            }/locations/{location}/certificates/{resourceName}.
         ssl_policy (str):
             URL of SslPolicy resource that will be
             associated with the TargetHttpsProxy resource.
@@ -102386,6 +103080,35 @@ class TargetHttpsProxy(proto.Message):
             SSL policy configured.
 
             This field is a member of `oneof`_ ``_ssl_policy``.
+        tls_early_data (str):
+            Specifies whether TLS 1.3 0-RTT Data ("Early
+            Data") should be accepted for this service.
+            Early Data allows a TLS resumption handshake to
+            include the initial application payload (a HTTP
+            request) alongside the handshake, reducing the
+            effective round trips to "zero". This applies to
+            TLS 1.3 connections over TCP (HTTP/2) as well as
+            over UDP (QUIC/h3). This can improve application
+            performance, especially on networks where
+            interruptions may be common, such as on mobile.
+            Requests with Early Data will have the
+            "Early-Data" HTTP header set on the request,
+            with a value of "1", to allow the backend to
+            determine whether Early Data was included. Note:
+            TLS Early Data may allow requests to be
+            replayed, as the data is sent to the backend
+            before the handshake has fully completed.
+            Applications that allow idempotent HTTP methods
+            to make non-idempotent changes, such as a GET
+            request updating a database, should not accept
+            Early Data on those requests, and reject
+            requests with the "Early-Data: 1" HTTP header by
+            returning a HTTP 425 (Too Early) status code, in
+            order to remain RFC compliant. The default value
+            is DISABLED. Check the TlsEarlyData enum for the
+            list of possible values.
+
+            This field is a member of `oneof`_ ``_tls_early_data``.
         url_map (str):
             A fully-qualified or valid partial URL to the
             UrlMap resource that defines the mapping from
@@ -102430,6 +103153,56 @@ class TargetHttpsProxy(proto.Message):
         DISABLE = 241807048
         ENABLE = 438835587
         NONE = 2402104
+
+    class TlsEarlyData(proto.Enum):
+        r"""Specifies whether TLS 1.3 0-RTT Data ("Early Data") should be
+        accepted for this service. Early Data allows a TLS resumption
+        handshake to include the initial application payload (a HTTP
+        request) alongside the handshake, reducing the effective round
+        trips to "zero". This applies to TLS 1.3 connections over TCP
+        (HTTP/2) as well as over UDP (QUIC/h3). This can improve
+        application performance, especially on networks where
+        interruptions may be common, such as on mobile. Requests with
+        Early Data will have the "Early-Data" HTTP header set on the
+        request, with a value of "1", to allow the backend to determine
+        whether Early Data was included. Note: TLS Early Data may allow
+        requests to be replayed, as the data is sent to the backend
+        before the handshake has fully completed. Applications that
+        allow idempotent HTTP methods to make non-idempotent changes,
+        such as a GET request updating a database, should not accept
+        Early Data on those requests, and reject requests with the
+        "Early-Data: 1" HTTP header by returning a HTTP 425 (Too Early)
+        status code, in order to remain RFC compliant. The default value
+        is DISABLED.
+
+        Values:
+            UNDEFINED_TLS_EARLY_DATA (0):
+                A value indicating that the enum field is not
+                set.
+            DISABLED (516696700):
+                TLS 1.3 Early Data is not advertised, and any
+                (invalid) attempts to send Early Data will be
+                rejected by closing the connection.
+            PERMISSIVE (504345247):
+                This enables TLS 1.3 0-RTT, and only allows
+                Early Data to be included on requests with safe
+                HTTP methods (GET, HEAD, OPTIONS, TRACE). This
+                mode does not enforce any other limitations for
+                requests with Early Data. The application owner
+                should validate that Early Data is acceptable
+                for a given request path.
+            STRICT (308826825):
+                This enables TLS 1.3 0-RTT, and only allows
+                Early Data to be included on requests with safe
+                HTTP methods (GET, HEAD, OPTIONS, TRACE) without
+                query parameters. Requests that send Early Data
+                with non-idempotent HTTP methods or with query
+                parameters will be rejected with a HTTP 425.
+        """
+        UNDEFINED_TLS_EARLY_DATA = 0
+        DISABLED = 516696700
+        PERMISSIVE = 504345247
+        STRICT = 308826825
 
     authorization_policy: str = proto.Field(
         proto.STRING,
@@ -102508,6 +103281,11 @@ class TargetHttpsProxy(proto.Message):
     ssl_policy: str = proto.Field(
         proto.STRING,
         number=295190213,
+        optional=True,
+    )
+    tls_early_data: str = proto.Field(
+        proto.STRING,
+        number=61108426,
         optional=True,
     )
     url_map: str = proto.Field(
@@ -103188,6 +103966,11 @@ class TargetPool(proto.Message):
                 No session affinity. Connections from the
                 same client IP may go to any instance in the
                 pool.
+            STRONG_COOKIE_AFFINITY (438628091):
+                Strong cookie-based affinity. Connections
+                bearing the same cookie will be served by the
+                same backend VM while that VM remains healthy,
+                as long as the cookie has not expired.
         """
         UNDEFINED_SESSION_AFFINITY = 0
         CLIENT_IP = 345665051
@@ -103198,6 +103981,7 @@ class TargetPool(proto.Message):
         HEADER_FIELD = 200737960
         HTTP_COOKIE = 494981627
         NONE = 2402104
+        STRONG_COOKIE_AFFINITY = 438628091
 
     backup_pool: str = proto.Field(
         proto.STRING,
@@ -107424,10 +108208,10 @@ class UrlMap(proto.Message):
     Routing and traffic management table. This resource defines mappings
     from hostnames and URL paths to either a backend service or a
     backend bucket. To use the global urlMaps resource, the backend
-    service must have a loadBalancingScheme of either EXTERNAL or
-    INTERNAL_SELF_MANAGED. To use the regionUrlMaps resource, the
-    backend service must have a loadBalancingScheme of INTERNAL_MANAGED.
-    For more information, read URL Map Concepts.
+    service must have a loadBalancingScheme of either EXTERNAL,
+    EXTERNAL_MANAGED, or INTERNAL_SELF_MANAGED. To use the regionUrlMaps
+    resource, the backend service must have a loadBalancingScheme of
+    INTERNAL_MANAGED. For more information, read URL Map Concepts.
 
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
@@ -107437,6 +108221,37 @@ class UrlMap(proto.Message):
             [Output Only] Creation timestamp in RFC3339 text format.
 
             This field is a member of `oneof`_ ``_creation_timestamp``.
+        default_custom_error_response_policy (google.cloud.compute_v1.types.CustomErrorResponsePolicy):
+            defaultCustomErrorResponsePolicy specifies how the Load
+            Balancer returns error responses when BackendServiceor
+            BackendBucket responds with an error. This policy takes
+            effect at the load balancer level and applies only when no
+            policy has been defined for the error code at lower levels
+            like PathMatcher, RouteRule and PathRule within this UrlMap.
+            For example, consider a UrlMap with the following
+            configuration: - defaultCustomErrorResponsePolicy containing
+            policies for responding to 5xx and 4xx errors - A
+            PathMatcher configured for \*.example.com has
+            defaultCustomErrorResponsePolicy for 4xx. If a request for
+            http://www.example.com/ encounters a 404, the policy in
+            pathMatcher.defaultCustomErrorResponsePolicy will be
+            enforced. When the request for http://www.example.com/
+            encounters a 502, the policy in
+            UrlMap.defaultCustomErrorResponsePolicy will be enforced.
+            When a request that does not match any host in
+            \*.example.com such as http://www.myotherexample.com/,
+            encounters a 404, UrlMap.defaultCustomErrorResponsePolicy
+            takes effect. When used in conjunction with
+            defaultRouteAction.retryPolicy, retries take precedence.
+            Only once all retries are exhausted, the
+            defaultCustomErrorResponsePolicy is applied. While
+            attempting a retry, if load balancer is successful in
+            reaching the service, the defaultCustomErrorResponsePolicy
+            is ignored and the response from the service is returned to
+            the client. defaultCustomErrorResponsePolicy is supported
+            only for global external Application Load Balancers.
+
+            This field is a member of `oneof`_ ``_default_custom_error_response_policy``.
         default_route_action (google.cloud.compute_v1.types.HttpRouteAction):
             defaultRouteAction takes effect when none of
             the hostRules match. The load balancer performs
@@ -107465,11 +108280,13 @@ class UrlMap(proto.Message):
             as URL rewrites, take effect before sending the
             request to the backend. However, if
             defaultService is specified, defaultRouteAction
-            cannot contain any weightedBackendServices.
-            Conversely, if routeAction specifies any
-            weightedBackendServices, service must not be
-            specified. If defaultService is specified, then
-            set either defaultUrlRedirect , or
+            cannot contain any
+            defaultRouteAction.weightedBackendServices.
+            Conversely, if defaultRouteAction specifies any
+            defaultRouteAction.weightedBackendServices,
+            defaultService must not be specified. If
+            defaultService is specified, then set either
+            defaultUrlRedirect , or
             defaultRouteAction.weightedBackendService Don't
             set both. defaultService has no effect when the
             URL map is bound to a target gRPC proxy that has
@@ -107567,6 +108384,12 @@ class UrlMap(proto.Message):
         proto.STRING,
         number=30525366,
         optional=True,
+    )
+    default_custom_error_response_policy: "CustomErrorResponsePolicy" = proto.Field(
+        proto.MESSAGE,
+        number=81266089,
+        optional=True,
+        message="CustomErrorResponsePolicy",
     )
     default_route_action: "HttpRouteAction" = proto.Field(
         proto.MESSAGE,
@@ -108352,10 +109175,14 @@ class UsableSubnetwork(proto.Message):
             IPV4_ONLY (22373798):
                 New VMs in this subnet will only be assigned
                 IPv4 addresses.
+            IPV6_ONLY (79632100):
+                New VMs in this subnet will only be assigned
+                IPv6 addresses.
         """
         UNDEFINED_STACK_TYPE = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
+        IPV6_ONLY = 79632100
 
     external_ipv6_prefix: str = proto.Field(
         proto.STRING,
@@ -108965,8 +109792,10 @@ class VpnGateway(proto.Message):
         stack_type (str):
             The stack type for this VPN gateway to identify the IP
             protocols that are enabled. Possible values are: IPV4_ONLY,
-            IPV4_IPV6. If not specified, IPV4_ONLY will be used. Check
-            the StackType enum for the list of possible values.
+            IPV4_IPV6, IPV6_ONLY. If not specified, IPV4_ONLY is used if
+            the gateway IP version is IPV4, or IPV4_IPV6 if the gateway
+            IP version is IPV6. Check the StackType enum for the list of
+            possible values.
 
             This field is a member of `oneof`_ ``_stack_type``.
         vpn_interfaces (MutableSequence[google.cloud.compute_v1.types.VpnGatewayVpnGatewayInterface]):
@@ -108995,8 +109824,9 @@ class VpnGateway(proto.Message):
 
     class StackType(proto.Enum):
         r"""The stack type for this VPN gateway to identify the IP protocols
-        that are enabled. Possible values are: IPV4_ONLY, IPV4_IPV6. If not
-        specified, IPV4_ONLY will be used.
+        that are enabled. Possible values are: IPV4_ONLY, IPV4_IPV6,
+        IPV6_ONLY. If not specified, IPV4_ONLY is used if the gateway IP
+        version is IPV4, or IPV4_IPV6 if the gateway IP version is IPV6.
 
         Values:
             UNDEFINED_STACK_TYPE (0):
@@ -109007,10 +109837,13 @@ class VpnGateway(proto.Message):
                 protocols.
             IPV4_ONLY (22373798):
                 Enable VPN gateway with only IPv4 protocol.
+            IPV6_ONLY (79632100):
+                Enable VPN gateway with only IPv6 protocol.
         """
         UNDEFINED_STACK_TYPE = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
+        IPV6_ONLY = 79632100
 
     creation_timestamp: str = proto.Field(
         proto.STRING,
@@ -109605,7 +110438,9 @@ class VpnTunnel(proto.Message):
             establishing the VPN tunnel with the peer VPN
             gateway. The value should be a CIDR formatted
             string, for example: 192.168.0.0/16. The ranges
-            must be disjoint. Only IPv4 is supported.
+            must be disjoint. Only IPv4 is supported for
+            Classic VPN tunnels. This field is output only
+            for HA VPN tunnels.
         name (str):
             Name of the resource. Provided by the client when the
             resource is created. The name must be 1-63 characters long,
@@ -109647,7 +110482,8 @@ class VpnTunnel(proto.Message):
             This field is a member of `oneof`_ ``_peer_gcp_gateway``.
         peer_ip (str):
             IP address of the peer VPN gateway. Only IPv4
-            is supported.
+            is supported. This field can be set only for
+            Classic VPN tunnels.
 
             This field is a member of `oneof`_ ``_peer_ip``.
         region (str):
@@ -109662,7 +110498,9 @@ class VpnTunnel(proto.Message):
             establishing the VPN tunnel with the peer VPN
             gateway. The value should be a CIDR formatted
             string, for example: 192.168.0.0/16. The ranges
-            should be disjoint. Only IPv4 is supported.
+            should be disjoint. Only IPv4 is supported for
+            Classic VPN tunnels. This field is output only
+            for HA VPN tunnels.
         router (str):
             URL of the router resource to be used for
             dynamic routing.
@@ -109713,7 +110551,8 @@ class VpnTunnel(proto.Message):
         target_vpn_gateway (str):
             URL of the Target VPN gateway with which this
             VPN tunnel is associated. Provided by the client
-            when the VPN tunnel is created.
+            when the VPN tunnel is created. This field can
+            be set only for Classic VPN tunnels.
 
             This field is a member of `oneof`_ ``_target_vpn_gateway``.
         vpn_gateway (str):
@@ -110195,7 +111034,8 @@ class WaitGlobalOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to return.
+            Name of the Operations resource to return, or
+            its unique numeric identifier.
         project (str):
             Project ID for this request.
     """
@@ -110216,7 +111056,8 @@ class WaitRegionOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to return.
+            Name of the Operations resource to return, or
+            its unique numeric identifier.
         project (str):
             Project ID for this request.
         region (str):
@@ -110243,7 +111084,8 @@ class WaitZoneOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to return.
+            Name of the Operations resource to return, or
+            its unique numeric identifier.
         project (str):
             Project ID for this request.
         zone (str):
@@ -110642,8 +111484,11 @@ class WeightedBackendService(proto.Message):
             a user's request has been directed to a backend
             service, subsequent requests are sent to the
             same backend service as determined by the
-            backend service's session affinity policy. The
-            value must be from 0 to 1000.
+            backend service's session affinity policy. Don't
+            configure session affinity if you're using
+            weighted traffic splitting. If you do, the
+            weighted traffic splitting configuration takes
+            precedence. The value must be from 0 to 1000.
 
             This field is a member of `oneof`_ ``_weight``.
     """
@@ -110896,7 +111741,7 @@ class XpnResourceId(proto.Message):
 class Zone(proto.Message):
     r"""Represents a Zone resource. A zone is a deployment area.
     These deployment areas are subsets of a region. For example the
-    zone us-east1-a is located in the us-east1 region. For more
+    zone us-east1-b is located in the us-east1 region. For more
     information, read Regions and Zones.
 
 
