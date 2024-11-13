@@ -18643,6 +18643,8 @@ class Commitment(proto.Message):
                 No description available.
             GENERAL_PURPOSE_C4 (301911817):
                 No description available.
+            GENERAL_PURPOSE_C4A (232460888):
+                No description available.
             GENERAL_PURPOSE_E2 (301911877):
                 No description available.
             GENERAL_PURPOSE_N2 (301912156):
@@ -18675,6 +18677,7 @@ class Commitment(proto.Message):
         COMPUTE_OPTIMIZED_H3 = 428004939
         GENERAL_PURPOSE = 299793543
         GENERAL_PURPOSE_C4 = 301911817
+        GENERAL_PURPOSE_C4A = 232460888
         GENERAL_PURPOSE_E2 = 301911877
         GENERAL_PURPOSE_N2 = 301912156
         GENERAL_PURPOSE_N2D = 232471400
