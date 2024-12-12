@@ -56548,6 +56548,7 @@ def test_get_account_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_account(request)
 
@@ -56593,6 +56594,7 @@ def test_get_account_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_account(**mock_args)
 
@@ -56818,6 +56820,7 @@ def test_delete_account_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_account(request)
 
@@ -56861,6 +56864,7 @@ def test_delete_account_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_account(**mock_args)
 
@@ -56988,6 +56992,7 @@ def test_update_account_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_account(request)
 
@@ -57042,6 +57047,7 @@ def test_update_account_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_account(**mock_args)
 
@@ -57317,6 +57323,7 @@ def test_get_property_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_property(request)
 
@@ -57362,6 +57369,7 @@ def test_get_property_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_property(**mock_args)
 
@@ -57503,6 +57511,7 @@ def test_list_properties_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_properties(request)
 
@@ -57697,6 +57706,7 @@ def test_create_property_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_property(request)
 
@@ -57742,6 +57752,7 @@ def test_create_property_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_property(**mock_args)
 
@@ -57871,6 +57882,7 @@ def test_delete_property_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_property(request)
 
@@ -57916,6 +57928,7 @@ def test_delete_property_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_property(**mock_args)
 
@@ -58043,6 +58056,7 @@ def test_update_property_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_property(request)
 
@@ -58097,6 +58111,7 @@ def test_update_property_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_property(**mock_args)
 
@@ -58232,6 +58247,7 @@ def test_create_firebase_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_firebase_link(request)
 
@@ -58286,6 +58302,7 @@ def test_create_firebase_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_firebase_link(**mock_args)
 
@@ -58418,6 +58435,7 @@ def test_delete_firebase_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_firebase_link(request)
 
@@ -58461,6 +58479,7 @@ def test_delete_firebase_link_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_firebase_link(**mock_args)
 
@@ -58602,6 +58621,7 @@ def test_list_firebase_links_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_firebase_links(request)
 
@@ -58655,6 +58675,7 @@ def test_list_firebase_links_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_firebase_links(**mock_args)
 
@@ -58852,6 +58873,7 @@ def test_get_global_site_tag_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_global_site_tag(request)
 
@@ -58899,6 +58921,7 @@ def test_get_global_site_tag_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_global_site_tag(**mock_args)
 
@@ -59036,6 +59059,7 @@ def test_create_google_ads_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_google_ads_link(request)
 
@@ -59090,6 +59114,7 @@ def test_create_google_ads_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_google_ads_link(**mock_args)
 
@@ -59224,6 +59249,7 @@ def test_update_google_ads_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_google_ads_link(request)
 
@@ -59272,6 +59298,7 @@ def test_update_google_ads_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_google_ads_link(**mock_args)
 
@@ -59406,6 +59433,7 @@ def test_delete_google_ads_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_google_ads_link(request)
 
@@ -59449,6 +59477,7 @@ def test_delete_google_ads_link_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_google_ads_link(**mock_args)
 
@@ -59591,6 +59620,7 @@ def test_list_google_ads_links_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_google_ads_links(request)
 
@@ -59644,6 +59674,7 @@ def test_list_google_ads_links_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_google_ads_links(**mock_args)
 
@@ -59842,6 +59873,7 @@ def test_get_data_sharing_settings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_data_sharing_settings(request)
 
@@ -59887,6 +59919,7 @@ def test_get_data_sharing_settings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_data_sharing_settings(**mock_args)
 
@@ -60022,6 +60055,7 @@ def test_get_measurement_protocol_secret_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_measurement_protocol_secret(request)
 
@@ -60071,6 +60105,7 @@ def test_get_measurement_protocol_secret_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_measurement_protocol_secret(**mock_args)
 
@@ -60216,6 +60251,7 @@ def test_list_measurement_protocol_secrets_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_measurement_protocol_secrets(request)
 
@@ -60273,6 +60309,7 @@ def test_list_measurement_protocol_secrets_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_measurement_protocol_secrets(**mock_args)
 
@@ -60478,6 +60515,7 @@ def test_create_measurement_protocol_secret_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_measurement_protocol_secret(request)
 
@@ -60536,6 +60574,7 @@ def test_create_measurement_protocol_secret_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_measurement_protocol_secret(**mock_args)
 
@@ -60674,6 +60713,7 @@ def test_delete_measurement_protocol_secret_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_measurement_protocol_secret(request)
 
@@ -60721,6 +60761,7 @@ def test_delete_measurement_protocol_secret_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_measurement_protocol_secret(**mock_args)
 
@@ -60857,6 +60898,7 @@ def test_update_measurement_protocol_secret_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_measurement_protocol_secret(request)
 
@@ -60919,6 +60961,7 @@ def test_update_measurement_protocol_secret_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_measurement_protocol_secret(**mock_args)
 
@@ -61067,6 +61110,7 @@ def test_acknowledge_user_data_collection_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.acknowledge_user_data_collection(request)
 
@@ -61205,6 +61249,7 @@ def test_get_sk_ad_network_conversion_value_schema_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_sk_ad_network_conversion_value_schema(request)
 
@@ -61256,6 +61301,7 @@ def test_get_sk_ad_network_conversion_value_schema_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_sk_ad_network_conversion_value_schema(**mock_args)
 
@@ -61399,6 +61445,7 @@ def test_create_sk_ad_network_conversion_value_schema_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_sk_ad_network_conversion_value_schema(request)
 
@@ -61457,6 +61504,7 @@ def test_create_sk_ad_network_conversion_value_schema_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_sk_ad_network_conversion_value_schema(**mock_args)
 
@@ -61599,6 +61647,7 @@ def test_delete_sk_ad_network_conversion_value_schema_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_sk_ad_network_conversion_value_schema(request)
 
@@ -61646,6 +61695,7 @@ def test_delete_sk_ad_network_conversion_value_schema_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_sk_ad_network_conversion_value_schema(**mock_args)
 
@@ -61786,6 +61836,7 @@ def test_update_sk_ad_network_conversion_value_schema_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_sk_ad_network_conversion_value_schema(request)
 
@@ -61848,6 +61899,7 @@ def test_update_sk_ad_network_conversion_value_schema_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_sk_ad_network_conversion_value_schema(**mock_args)
 
@@ -62004,6 +62056,7 @@ def test_list_sk_ad_network_conversion_value_schemas_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_sk_ad_network_conversion_value_schemas(request)
 
@@ -62061,6 +62114,7 @@ def test_list_sk_ad_network_conversion_value_schemas_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_sk_ad_network_conversion_value_schemas(**mock_args)
 
@@ -62276,6 +62330,7 @@ def test_search_change_history_events_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.search_change_history_events(request)
 
@@ -62464,6 +62519,7 @@ def test_get_google_signals_settings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_google_signals_settings(request)
 
@@ -62509,6 +62565,7 @@ def test_get_google_signals_settings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_google_signals_settings(**mock_args)
 
@@ -62643,6 +62700,7 @@ def test_update_google_signals_settings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_google_signals_settings(request)
 
@@ -62703,6 +62761,7 @@ def test_update_google_signals_settings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_google_signals_settings(**mock_args)
 
@@ -62841,6 +62900,7 @@ def test_create_conversion_event_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_conversion_event(request)
 
@@ -62895,6 +62955,7 @@ def test_create_conversion_event_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_conversion_event(**mock_args)
 
@@ -63030,6 +63091,7 @@ def test_update_conversion_event_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_conversion_event(request)
 
@@ -63086,6 +63148,7 @@ def test_update_conversion_event_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_conversion_event(**mock_args)
 
@@ -63222,6 +63285,7 @@ def test_get_conversion_event_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_conversion_event(request)
 
@@ -63267,6 +63331,7 @@ def test_get_conversion_event_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_conversion_event(**mock_args)
 
@@ -63400,6 +63465,7 @@ def test_delete_conversion_event_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_conversion_event(request)
 
@@ -63443,6 +63509,7 @@ def test_delete_conversion_event_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_conversion_event(**mock_args)
 
@@ -63586,6 +63653,7 @@ def test_list_conversion_events_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_conversion_events(request)
 
@@ -63639,6 +63707,7 @@ def test_list_conversion_events_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_conversion_events(**mock_args)
 
@@ -63836,6 +63905,7 @@ def test_create_key_event_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_key_event(request)
 
@@ -63890,6 +63960,7 @@ def test_create_key_event_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_key_event(**mock_args)
 
@@ -64021,6 +64092,7 @@ def test_update_key_event_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_key_event(request)
 
@@ -64075,6 +64147,7 @@ def test_update_key_event_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_key_event(**mock_args)
 
@@ -64207,6 +64280,7 @@ def test_get_key_event_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_key_event(request)
 
@@ -64252,6 +64326,7 @@ def test_get_key_event_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_key_event(**mock_args)
 
@@ -64381,6 +64456,7 @@ def test_delete_key_event_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_key_event(request)
 
@@ -64424,6 +64500,7 @@ def test_delete_key_event_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_key_event(**mock_args)
 
@@ -64561,6 +64638,7 @@ def test_list_key_events_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_key_events(request)
 
@@ -64614,6 +64692,7 @@ def test_list_key_events_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_key_events(**mock_args)
 
@@ -64812,6 +64891,7 @@ def test_get_display_video360_advertiser_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_display_video360_advertiser_link(request)
 
@@ -64861,6 +64941,7 @@ def test_get_display_video360_advertiser_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_display_video360_advertiser_link(**mock_args)
 
@@ -65014,6 +65095,7 @@ def test_list_display_video360_advertiser_links_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_display_video360_advertiser_links(request)
 
@@ -65071,6 +65153,7 @@ def test_list_display_video360_advertiser_links_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_display_video360_advertiser_links(**mock_args)
 
@@ -65282,6 +65365,7 @@ def test_create_display_video360_advertiser_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_display_video360_advertiser_link(request)
 
@@ -65340,6 +65424,7 @@ def test_create_display_video360_advertiser_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_display_video360_advertiser_link(**mock_args)
 
@@ -65482,6 +65567,7 @@ def test_delete_display_video360_advertiser_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_display_video360_advertiser_link(request)
 
@@ -65529,6 +65615,7 @@ def test_delete_display_video360_advertiser_link_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_display_video360_advertiser_link(**mock_args)
 
@@ -65669,6 +65756,7 @@ def test_update_display_video360_advertiser_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_display_video360_advertiser_link(request)
 
@@ -65723,6 +65811,7 @@ def test_update_display_video360_advertiser_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_display_video360_advertiser_link(**mock_args)
 
@@ -65870,6 +65959,7 @@ def test_get_display_video360_advertiser_link_proposal_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_display_video360_advertiser_link_proposal(request)
 
@@ -65919,6 +66009,7 @@ def test_get_display_video360_advertiser_link_proposal_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_display_video360_advertiser_link_proposal(**mock_args)
 
@@ -66072,6 +66163,7 @@ def test_list_display_video360_advertiser_link_proposals_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_display_video360_advertiser_link_proposals(request)
 
@@ -66133,6 +66225,7 @@ def test_list_display_video360_advertiser_link_proposals_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_display_video360_advertiser_link_proposals(**mock_args)
 
@@ -66355,6 +66448,7 @@ def test_create_display_video360_advertiser_link_proposal_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_display_video360_advertiser_link_proposal(request)
 
@@ -66413,6 +66507,7 @@ def test_create_display_video360_advertiser_link_proposal_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_display_video360_advertiser_link_proposal(**mock_args)
 
@@ -66555,6 +66650,7 @@ def test_delete_display_video360_advertiser_link_proposal_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_display_video360_advertiser_link_proposal(request)
 
@@ -66602,6 +66698,7 @@ def test_delete_display_video360_advertiser_link_proposal_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_display_video360_advertiser_link_proposal(**mock_args)
 
@@ -66751,6 +66848,7 @@ def test_approve_display_video360_advertiser_link_proposal_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.approve_display_video360_advertiser_link_proposal(request)
 
@@ -66884,6 +66982,7 @@ def test_cancel_display_video360_advertiser_link_proposal_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.cancel_display_video360_advertiser_link_proposal(request)
 
@@ -67011,6 +67110,7 @@ def test_create_custom_dimension_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_custom_dimension(request)
 
@@ -67065,6 +67165,7 @@ def test_create_custom_dimension_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_custom_dimension(**mock_args)
 
@@ -67200,6 +67301,7 @@ def test_update_custom_dimension_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_custom_dimension(request)
 
@@ -67248,6 +67350,7 @@ def test_update_custom_dimension_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_custom_dimension(**mock_args)
 
@@ -67392,6 +67495,7 @@ def test_list_custom_dimensions_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_custom_dimensions(request)
 
@@ -67445,6 +67549,7 @@ def test_list_custom_dimensions_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_custom_dimensions(**mock_args)
 
@@ -67642,6 +67747,7 @@ def test_archive_custom_dimension_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.archive_custom_dimension(request)
 
@@ -67685,6 +67791,7 @@ def test_archive_custom_dimension_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.archive_custom_dimension(**mock_args)
 
@@ -67820,6 +67927,7 @@ def test_get_custom_dimension_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_custom_dimension(request)
 
@@ -67865,6 +67973,7 @@ def test_get_custom_dimension_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_custom_dimension(**mock_args)
 
@@ -68001,6 +68110,7 @@ def test_create_custom_metric_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_custom_metric(request)
 
@@ -68055,6 +68165,7 @@ def test_create_custom_metric_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_custom_metric(**mock_args)
 
@@ -68188,6 +68299,7 @@ def test_update_custom_metric_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_custom_metric(request)
 
@@ -68236,6 +68348,7 @@ def test_update_custom_metric_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_custom_metric(**mock_args)
 
@@ -68379,6 +68492,7 @@ def test_list_custom_metrics_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_custom_metrics(request)
 
@@ -68432,6 +68546,7 @@ def test_list_custom_metrics_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_custom_metrics(**mock_args)
 
@@ -68628,6 +68743,7 @@ def test_archive_custom_metric_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.archive_custom_metric(request)
 
@@ -68671,6 +68787,7 @@ def test_archive_custom_metric_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.archive_custom_metric(**mock_args)
 
@@ -68804,6 +68921,7 @@ def test_get_custom_metric_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_custom_metric(request)
 
@@ -68849,6 +68967,7 @@ def test_get_custom_metric_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_custom_metric(**mock_args)
 
@@ -68984,6 +69103,7 @@ def test_get_data_retention_settings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_data_retention_settings(request)
 
@@ -69029,6 +69149,7 @@ def test_get_data_retention_settings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_data_retention_settings(**mock_args)
 
@@ -69163,6 +69284,7 @@ def test_update_data_retention_settings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_data_retention_settings(request)
 
@@ -69223,6 +69345,7 @@ def test_update_data_retention_settings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_data_retention_settings(**mock_args)
 
@@ -69360,6 +69483,7 @@ def test_create_data_stream_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_data_stream(request)
 
@@ -69418,6 +69542,7 @@ def test_create_data_stream_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_data_stream(**mock_args)
 
@@ -69554,6 +69679,7 @@ def test_delete_data_stream_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_data_stream(request)
 
@@ -69597,6 +69723,7 @@ def test_delete_data_stream_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_data_stream(**mock_args)
 
@@ -69729,6 +69856,7 @@ def test_update_data_stream_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_data_stream(request)
 
@@ -69781,6 +69909,7 @@ def test_update_data_stream_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_data_stream(**mock_args)
 
@@ -69926,6 +70055,7 @@ def test_list_data_streams_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_data_streams(request)
 
@@ -69979,6 +70109,7 @@ def test_list_data_streams_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_data_streams(**mock_args)
 
@@ -70172,6 +70303,7 @@ def test_get_data_stream_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_data_stream(request)
 
@@ -70217,6 +70349,7 @@ def test_get_data_stream_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_data_stream(**mock_args)
 
@@ -70347,6 +70480,7 @@ def test_get_audience_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_audience(request)
 
@@ -70392,6 +70526,7 @@ def test_get_audience_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_audience(**mock_args)
 
@@ -70529,6 +70664,7 @@ def test_list_audiences_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_audiences(request)
 
@@ -70582,6 +70718,7 @@ def test_list_audiences_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_audiences(**mock_args)
 
@@ -70776,6 +70913,7 @@ def test_create_audience_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_audience(request)
 
@@ -70830,6 +70968,7 @@ def test_create_audience_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_audience(**mock_args)
 
@@ -70959,6 +71098,7 @@ def test_update_audience_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_audience(request)
 
@@ -71013,6 +71153,7 @@ def test_update_audience_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_audience(**mock_args)
 
@@ -71145,6 +71286,7 @@ def test_archive_audience_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.archive_audience(request)
 
@@ -71269,6 +71411,7 @@ def test_get_search_ads360_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_search_ads360_link(request)
 
@@ -71314,6 +71457,7 @@ def test_get_search_ads360_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_search_ads360_link(**mock_args)
 
@@ -71459,6 +71603,7 @@ def test_list_search_ads360_links_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_search_ads360_links(request)
 
@@ -71512,6 +71657,7 @@ def test_list_search_ads360_links_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_search_ads360_links(**mock_args)
 
@@ -71712,6 +71858,7 @@ def test_create_search_ads360_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_search_ads360_link(request)
 
@@ -71766,6 +71913,7 @@ def test_create_search_ads360_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_search_ads360_link(**mock_args)
 
@@ -71900,6 +72048,7 @@ def test_delete_search_ads360_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_search_ads360_link(request)
 
@@ -71943,6 +72092,7 @@ def test_delete_search_ads360_link_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_search_ads360_link(**mock_args)
 
@@ -72077,6 +72227,7 @@ def test_update_search_ads360_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_search_ads360_link(request)
 
@@ -72127,6 +72278,7 @@ def test_update_search_ads360_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_search_ads360_link(**mock_args)
 
@@ -72264,6 +72416,7 @@ def test_get_attribution_settings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_attribution_settings(request)
 
@@ -72309,6 +72462,7 @@ def test_get_attribution_settings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_attribution_settings(**mock_args)
 
@@ -72443,6 +72597,7 @@ def test_update_attribution_settings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_attribution_settings(request)
 
@@ -72499,6 +72654,7 @@ def test_update_attribution_settings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_attribution_settings(**mock_args)
 
@@ -72675,6 +72831,7 @@ def test_create_access_binding_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_access_binding(request)
 
@@ -72729,6 +72886,7 @@ def test_create_access_binding_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_access_binding(**mock_args)
 
@@ -72864,6 +73022,7 @@ def test_get_access_binding_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_access_binding(request)
 
@@ -72909,6 +73068,7 @@ def test_get_access_binding_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_access_binding(**mock_args)
 
@@ -73040,6 +73200,7 @@ def test_update_access_binding_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_access_binding(request)
 
@@ -73087,6 +73248,7 @@ def test_update_access_binding_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_access_binding(**mock_args)
 
@@ -73220,6 +73382,7 @@ def test_delete_access_binding_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_access_binding(request)
 
@@ -73263,6 +73426,7 @@ def test_delete_access_binding_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_access_binding(**mock_args)
 
@@ -73404,6 +73568,7 @@ def test_list_access_bindings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_access_bindings(request)
 
@@ -73457,6 +73622,7 @@ def test_list_access_bindings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_access_bindings(**mock_args)
 
@@ -73658,6 +73824,7 @@ def test_batch_create_access_bindings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.batch_create_access_bindings(request)
 
@@ -73801,6 +73968,7 @@ def test_batch_get_access_bindings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.batch_get_access_bindings(request)
 
@@ -73942,6 +74110,7 @@ def test_batch_update_access_bindings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.batch_update_access_bindings(request)
 
@@ -74072,6 +74241,7 @@ def test_batch_delete_access_bindings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.batch_delete_access_bindings(request)
 
@@ -74204,6 +74374,7 @@ def test_get_expanded_data_set_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_expanded_data_set(request)
 
@@ -74249,6 +74420,7 @@ def test_get_expanded_data_set_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_expanded_data_set(**mock_args)
 
@@ -74392,6 +74564,7 @@ def test_list_expanded_data_sets_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_expanded_data_sets(request)
 
@@ -74445,6 +74618,7 @@ def test_list_expanded_data_sets_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_expanded_data_sets(**mock_args)
 
@@ -74645,6 +74819,7 @@ def test_create_expanded_data_set_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_expanded_data_set(request)
 
@@ -74699,6 +74874,7 @@ def test_create_expanded_data_set_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_expanded_data_set(**mock_args)
 
@@ -74834,6 +75010,7 @@ def test_update_expanded_data_set_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_expanded_data_set(request)
 
@@ -74890,6 +75067,7 @@ def test_update_expanded_data_set_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_expanded_data_set(**mock_args)
 
@@ -75024,6 +75202,7 @@ def test_delete_expanded_data_set_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_expanded_data_set(request)
 
@@ -75067,6 +75246,7 @@ def test_delete_expanded_data_set_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_expanded_data_set(**mock_args)
 
@@ -75200,6 +75380,7 @@ def test_get_channel_group_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_channel_group(request)
 
@@ -75245,6 +75426,7 @@ def test_get_channel_group_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_channel_group(**mock_args)
 
@@ -75386,6 +75568,7 @@ def test_list_channel_groups_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_channel_groups(request)
 
@@ -75439,6 +75622,7 @@ def test_list_channel_groups_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_channel_groups(**mock_args)
 
@@ -75637,6 +75821,7 @@ def test_create_channel_group_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_channel_group(request)
 
@@ -75691,6 +75876,7 @@ def test_create_channel_group_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_channel_group(**mock_args)
 
@@ -75824,6 +76010,7 @@ def test_update_channel_group_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_channel_group(request)
 
@@ -75880,6 +76067,7 @@ def test_update_channel_group_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_channel_group(**mock_args)
 
@@ -76013,6 +76201,7 @@ def test_delete_channel_group_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_channel_group(request)
 
@@ -76056,6 +76245,7 @@ def test_delete_channel_group_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_channel_group(**mock_args)
 
@@ -76200,6 +76390,7 @@ def test_set_automated_ga4_configuration_opt_out_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.set_automated_ga4_configuration_opt_out(request)
 
@@ -76335,6 +76526,7 @@ def test_fetch_automated_ga4_configuration_opt_out_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.fetch_automated_ga4_configuration_opt_out(request)
 
@@ -76464,6 +76656,7 @@ def test_create_big_query_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_big_query_link(request)
 
@@ -76518,6 +76711,7 @@ def test_create_big_query_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_big_query_link(**mock_args)
 
@@ -76653,6 +76847,7 @@ def test_get_big_query_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_big_query_link(request)
 
@@ -76698,6 +76893,7 @@ def test_get_big_query_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_big_query_link(**mock_args)
 
@@ -76839,6 +77035,7 @@ def test_list_big_query_links_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_big_query_links(request)
 
@@ -76892,6 +77089,7 @@ def test_list_big_query_links_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_big_query_links(**mock_args)
 
@@ -77087,6 +77285,7 @@ def test_delete_big_query_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_big_query_link(request)
 
@@ -77130,6 +77329,7 @@ def test_delete_big_query_link_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_big_query_link(**mock_args)
 
@@ -77263,6 +77463,7 @@ def test_update_big_query_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_big_query_link(request)
 
@@ -77319,6 +77520,7 @@ def test_update_big_query_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_big_query_link(**mock_args)
 
@@ -77456,6 +77658,7 @@ def test_get_enhanced_measurement_settings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_enhanced_measurement_settings(request)
 
@@ -77505,6 +77708,7 @@ def test_get_enhanced_measurement_settings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_enhanced_measurement_settings(**mock_args)
 
@@ -77641,6 +77845,7 @@ def test_update_enhanced_measurement_settings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_enhanced_measurement_settings(request)
 
@@ -77703,6 +77908,7 @@ def test_update_enhanced_measurement_settings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_enhanced_measurement_settings(**mock_args)
 
@@ -77842,6 +78048,7 @@ def test_create_connected_site_tag_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_connected_site_tag(request)
 
@@ -78055,6 +78262,7 @@ def test_fetch_connected_ga4_property_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.fetch_connected_ga4_property(request)
 
@@ -78182,6 +78390,7 @@ def test_get_ad_sense_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_ad_sense_link(request)
 
@@ -78227,6 +78436,7 @@ def test_get_ad_sense_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_ad_sense_link(**mock_args)
 
@@ -78362,6 +78572,7 @@ def test_create_ad_sense_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_ad_sense_link(request)
 
@@ -78416,6 +78627,7 @@ def test_create_ad_sense_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_ad_sense_link(**mock_args)
 
@@ -78548,6 +78760,7 @@ def test_delete_ad_sense_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_ad_sense_link(request)
 
@@ -78591,6 +78804,7 @@ def test_delete_ad_sense_link_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_ad_sense_link(**mock_args)
 
@@ -78732,6 +78946,7 @@ def test_list_ad_sense_links_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_ad_sense_links(request)
 
@@ -78785,6 +79000,7 @@ def test_list_ad_sense_links_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_ad_sense_links(**mock_args)
 
@@ -78983,6 +79199,7 @@ def test_get_event_create_rule_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_event_create_rule(request)
 
@@ -79030,6 +79247,7 @@ def test_get_event_create_rule_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_event_create_rule(**mock_args)
 
@@ -79173,6 +79391,7 @@ def test_list_event_create_rules_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_event_create_rules(request)
 
@@ -79226,6 +79445,7 @@ def test_list_event_create_rules_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_event_create_rules(**mock_args)
 
@@ -79428,6 +79648,7 @@ def test_create_event_create_rule_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_event_create_rule(request)
 
@@ -79482,6 +79703,7 @@ def test_create_event_create_rule_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_event_create_rule(**mock_args)
 
@@ -79617,6 +79839,7 @@ def test_update_event_create_rule_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_event_create_rule(request)
 
@@ -79675,6 +79898,7 @@ def test_update_event_create_rule_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_event_create_rule(**mock_args)
 
@@ -79809,6 +80033,7 @@ def test_delete_event_create_rule_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_event_create_rule(request)
 
@@ -79854,6 +80079,7 @@ def test_delete_event_create_rule_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_event_create_rule(**mock_args)
 
@@ -79989,6 +80215,7 @@ def test_get_event_edit_rule_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_event_edit_rule(request)
 
@@ -80036,6 +80263,7 @@ def test_get_event_edit_rule_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_event_edit_rule(**mock_args)
 
@@ -80179,6 +80407,7 @@ def test_list_event_edit_rules_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_event_edit_rules(request)
 
@@ -80232,6 +80461,7 @@ def test_list_event_edit_rules_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_event_edit_rules(**mock_args)
 
@@ -80432,6 +80662,7 @@ def test_create_event_edit_rule_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_event_edit_rule(request)
 
@@ -80486,6 +80717,7 @@ def test_create_event_edit_rule_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_event_edit_rule(**mock_args)
 
@@ -80621,6 +80853,7 @@ def test_update_event_edit_rule_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_event_edit_rule(request)
 
@@ -80679,6 +80912,7 @@ def test_update_event_edit_rule_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_event_edit_rule(**mock_args)
 
@@ -80813,6 +81047,7 @@ def test_delete_event_edit_rule_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_event_edit_rule(request)
 
@@ -80858,6 +81093,7 @@ def test_delete_event_edit_rule_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_event_edit_rule(**mock_args)
 
@@ -80996,6 +81232,7 @@ def test_reorder_event_edit_rules_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.reorder_event_edit_rules(request)
 
@@ -81126,6 +81363,7 @@ def test_update_data_redaction_settings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_data_redaction_settings(request)
 
@@ -81186,6 +81424,7 @@ def test_update_data_redaction_settings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_data_redaction_settings(**mock_args)
 
@@ -81323,6 +81562,7 @@ def test_get_data_redaction_settings_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_data_redaction_settings(request)
 
@@ -81370,6 +81610,7 @@ def test_get_data_redaction_settings_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_data_redaction_settings(**mock_args)
 
@@ -81506,6 +81747,7 @@ def test_get_calculated_metric_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_calculated_metric(request)
 
@@ -81551,6 +81793,7 @@ def test_get_calculated_metric_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_calculated_metric(**mock_args)
 
@@ -81699,6 +81942,7 @@ def test_create_calculated_metric_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_calculated_metric(request)
 
@@ -81761,6 +82005,7 @@ def test_create_calculated_metric_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_calculated_metric(**mock_args)
 
@@ -81908,6 +82153,7 @@ def test_list_calculated_metrics_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_calculated_metrics(request)
 
@@ -81961,6 +82207,7 @@ def test_list_calculated_metrics_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_calculated_metrics(**mock_args)
 
@@ -82158,6 +82405,7 @@ def test_update_calculated_metric_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_calculated_metric(request)
 
@@ -82216,6 +82464,7 @@ def test_update_calculated_metric_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_calculated_metric(**mock_args)
 
@@ -82350,6 +82599,7 @@ def test_delete_calculated_metric_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_calculated_metric(request)
 
@@ -82393,6 +82643,7 @@ def test_delete_calculated_metric_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_calculated_metric(**mock_args)
 
@@ -82525,6 +82776,7 @@ def test_create_rollup_property_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_rollup_property(request)
 
@@ -82649,6 +82901,7 @@ def test_get_rollup_property_source_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_rollup_property_source_link(request)
 
@@ -82698,6 +82951,7 @@ def test_get_rollup_property_source_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_rollup_property_source_link(**mock_args)
 
@@ -82843,6 +83097,7 @@ def test_list_rollup_property_source_links_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_rollup_property_source_links(request)
 
@@ -82900,6 +83155,7 @@ def test_list_rollup_property_source_links_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_rollup_property_source_links(**mock_args)
 
@@ -83105,6 +83361,7 @@ def test_create_rollup_property_source_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_rollup_property_source_link(request)
 
@@ -83163,6 +83420,7 @@ def test_create_rollup_property_source_link_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_rollup_property_source_link(**mock_args)
 
@@ -83301,6 +83559,7 @@ def test_delete_rollup_property_source_link_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_rollup_property_source_link(request)
 
@@ -83348,6 +83607,7 @@ def test_delete_rollup_property_source_link_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_rollup_property_source_link(**mock_args)
 
@@ -83482,6 +83742,7 @@ def test_provision_subproperty_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.provision_subproperty(request)
 
@@ -83609,6 +83870,7 @@ def test_create_subproperty_event_filter_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.create_subproperty_event_filter(request)
 
@@ -83669,6 +83931,7 @@ def test_create_subproperty_event_filter_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.create_subproperty_event_filter(**mock_args)
 
@@ -83810,6 +84073,7 @@ def test_get_subproperty_event_filter_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.get_subproperty_event_filter(request)
 
@@ -83855,6 +84119,7 @@ def test_get_subproperty_event_filter_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.get_subproperty_event_filter(**mock_args)
 
@@ -84000,6 +84265,7 @@ def test_list_subproperty_event_filters_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.list_subproperty_event_filters(request)
 
@@ -84057,6 +84323,7 @@ def test_list_subproperty_event_filters_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.list_subproperty_event_filters(**mock_args)
 
@@ -84262,6 +84529,7 @@ def test_update_subproperty_event_filter_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.update_subproperty_event_filter(request)
 
@@ -84326,6 +84594,7 @@ def test_update_subproperty_event_filter_rest_flattened():
         json_return_value = json_format.MessageToJson(return_value)
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.update_subproperty_event_filter(**mock_args)
 
@@ -84462,6 +84731,7 @@ def test_delete_subproperty_event_filter_rest_required_fields(
 
             response_value._content = json_return_value.encode("UTF-8")
             req.return_value = response_value
+            req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
             response = client.delete_subproperty_event_filter(request)
 
@@ -84507,6 +84777,7 @@ def test_delete_subproperty_event_filter_rest_flattened():
         json_return_value = ""
         response_value._content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         client.delete_subproperty_event_filter(**mock_args)
 
@@ -92618,6 +92889,7 @@ def test_get_account_rest_bad_request(request_type=analytics_admin.GetAccountReq
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_account(request)
 
 
@@ -92657,6 +92929,7 @@ def test_get_account_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_account(request)
 
     # Establish that the response is the type that we expect.
@@ -92701,6 +92974,7 @@ def test_get_account_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.Account.to_json(resources.Account())
         req.return_value.content = return_value
 
@@ -92745,6 +93019,7 @@ def test_list_accounts_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_accounts(request)
 
 
@@ -92780,6 +93055,7 @@ def test_list_accounts_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_accounts(request)
 
     # Establish that the response is the type that we expect.
@@ -92820,6 +93096,7 @@ def test_list_accounts_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListAccountsResponse.to_json(
             analytics_admin.ListAccountsResponse()
         )
@@ -92866,6 +93143,7 @@ def test_delete_account_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_account(request)
 
 
@@ -92896,6 +93174,7 @@ def test_delete_account_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_account(request)
 
     # Establish that the response is the type that we expect.
@@ -92932,6 +93211,7 @@ def test_delete_account_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteAccountRequest()
         metadata = [
@@ -92972,6 +93252,7 @@ def test_update_account_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_account(request)
 
 
@@ -93087,6 +93368,7 @@ def test_update_account_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_account(request)
 
     # Establish that the response is the type that we expect.
@@ -93131,6 +93413,7 @@ def test_update_account_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.Account.to_json(resources.Account())
         req.return_value.content = return_value
 
@@ -93175,6 +93458,7 @@ def test_provision_account_ticket_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.provision_account_ticket(request)
 
 
@@ -93210,6 +93494,7 @@ def test_provision_account_ticket_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.provision_account_ticket(request)
 
     # Establish that the response is the type that we expect.
@@ -93250,6 +93535,7 @@ def test_provision_account_ticket_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ProvisionAccountTicketResponse.to_json(
             analytics_admin.ProvisionAccountTicketResponse()
         )
@@ -93296,6 +93582,7 @@ def test_list_account_summaries_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_account_summaries(request)
 
 
@@ -93331,6 +93618,7 @@ def test_list_account_summaries_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_account_summaries(request)
 
     # Establish that the response is the type that we expect.
@@ -93371,6 +93659,7 @@ def test_list_account_summaries_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListAccountSummariesResponse.to_json(
             analytics_admin.ListAccountSummariesResponse()
         )
@@ -93415,6 +93704,7 @@ def test_get_property_rest_bad_request(request_type=analytics_admin.GetPropertyR
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_property(request)
 
 
@@ -93458,6 +93748,7 @@ def test_get_property_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_property(request)
 
     # Establish that the response is the type that we expect.
@@ -93506,6 +93797,7 @@ def test_get_property_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.Property.to_json(resources.Property())
         req.return_value.content = return_value
 
@@ -93550,6 +93842,7 @@ def test_list_properties_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_properties(request)
 
 
@@ -93585,6 +93878,7 @@ def test_list_properties_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_properties(request)
 
     # Establish that the response is the type that we expect.
@@ -93625,6 +93919,7 @@ def test_list_properties_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListPropertiesResponse.to_json(
             analytics_admin.ListPropertiesResponse()
         )
@@ -93671,6 +93966,7 @@ def test_create_property_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_property(request)
 
 
@@ -93796,6 +94092,7 @@ def test_create_property_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_property(request)
 
     # Establish that the response is the type that we expect.
@@ -93844,6 +94141,7 @@ def test_create_property_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.Property.to_json(resources.Property())
         req.return_value.content = return_value
 
@@ -93888,6 +94186,7 @@ def test_delete_property_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_property(request)
 
 
@@ -93931,6 +94230,7 @@ def test_delete_property_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_property(request)
 
     # Establish that the response is the type that we expect.
@@ -93979,6 +94279,7 @@ def test_delete_property_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.Property.to_json(resources.Property())
         req.return_value.content = return_value
 
@@ -94023,6 +94324,7 @@ def test_update_property_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_property(request)
 
 
@@ -94148,6 +94450,7 @@ def test_update_property_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_property(request)
 
     # Establish that the response is the type that we expect.
@@ -94196,6 +94499,7 @@ def test_update_property_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.Property.to_json(resources.Property())
         req.return_value.content = return_value
 
@@ -94240,6 +94544,7 @@ def test_create_firebase_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_firebase_link(request)
 
 
@@ -94348,6 +94653,7 @@ def test_create_firebase_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_firebase_link(request)
 
     # Establish that the response is the type that we expect.
@@ -94389,6 +94695,7 @@ def test_create_firebase_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.FirebaseLink.to_json(resources.FirebaseLink())
         req.return_value.content = return_value
 
@@ -94433,6 +94740,7 @@ def test_delete_firebase_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_firebase_link(request)
 
 
@@ -94463,6 +94771,7 @@ def test_delete_firebase_link_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_firebase_link(request)
 
     # Establish that the response is the type that we expect.
@@ -94499,6 +94808,7 @@ def test_delete_firebase_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteFirebaseLinkRequest()
         metadata = [
@@ -94539,6 +94849,7 @@ def test_list_firebase_links_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_firebase_links(request)
 
 
@@ -94574,6 +94885,7 @@ def test_list_firebase_links_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_firebase_links(request)
 
     # Establish that the response is the type that we expect.
@@ -94614,6 +94926,7 @@ def test_list_firebase_links_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListFirebaseLinksResponse.to_json(
             analytics_admin.ListFirebaseLinksResponse()
         )
@@ -94660,6 +94973,7 @@ def test_get_global_site_tag_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_global_site_tag(request)
 
 
@@ -94696,6 +95010,7 @@ def test_get_global_site_tag_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_global_site_tag(request)
 
     # Establish that the response is the type that we expect.
@@ -94737,6 +95052,7 @@ def test_get_global_site_tag_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.GlobalSiteTag.to_json(resources.GlobalSiteTag())
         req.return_value.content = return_value
 
@@ -94781,6 +95097,7 @@ def test_create_google_ads_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_google_ads_link(request)
 
 
@@ -94897,6 +95214,7 @@ def test_create_google_ads_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_google_ads_link(request)
 
     # Establish that the response is the type that we expect.
@@ -94940,6 +95258,7 @@ def test_create_google_ads_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.GoogleAdsLink.to_json(resources.GoogleAdsLink())
         req.return_value.content = return_value
 
@@ -94986,6 +95305,7 @@ def test_update_google_ads_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_google_ads_link(request)
 
 
@@ -95104,6 +95424,7 @@ def test_update_google_ads_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_google_ads_link(request)
 
     # Establish that the response is the type that we expect.
@@ -95147,6 +95468,7 @@ def test_update_google_ads_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.GoogleAdsLink.to_json(resources.GoogleAdsLink())
         req.return_value.content = return_value
 
@@ -95191,6 +95513,7 @@ def test_delete_google_ads_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_google_ads_link(request)
 
 
@@ -95221,6 +95544,7 @@ def test_delete_google_ads_link_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_google_ads_link(request)
 
     # Establish that the response is the type that we expect.
@@ -95257,6 +95581,7 @@ def test_delete_google_ads_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteGoogleAdsLinkRequest()
         metadata = [
@@ -95297,6 +95622,7 @@ def test_list_google_ads_links_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_google_ads_links(request)
 
 
@@ -95332,6 +95658,7 @@ def test_list_google_ads_links_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_google_ads_links(request)
 
     # Establish that the response is the type that we expect.
@@ -95372,6 +95699,7 @@ def test_list_google_ads_links_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListGoogleAdsLinksResponse.to_json(
             analytics_admin.ListGoogleAdsLinksResponse()
         )
@@ -95418,6 +95746,7 @@ def test_get_data_sharing_settings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_data_sharing_settings(request)
 
 
@@ -95458,6 +95787,7 @@ def test_get_data_sharing_settings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_data_sharing_settings(request)
 
     # Establish that the response is the type that we expect.
@@ -95504,6 +95834,7 @@ def test_get_data_sharing_settings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DataSharingSettings.to_json(
             resources.DataSharingSettings()
         )
@@ -95552,6 +95883,7 @@ def test_get_measurement_protocol_secret_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_measurement_protocol_secret(request)
 
 
@@ -95591,6 +95923,7 @@ def test_get_measurement_protocol_secret_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_measurement_protocol_secret(request)
 
     # Establish that the response is the type that we expect.
@@ -95635,6 +95968,7 @@ def test_get_measurement_protocol_secret_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.MeasurementProtocolSecret.to_json(
             resources.MeasurementProtocolSecret()
         )
@@ -95681,6 +96015,7 @@ def test_list_measurement_protocol_secrets_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_measurement_protocol_secrets(request)
 
 
@@ -95718,6 +96053,7 @@ def test_list_measurement_protocol_secrets_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_measurement_protocol_secrets(request)
 
     # Establish that the response is the type that we expect.
@@ -95760,6 +96096,7 @@ def test_list_measurement_protocol_secrets_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListMeasurementProtocolSecretsResponse.to_json(
             analytics_admin.ListMeasurementProtocolSecretsResponse()
         )
@@ -95806,6 +96143,7 @@ def test_create_measurement_protocol_secret_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_measurement_protocol_secret(request)
 
 
@@ -95921,6 +96259,7 @@ def test_create_measurement_protocol_secret_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_measurement_protocol_secret(request)
 
     # Establish that the response is the type that we expect.
@@ -95965,6 +96304,7 @@ def test_create_measurement_protocol_secret_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.MeasurementProtocolSecret.to_json(
             resources.MeasurementProtocolSecret()
         )
@@ -96013,6 +96353,7 @@ def test_delete_measurement_protocol_secret_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_measurement_protocol_secret(request)
 
 
@@ -96045,6 +96386,7 @@ def test_delete_measurement_protocol_secret_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_measurement_protocol_secret(request)
 
     # Establish that the response is the type that we expect.
@@ -96082,6 +96424,7 @@ def test_delete_measurement_protocol_secret_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteMeasurementProtocolSecretRequest()
         metadata = [
@@ -96126,6 +96469,7 @@ def test_update_measurement_protocol_secret_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_measurement_protocol_secret(request)
 
 
@@ -96245,6 +96589,7 @@ def test_update_measurement_protocol_secret_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_measurement_protocol_secret(request)
 
     # Establish that the response is the type that we expect.
@@ -96289,6 +96634,7 @@ def test_update_measurement_protocol_secret_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.MeasurementProtocolSecret.to_json(
             resources.MeasurementProtocolSecret()
         )
@@ -96335,6 +96681,7 @@ def test_acknowledge_user_data_collection_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.acknowledge_user_data_collection(request)
 
 
@@ -96370,6 +96717,7 @@ def test_acknowledge_user_data_collection_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.acknowledge_user_data_collection(request)
 
     # Establish that the response is the type that we expect.
@@ -96411,6 +96759,7 @@ def test_acknowledge_user_data_collection_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.AcknowledgeUserDataCollectionResponse.to_json(
             analytics_admin.AcknowledgeUserDataCollectionResponse()
         )
@@ -96459,6 +96808,7 @@ def test_get_sk_ad_network_conversion_value_schema_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_sk_ad_network_conversion_value_schema(request)
 
 
@@ -96497,6 +96847,7 @@ def test_get_sk_ad_network_conversion_value_schema_rest_call_success(request_typ
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_sk_ad_network_conversion_value_schema(request)
 
     # Establish that the response is the type that we expect.
@@ -96540,6 +96891,7 @@ def test_get_sk_ad_network_conversion_value_schema_rest_interceptors(null_interc
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.SKAdNetworkConversionValueSchema.to_json(
             resources.SKAdNetworkConversionValueSchema()
         )
@@ -96586,6 +96938,7 @@ def test_create_sk_ad_network_conversion_value_schema_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_sk_ad_network_conversion_value_schema(request)
 
 
@@ -96725,6 +97078,7 @@ def test_create_sk_ad_network_conversion_value_schema_rest_call_success(request_
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_sk_ad_network_conversion_value_schema(request)
 
     # Establish that the response is the type that we expect.
@@ -96770,6 +97124,7 @@ def test_create_sk_ad_network_conversion_value_schema_rest_interceptors(
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.SKAdNetworkConversionValueSchema.to_json(
             resources.SKAdNetworkConversionValueSchema()
         )
@@ -96818,6 +97173,7 @@ def test_delete_sk_ad_network_conversion_value_schema_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_sk_ad_network_conversion_value_schema(request)
 
 
@@ -96850,6 +97206,7 @@ def test_delete_sk_ad_network_conversion_value_schema_rest_call_success(request_
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_sk_ad_network_conversion_value_schema(request)
 
     # Establish that the response is the type that we expect.
@@ -96889,6 +97246,7 @@ def test_delete_sk_ad_network_conversion_value_schema_rest_interceptors(
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteSKAdNetworkConversionValueSchemaRequest()
         metadata = [
@@ -96933,6 +97291,7 @@ def test_update_sk_ad_network_conversion_value_schema_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_sk_ad_network_conversion_value_schema(request)
 
 
@@ -97076,6 +97435,7 @@ def test_update_sk_ad_network_conversion_value_schema_rest_call_success(request_
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_sk_ad_network_conversion_value_schema(request)
 
     # Establish that the response is the type that we expect.
@@ -97121,6 +97481,7 @@ def test_update_sk_ad_network_conversion_value_schema_rest_interceptors(
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.SKAdNetworkConversionValueSchema.to_json(
             resources.SKAdNetworkConversionValueSchema()
         )
@@ -97167,6 +97528,7 @@ def test_list_sk_ad_network_conversion_value_schemas_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_sk_ad_network_conversion_value_schemas(request)
 
 
@@ -97204,6 +97566,7 @@ def test_list_sk_ad_network_conversion_value_schemas_rest_call_success(request_t
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_sk_ad_network_conversion_value_schemas(request)
 
     # Establish that the response is the type that we expect.
@@ -97248,6 +97611,7 @@ def test_list_sk_ad_network_conversion_value_schemas_rest_interceptors(
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = (
             analytics_admin.ListSKAdNetworkConversionValueSchemasResponse.to_json(
                 analytics_admin.ListSKAdNetworkConversionValueSchemasResponse()
@@ -97298,6 +97662,7 @@ def test_search_change_history_events_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.search_change_history_events(request)
 
 
@@ -97335,6 +97700,7 @@ def test_search_change_history_events_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.search_change_history_events(request)
 
     # Establish that the response is the type that we expect.
@@ -97377,6 +97743,7 @@ def test_search_change_history_events_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.SearchChangeHistoryEventsResponse.to_json(
             analytics_admin.SearchChangeHistoryEventsResponse()
         )
@@ -97423,6 +97790,7 @@ def test_get_google_signals_settings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_google_signals_settings(request)
 
 
@@ -97460,6 +97828,7 @@ def test_get_google_signals_settings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_google_signals_settings(request)
 
     # Establish that the response is the type that we expect.
@@ -97507,6 +97876,7 @@ def test_get_google_signals_settings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.GoogleSignalsSettings.to_json(
             resources.GoogleSignalsSettings()
         )
@@ -97555,6 +97925,7 @@ def test_update_google_signals_settings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_google_signals_settings(request)
 
 
@@ -97670,6 +98041,7 @@ def test_update_google_signals_settings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_google_signals_settings(request)
 
     # Establish that the response is the type that we expect.
@@ -97717,6 +98089,7 @@ def test_update_google_signals_settings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.GoogleSignalsSettings.to_json(
             resources.GoogleSignalsSettings()
         )
@@ -97763,6 +98136,7 @@ def test_create_conversion_event_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_conversion_event(request)
 
 
@@ -97883,6 +98257,7 @@ def test_create_conversion_event_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_conversion_event(request)
 
     # Establish that the response is the type that we expect.
@@ -97930,6 +98305,7 @@ def test_create_conversion_event_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.ConversionEvent.to_json(resources.ConversionEvent())
         req.return_value.content = return_value
 
@@ -97976,6 +98352,7 @@ def test_update_conversion_event_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_conversion_event(request)
 
 
@@ -98098,6 +98475,7 @@ def test_update_conversion_event_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_conversion_event(request)
 
     # Establish that the response is the type that we expect.
@@ -98145,6 +98523,7 @@ def test_update_conversion_event_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.ConversionEvent.to_json(resources.ConversionEvent())
         req.return_value.content = return_value
 
@@ -98189,6 +98568,7 @@ def test_get_conversion_event_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_conversion_event(request)
 
 
@@ -98228,6 +98608,7 @@ def test_get_conversion_event_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_conversion_event(request)
 
     # Establish that the response is the type that we expect.
@@ -98275,6 +98656,7 @@ def test_get_conversion_event_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.ConversionEvent.to_json(resources.ConversionEvent())
         req.return_value.content = return_value
 
@@ -98319,6 +98701,7 @@ def test_delete_conversion_event_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_conversion_event(request)
 
 
@@ -98349,6 +98732,7 @@ def test_delete_conversion_event_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_conversion_event(request)
 
     # Establish that the response is the type that we expect.
@@ -98385,6 +98769,7 @@ def test_delete_conversion_event_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteConversionEventRequest()
         metadata = [
@@ -98425,6 +98810,7 @@ def test_list_conversion_events_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_conversion_events(request)
 
 
@@ -98460,6 +98846,7 @@ def test_list_conversion_events_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_conversion_events(request)
 
     # Establish that the response is the type that we expect.
@@ -98500,6 +98887,7 @@ def test_list_conversion_events_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListConversionEventsResponse.to_json(
             analytics_admin.ListConversionEventsResponse()
         )
@@ -98546,6 +98934,7 @@ def test_create_key_event_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_key_event(request)
 
 
@@ -98664,6 +99053,7 @@ def test_create_key_event_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_key_event(request)
 
     # Establish that the response is the type that we expect.
@@ -98708,6 +99098,7 @@ def test_create_key_event_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.KeyEvent.to_json(resources.KeyEvent())
         req.return_value.content = return_value
 
@@ -98752,6 +99143,7 @@ def test_update_key_event_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_key_event(request)
 
 
@@ -98870,6 +99262,7 @@ def test_update_key_event_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_key_event(request)
 
     # Establish that the response is the type that we expect.
@@ -98914,6 +99307,7 @@ def test_update_key_event_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.KeyEvent.to_json(resources.KeyEvent())
         req.return_value.content = return_value
 
@@ -98958,6 +99352,7 @@ def test_get_key_event_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_key_event(request)
 
 
@@ -98997,6 +99392,7 @@ def test_get_key_event_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_key_event(request)
 
     # Establish that the response is the type that we expect.
@@ -99041,6 +99437,7 @@ def test_get_key_event_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.KeyEvent.to_json(resources.KeyEvent())
         req.return_value.content = return_value
 
@@ -99085,6 +99482,7 @@ def test_delete_key_event_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_key_event(request)
 
 
@@ -99115,6 +99513,7 @@ def test_delete_key_event_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_key_event(request)
 
     # Establish that the response is the type that we expect.
@@ -99151,6 +99550,7 @@ def test_delete_key_event_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteKeyEventRequest()
         metadata = [
@@ -99191,6 +99591,7 @@ def test_list_key_events_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_key_events(request)
 
 
@@ -99226,6 +99627,7 @@ def test_list_key_events_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_key_events(request)
 
     # Establish that the response is the type that we expect.
@@ -99266,6 +99668,7 @@ def test_list_key_events_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListKeyEventsResponse.to_json(
             analytics_admin.ListKeyEventsResponse()
         )
@@ -99312,6 +99715,7 @@ def test_get_display_video360_advertiser_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_display_video360_advertiser_link(request)
 
 
@@ -99349,6 +99753,7 @@ def test_get_display_video360_advertiser_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_display_video360_advertiser_link(request)
 
     # Establish that the response is the type that we expect.
@@ -99393,6 +99798,7 @@ def test_get_display_video360_advertiser_link_rest_interceptors(null_interceptor
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DisplayVideo360AdvertiserLink.to_json(
             resources.DisplayVideo360AdvertiserLink()
         )
@@ -99439,6 +99845,7 @@ def test_list_display_video360_advertiser_links_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_display_video360_advertiser_links(request)
 
 
@@ -99476,6 +99883,7 @@ def test_list_display_video360_advertiser_links_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_display_video360_advertiser_links(request)
 
     # Establish that the response is the type that we expect.
@@ -99518,6 +99926,7 @@ def test_list_display_video360_advertiser_links_rest_interceptors(null_intercept
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = (
             analytics_admin.ListDisplayVideo360AdvertiserLinksResponse.to_json(
                 analytics_admin.ListDisplayVideo360AdvertiserLinksResponse()
@@ -99566,6 +99975,7 @@ def test_create_display_video360_advertiser_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_display_video360_advertiser_link(request)
 
 
@@ -99686,6 +100096,7 @@ def test_create_display_video360_advertiser_link_rest_call_success(request_type)
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_display_video360_advertiser_link(request)
 
     # Establish that the response is the type that we expect.
@@ -99730,6 +100141,7 @@ def test_create_display_video360_advertiser_link_rest_interceptors(null_intercep
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DisplayVideo360AdvertiserLink.to_json(
             resources.DisplayVideo360AdvertiserLink()
         )
@@ -99776,6 +100188,7 @@ def test_delete_display_video360_advertiser_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_display_video360_advertiser_link(request)
 
 
@@ -99806,6 +100219,7 @@ def test_delete_display_video360_advertiser_link_rest_call_success(request_type)
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_display_video360_advertiser_link(request)
 
     # Establish that the response is the type that we expect.
@@ -99843,6 +100257,7 @@ def test_delete_display_video360_advertiser_link_rest_interceptors(null_intercep
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteDisplayVideo360AdvertiserLinkRequest()
         metadata = [
@@ -99887,6 +100302,7 @@ def test_update_display_video360_advertiser_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_display_video360_advertiser_link(request)
 
 
@@ -100011,6 +100427,7 @@ def test_update_display_video360_advertiser_link_rest_call_success(request_type)
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_display_video360_advertiser_link(request)
 
     # Establish that the response is the type that we expect.
@@ -100055,6 +100472,7 @@ def test_update_display_video360_advertiser_link_rest_interceptors(null_intercep
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DisplayVideo360AdvertiserLink.to_json(
             resources.DisplayVideo360AdvertiserLink()
         )
@@ -100103,6 +100521,7 @@ def test_get_display_video360_advertiser_link_proposal_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_display_video360_advertiser_link_proposal(request)
 
 
@@ -100143,6 +100562,7 @@ def test_get_display_video360_advertiser_link_proposal_rest_call_success(request
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_display_video360_advertiser_link_proposal(request)
 
     # Establish that the response is the type that we expect.
@@ -100190,6 +100610,7 @@ def test_get_display_video360_advertiser_link_proposal_rest_interceptors(
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DisplayVideo360AdvertiserLinkProposal.to_json(
             resources.DisplayVideo360AdvertiserLinkProposal()
         )
@@ -100236,6 +100657,7 @@ def test_list_display_video360_advertiser_link_proposals_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_display_video360_advertiser_link_proposals(request)
 
 
@@ -100279,6 +100701,7 @@ def test_list_display_video360_advertiser_link_proposals_rest_call_success(
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_display_video360_advertiser_link_proposals(request)
 
     # Establish that the response is the type that we expect.
@@ -100325,6 +100748,7 @@ def test_list_display_video360_advertiser_link_proposals_rest_interceptors(
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = (
             analytics_admin.ListDisplayVideo360AdvertiserLinkProposalsResponse.to_json(
                 analytics_admin.ListDisplayVideo360AdvertiserLinkProposalsResponse()
@@ -100375,6 +100799,7 @@ def test_create_display_video360_advertiser_link_proposal_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_display_video360_advertiser_link_proposal(request)
 
 
@@ -100513,6 +100938,7 @@ def test_create_display_video360_advertiser_link_proposal_rest_call_success(
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_display_video360_advertiser_link_proposal(request)
 
     # Establish that the response is the type that we expect.
@@ -100562,6 +100988,7 @@ def test_create_display_video360_advertiser_link_proposal_rest_interceptors(
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DisplayVideo360AdvertiserLinkProposal.to_json(
             resources.DisplayVideo360AdvertiserLinkProposal()
         )
@@ -100610,6 +101037,7 @@ def test_delete_display_video360_advertiser_link_proposal_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_display_video360_advertiser_link_proposal(request)
 
 
@@ -100644,6 +101072,7 @@ def test_delete_display_video360_advertiser_link_proposal_rest_call_success(
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_display_video360_advertiser_link_proposal(request)
 
     # Establish that the response is the type that we expect.
@@ -100685,6 +101114,7 @@ def test_delete_display_video360_advertiser_link_proposal_rest_interceptors(
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteDisplayVideo360AdvertiserLinkProposalRequest()
         metadata = [
@@ -100727,6 +101157,7 @@ def test_approve_display_video360_advertiser_link_proposal_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.approve_display_video360_advertiser_link_proposal(request)
 
 
@@ -100770,6 +101201,7 @@ def test_approve_display_video360_advertiser_link_proposal_rest_call_success(
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.approve_display_video360_advertiser_link_proposal(request)
 
     # Establish that the response is the type that we expect.
@@ -100817,6 +101249,7 @@ def test_approve_display_video360_advertiser_link_proposal_rest_interceptors(
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ApproveDisplayVideo360AdvertiserLinkProposalResponse.to_json(
             analytics_admin.ApproveDisplayVideo360AdvertiserLinkProposalResponse()
         )
@@ -100867,6 +101300,7 @@ def test_cancel_display_video360_advertiser_link_proposal_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.cancel_display_video360_advertiser_link_proposal(request)
 
 
@@ -100909,6 +101343,7 @@ def test_cancel_display_video360_advertiser_link_proposal_rest_call_success(
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.cancel_display_video360_advertiser_link_proposal(request)
 
     # Establish that the response is the type that we expect.
@@ -100958,6 +101393,7 @@ def test_cancel_display_video360_advertiser_link_proposal_rest_interceptors(
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DisplayVideo360AdvertiserLinkProposal.to_json(
             resources.DisplayVideo360AdvertiserLinkProposal()
         )
@@ -101004,6 +101440,7 @@ def test_create_custom_dimension_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_custom_dimension(request)
 
 
@@ -101121,6 +101558,7 @@ def test_create_custom_dimension_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_custom_dimension(request)
 
     # Establish that the response is the type that we expect.
@@ -101166,6 +101604,7 @@ def test_create_custom_dimension_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.CustomDimension.to_json(resources.CustomDimension())
         req.return_value.content = return_value
 
@@ -101212,6 +101651,7 @@ def test_update_custom_dimension_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_custom_dimension(request)
 
 
@@ -101331,6 +101771,7 @@ def test_update_custom_dimension_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_custom_dimension(request)
 
     # Establish that the response is the type that we expect.
@@ -101376,6 +101817,7 @@ def test_update_custom_dimension_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.CustomDimension.to_json(resources.CustomDimension())
         req.return_value.content = return_value
 
@@ -101420,6 +101862,7 @@ def test_list_custom_dimensions_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_custom_dimensions(request)
 
 
@@ -101455,6 +101898,7 @@ def test_list_custom_dimensions_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_custom_dimensions(request)
 
     # Establish that the response is the type that we expect.
@@ -101495,6 +101939,7 @@ def test_list_custom_dimensions_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListCustomDimensionsResponse.to_json(
             analytics_admin.ListCustomDimensionsResponse()
         )
@@ -101541,6 +101986,7 @@ def test_archive_custom_dimension_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.archive_custom_dimension(request)
 
 
@@ -101571,6 +102017,7 @@ def test_archive_custom_dimension_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.archive_custom_dimension(request)
 
     # Establish that the response is the type that we expect.
@@ -101607,6 +102054,7 @@ def test_archive_custom_dimension_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.ArchiveCustomDimensionRequest()
         metadata = [
@@ -101647,6 +102095,7 @@ def test_get_custom_dimension_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_custom_dimension(request)
 
 
@@ -101687,6 +102136,7 @@ def test_get_custom_dimension_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_custom_dimension(request)
 
     # Establish that the response is the type that we expect.
@@ -101732,6 +102182,7 @@ def test_get_custom_dimension_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.CustomDimension.to_json(resources.CustomDimension())
         req.return_value.content = return_value
 
@@ -101776,6 +102227,7 @@ def test_create_custom_metric_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_custom_metric(request)
 
 
@@ -101895,6 +102347,7 @@ def test_create_custom_metric_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_custom_metric(request)
 
     # Establish that the response is the type that we expect.
@@ -101943,6 +102396,7 @@ def test_create_custom_metric_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.CustomMetric.to_json(resources.CustomMetric())
         req.return_value.content = return_value
 
@@ -101989,6 +102443,7 @@ def test_update_custom_metric_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_custom_metric(request)
 
 
@@ -102110,6 +102565,7 @@ def test_update_custom_metric_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_custom_metric(request)
 
     # Establish that the response is the type that we expect.
@@ -102158,6 +102614,7 @@ def test_update_custom_metric_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.CustomMetric.to_json(resources.CustomMetric())
         req.return_value.content = return_value
 
@@ -102202,6 +102659,7 @@ def test_list_custom_metrics_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_custom_metrics(request)
 
 
@@ -102237,6 +102695,7 @@ def test_list_custom_metrics_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_custom_metrics(request)
 
     # Establish that the response is the type that we expect.
@@ -102277,6 +102736,7 @@ def test_list_custom_metrics_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListCustomMetricsResponse.to_json(
             analytics_admin.ListCustomMetricsResponse()
         )
@@ -102323,6 +102783,7 @@ def test_archive_custom_metric_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.archive_custom_metric(request)
 
 
@@ -102353,6 +102814,7 @@ def test_archive_custom_metric_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.archive_custom_metric(request)
 
     # Establish that the response is the type that we expect.
@@ -102389,6 +102851,7 @@ def test_archive_custom_metric_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.ArchiveCustomMetricRequest()
         metadata = [
@@ -102429,6 +102892,7 @@ def test_get_custom_metric_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_custom_metric(request)
 
 
@@ -102472,6 +102936,7 @@ def test_get_custom_metric_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_custom_metric(request)
 
     # Establish that the response is the type that we expect.
@@ -102520,6 +102985,7 @@ def test_get_custom_metric_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.CustomMetric.to_json(resources.CustomMetric())
         req.return_value.content = return_value
 
@@ -102564,6 +103030,7 @@ def test_get_data_retention_settings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_data_retention_settings(request)
 
 
@@ -102601,6 +103068,7 @@ def test_get_data_retention_settings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_data_retention_settings(request)
 
     # Establish that the response is the type that we expect.
@@ -102648,6 +103116,7 @@ def test_get_data_retention_settings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DataRetentionSettings.to_json(
             resources.DataRetentionSettings()
         )
@@ -102696,6 +103165,7 @@ def test_update_data_retention_settings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_data_retention_settings(request)
 
 
@@ -102811,6 +103281,7 @@ def test_update_data_retention_settings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_data_retention_settings(request)
 
     # Establish that the response is the type that we expect.
@@ -102858,6 +103329,7 @@ def test_update_data_retention_settings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DataRetentionSettings.to_json(
             resources.DataRetentionSettings()
         )
@@ -102904,6 +103376,7 @@ def test_create_data_stream_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_data_stream(request)
 
 
@@ -103028,6 +103501,7 @@ def test_create_data_stream_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_data_stream(request)
 
     # Establish that the response is the type that we expect.
@@ -103070,6 +103544,7 @@ def test_create_data_stream_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DataStream.to_json(resources.DataStream())
         req.return_value.content = return_value
 
@@ -103114,6 +103589,7 @@ def test_delete_data_stream_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_data_stream(request)
 
 
@@ -103144,6 +103620,7 @@ def test_delete_data_stream_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_data_stream(request)
 
     # Establish that the response is the type that we expect.
@@ -103180,6 +103657,7 @@ def test_delete_data_stream_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteDataStreamRequest()
         metadata = [
@@ -103220,6 +103698,7 @@ def test_update_data_stream_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_data_stream(request)
 
 
@@ -103344,6 +103823,7 @@ def test_update_data_stream_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_data_stream(request)
 
     # Establish that the response is the type that we expect.
@@ -103386,6 +103866,7 @@ def test_update_data_stream_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DataStream.to_json(resources.DataStream())
         req.return_value.content = return_value
 
@@ -103430,6 +103911,7 @@ def test_list_data_streams_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_data_streams(request)
 
 
@@ -103465,6 +103947,7 @@ def test_list_data_streams_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_data_streams(request)
 
     # Establish that the response is the type that we expect.
@@ -103505,6 +103988,7 @@ def test_list_data_streams_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListDataStreamsResponse.to_json(
             analytics_admin.ListDataStreamsResponse()
         )
@@ -103551,6 +104035,7 @@ def test_get_data_stream_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_data_stream(request)
 
 
@@ -103588,6 +104073,7 @@ def test_get_data_stream_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_data_stream(request)
 
     # Establish that the response is the type that we expect.
@@ -103630,6 +104116,7 @@ def test_get_data_stream_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DataStream.to_json(resources.DataStream())
         req.return_value.content = return_value
 
@@ -103672,6 +104159,7 @@ def test_get_audience_rest_bad_request(request_type=analytics_admin.GetAudienceR
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_audience(request)
 
 
@@ -103712,6 +104200,7 @@ def test_get_audience_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_audience(request)
 
     # Establish that the response is the type that we expect.
@@ -103760,6 +104249,7 @@ def test_get_audience_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = audience.Audience.to_json(audience.Audience())
         req.return_value.content = return_value
 
@@ -103804,6 +104294,7 @@ def test_list_audiences_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_audiences(request)
 
 
@@ -103839,6 +104330,7 @@ def test_list_audiences_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_audiences(request)
 
     # Establish that the response is the type that we expect.
@@ -103879,6 +104371,7 @@ def test_list_audiences_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListAudiencesResponse.to_json(
             analytics_admin.ListAudiencesResponse()
         )
@@ -103925,6 +104418,7 @@ def test_create_audience_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_audience(request)
 
 
@@ -104093,6 +104587,7 @@ def test_create_audience_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_audience(request)
 
     # Establish that the response is the type that we expect.
@@ -104141,6 +104636,7 @@ def test_create_audience_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = gaa_audience.Audience.to_json(gaa_audience.Audience())
         req.return_value.content = return_value
 
@@ -104185,6 +104681,7 @@ def test_update_audience_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_audience(request)
 
 
@@ -104353,6 +104850,7 @@ def test_update_audience_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_audience(request)
 
     # Establish that the response is the type that we expect.
@@ -104401,6 +104899,7 @@ def test_update_audience_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = gaa_audience.Audience.to_json(gaa_audience.Audience())
         req.return_value.content = return_value
 
@@ -104445,6 +104944,7 @@ def test_archive_audience_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.archive_audience(request)
 
 
@@ -104475,6 +104975,7 @@ def test_archive_audience_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.archive_audience(request)
 
     # Establish that the response is the type that we expect.
@@ -104511,6 +105012,7 @@ def test_archive_audience_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.ArchiveAudienceRequest()
         metadata = [
@@ -104551,6 +105053,7 @@ def test_get_search_ads360_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_search_ads360_link(request)
 
 
@@ -104588,6 +105091,7 @@ def test_get_search_ads360_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_search_ads360_link(request)
 
     # Establish that the response is the type that we expect.
@@ -104630,6 +105134,7 @@ def test_get_search_ads360_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.SearchAds360Link.to_json(resources.SearchAds360Link())
         req.return_value.content = return_value
 
@@ -104674,6 +105179,7 @@ def test_list_search_ads360_links_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_search_ads360_links(request)
 
 
@@ -104709,6 +105215,7 @@ def test_list_search_ads360_links_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_search_ads360_links(request)
 
     # Establish that the response is the type that we expect.
@@ -104749,6 +105256,7 @@ def test_list_search_ads360_links_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListSearchAds360LinksResponse.to_json(
             analytics_admin.ListSearchAds360LinksResponse()
         )
@@ -104795,6 +105303,7 @@ def test_create_search_ads360_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_search_ads360_link(request)
 
 
@@ -104910,6 +105419,7 @@ def test_create_search_ads360_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_search_ads360_link(request)
 
     # Establish that the response is the type that we expect.
@@ -104953,6 +105463,7 @@ def test_create_search_ads360_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.SearchAds360Link.to_json(resources.SearchAds360Link())
         req.return_value.content = return_value
 
@@ -104997,6 +105508,7 @@ def test_delete_search_ads360_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_search_ads360_link(request)
 
 
@@ -105027,6 +105539,7 @@ def test_delete_search_ads360_link_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_search_ads360_link(request)
 
     # Establish that the response is the type that we expect.
@@ -105063,6 +105576,7 @@ def test_delete_search_ads360_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteSearchAds360LinkRequest()
         metadata = [
@@ -105105,6 +105619,7 @@ def test_update_search_ads360_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_search_ads360_link(request)
 
 
@@ -105222,6 +105737,7 @@ def test_update_search_ads360_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_search_ads360_link(request)
 
     # Establish that the response is the type that we expect.
@@ -105265,6 +105781,7 @@ def test_update_search_ads360_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.SearchAds360Link.to_json(resources.SearchAds360Link())
         req.return_value.content = return_value
 
@@ -105309,6 +105826,7 @@ def test_get_attribution_settings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_attribution_settings(request)
 
 
@@ -105348,6 +105866,7 @@ def test_get_attribution_settings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_attribution_settings(request)
 
     # Establish that the response is the type that we expect.
@@ -105404,6 +105923,7 @@ def test_get_attribution_settings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.AttributionSettings.to_json(
             resources.AttributionSettings()
         )
@@ -105452,6 +105972,7 @@ def test_update_attribution_settings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_attribution_settings(request)
 
 
@@ -105571,6 +106092,7 @@ def test_update_attribution_settings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_attribution_settings(request)
 
     # Establish that the response is the type that we expect.
@@ -105629,6 +106151,7 @@ def test_update_attribution_settings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.AttributionSettings.to_json(
             resources.AttributionSettings()
         )
@@ -105675,6 +106198,7 @@ def test_run_access_report_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.run_access_report(request)
 
 
@@ -105710,6 +106234,7 @@ def test_run_access_report_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.run_access_report(request)
 
     # Establish that the response is the type that we expect.
@@ -105750,6 +106275,7 @@ def test_run_access_report_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.RunAccessReportResponse.to_json(
             analytics_admin.RunAccessReportResponse()
         )
@@ -105796,6 +106322,7 @@ def test_create_access_binding_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_access_binding(request)
 
 
@@ -105907,6 +106434,7 @@ def test_create_access_binding_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_access_binding(request)
 
     # Establish that the response is the type that we expect.
@@ -105948,6 +106476,7 @@ def test_create_access_binding_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.AccessBinding.to_json(resources.AccessBinding())
         req.return_value.content = return_value
 
@@ -105992,6 +106521,7 @@ def test_get_access_binding_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_access_binding(request)
 
 
@@ -106029,6 +106559,7 @@ def test_get_access_binding_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_access_binding(request)
 
     # Establish that the response is the type that we expect.
@@ -106070,6 +106601,7 @@ def test_get_access_binding_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.AccessBinding.to_json(resources.AccessBinding())
         req.return_value.content = return_value
 
@@ -106116,6 +106648,7 @@ def test_update_access_binding_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_access_binding(request)
 
 
@@ -106229,6 +106762,7 @@ def test_update_access_binding_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_access_binding(request)
 
     # Establish that the response is the type that we expect.
@@ -106270,6 +106804,7 @@ def test_update_access_binding_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.AccessBinding.to_json(resources.AccessBinding())
         req.return_value.content = return_value
 
@@ -106314,6 +106849,7 @@ def test_delete_access_binding_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_access_binding(request)
 
 
@@ -106344,6 +106880,7 @@ def test_delete_access_binding_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_access_binding(request)
 
     # Establish that the response is the type that we expect.
@@ -106380,6 +106917,7 @@ def test_delete_access_binding_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteAccessBindingRequest()
         metadata = [
@@ -106420,6 +106958,7 @@ def test_list_access_bindings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_access_bindings(request)
 
 
@@ -106455,6 +106994,7 @@ def test_list_access_bindings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_access_bindings(request)
 
     # Establish that the response is the type that we expect.
@@ -106495,6 +107035,7 @@ def test_list_access_bindings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListAccessBindingsResponse.to_json(
             analytics_admin.ListAccessBindingsResponse()
         )
@@ -106541,6 +107082,7 @@ def test_batch_create_access_bindings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.batch_create_access_bindings(request)
 
 
@@ -106576,6 +107118,7 @@ def test_batch_create_access_bindings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.batch_create_access_bindings(request)
 
     # Establish that the response is the type that we expect.
@@ -106617,6 +107160,7 @@ def test_batch_create_access_bindings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.BatchCreateAccessBindingsResponse.to_json(
             analytics_admin.BatchCreateAccessBindingsResponse()
         )
@@ -106663,6 +107207,7 @@ def test_batch_get_access_bindings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.batch_get_access_bindings(request)
 
 
@@ -106696,6 +107241,7 @@ def test_batch_get_access_bindings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.batch_get_access_bindings(request)
 
     # Establish that the response is the type that we expect.
@@ -106736,6 +107282,7 @@ def test_batch_get_access_bindings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.BatchGetAccessBindingsResponse.to_json(
             analytics_admin.BatchGetAccessBindingsResponse()
         )
@@ -106782,6 +107329,7 @@ def test_batch_update_access_bindings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.batch_update_access_bindings(request)
 
 
@@ -106817,6 +107365,7 @@ def test_batch_update_access_bindings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.batch_update_access_bindings(request)
 
     # Establish that the response is the type that we expect.
@@ -106858,6 +107407,7 @@ def test_batch_update_access_bindings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.BatchUpdateAccessBindingsResponse.to_json(
             analytics_admin.BatchUpdateAccessBindingsResponse()
         )
@@ -106904,6 +107454,7 @@ def test_batch_delete_access_bindings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.batch_delete_access_bindings(request)
 
 
@@ -106934,6 +107485,7 @@ def test_batch_delete_access_bindings_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.batch_delete_access_bindings(request)
 
     # Establish that the response is the type that we expect.
@@ -106971,6 +107523,7 @@ def test_batch_delete_access_bindings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.BatchDeleteAccessBindingsRequest()
         metadata = [
@@ -107011,6 +107564,7 @@ def test_get_expanded_data_set_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_expanded_data_set(request)
 
 
@@ -107050,6 +107604,7 @@ def test_get_expanded_data_set_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_expanded_data_set(request)
 
     # Establish that the response is the type that we expect.
@@ -107094,6 +107649,7 @@ def test_get_expanded_data_set_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = expanded_data_set.ExpandedDataSet.to_json(
             expanded_data_set.ExpandedDataSet()
         )
@@ -107140,6 +107696,7 @@ def test_list_expanded_data_sets_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_expanded_data_sets(request)
 
 
@@ -107175,6 +107732,7 @@ def test_list_expanded_data_sets_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_expanded_data_sets(request)
 
     # Establish that the response is the type that we expect.
@@ -107215,6 +107773,7 @@ def test_list_expanded_data_sets_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListExpandedDataSetsResponse.to_json(
             analytics_admin.ListExpandedDataSetsResponse()
         )
@@ -107261,6 +107820,7 @@ def test_create_expanded_data_set_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_expanded_data_set(request)
 
 
@@ -107393,6 +107953,7 @@ def test_create_expanded_data_set_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_expanded_data_set(request)
 
     # Establish that the response is the type that we expect.
@@ -107437,6 +107998,7 @@ def test_create_expanded_data_set_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = gaa_expanded_data_set.ExpandedDataSet.to_json(
             gaa_expanded_data_set.ExpandedDataSet()
         )
@@ -107485,6 +108047,7 @@ def test_update_expanded_data_set_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_expanded_data_set(request)
 
 
@@ -107619,6 +108182,7 @@ def test_update_expanded_data_set_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_expanded_data_set(request)
 
     # Establish that the response is the type that we expect.
@@ -107663,6 +108227,7 @@ def test_update_expanded_data_set_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = gaa_expanded_data_set.ExpandedDataSet.to_json(
             gaa_expanded_data_set.ExpandedDataSet()
         )
@@ -107709,6 +108274,7 @@ def test_delete_expanded_data_set_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_expanded_data_set(request)
 
 
@@ -107739,6 +108305,7 @@ def test_delete_expanded_data_set_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_expanded_data_set(request)
 
     # Establish that the response is the type that we expect.
@@ -107775,6 +108342,7 @@ def test_delete_expanded_data_set_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteExpandedDataSetRequest()
         metadata = [
@@ -107815,6 +108383,7 @@ def test_get_channel_group_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_channel_group(request)
 
 
@@ -107854,6 +108423,7 @@ def test_get_channel_group_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_channel_group(request)
 
     # Establish that the response is the type that we expect.
@@ -107898,6 +108468,7 @@ def test_get_channel_group_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = channel_group.ChannelGroup.to_json(channel_group.ChannelGroup())
         req.return_value.content = return_value
 
@@ -107942,6 +108513,7 @@ def test_list_channel_groups_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_channel_groups(request)
 
 
@@ -107977,6 +108549,7 @@ def test_list_channel_groups_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_channel_groups(request)
 
     # Establish that the response is the type that we expect.
@@ -108017,6 +108590,7 @@ def test_list_channel_groups_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListChannelGroupsResponse.to_json(
             analytics_admin.ListChannelGroupsResponse()
         )
@@ -108063,6 +108637,7 @@ def test_create_channel_group_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_channel_group(request)
 
 
@@ -108193,6 +108768,7 @@ def test_create_channel_group_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_channel_group(request)
 
     # Establish that the response is the type that we expect.
@@ -108237,6 +108813,7 @@ def test_create_channel_group_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = gaa_channel_group.ChannelGroup.to_json(
             gaa_channel_group.ChannelGroup()
         )
@@ -108285,6 +108862,7 @@ def test_update_channel_group_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_channel_group(request)
 
 
@@ -108417,6 +108995,7 @@ def test_update_channel_group_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_channel_group(request)
 
     # Establish that the response is the type that we expect.
@@ -108461,6 +109040,7 @@ def test_update_channel_group_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = gaa_channel_group.ChannelGroup.to_json(
             gaa_channel_group.ChannelGroup()
         )
@@ -108507,6 +109087,7 @@ def test_delete_channel_group_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_channel_group(request)
 
 
@@ -108537,6 +109118,7 @@ def test_delete_channel_group_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_channel_group(request)
 
     # Establish that the response is the type that we expect.
@@ -108573,6 +109155,7 @@ def test_delete_channel_group_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteChannelGroupRequest()
         metadata = [
@@ -108613,6 +109196,7 @@ def test_set_automated_ga4_configuration_opt_out_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.set_automated_ga4_configuration_opt_out(request)
 
 
@@ -108648,6 +109232,7 @@ def test_set_automated_ga4_configuration_opt_out_rest_call_success(request_type)
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.set_automated_ga4_configuration_opt_out(request)
 
     # Establish that the response is the type that we expect.
@@ -108691,6 +109276,7 @@ def test_set_automated_ga4_configuration_opt_out_rest_interceptors(null_intercep
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = (
             analytics_admin.SetAutomatedGa4ConfigurationOptOutResponse.to_json(
                 analytics_admin.SetAutomatedGa4ConfigurationOptOutResponse()
@@ -108739,6 +109325,7 @@ def test_fetch_automated_ga4_configuration_opt_out_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.fetch_automated_ga4_configuration_opt_out(request)
 
 
@@ -108776,6 +109363,7 @@ def test_fetch_automated_ga4_configuration_opt_out_rest_call_success(request_typ
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.fetch_automated_ga4_configuration_opt_out(request)
 
     # Establish that the response is the type that we expect.
@@ -108820,6 +109408,7 @@ def test_fetch_automated_ga4_configuration_opt_out_rest_interceptors(null_interc
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = (
             analytics_admin.FetchAutomatedGa4ConfigurationOptOutResponse.to_json(
                 analytics_admin.FetchAutomatedGa4ConfigurationOptOutResponse()
@@ -108870,6 +109459,7 @@ def test_create_big_query_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_big_query_link(request)
 
 
@@ -108992,6 +109582,7 @@ def test_create_big_query_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_big_query_link(request)
 
     # Establish that the response is the type that we expect.
@@ -109040,6 +109631,7 @@ def test_create_big_query_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.BigQueryLink.to_json(resources.BigQueryLink())
         req.return_value.content = return_value
 
@@ -109084,6 +109676,7 @@ def test_get_big_query_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_big_query_link(request)
 
 
@@ -109127,6 +109720,7 @@ def test_get_big_query_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_big_query_link(request)
 
     # Establish that the response is the type that we expect.
@@ -109175,6 +109769,7 @@ def test_get_big_query_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.BigQueryLink.to_json(resources.BigQueryLink())
         req.return_value.content = return_value
 
@@ -109219,6 +109814,7 @@ def test_list_big_query_links_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_big_query_links(request)
 
 
@@ -109254,6 +109850,7 @@ def test_list_big_query_links_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_big_query_links(request)
 
     # Establish that the response is the type that we expect.
@@ -109294,6 +109891,7 @@ def test_list_big_query_links_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListBigQueryLinksResponse.to_json(
             analytics_admin.ListBigQueryLinksResponse()
         )
@@ -109340,6 +109938,7 @@ def test_delete_big_query_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_big_query_link(request)
 
 
@@ -109370,6 +109969,7 @@ def test_delete_big_query_link_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_big_query_link(request)
 
     # Establish that the response is the type that we expect.
@@ -109406,6 +110006,7 @@ def test_delete_big_query_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteBigQueryLinkRequest()
         metadata = [
@@ -109448,6 +110049,7 @@ def test_update_big_query_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_big_query_link(request)
 
 
@@ -109572,6 +110174,7 @@ def test_update_big_query_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_big_query_link(request)
 
     # Establish that the response is the type that we expect.
@@ -109620,6 +110223,7 @@ def test_update_big_query_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.BigQueryLink.to_json(resources.BigQueryLink())
         req.return_value.content = return_value
 
@@ -109666,6 +110270,7 @@ def test_get_enhanced_measurement_settings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_enhanced_measurement_settings(request)
 
 
@@ -109713,6 +110318,7 @@ def test_get_enhanced_measurement_settings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_enhanced_measurement_settings(request)
 
     # Establish that the response is the type that we expect.
@@ -109765,6 +110371,7 @@ def test_get_enhanced_measurement_settings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.EnhancedMeasurementSettings.to_json(
             resources.EnhancedMeasurementSettings()
         )
@@ -109815,6 +110422,7 @@ def test_update_enhanced_measurement_settings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_enhanced_measurement_settings(request)
 
 
@@ -109952,6 +110560,7 @@ def test_update_enhanced_measurement_settings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_enhanced_measurement_settings(request)
 
     # Establish that the response is the type that we expect.
@@ -110004,6 +110613,7 @@ def test_update_enhanced_measurement_settings_rest_interceptors(null_interceptor
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.EnhancedMeasurementSettings.to_json(
             resources.EnhancedMeasurementSettings()
         )
@@ -110050,6 +110660,7 @@ def test_create_connected_site_tag_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_connected_site_tag(request)
 
 
@@ -110083,6 +110694,7 @@ def test_create_connected_site_tag_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_connected_site_tag(request)
 
     # Establish that the response is the type that we expect.
@@ -110123,6 +110735,7 @@ def test_create_connected_site_tag_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.CreateConnectedSiteTagResponse.to_json(
             analytics_admin.CreateConnectedSiteTagResponse()
         )
@@ -110169,6 +110782,7 @@ def test_delete_connected_site_tag_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_connected_site_tag(request)
 
 
@@ -110199,6 +110813,7 @@ def test_delete_connected_site_tag_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_connected_site_tag(request)
 
     # Establish that the response is the type that we expect.
@@ -110235,6 +110850,7 @@ def test_delete_connected_site_tag_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteConnectedSiteTagRequest()
         metadata = [
@@ -110275,6 +110891,7 @@ def test_list_connected_site_tags_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_connected_site_tags(request)
 
 
@@ -110308,6 +110925,7 @@ def test_list_connected_site_tags_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_connected_site_tags(request)
 
     # Establish that the response is the type that we expect.
@@ -110347,6 +110965,7 @@ def test_list_connected_site_tags_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListConnectedSiteTagsResponse.to_json(
             analytics_admin.ListConnectedSiteTagsResponse()
         )
@@ -110393,6 +111012,7 @@ def test_fetch_connected_ga4_property_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.fetch_connected_ga4_property(request)
 
 
@@ -110430,6 +111050,7 @@ def test_fetch_connected_ga4_property_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.fetch_connected_ga4_property(request)
 
     # Establish that the response is the type that we expect.
@@ -110472,6 +111093,7 @@ def test_fetch_connected_ga4_property_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.FetchConnectedGa4PropertyResponse.to_json(
             analytics_admin.FetchConnectedGa4PropertyResponse()
         )
@@ -110518,6 +111140,7 @@ def test_get_ad_sense_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_ad_sense_link(request)
 
 
@@ -110554,6 +111177,7 @@ def test_get_ad_sense_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_ad_sense_link(request)
 
     # Establish that the response is the type that we expect.
@@ -110595,6 +111219,7 @@ def test_get_ad_sense_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.AdSenseLink.to_json(resources.AdSenseLink())
         req.return_value.content = return_value
 
@@ -110639,6 +111264,7 @@ def test_create_ad_sense_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_ad_sense_link(request)
 
 
@@ -110746,6 +111372,7 @@ def test_create_ad_sense_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_ad_sense_link(request)
 
     # Establish that the response is the type that we expect.
@@ -110787,6 +111414,7 @@ def test_create_ad_sense_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.AdSenseLink.to_json(resources.AdSenseLink())
         req.return_value.content = return_value
 
@@ -110831,6 +111459,7 @@ def test_delete_ad_sense_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_ad_sense_link(request)
 
 
@@ -110861,6 +111490,7 @@ def test_delete_ad_sense_link_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_ad_sense_link(request)
 
     # Establish that the response is the type that we expect.
@@ -110897,6 +111527,7 @@ def test_delete_ad_sense_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteAdSenseLinkRequest()
         metadata = [
@@ -110937,6 +111568,7 @@ def test_list_ad_sense_links_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_ad_sense_links(request)
 
 
@@ -110972,6 +111604,7 @@ def test_list_ad_sense_links_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_ad_sense_links(request)
 
     # Establish that the response is the type that we expect.
@@ -111012,6 +111645,7 @@ def test_list_ad_sense_links_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListAdSenseLinksResponse.to_json(
             analytics_admin.ListAdSenseLinksResponse()
         )
@@ -111060,6 +111694,7 @@ def test_get_event_create_rule_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_event_create_rule(request)
 
 
@@ -111099,6 +111734,7 @@ def test_get_event_create_rule_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_event_create_rule(request)
 
     # Establish that the response is the type that we expect.
@@ -111141,6 +111777,7 @@ def test_get_event_create_rule_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = event_create_and_edit.EventCreateRule.to_json(
             event_create_and_edit.EventCreateRule()
         )
@@ -111187,6 +111824,7 @@ def test_list_event_create_rules_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_event_create_rules(request)
 
 
@@ -111222,6 +111860,7 @@ def test_list_event_create_rules_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_event_create_rules(request)
 
     # Establish that the response is the type that we expect.
@@ -111262,6 +111901,7 @@ def test_list_event_create_rules_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListEventCreateRulesResponse.to_json(
             analytics_admin.ListEventCreateRulesResponse()
         )
@@ -111308,6 +111948,7 @@ def test_create_event_create_rule_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_event_create_rule(request)
 
 
@@ -111430,6 +112071,7 @@ def test_create_event_create_rule_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_event_create_rule(request)
 
     # Establish that the response is the type that we expect.
@@ -111472,6 +112114,7 @@ def test_create_event_create_rule_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = event_create_and_edit.EventCreateRule.to_json(
             event_create_and_edit.EventCreateRule()
         )
@@ -111522,6 +112165,7 @@ def test_update_event_create_rule_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_event_create_rule(request)
 
 
@@ -111648,6 +112292,7 @@ def test_update_event_create_rule_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_event_create_rule(request)
 
     # Establish that the response is the type that we expect.
@@ -111690,6 +112335,7 @@ def test_update_event_create_rule_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = event_create_and_edit.EventCreateRule.to_json(
             event_create_and_edit.EventCreateRule()
         )
@@ -111738,6 +112384,7 @@ def test_delete_event_create_rule_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_event_create_rule(request)
 
 
@@ -111770,6 +112417,7 @@ def test_delete_event_create_rule_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_event_create_rule(request)
 
     # Establish that the response is the type that we expect.
@@ -111806,6 +112454,7 @@ def test_delete_event_create_rule_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteEventCreateRuleRequest()
         metadata = [
@@ -111848,6 +112497,7 @@ def test_get_event_edit_rule_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_event_edit_rule(request)
 
 
@@ -111887,6 +112537,7 @@ def test_get_event_edit_rule_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_event_edit_rule(request)
 
     # Establish that the response is the type that we expect.
@@ -111929,6 +112580,7 @@ def test_get_event_edit_rule_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = event_create_and_edit.EventEditRule.to_json(
             event_create_and_edit.EventEditRule()
         )
@@ -111975,6 +112627,7 @@ def test_list_event_edit_rules_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_event_edit_rules(request)
 
 
@@ -112010,6 +112663,7 @@ def test_list_event_edit_rules_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_event_edit_rules(request)
 
     # Establish that the response is the type that we expect.
@@ -112050,6 +112704,7 @@ def test_list_event_edit_rules_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListEventEditRulesResponse.to_json(
             analytics_admin.ListEventEditRulesResponse()
         )
@@ -112096,6 +112751,7 @@ def test_create_event_edit_rule_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_event_edit_rule(request)
 
 
@@ -112218,6 +112874,7 @@ def test_create_event_edit_rule_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_event_edit_rule(request)
 
     # Establish that the response is the type that we expect.
@@ -112260,6 +112917,7 @@ def test_create_event_edit_rule_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = event_create_and_edit.EventEditRule.to_json(
             event_create_and_edit.EventEditRule()
         )
@@ -112310,6 +112968,7 @@ def test_update_event_edit_rule_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_event_edit_rule(request)
 
 
@@ -112436,6 +113095,7 @@ def test_update_event_edit_rule_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_event_edit_rule(request)
 
     # Establish that the response is the type that we expect.
@@ -112478,6 +113138,7 @@ def test_update_event_edit_rule_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = event_create_and_edit.EventEditRule.to_json(
             event_create_and_edit.EventEditRule()
         )
@@ -112526,6 +113187,7 @@ def test_delete_event_edit_rule_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_event_edit_rule(request)
 
 
@@ -112558,6 +113220,7 @@ def test_delete_event_edit_rule_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_event_edit_rule(request)
 
     # Establish that the response is the type that we expect.
@@ -112594,6 +113257,7 @@ def test_delete_event_edit_rule_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteEventEditRuleRequest()
         metadata = [
@@ -112634,6 +113298,7 @@ def test_reorder_event_edit_rules_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.reorder_event_edit_rules(request)
 
 
@@ -112664,6 +113329,7 @@ def test_reorder_event_edit_rules_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.reorder_event_edit_rules(request)
 
     # Establish that the response is the type that we expect.
@@ -112700,6 +113366,7 @@ def test_reorder_event_edit_rules_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.ReorderEventEditRulesRequest()
         metadata = [
@@ -112744,6 +113411,7 @@ def test_update_data_redaction_settings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_data_redaction_settings(request)
 
 
@@ -112866,6 +113534,7 @@ def test_update_data_redaction_settings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_data_redaction_settings(request)
 
     # Establish that the response is the type that we expect.
@@ -112911,6 +113580,7 @@ def test_update_data_redaction_settings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DataRedactionSettings.to_json(
             resources.DataRedactionSettings()
         )
@@ -112959,6 +113629,7 @@ def test_get_data_redaction_settings_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_data_redaction_settings(request)
 
 
@@ -112999,6 +113670,7 @@ def test_get_data_redaction_settings_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_data_redaction_settings(request)
 
     # Establish that the response is the type that we expect.
@@ -113044,6 +113716,7 @@ def test_get_data_redaction_settings_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.DataRedactionSettings.to_json(
             resources.DataRedactionSettings()
         )
@@ -113090,6 +113763,7 @@ def test_get_calculated_metric_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_calculated_metric(request)
 
 
@@ -113134,6 +113808,7 @@ def test_get_calculated_metric_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_calculated_metric(request)
 
     # Establish that the response is the type that we expect.
@@ -113183,6 +113858,7 @@ def test_get_calculated_metric_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.CalculatedMetric.to_json(resources.CalculatedMetric())
         req.return_value.content = return_value
 
@@ -113227,6 +113903,7 @@ def test_create_calculated_metric_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_calculated_metric(request)
 
 
@@ -113350,6 +114027,7 @@ def test_create_calculated_metric_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_calculated_metric(request)
 
     # Establish that the response is the type that we expect.
@@ -113399,6 +114077,7 @@ def test_create_calculated_metric_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.CalculatedMetric.to_json(resources.CalculatedMetric())
         req.return_value.content = return_value
 
@@ -113443,6 +114122,7 @@ def test_list_calculated_metrics_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_calculated_metrics(request)
 
 
@@ -113478,6 +114158,7 @@ def test_list_calculated_metrics_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_calculated_metrics(request)
 
     # Establish that the response is the type that we expect.
@@ -113518,6 +114199,7 @@ def test_list_calculated_metrics_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListCalculatedMetricsResponse.to_json(
             analytics_admin.ListCalculatedMetricsResponse()
         )
@@ -113566,6 +114248,7 @@ def test_update_calculated_metric_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_calculated_metric(request)
 
 
@@ -113691,6 +114374,7 @@ def test_update_calculated_metric_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_calculated_metric(request)
 
     # Establish that the response is the type that we expect.
@@ -113740,6 +114424,7 @@ def test_update_calculated_metric_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.CalculatedMetric.to_json(resources.CalculatedMetric())
         req.return_value.content = return_value
 
@@ -113784,6 +114469,7 @@ def test_delete_calculated_metric_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_calculated_metric(request)
 
 
@@ -113814,6 +114500,7 @@ def test_delete_calculated_metric_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_calculated_metric(request)
 
     # Establish that the response is the type that we expect.
@@ -113850,6 +114537,7 @@ def test_delete_calculated_metric_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteCalculatedMetricRequest()
         metadata = [
@@ -113890,6 +114578,7 @@ def test_create_rollup_property_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_rollup_property(request)
 
 
@@ -113923,6 +114612,7 @@ def test_create_rollup_property_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_rollup_property(request)
 
     # Establish that the response is the type that we expect.
@@ -113962,6 +114652,7 @@ def test_create_rollup_property_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.CreateRollupPropertyResponse.to_json(
             analytics_admin.CreateRollupPropertyResponse()
         )
@@ -114008,6 +114699,7 @@ def test_get_rollup_property_source_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_rollup_property_source_link(request)
 
 
@@ -114044,6 +114736,7 @@ def test_get_rollup_property_source_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_rollup_property_source_link(request)
 
     # Establish that the response is the type that we expect.
@@ -114087,6 +114780,7 @@ def test_get_rollup_property_source_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.RollupPropertySourceLink.to_json(
             resources.RollupPropertySourceLink()
         )
@@ -114133,6 +114827,7 @@ def test_list_rollup_property_source_links_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_rollup_property_source_links(request)
 
 
@@ -114170,6 +114865,7 @@ def test_list_rollup_property_source_links_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_rollup_property_source_links(request)
 
     # Establish that the response is the type that we expect.
@@ -114212,6 +114908,7 @@ def test_list_rollup_property_source_links_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListRollupPropertySourceLinksResponse.to_json(
             analytics_admin.ListRollupPropertySourceLinksResponse()
         )
@@ -114258,6 +114955,7 @@ def test_create_rollup_property_source_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_rollup_property_source_link(request)
 
 
@@ -114371,6 +115069,7 @@ def test_create_rollup_property_source_link_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_rollup_property_source_link(request)
 
     # Establish that the response is the type that we expect.
@@ -114414,6 +115113,7 @@ def test_create_rollup_property_source_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = resources.RollupPropertySourceLink.to_json(
             resources.RollupPropertySourceLink()
         )
@@ -114460,6 +115160,7 @@ def test_delete_rollup_property_source_link_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_rollup_property_source_link(request)
 
 
@@ -114490,6 +115191,7 @@ def test_delete_rollup_property_source_link_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_rollup_property_source_link(request)
 
     # Establish that the response is the type that we expect.
@@ -114527,6 +115229,7 @@ def test_delete_rollup_property_source_link_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteRollupPropertySourceLinkRequest()
         metadata = [
@@ -114567,6 +115270,7 @@ def test_provision_subproperty_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.provision_subproperty(request)
 
 
@@ -114600,6 +115304,7 @@ def test_provision_subproperty_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.provision_subproperty(request)
 
     # Establish that the response is the type that we expect.
@@ -114639,6 +115344,7 @@ def test_provision_subproperty_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ProvisionSubpropertyResponse.to_json(
             analytics_admin.ProvisionSubpropertyResponse()
         )
@@ -114685,6 +115391,7 @@ def test_create_subproperty_event_filter_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.create_subproperty_event_filter(request)
 
 
@@ -114816,6 +115523,7 @@ def test_create_subproperty_event_filter_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.create_subproperty_event_filter(request)
 
     # Establish that the response is the type that we expect.
@@ -114859,6 +115567,7 @@ def test_create_subproperty_event_filter_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = gaa_subproperty_event_filter.SubpropertyEventFilter.to_json(
             gaa_subproperty_event_filter.SubpropertyEventFilter()
         )
@@ -114905,6 +115614,7 @@ def test_get_subproperty_event_filter_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.get_subproperty_event_filter(request)
 
 
@@ -114941,6 +115651,7 @@ def test_get_subproperty_event_filter_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.get_subproperty_event_filter(request)
 
     # Establish that the response is the type that we expect.
@@ -114984,6 +115695,7 @@ def test_get_subproperty_event_filter_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = subproperty_event_filter.SubpropertyEventFilter.to_json(
             subproperty_event_filter.SubpropertyEventFilter()
         )
@@ -115030,6 +115742,7 @@ def test_list_subproperty_event_filters_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.list_subproperty_event_filters(request)
 
 
@@ -115067,6 +115780,7 @@ def test_list_subproperty_event_filters_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.list_subproperty_event_filters(request)
 
     # Establish that the response is the type that we expect.
@@ -115109,6 +115823,7 @@ def test_list_subproperty_event_filters_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = analytics_admin.ListSubpropertyEventFiltersResponse.to_json(
             analytics_admin.ListSubpropertyEventFiltersResponse()
         )
@@ -115159,6 +115874,7 @@ def test_update_subproperty_event_filter_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.update_subproperty_event_filter(request)
 
 
@@ -115294,6 +116010,7 @@ def test_update_subproperty_event_filter_rest_call_success(request_type):
         json_return_value = json_format.MessageToJson(return_value)
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.update_subproperty_event_filter(request)
 
     # Establish that the response is the type that we expect.
@@ -115337,6 +116054,7 @@ def test_update_subproperty_event_filter_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         return_value = gaa_subproperty_event_filter.SubpropertyEventFilter.to_json(
             gaa_subproperty_event_filter.SubpropertyEventFilter()
         )
@@ -115383,6 +116101,7 @@ def test_delete_subproperty_event_filter_rest_bad_request(
         response_value.status_code = 400
         response_value.request = mock.Mock()
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         client.delete_subproperty_event_filter(request)
 
 
@@ -115413,6 +116132,7 @@ def test_delete_subproperty_event_filter_rest_call_success(request_type):
         json_return_value = ""
         response_value.content = json_return_value.encode("UTF-8")
         req.return_value = response_value
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
         response = client.delete_subproperty_event_filter(request)
 
     # Establish that the response is the type that we expect.
@@ -115450,6 +116170,7 @@ def test_delete_subproperty_event_filter_rest_interceptors(null_interceptor):
 
         req.return_value = mock.Mock()
         req.return_value.status_code = 200
+        req.return_value.headers = {"header-1": "value-1", "header-2": "value-2"}
 
         request = analytics_admin.DeleteSubpropertyEventFilterRequest()
         metadata = [
