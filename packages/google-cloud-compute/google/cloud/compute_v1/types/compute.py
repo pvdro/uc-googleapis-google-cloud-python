@@ -76,6 +76,7 @@ __protobuf__ = proto.module(
         "AggregatedListNetworkAttachmentsRequest",
         "AggregatedListNetworkEdgeSecurityServicesRequest",
         "AggregatedListNetworkEndpointGroupsRequest",
+        "AggregatedListNetworkFirewallPoliciesRequest",
         "AggregatedListNodeGroupsRequest",
         "AggregatedListNodeTemplatesRequest",
         "AggregatedListNodeTypesRequest",
@@ -341,6 +342,7 @@ __protobuf__ = proto.module(
         "FirewallList",
         "FirewallLogConfig",
         "FirewallPoliciesListAssociationsResponse",
+        "FirewallPoliciesScopedList",
         "FirewallPolicy",
         "FirewallPolicyAssociation",
         "FirewallPolicyList",
@@ -918,6 +920,7 @@ __protobuf__ = proto.module(
         "NetworkEndpointGroupsListNetworkEndpoints",
         "NetworkEndpointGroupsScopedList",
         "NetworkEndpointWithHealthStatus",
+        "NetworkFirewallPolicyAggregatedList",
         "NetworkInterface",
         "NetworkList",
         "NetworkPeering",
@@ -2171,7 +2174,7 @@ class AccessConfig(proto.Message):
 
             This field is a member of `oneof`_ ``_public_ptr_domain_name``.
         security_policy (str):
-            [Output Only] The resource URL for the security policy
+            The resource URL for the security policy
             associated with this access config.
 
             This field is a member of `oneof`_ ``_security_policy``.
@@ -6975,6 +6978,160 @@ class AggregatedListNetworkEdgeSecurityServicesRequest(proto.Message):
 
 class AggregatedListNetworkEndpointGroupsRequest(proto.Message):
     r"""A request message for NetworkEndpointGroups.AggregatedList.
+    See the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request. If you want to use AIP-160, your
+            expression must specify the field name, an operator, and the
+            value that you want to use for filtering. The value must be
+            a string, a number, or a boolean. The operator must be
+            either ``=``, ``!=``, ``>``, ``<``, ``<=``, ``>=`` or ``:``.
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``. The ``:*``
+            comparison can be used to test whether a key has been
+            defined. For example, to find all objects with ``owner``
+            label use: ``labels.owner:*`` You can also filter nested
+            fields. For example, you could specify
+            ``scheduling.automaticRestart = false`` to include instances
+            only if they are not scheduled for automatic restarts. You
+            can use filtering on nested fields to filter based on
+            resource labels. To filter on multiple expressions, provide
+            each separate expression within parentheses. For example:
+            ``(scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake")``
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+            ``(cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true)``
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")`` The
+            literal value is interpreted as a regular expression using
+            Google RE2 library syntax. The literal value must match the
+            entire field. For example, to filter for instances that do
+            not end with name "instance", you would use
+            ``name ne .*instance``. You cannot combine constraints on
+            multiple fields using regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        include_all_scopes (bool):
+            Indicates whether every visible scope for
+            each scope type (zone, region, global) should be
+            included in the response. For new resource types
+            added after this field, the flag has no effect
+            as new resource types will always include every
+            visible scope for each scope type in response.
+            For resource types which predate this field, if
+            this flag is omitted or false, only scopes of
+            the scope types where the resource type is
+            expected to be found will be included.
+
+            This field is a member of `oneof`_ ``_include_all_scopes``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name. You can also sort results in descending order based on
+            the creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first. Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        project (str):
+            Project ID for this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false. For example, when
+            partial success behavior is enabled,
+            aggregatedList for a single zone scope either
+            returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+        service_project_number (int):
+            The Shared VPC service project id or service
+            project number for which aggregated list request
+            is invoked for subnetworks list-usable api.
+
+            This field is a member of `oneof`_ ``_service_project_number``.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    include_all_scopes: bool = proto.Field(
+        proto.BOOL,
+        number=391327988,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+    service_project_number: int = proto.Field(
+        proto.INT64,
+        number=316757497,
+        optional=True,
+    )
+
+
+class AggregatedListNetworkFirewallPoliciesRequest(proto.Message):
+    r"""A request message for NetworkFirewallPolicies.AggregatedList.
     See the method description for details.
 
 
@@ -12382,7 +12539,10 @@ class AttachedDiskInitializeParams(proto.Message):
             you created, specify the snapshot name in the
             following format: global/snapshots/my-backup If
             the source snapshot is deleted later, this field
-            will not be set.
+            will not be set. Note: You cannot create VMs in
+            bulk using a snapshot as the source. Use an
+            image instead when you create VMs using the bulk
+            insert method.
 
             This field is a member of `oneof`_ ``_source_snapshot``.
         source_snapshot_encryption_key (google.cloud.compute_v1.types.CustomerEncryptionKey):
@@ -26805,17 +26965,16 @@ class ErrorInfo(proto.Message):
 
             This field is a member of `oneof`_ ``_domain``.
         metadatas (MutableMapping[str, str]):
-            Additional structured details about this
-            error. Keys must match /a-z+/ but should ideally
-            be lowerCamelCase. Also they must be limited to
-            64 characters in length. When identifying the
-            current value of an exceeded limit, the units
-            should be contained in the key, not the value.
-            For example, rather than {"instanceLimit":
-            "100/request"}, should be returned as,
-            {"instanceLimitPerRequest": "100"}, if the
-            client exceeds the number of instances that can
-            be created in a single (batch) request.
+            Additional structured details about this error. Keys must
+            match a regular expression of ``a-z+`` but should ideally be
+            lowerCamelCase. Also, they must be limited to 64 characters
+            in length. When identifying the current value of an exceeded
+            limit, the units should be contained in the key, not the
+            value. For example, rather than
+            ``{"instanceLimit": "100/request"}``, should be returned as,
+            ``{"instanceLimitPerRequest": "100"}``, if the client
+            exceeds the number of instances that can be created in a
+            single (batch) request.
         reason (str):
             The reason of the error. This is a constant value that
             identifies the proximate cause of the error. Error reasons
@@ -27993,6 +28152,35 @@ class FirewallPoliciesListAssociationsResponse(proto.Message):
         proto.STRING,
         number=3292052,
         optional=True,
+    )
+
+
+class FirewallPoliciesScopedList(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        firewall_policies (MutableSequence[google.cloud.compute_v1.types.FirewallPolicy]):
+            A list of firewall policies contained in this
+            scope.
+        warning (google.cloud.compute_v1.types.Warning):
+            Informational warning which replaces the list
+            of firewall policies when the list is empty.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    firewall_policies: MutableSequence["FirewallPolicy"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=392512943,
+        message="FirewallPolicy",
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
     )
 
 
@@ -42984,13 +43172,13 @@ class InstanceGroup(proto.Message):
 
             This field is a member of `oneof`_ ``_name``.
         named_ports (MutableSequence[google.cloud.compute_v1.types.NamedPort]):
-            Assigns a name to a port number. For example: {name: "http",
-            port: 80} This allows the system to reference ports by the
-            assigned name instead of a port number. Named ports can also
-            contain multiple ports. For example: [{name: "app1", port:
-            8080}, {name: "app1", port: 8081}, {name: "app2", port:
-            8082}] Named ports apply to all instances in this instance
-            group.
+            Optional. Assigns a name to a port number. For example:
+            {name: "http", port: 80} This allows the system to reference
+            ports by the assigned name instead of a port number. Named
+            ports can also contain multiple ports. For example: [{name:
+            "app1", port: 8080}, {name: "app1", port: 8081}, {name:
+            "app2", port: 8082}] Named ports apply to all instances in
+            this instance group.
         network (str):
             [Output Only] The URL of the network to which all instances
             in the instance group belong. If your instance has multiple
@@ -48529,15 +48717,16 @@ class InterconnectAttachment(proto.Message):
             Mbit/s - BPS_200M: 200 Mbit/s - BPS_300M: 300 Mbit/s -
             BPS_400M: 400 Mbit/s - BPS_500M: 500 Mbit/s - BPS_1G: 1
             Gbit/s - BPS_2G: 2 Gbit/s - BPS_5G: 5 Gbit/s - BPS_10G: 10
-            Gbit/s - BPS_20G: 20 Gbit/s - BPS_50G: 50 Gbit/s Check the
-            Bandwidth enum for the list of possible values.
+            Gbit/s - BPS_20G: 20 Gbit/s - BPS_50G: 50 Gbit/s - BPS_100G:
+            100 Gbit/s Check the Bandwidth enum for the list of possible
+            values.
 
             This field is a member of `oneof`_ ``_bandwidth``.
         candidate_ipv6_subnets (MutableSequence[str]):
             This field is not available.
         candidate_subnets (MutableSequence[str]):
-            Up to 16 candidate prefixes that can be used
-            to restrict the allocation of
+            Input only. Up to 16 candidate prefixes that
+            can be used to restrict the allocation of
             cloudRouterIpAddress and customerRouterIpAddress
             for this attachment. All prefixes must be within
             link-local address space (169.254.0.0/16) and
@@ -48599,10 +48788,10 @@ class InterconnectAttachment(proto.Message):
 
             This field is a member of `oneof`_ ``_description``.
         edge_availability_domain (str):
-            Desired availability domain for the attachment. Only
-            available for type PARTNER, at creation time, and can take
-            one of the following values: - AVAILABILITY_DOMAIN_ANY -
-            AVAILABILITY_DOMAIN_1 - AVAILABILITY_DOMAIN_2 For improved
+            Input only. Desired availability domain for the attachment.
+            Only available for type PARTNER, at creation time, and can
+            take one of the following values: - AVAILABILITY_DOMAIN_ANY
+            - AVAILABILITY_DOMAIN_1 - AVAILABILITY_DOMAIN_2 For improved
             reliability, customers should configure a pair of
             attachments, one per availability domain. The selected
             availability domain will be provided to the Partner via the
@@ -48816,9 +49005,9 @@ class InterconnectAttachment(proto.Message):
 
             This field is a member of `oneof`_ ``_state``.
         subnet_length (int):
-            Length of the IPv4 subnet mask. Allowed
-            values: - 29 (default) - 30 The default value is
-            29, except for Cross-Cloud Interconnect
+            Input only. Length of the IPv4 subnet mask.
+            Allowed values: - 29 (default) - 30 The default
+            value is 29, except for Cross-Cloud Interconnect
             connections that use an
             InterconnectRemoteLocation with a
             constraints.subnetLengthRange.min equal to 30.
@@ -48859,12 +49048,14 @@ class InterconnectAttachment(proto.Message):
         - BPS_200M: 200 Mbit/s - BPS_300M: 300 Mbit/s - BPS_400M: 400 Mbit/s
         - BPS_500M: 500 Mbit/s - BPS_1G: 1 Gbit/s - BPS_2G: 2 Gbit/s -
         BPS_5G: 5 Gbit/s - BPS_10G: 10 Gbit/s - BPS_20G: 20 Gbit/s -
-        BPS_50G: 50 Gbit/s
+        BPS_50G: 50 Gbit/s - BPS_100G: 100 Gbit/s
 
         Values:
             UNDEFINED_BANDWIDTH (0):
                 A value indicating that the enum field is not
                 set.
+            BPS_100G (49547952):
+                100 Gbit/s
             BPS_100M (49547958):
                 100 Mbit/s
             BPS_10G (278693006):
@@ -48891,6 +49082,7 @@ class InterconnectAttachment(proto.Message):
                 5 Gbit/s
         """
         UNDEFINED_BANDWIDTH = 0
+        BPS_100G = 49547952
         BPS_100M = 49547958
         BPS_10G = 278693006
         BPS_1G = 355358448
@@ -48905,15 +49097,15 @@ class InterconnectAttachment(proto.Message):
         BPS_5G = 355358572
 
     class EdgeAvailabilityDomain(proto.Enum):
-        r"""Desired availability domain for the attachment. Only available for
-        type PARTNER, at creation time, and can take one of the following
-        values: - AVAILABILITY_DOMAIN_ANY - AVAILABILITY_DOMAIN_1 -
-        AVAILABILITY_DOMAIN_2 For improved reliability, customers should
-        configure a pair of attachments, one per availability domain. The
-        selected availability domain will be provided to the Partner via the
-        pairing key, so that the provisioned circuit will lie in the
-        specified domain. If not specified, the value will default to
-        AVAILABILITY_DOMAIN_ANY.
+        r"""Input only. Desired availability domain for the attachment. Only
+        available for type PARTNER, at creation time, and can take one of
+        the following values: - AVAILABILITY_DOMAIN_ANY -
+        AVAILABILITY_DOMAIN_1 - AVAILABILITY_DOMAIN_2 For improved
+        reliability, customers should configure a pair of attachments, one
+        per availability domain. The selected availability domain will be
+        provided to the Partner via the pairing key, so that the provisioned
+        circuit will lie in the specified domain. If not specified, the
+        value will default to AVAILABILITY_DOMAIN_ANY.
 
         Values:
             UNDEFINED_EDGE_AVAILABILITY_DOMAIN (0):
@@ -69947,12 +70139,12 @@ class NetworkEndpoint(proto.Message):
 
     Attributes:
         annotations (MutableMapping[str, str]):
-            Metadata defined as annotations on the
-            network endpoint.
+            Optional metadata defined as annotations on
+            the network endpoint.
         client_destination_port (int):
             Represents the port number to which PSC consumer sends
-            packets. Only valid for network endpoint groups created with
-            GCE_VM_IP_PORTMAP endpoint type.
+            packets. Optional. Only valid for network endpoint groups
+            created with GCE_VM_IP_PORTMAP endpoint type.
 
             This field is a member of `oneof`_ ``_client_destination_port``.
         fqdn (str):
@@ -69964,7 +70156,8 @@ class NetworkEndpoint(proto.Message):
             This field is a member of `oneof`_ ``_fqdn``.
         instance (str):
             The name or a URL of VM instance of this network endpoint.
-            This field is required for network endpoints of type
+            Optional, the field presence depends on the network endpoint
+            type. The field is required for network endpoints of type
             GCE_VM_IP and GCE_VM_IP_PORT. The instance must be in the
             same zone of network endpoint group (for zonal NEGs) or in
             the zone within the region of the NEG (for regional NEGs).
@@ -70051,24 +70244,24 @@ class NetworkEndpointGroup(proto.Message):
 
     Attributes:
         annotations (MutableMapping[str, str]):
-            Metadata defined as annotations on the
-            network endpoint group.
+            Optional. Metadata defined as annotations on
+            the network endpoint group.
         app_engine (google.cloud.compute_v1.types.NetworkEndpointGroupAppEngine):
-            Only valid when networkEndpointType is
-            SERVERLESS. Only one of cloudRun, appEngine or
-            cloudFunction may be set.
+            Optional. Only valid when networkEndpointType
+            is SERVERLESS. Only one of cloudRun, appEngine
+            or cloudFunction may be set.
 
             This field is a member of `oneof`_ ``_app_engine``.
         cloud_function (google.cloud.compute_v1.types.NetworkEndpointGroupCloudFunction):
-            Only valid when networkEndpointType is
-            SERVERLESS. Only one of cloudRun, appEngine or
-            cloudFunction may be set.
+            Optional. Only valid when networkEndpointType
+            is SERVERLESS. Only one of cloudRun, appEngine
+            or cloudFunction may be set.
 
             This field is a member of `oneof`_ ``_cloud_function``.
         cloud_run (google.cloud.compute_v1.types.NetworkEndpointGroupCloudRun):
-            Only valid when networkEndpointType is
-            SERVERLESS. Only one of cloudRun, appEngine or
-            cloudFunction may be set.
+            Optional. Only valid when networkEndpointType
+            is SERVERLESS. Only one of cloudRun, appEngine
+            or cloudFunction may be set.
 
             This field is a member of `oneof`_ ``_cloud_run``.
         creation_timestamp (str):
@@ -70077,9 +70270,9 @@ class NetworkEndpointGroup(proto.Message):
             This field is a member of `oneof`_ ``_creation_timestamp``.
         default_port (int):
             The default port used if the port number is not specified in
-            the network endpoint. If the network endpoint type is either
-            GCE_VM_IP, SERVERLESS or PRIVATE_SERVICE_CONNECT, this field
-            must not be specified.
+            the network endpoint. Optional. If the network endpoint type
+            is either GCE_VM_IP, SERVERLESS or PRIVATE_SERVICE_CONNECT,
+            this field must not be specified.
 
             This field is a member of `oneof`_ ``_default_port``.
         description (str):
@@ -70125,13 +70318,16 @@ class NetworkEndpointGroup(proto.Message):
 
             This field is a member of `oneof`_ ``_network_endpoint_type``.
         psc_data (google.cloud.compute_v1.types.NetworkEndpointGroupPscData):
+            Optional. Only valid when networkEndpointType is
+            PRIVATE_SERVICE_CONNECT.
 
             This field is a member of `oneof`_ ``_psc_data``.
         psc_target_service (str):
-            The target service url used to set up private
-            service connection to a Google API or a PSC
-            Producer Service Attachment. An example value
-            is: asia-northeast3-cloudkms.googleapis.com
+            The target service url used to set up private service
+            connection to a Google API or a PSC Producer Service
+            Attachment. An example value is:
+            asia-northeast3-cloudkms.googleapis.com. Optional. Only
+            valid when networkEndpointType is PRIVATE_SERVICE_CONNECT.
 
             This field is a member of `oneof`_ ``_psc_target_service``.
         region (str):
@@ -70906,9 +71102,11 @@ class NetworkEndpointWithHealthStatus(proto.Message):
 
     Attributes:
         healths (MutableSequence[google.cloud.compute_v1.types.HealthStatusForNetworkEndpoint]):
-            [Output only] The health status of network endpoint;
+            [Output only] The health status of network endpoint.
+            Optional. Displayed only if the network endpoint has
+            centralized health checking configured.
         network_endpoint (google.cloud.compute_v1.types.NetworkEndpoint):
-            [Output only] The network endpoint;
+            [Output only] The network endpoint.
 
             This field is a member of `oneof`_ ``_network_endpoint``.
     """
@@ -70923,6 +71121,89 @@ class NetworkEndpointWithHealthStatus(proto.Message):
         number=56789126,
         optional=True,
         message="NetworkEndpoint",
+    )
+
+
+class NetworkFirewallPolicyAggregatedList(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        id (str):
+            [Output Only] Unique identifier for the resource; defined by
+            the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        items (MutableMapping[str, google.cloud.compute_v1.types.FirewallPoliciesScopedList]):
+            A list of FirewallPoliciesScopedList
+            resources.
+        kind (str):
+            [Output Only] Type of resource. Always
+            compute#networkFirewallPoliciesAggregatedList for lists of
+            network firewall policies.
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            [Output Only] This token allows you to get the next page of
+            results for list requests. If the number of results is
+            larger than maxResults, use the nextPageToken as a value for
+            the query parameter pageToken in the next list request.
+            Subsequent list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        self_link (str):
+            [Output Only] Server-defined URL for this resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        unreachables (MutableSequence[str]):
+            [Output Only] Unreachable resources.
+        warning (google.cloud.compute_v1.types.Warning):
+            [Output Only] Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    items: MutableMapping[str, "FirewallPoliciesScopedList"] = proto.MapField(
+        proto.STRING,
+        proto.MESSAGE,
+        number=100526016,
+        message="FirewallPoliciesScopedList",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    unreachables: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=243372063,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
     )
 
 
@@ -72466,6 +72747,17 @@ class NetworkRoutingConfig(proto.Message):
             the list of possible values.
 
             This field is a member of `oneof`_ ``_bgp_inter_region_cost``.
+        effective_bgp_always_compare_med (bool):
+            [Output Only] Effective value of the bgp_always_compare_med
+            field.
+
+            This field is a member of `oneof`_ ``_effective_bgp_always_compare_med``.
+        effective_bgp_inter_region_cost (str):
+            [Output Only] Effective value of the bgp_inter_region_cost
+            field. Check the EffectiveBgpInterRegionCost enum for the
+            list of possible values.
+
+            This field is a member of `oneof`_ ``_effective_bgp_inter_region_cost``.
         routing_mode (str):
             The network-wide routing mode to use. If set
             to REGIONAL, this network's Cloud Routers will
@@ -72500,7 +72792,9 @@ class NetworkRoutingConfig(proto.Message):
     class BgpInterRegionCost(proto.Enum):
         r"""Allows to define a preferred approach for handling inter-region cost
         in the selection process when using the STANDARD BGP best path
-        selection algorithm. Can be DEFAULT or ADD_COST_TO_MED.
+        selection algorithm. Can be DEFAULT or ADD_COST_TO_MED. Additional
+        supported values which may be not listed in the enum directly due to
+        technical reasons: ADD_COST_TO_MED DEFAULT
 
         Values:
             UNDEFINED_BGP_INTER_REGION_COST (0):
@@ -72514,6 +72808,18 @@ class NetworkRoutingConfig(proto.Message):
         UNDEFINED_BGP_INTER_REGION_COST = 0
         ADD_COST_TO_MED = 490583004
         DEFAULT = 115302945
+
+    class EffectiveBgpInterRegionCost(proto.Enum):
+        r"""[Output Only] Effective value of the bgp_inter_region_cost field.
+        Additional supported values which may be not listed in the enum
+        directly due to technical reasons: ADD_COST_TO_MED DEFAULT
+
+        Values:
+            UNDEFINED_EFFECTIVE_BGP_INTER_REGION_COST (0):
+                A value indicating that the enum field is not
+                set.
+        """
+        UNDEFINED_EFFECTIVE_BGP_INTER_REGION_COST = 0
 
     class RoutingMode(proto.Enum):
         r"""The network-wide routing mode to use. If set to REGIONAL,
@@ -72548,6 +72854,16 @@ class NetworkRoutingConfig(proto.Message):
     bgp_inter_region_cost: str = proto.Field(
         proto.STRING,
         number=462142689,
+        optional=True,
+    )
+    effective_bgp_always_compare_med: bool = proto.Field(
+        proto.BOOL,
+        number=214661838,
+        optional=True,
+    )
+    effective_bgp_inter_region_cost: str = proto.Field(
+        proto.STRING,
+        number=185098313,
         optional=True,
     )
     routing_mode: str = proto.Field(
@@ -105129,12 +105445,14 @@ class TargetHttpsProxy(proto.Message):
             SSL Certificate resource or Certificate Manager Certificate
             resource. Mixing Classic Certificates and Certificate
             Manager Certificates is not allowed. Certificate Manager
-            Certificates must include the certificatemanager API.
-            Certificate Manager Certificates are not supported by Global
-            external Application Load Balancer or Classic Application
-            Load Balancer, use certificate_map instead. Currently, you
-            may specify up to 15 Classic SSL Certificates. Certificate
-            Manager Certificates accepted formats are: -
+            Certificates must include the certificatemanager API
+            namespace. Using Certificate Manager Certificates in this
+            field is not supported by Global external Application Load
+            Balancer or Classic Application Load Balancer, use
+            certificate_map instead. Currently, you may specify up to 15
+            Classic SSL Certificates or up to 100 Certificate Manager
+            Certificates. Certificate Manager Certificates accepted
+            formats are: -
             //certificatemanager.googleapis.com/projects/{project}/locations/{
             location}/certificates/{resourceName}. -
             https://certificatemanager.googleapis.com/v1alpha1/projects/{project
