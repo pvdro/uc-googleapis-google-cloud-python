@@ -78,6 +78,13 @@ from google.analytics.admin_v1alpha.types import expanded_data_set
 from google.analytics.admin_v1alpha.types import resources
 from google.analytics.admin_v1alpha.types import subproperty_event_filter
 
+CRED_INFO_JSON = {
+    "credential_source": "/path/to/file",
+    "credential_type": "service account credentials",
+    "principal": "service-account@example.com",
+}
+CRED_INFO_STRING = json.dumps(CRED_INFO_JSON)
+
 
 async def mock_async_gen(data, chunk_size=1):
     for i in range(0, len(data)):  # pragma: NO COVER
@@ -351,6 +358,49 @@ def test__get_universe_domain():
     with pytest.raises(ValueError) as excinfo:
         AnalyticsAdminServiceClient._get_universe_domain("", None)
     assert str(excinfo.value) == "Universe Domain cannot be an empty string."
+
+
+@pytest.mark.parametrize(
+    "error_code,cred_info_json,show_cred_info",
+    [
+        (401, CRED_INFO_JSON, True),
+        (403, CRED_INFO_JSON, True),
+        (404, CRED_INFO_JSON, True),
+        (500, CRED_INFO_JSON, False),
+        (401, None, False),
+        (403, None, False),
+        (404, None, False),
+        (500, None, False),
+    ],
+)
+def test__add_cred_info_for_auth_errors(error_code, cred_info_json, show_cred_info):
+    cred = mock.Mock(["get_cred_info"])
+    cred.get_cred_info = mock.Mock(return_value=cred_info_json)
+    client = AnalyticsAdminServiceClient(credentials=cred)
+    client._transport._credentials = cred
+
+    error = core_exceptions.GoogleAPICallError("message", details=["foo"])
+    error.code = error_code
+
+    client._add_cred_info_for_auth_errors(error)
+    if show_cred_info:
+        assert error.details == ["foo", CRED_INFO_STRING]
+    else:
+        assert error.details == ["foo"]
+
+
+@pytest.mark.parametrize("error_code", [401, 403, 404, 500])
+def test__add_cred_info_for_auth_errors_no_get_cred_info(error_code):
+    cred = mock.Mock([])
+    assert not hasattr(cred, "get_cred_info")
+    client = AnalyticsAdminServiceClient(credentials=cred)
+    client._transport._credentials = cred
+
+    error = core_exceptions.GoogleAPICallError("message", details=[])
+    error.code = error_code
+
+    client._add_cred_info_for_auth_errors(error)
+    assert error.details == []
 
 
 @pytest.mark.parametrize(
@@ -25797,6 +25847,7 @@ def test_get_data_retention_settings(request_type, transport: str = "grpc"):
         call.return_value = resources.DataRetentionSettings(
             name="name_value",
             event_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
+            user_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
             reset_user_data_on_new_activity=True,
         )
         response = client.get_data_retention_settings(request)
@@ -25812,6 +25863,10 @@ def test_get_data_retention_settings(request_type, transport: str = "grpc"):
     assert response.name == "name_value"
     assert (
         response.event_data_retention
+        == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
+    )
+    assert (
+        response.user_data_retention
         == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
     )
     assert response.reset_user_data_on_new_activity is True
@@ -25952,6 +26007,7 @@ async def test_get_data_retention_settings_async(
             resources.DataRetentionSettings(
                 name="name_value",
                 event_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
+                user_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
                 reset_user_data_on_new_activity=True,
             )
         )
@@ -25968,6 +26024,10 @@ async def test_get_data_retention_settings_async(
     assert response.name == "name_value"
     assert (
         response.event_data_retention
+        == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
+    )
+    assert (
+        response.user_data_retention
         == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
     )
     assert response.reset_user_data_on_new_activity is True
@@ -26154,6 +26214,7 @@ def test_update_data_retention_settings(request_type, transport: str = "grpc"):
         call.return_value = resources.DataRetentionSettings(
             name="name_value",
             event_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
+            user_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
             reset_user_data_on_new_activity=True,
         )
         response = client.update_data_retention_settings(request)
@@ -26169,6 +26230,10 @@ def test_update_data_retention_settings(request_type, transport: str = "grpc"):
     assert response.name == "name_value"
     assert (
         response.event_data_retention
+        == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
+    )
+    assert (
+        response.user_data_retention
         == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
     )
     assert response.reset_user_data_on_new_activity is True
@@ -26305,6 +26370,7 @@ async def test_update_data_retention_settings_async(
             resources.DataRetentionSettings(
                 name="name_value",
                 event_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
+                user_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
                 reset_user_data_on_new_activity=True,
             )
         )
@@ -26321,6 +26387,10 @@ async def test_update_data_retention_settings_async(
     assert response.name == "name_value"
     assert (
         response.event_data_retention
+        == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
+    )
+    assert (
+        response.user_data_retention
         == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
     )
     assert response.reset_user_data_on_new_activity is True
@@ -90346,6 +90416,7 @@ async def test_get_data_retention_settings_empty_call_grpc_asyncio():
             resources.DataRetentionSettings(
                 name="name_value",
                 event_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
+                user_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
                 reset_user_data_on_new_activity=True,
             )
         )
@@ -90377,6 +90448,7 @@ async def test_update_data_retention_settings_empty_call_grpc_asyncio():
             resources.DataRetentionSettings(
                 name="name_value",
                 event_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
+                user_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
                 reset_user_data_on_new_activity=True,
             )
         )
@@ -92958,10 +93030,14 @@ def test_get_account_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_account"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_account_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_account"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetAccountRequest.pb(
             analytics_admin.GetAccountRequest()
         )
@@ -92985,6 +93061,7 @@ def test_get_account_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.Account()
+        post_with_metadata.return_value = resources.Account(), metadata
 
         client.get_account(
             request,
@@ -92996,6 +93073,7 @@ def test_get_account_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_accounts_rest_bad_request(
@@ -93080,10 +93158,14 @@ def test_list_accounts_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_accounts"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_accounts_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_accounts"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListAccountsRequest.pb(
             analytics_admin.ListAccountsRequest()
         )
@@ -93109,6 +93191,10 @@ def test_list_accounts_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListAccountsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListAccountsResponse(),
+            metadata,
+        )
 
         client.list_accounts(
             request,
@@ -93120,6 +93206,7 @@ def test_list_accounts_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_account_rest_bad_request(
@@ -93397,10 +93484,14 @@ def test_update_account_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_account"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_account_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_account"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateAccountRequest.pb(
             analytics_admin.UpdateAccountRequest()
         )
@@ -93424,6 +93515,7 @@ def test_update_account_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.Account()
+        post_with_metadata.return_value = resources.Account(), metadata
 
         client.update_account(
             request,
@@ -93435,6 +93527,7 @@ def test_update_account_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_provision_account_ticket_rest_bad_request(
@@ -93519,10 +93612,14 @@ def test_provision_account_ticket_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_provision_account_ticket"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_provision_account_ticket_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_provision_account_ticket"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ProvisionAccountTicketRequest.pb(
             analytics_admin.ProvisionAccountTicketRequest()
         )
@@ -93548,6 +93645,10 @@ def test_provision_account_ticket_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ProvisionAccountTicketResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ProvisionAccountTicketResponse(),
+            metadata,
+        )
 
         client.provision_account_ticket(
             request,
@@ -93559,6 +93660,7 @@ def test_provision_account_ticket_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_account_summaries_rest_bad_request(
@@ -93643,10 +93745,14 @@ def test_list_account_summaries_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_account_summaries"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_account_summaries_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_account_summaries"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListAccountSummariesRequest.pb(
             analytics_admin.ListAccountSummariesRequest()
         )
@@ -93672,6 +93778,10 @@ def test_list_account_summaries_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListAccountSummariesResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListAccountSummariesResponse(),
+            metadata,
+        )
 
         client.list_account_summaries(
             request,
@@ -93683,6 +93793,7 @@ def test_list_account_summaries_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_property_rest_bad_request(request_type=analytics_admin.GetPropertyRequest):
@@ -93781,10 +93892,14 @@ def test_get_property_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_property"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_property_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_property"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetPropertyRequest.pb(
             analytics_admin.GetPropertyRequest()
         )
@@ -93808,6 +93923,7 @@ def test_get_property_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.Property()
+        post_with_metadata.return_value = resources.Property(), metadata
 
         client.get_property(
             request,
@@ -93819,6 +93935,7 @@ def test_get_property_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_properties_rest_bad_request(
@@ -93903,10 +94020,14 @@ def test_list_properties_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_properties"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_properties_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_properties"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListPropertiesRequest.pb(
             analytics_admin.ListPropertiesRequest()
         )
@@ -93932,6 +94053,10 @@ def test_list_properties_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListPropertiesResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListPropertiesResponse(),
+            metadata,
+        )
 
         client.list_properties(
             request,
@@ -93943,6 +94068,7 @@ def test_list_properties_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_property_rest_bad_request(
@@ -94125,10 +94251,14 @@ def test_create_property_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_property"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_property_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_property"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreatePropertyRequest.pb(
             analytics_admin.CreatePropertyRequest()
         )
@@ -94152,6 +94282,7 @@ def test_create_property_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.Property()
+        post_with_metadata.return_value = resources.Property(), metadata
 
         client.create_property(
             request,
@@ -94163,6 +94294,7 @@ def test_create_property_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_property_rest_bad_request(
@@ -94263,10 +94395,14 @@ def test_delete_property_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_delete_property"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_delete_property_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_property"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.DeletePropertyRequest.pb(
             analytics_admin.DeletePropertyRequest()
         )
@@ -94290,6 +94426,7 @@ def test_delete_property_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.Property()
+        post_with_metadata.return_value = resources.Property(), metadata
 
         client.delete_property(
             request,
@@ -94301,6 +94438,7 @@ def test_delete_property_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_property_rest_bad_request(
@@ -94483,10 +94621,14 @@ def test_update_property_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_property"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_property_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_property"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdatePropertyRequest.pb(
             analytics_admin.UpdatePropertyRequest()
         )
@@ -94510,6 +94652,7 @@ def test_update_property_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.Property()
+        post_with_metadata.return_value = resources.Property(), metadata
 
         client.update_property(
             request,
@@ -94521,6 +94664,7 @@ def test_update_property_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_firebase_link_rest_bad_request(
@@ -94679,10 +94823,14 @@ def test_create_firebase_link_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_firebase_link"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_firebase_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_firebase_link"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateFirebaseLinkRequest.pb(
             analytics_admin.CreateFirebaseLinkRequest()
         )
@@ -94706,6 +94854,7 @@ def test_create_firebase_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.FirebaseLink()
+        post_with_metadata.return_value = resources.FirebaseLink(), metadata
 
         client.create_firebase_link(
             request,
@@ -94717,6 +94866,7 @@ def test_create_firebase_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_firebase_link_rest_bad_request(
@@ -94910,10 +95060,14 @@ def test_list_firebase_links_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_firebase_links"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_firebase_links_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_firebase_links"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListFirebaseLinksRequest.pb(
             analytics_admin.ListFirebaseLinksRequest()
         )
@@ -94939,6 +95093,10 @@ def test_list_firebase_links_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListFirebaseLinksResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListFirebaseLinksResponse(),
+            metadata,
+        )
 
         client.list_firebase_links(
             request,
@@ -94950,6 +95108,7 @@ def test_list_firebase_links_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_global_site_tag_rest_bad_request(
@@ -95036,10 +95195,14 @@ def test_get_global_site_tag_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_global_site_tag"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_global_site_tag_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_global_site_tag"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetGlobalSiteTagRequest.pb(
             analytics_admin.GetGlobalSiteTagRequest()
         )
@@ -95063,6 +95226,7 @@ def test_get_global_site_tag_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.GlobalSiteTag()
+        post_with_metadata.return_value = resources.GlobalSiteTag(), metadata
 
         client.get_global_site_tag(
             request,
@@ -95074,6 +95238,7 @@ def test_get_global_site_tag_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_google_ads_link_rest_bad_request(
@@ -95242,10 +95407,14 @@ def test_create_google_ads_link_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_google_ads_link"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_google_ads_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_google_ads_link"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateGoogleAdsLinkRequest.pb(
             analytics_admin.CreateGoogleAdsLinkRequest()
         )
@@ -95269,6 +95438,7 @@ def test_create_google_ads_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.GoogleAdsLink()
+        post_with_metadata.return_value = resources.GoogleAdsLink(), metadata
 
         client.create_google_ads_link(
             request,
@@ -95280,6 +95450,7 @@ def test_create_google_ads_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_google_ads_link_rest_bad_request(
@@ -95452,10 +95623,14 @@ def test_update_google_ads_link_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_google_ads_link"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_google_ads_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_google_ads_link"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateGoogleAdsLinkRequest.pb(
             analytics_admin.UpdateGoogleAdsLinkRequest()
         )
@@ -95479,6 +95654,7 @@ def test_update_google_ads_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.GoogleAdsLink()
+        post_with_metadata.return_value = resources.GoogleAdsLink(), metadata
 
         client.update_google_ads_link(
             request,
@@ -95490,6 +95666,7 @@ def test_update_google_ads_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_google_ads_link_rest_bad_request(
@@ -95683,10 +95860,14 @@ def test_list_google_ads_links_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_google_ads_links"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_google_ads_links_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_google_ads_links"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListGoogleAdsLinksRequest.pb(
             analytics_admin.ListGoogleAdsLinksRequest()
         )
@@ -95712,6 +95893,10 @@ def test_list_google_ads_links_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListGoogleAdsLinksResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListGoogleAdsLinksResponse(),
+            metadata,
+        )
 
         client.list_google_ads_links(
             request,
@@ -95723,6 +95908,7 @@ def test_list_google_ads_links_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_data_sharing_settings_rest_bad_request(
@@ -95818,10 +96004,14 @@ def test_get_data_sharing_settings_rest_interceptors(null_interceptor):
         transports.AnalyticsAdminServiceRestInterceptor,
         "post_get_data_sharing_settings",
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_data_sharing_settings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_data_sharing_settings"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetDataSharingSettingsRequest.pb(
             analytics_admin.GetDataSharingSettingsRequest()
         )
@@ -95847,6 +96037,7 @@ def test_get_data_sharing_settings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DataSharingSettings()
+        post_with_metadata.return_value = resources.DataSharingSettings(), metadata
 
         client.get_data_sharing_settings(
             request,
@@ -95858,6 +96049,7 @@ def test_get_data_sharing_settings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_measurement_protocol_secret_rest_bad_request(
@@ -95952,10 +96144,14 @@ def test_get_measurement_protocol_secret_rest_interceptors(null_interceptor):
         "post_get_measurement_protocol_secret",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_measurement_protocol_secret_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_get_measurement_protocol_secret",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetMeasurementProtocolSecretRequest.pb(
             analytics_admin.GetMeasurementProtocolSecretRequest()
         )
@@ -95981,6 +96177,10 @@ def test_get_measurement_protocol_secret_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.MeasurementProtocolSecret()
+        post_with_metadata.return_value = (
+            resources.MeasurementProtocolSecret(),
+            metadata,
+        )
 
         client.get_measurement_protocol_secret(
             request,
@@ -95992,6 +96192,7 @@ def test_get_measurement_protocol_secret_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_measurement_protocol_secrets_rest_bad_request(
@@ -96080,10 +96281,14 @@ def test_list_measurement_protocol_secrets_rest_interceptors(null_interceptor):
         "post_list_measurement_protocol_secrets",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_measurement_protocol_secrets_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_list_measurement_protocol_secrets",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListMeasurementProtocolSecretsRequest.pb(
             analytics_admin.ListMeasurementProtocolSecretsRequest()
         )
@@ -96109,6 +96314,10 @@ def test_list_measurement_protocol_secrets_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListMeasurementProtocolSecretsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListMeasurementProtocolSecretsResponse(),
+            metadata,
+        )
 
         client.list_measurement_protocol_secrets(
             request,
@@ -96120,6 +96329,7 @@ def test_list_measurement_protocol_secrets_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_measurement_protocol_secret_rest_bad_request(
@@ -96288,10 +96498,14 @@ def test_create_measurement_protocol_secret_rest_interceptors(null_interceptor):
         "post_create_measurement_protocol_secret",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_measurement_protocol_secret_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_create_measurement_protocol_secret",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateMeasurementProtocolSecretRequest.pb(
             analytics_admin.CreateMeasurementProtocolSecretRequest()
         )
@@ -96317,6 +96531,10 @@ def test_create_measurement_protocol_secret_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.MeasurementProtocolSecret()
+        post_with_metadata.return_value = (
+            resources.MeasurementProtocolSecret(),
+            metadata,
+        )
 
         client.create_measurement_protocol_secret(
             request,
@@ -96328,6 +96546,7 @@ def test_create_measurement_protocol_secret_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_measurement_protocol_secret_rest_bad_request(
@@ -96618,10 +96837,14 @@ def test_update_measurement_protocol_secret_rest_interceptors(null_interceptor):
         "post_update_measurement_protocol_secret",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_measurement_protocol_secret_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_update_measurement_protocol_secret",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateMeasurementProtocolSecretRequest.pb(
             analytics_admin.UpdateMeasurementProtocolSecretRequest()
         )
@@ -96647,6 +96870,10 @@ def test_update_measurement_protocol_secret_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.MeasurementProtocolSecret()
+        post_with_metadata.return_value = (
+            resources.MeasurementProtocolSecret(),
+            metadata,
+        )
 
         client.update_measurement_protocol_secret(
             request,
@@ -96658,6 +96885,7 @@ def test_update_measurement_protocol_secret_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_acknowledge_user_data_collection_rest_bad_request(
@@ -96743,10 +96971,14 @@ def test_acknowledge_user_data_collection_rest_interceptors(null_interceptor):
         "post_acknowledge_user_data_collection",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_acknowledge_user_data_collection_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_acknowledge_user_data_collection",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.AcknowledgeUserDataCollectionRequest.pb(
             analytics_admin.AcknowledgeUserDataCollectionRequest()
         )
@@ -96772,6 +97004,10 @@ def test_acknowledge_user_data_collection_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.AcknowledgeUserDataCollectionResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.AcknowledgeUserDataCollectionResponse(),
+            metadata,
+        )
 
         client.acknowledge_user_data_collection(
             request,
@@ -96783,6 +97019,7 @@ def test_acknowledge_user_data_collection_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_sk_ad_network_conversion_value_schema_rest_bad_request(
@@ -96875,10 +97112,14 @@ def test_get_sk_ad_network_conversion_value_schema_rest_interceptors(null_interc
         "post_get_sk_ad_network_conversion_value_schema",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_sk_ad_network_conversion_value_schema_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_get_sk_ad_network_conversion_value_schema",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetSKAdNetworkConversionValueSchemaRequest.pb(
             analytics_admin.GetSKAdNetworkConversionValueSchemaRequest()
         )
@@ -96904,6 +97145,10 @@ def test_get_sk_ad_network_conversion_value_schema_rest_interceptors(null_interc
         ]
         pre.return_value = request, metadata
         post.return_value = resources.SKAdNetworkConversionValueSchema()
+        post_with_metadata.return_value = (
+            resources.SKAdNetworkConversionValueSchema(),
+            metadata,
+        )
 
         client.get_sk_ad_network_conversion_value_schema(
             request,
@@ -96915,6 +97160,7 @@ def test_get_sk_ad_network_conversion_value_schema_rest_interceptors(null_interc
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_sk_ad_network_conversion_value_schema_rest_bad_request(
@@ -97108,10 +97354,14 @@ def test_create_sk_ad_network_conversion_value_schema_rest_interceptors(
         "post_create_sk_ad_network_conversion_value_schema",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_sk_ad_network_conversion_value_schema_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_create_sk_ad_network_conversion_value_schema",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateSKAdNetworkConversionValueSchemaRequest.pb(
             analytics_admin.CreateSKAdNetworkConversionValueSchemaRequest()
         )
@@ -97137,6 +97387,10 @@ def test_create_sk_ad_network_conversion_value_schema_rest_interceptors(
         ]
         pre.return_value = request, metadata
         post.return_value = resources.SKAdNetworkConversionValueSchema()
+        post_with_metadata.return_value = (
+            resources.SKAdNetworkConversionValueSchema(),
+            metadata,
+        )
 
         client.create_sk_ad_network_conversion_value_schema(
             request,
@@ -97148,6 +97402,7 @@ def test_create_sk_ad_network_conversion_value_schema_rest_interceptors(
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_sk_ad_network_conversion_value_schema_rest_bad_request(
@@ -97465,10 +97720,14 @@ def test_update_sk_ad_network_conversion_value_schema_rest_interceptors(
         "post_update_sk_ad_network_conversion_value_schema",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_sk_ad_network_conversion_value_schema_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_update_sk_ad_network_conversion_value_schema",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateSKAdNetworkConversionValueSchemaRequest.pb(
             analytics_admin.UpdateSKAdNetworkConversionValueSchemaRequest()
         )
@@ -97494,6 +97753,10 @@ def test_update_sk_ad_network_conversion_value_schema_rest_interceptors(
         ]
         pre.return_value = request, metadata
         post.return_value = resources.SKAdNetworkConversionValueSchema()
+        post_with_metadata.return_value = (
+            resources.SKAdNetworkConversionValueSchema(),
+            metadata,
+        )
 
         client.update_sk_ad_network_conversion_value_schema(
             request,
@@ -97505,6 +97768,7 @@ def test_update_sk_ad_network_conversion_value_schema_rest_interceptors(
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_sk_ad_network_conversion_value_schemas_rest_bad_request(
@@ -97595,10 +97859,14 @@ def test_list_sk_ad_network_conversion_value_schemas_rest_interceptors(
         "post_list_sk_ad_network_conversion_value_schemas",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_sk_ad_network_conversion_value_schemas_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_list_sk_ad_network_conversion_value_schemas",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListSKAdNetworkConversionValueSchemasRequest.pb(
             analytics_admin.ListSKAdNetworkConversionValueSchemasRequest()
         )
@@ -97628,6 +97896,10 @@ def test_list_sk_ad_network_conversion_value_schemas_rest_interceptors(
         post.return_value = (
             analytics_admin.ListSKAdNetworkConversionValueSchemasResponse()
         )
+        post_with_metadata.return_value = (
+            analytics_admin.ListSKAdNetworkConversionValueSchemasResponse(),
+            metadata,
+        )
 
         client.list_sk_ad_network_conversion_value_schemas(
             request,
@@ -97639,6 +97911,7 @@ def test_list_sk_ad_network_conversion_value_schemas_rest_interceptors(
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_search_change_history_events_rest_bad_request(
@@ -97727,10 +98000,14 @@ def test_search_change_history_events_rest_interceptors(null_interceptor):
         "post_search_change_history_events",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_search_change_history_events_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_search_change_history_events",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.SearchChangeHistoryEventsRequest.pb(
             analytics_admin.SearchChangeHistoryEventsRequest()
         )
@@ -97756,6 +98033,10 @@ def test_search_change_history_events_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.SearchChangeHistoryEventsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.SearchChangeHistoryEventsResponse(),
+            metadata,
+        )
 
         client.search_change_history_events(
             request,
@@ -97767,6 +98048,7 @@ def test_search_change_history_events_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_google_signals_settings_rest_bad_request(
@@ -97860,10 +98142,14 @@ def test_get_google_signals_settings_rest_interceptors(null_interceptor):
         "post_get_google_signals_settings",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_google_signals_settings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_get_google_signals_settings",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetGoogleSignalsSettingsRequest.pb(
             analytics_admin.GetGoogleSignalsSettingsRequest()
         )
@@ -97889,6 +98175,7 @@ def test_get_google_signals_settings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.GoogleSignalsSettings()
+        post_with_metadata.return_value = resources.GoogleSignalsSettings(), metadata
 
         client.get_google_signals_settings(
             request,
@@ -97900,6 +98187,7 @@ def test_get_google_signals_settings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_google_signals_settings_rest_bad_request(
@@ -98073,10 +98361,14 @@ def test_update_google_signals_settings_rest_interceptors(null_interceptor):
         "post_update_google_signals_settings",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_google_signals_settings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_update_google_signals_settings",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateGoogleSignalsSettingsRequest.pb(
             analytics_admin.UpdateGoogleSignalsSettingsRequest()
         )
@@ -98102,6 +98394,7 @@ def test_update_google_signals_settings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.GoogleSignalsSettings()
+        post_with_metadata.return_value = resources.GoogleSignalsSettings(), metadata
 
         client.update_google_signals_settings(
             request,
@@ -98113,6 +98406,7 @@ def test_update_google_signals_settings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_conversion_event_rest_bad_request(
@@ -98289,10 +98583,14 @@ def test_create_conversion_event_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_conversion_event"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_conversion_event_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_conversion_event"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateConversionEventRequest.pb(
             analytics_admin.CreateConversionEventRequest()
         )
@@ -98316,6 +98614,7 @@ def test_create_conversion_event_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.ConversionEvent()
+        post_with_metadata.return_value = resources.ConversionEvent(), metadata
 
         client.create_conversion_event(
             request,
@@ -98327,6 +98626,7 @@ def test_create_conversion_event_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_conversion_event_rest_bad_request(
@@ -98507,10 +98807,14 @@ def test_update_conversion_event_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_conversion_event"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_conversion_event_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_conversion_event"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateConversionEventRequest.pb(
             analytics_admin.UpdateConversionEventRequest()
         )
@@ -98534,6 +98838,7 @@ def test_update_conversion_event_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.ConversionEvent()
+        post_with_metadata.return_value = resources.ConversionEvent(), metadata
 
         client.update_conversion_event(
             request,
@@ -98545,6 +98850,7 @@ def test_update_conversion_event_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_conversion_event_rest_bad_request(
@@ -98640,10 +98946,14 @@ def test_get_conversion_event_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_conversion_event"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_conversion_event_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_conversion_event"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetConversionEventRequest.pb(
             analytics_admin.GetConversionEventRequest()
         )
@@ -98667,6 +98977,7 @@ def test_get_conversion_event_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.ConversionEvent()
+        post_with_metadata.return_value = resources.ConversionEvent(), metadata
 
         client.get_conversion_event(
             request,
@@ -98678,6 +98989,7 @@ def test_get_conversion_event_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_conversion_event_rest_bad_request(
@@ -98871,10 +99183,14 @@ def test_list_conversion_events_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_conversion_events"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_conversion_events_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_conversion_events"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListConversionEventsRequest.pb(
             analytics_admin.ListConversionEventsRequest()
         )
@@ -98900,6 +99216,10 @@ def test_list_conversion_events_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListConversionEventsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListConversionEventsResponse(),
+            metadata,
+        )
 
         client.list_conversion_events(
             request,
@@ -98911,6 +99231,7 @@ def test_list_conversion_events_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_key_event_rest_bad_request(
@@ -99082,10 +99403,14 @@ def test_create_key_event_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_key_event"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_key_event_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_key_event"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateKeyEventRequest.pb(
             analytics_admin.CreateKeyEventRequest()
         )
@@ -99109,6 +99434,7 @@ def test_create_key_event_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.KeyEvent()
+        post_with_metadata.return_value = resources.KeyEvent(), metadata
 
         client.create_key_event(
             request,
@@ -99120,6 +99446,7 @@ def test_create_key_event_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_key_event_rest_bad_request(
@@ -99291,10 +99618,14 @@ def test_update_key_event_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_key_event"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_key_event_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_key_event"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateKeyEventRequest.pb(
             analytics_admin.UpdateKeyEventRequest()
         )
@@ -99318,6 +99649,7 @@ def test_update_key_event_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.KeyEvent()
+        post_with_metadata.return_value = resources.KeyEvent(), metadata
 
         client.update_key_event(
             request,
@@ -99329,6 +99661,7 @@ def test_update_key_event_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_key_event_rest_bad_request(
@@ -99421,10 +99754,14 @@ def test_get_key_event_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_key_event"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_key_event_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_key_event"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetKeyEventRequest.pb(
             analytics_admin.GetKeyEventRequest()
         )
@@ -99448,6 +99785,7 @@ def test_get_key_event_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.KeyEvent()
+        post_with_metadata.return_value = resources.KeyEvent(), metadata
 
         client.get_key_event(
             request,
@@ -99459,6 +99797,7 @@ def test_get_key_event_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_key_event_rest_bad_request(
@@ -99652,10 +99991,14 @@ def test_list_key_events_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_key_events"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_key_events_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_key_events"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListKeyEventsRequest.pb(
             analytics_admin.ListKeyEventsRequest()
         )
@@ -99681,6 +100024,10 @@ def test_list_key_events_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListKeyEventsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListKeyEventsResponse(),
+            metadata,
+        )
 
         client.list_key_events(
             request,
@@ -99692,6 +100039,7 @@ def test_list_key_events_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_display_video360_advertiser_link_rest_bad_request(
@@ -99782,10 +100130,14 @@ def test_get_display_video360_advertiser_link_rest_interceptors(null_interceptor
         "post_get_display_video360_advertiser_link",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_display_video360_advertiser_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_get_display_video360_advertiser_link",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetDisplayVideo360AdvertiserLinkRequest.pb(
             analytics_admin.GetDisplayVideo360AdvertiserLinkRequest()
         )
@@ -99811,6 +100163,10 @@ def test_get_display_video360_advertiser_link_rest_interceptors(null_interceptor
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DisplayVideo360AdvertiserLink()
+        post_with_metadata.return_value = (
+            resources.DisplayVideo360AdvertiserLink(),
+            metadata,
+        )
 
         client.get_display_video360_advertiser_link(
             request,
@@ -99822,6 +100178,7 @@ def test_get_display_video360_advertiser_link_rest_interceptors(null_interceptor
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_display_video360_advertiser_links_rest_bad_request(
@@ -99910,10 +100267,14 @@ def test_list_display_video360_advertiser_links_rest_interceptors(null_intercept
         "post_list_display_video360_advertiser_links",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_display_video360_advertiser_links_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_list_display_video360_advertiser_links",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListDisplayVideo360AdvertiserLinksRequest.pb(
             analytics_admin.ListDisplayVideo360AdvertiserLinksRequest()
         )
@@ -99941,6 +100302,10 @@ def test_list_display_video360_advertiser_links_rest_interceptors(null_intercept
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListDisplayVideo360AdvertiserLinksResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListDisplayVideo360AdvertiserLinksResponse(),
+            metadata,
+        )
 
         client.list_display_video360_advertiser_links(
             request,
@@ -99952,6 +100317,7 @@ def test_list_display_video360_advertiser_links_rest_interceptors(null_intercept
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_display_video360_advertiser_link_rest_bad_request(
@@ -100125,10 +100491,14 @@ def test_create_display_video360_advertiser_link_rest_interceptors(null_intercep
         "post_create_display_video360_advertiser_link",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_display_video360_advertiser_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_create_display_video360_advertiser_link",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateDisplayVideo360AdvertiserLinkRequest.pb(
             analytics_admin.CreateDisplayVideo360AdvertiserLinkRequest()
         )
@@ -100154,6 +100524,10 @@ def test_create_display_video360_advertiser_link_rest_interceptors(null_intercep
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DisplayVideo360AdvertiserLink()
+        post_with_metadata.return_value = (
+            resources.DisplayVideo360AdvertiserLink(),
+            metadata,
+        )
 
         client.create_display_video360_advertiser_link(
             request,
@@ -100165,6 +100539,7 @@ def test_create_display_video360_advertiser_link_rest_interceptors(null_intercep
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_display_video360_advertiser_link_rest_bad_request(
@@ -100456,10 +100831,14 @@ def test_update_display_video360_advertiser_link_rest_interceptors(null_intercep
         "post_update_display_video360_advertiser_link",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_display_video360_advertiser_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_update_display_video360_advertiser_link",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateDisplayVideo360AdvertiserLinkRequest.pb(
             analytics_admin.UpdateDisplayVideo360AdvertiserLinkRequest()
         )
@@ -100485,6 +100864,10 @@ def test_update_display_video360_advertiser_link_rest_interceptors(null_intercep
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DisplayVideo360AdvertiserLink()
+        post_with_metadata.return_value = (
+            resources.DisplayVideo360AdvertiserLink(),
+            metadata,
+        )
 
         client.update_display_video360_advertiser_link(
             request,
@@ -100496,6 +100879,7 @@ def test_update_display_video360_advertiser_link_rest_interceptors(null_intercep
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_display_video360_advertiser_link_proposal_rest_bad_request(
@@ -100594,10 +100978,14 @@ def test_get_display_video360_advertiser_link_proposal_rest_interceptors(
         "post_get_display_video360_advertiser_link_proposal",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_display_video360_advertiser_link_proposal_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_get_display_video360_advertiser_link_proposal",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetDisplayVideo360AdvertiserLinkProposalRequest.pb(
             analytics_admin.GetDisplayVideo360AdvertiserLinkProposalRequest()
         )
@@ -100623,6 +101011,10 @@ def test_get_display_video360_advertiser_link_proposal_rest_interceptors(
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DisplayVideo360AdvertiserLinkProposal()
+        post_with_metadata.return_value = (
+            resources.DisplayVideo360AdvertiserLinkProposal(),
+            metadata,
+        )
 
         client.get_display_video360_advertiser_link_proposal(
             request,
@@ -100634,6 +101026,7 @@ def test_get_display_video360_advertiser_link_proposal_rest_interceptors(
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_display_video360_advertiser_link_proposals_rest_bad_request(
@@ -100730,10 +101123,14 @@ def test_list_display_video360_advertiser_link_proposals_rest_interceptors(
         "post_list_display_video360_advertiser_link_proposals",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_display_video360_advertiser_link_proposals_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_list_display_video360_advertiser_link_proposals",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = (
             analytics_admin.ListDisplayVideo360AdvertiserLinkProposalsRequest.pb(
                 analytics_admin.ListDisplayVideo360AdvertiserLinkProposalsRequest()
@@ -100765,6 +101162,10 @@ def test_list_display_video360_advertiser_link_proposals_rest_interceptors(
         post.return_value = (
             analytics_admin.ListDisplayVideo360AdvertiserLinkProposalsResponse()
         )
+        post_with_metadata.return_value = (
+            analytics_admin.ListDisplayVideo360AdvertiserLinkProposalsResponse(),
+            metadata,
+        )
 
         client.list_display_video360_advertiser_link_proposals(
             request,
@@ -100776,6 +101177,7 @@ def test_list_display_video360_advertiser_link_proposals_rest_interceptors(
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_display_video360_advertiser_link_proposal_rest_bad_request(
@@ -100970,10 +101372,14 @@ def test_create_display_video360_advertiser_link_proposal_rest_interceptors(
         "post_create_display_video360_advertiser_link_proposal",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_display_video360_advertiser_link_proposal_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_create_display_video360_advertiser_link_proposal",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = (
             analytics_admin.CreateDisplayVideo360AdvertiserLinkProposalRequest.pb(
                 analytics_admin.CreateDisplayVideo360AdvertiserLinkProposalRequest()
@@ -101001,6 +101407,10 @@ def test_create_display_video360_advertiser_link_proposal_rest_interceptors(
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DisplayVideo360AdvertiserLinkProposal()
+        post_with_metadata.return_value = (
+            resources.DisplayVideo360AdvertiserLinkProposal(),
+            metadata,
+        )
 
         client.create_display_video360_advertiser_link_proposal(
             request,
@@ -101012,6 +101422,7 @@ def test_create_display_video360_advertiser_link_proposal_rest_interceptors(
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_display_video360_advertiser_link_proposal_rest_bad_request(
@@ -101231,10 +101642,14 @@ def test_approve_display_video360_advertiser_link_proposal_rest_interceptors(
         "post_approve_display_video360_advertiser_link_proposal",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_approve_display_video360_advertiser_link_proposal_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_approve_display_video360_advertiser_link_proposal",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = (
             analytics_admin.ApproveDisplayVideo360AdvertiserLinkProposalRequest.pb(
                 analytics_admin.ApproveDisplayVideo360AdvertiserLinkProposalRequest()
@@ -101264,6 +101679,10 @@ def test_approve_display_video360_advertiser_link_proposal_rest_interceptors(
         post.return_value = (
             analytics_admin.ApproveDisplayVideo360AdvertiserLinkProposalResponse()
         )
+        post_with_metadata.return_value = (
+            analytics_admin.ApproveDisplayVideo360AdvertiserLinkProposalResponse(),
+            metadata,
+        )
 
         client.approve_display_video360_advertiser_link_proposal(
             request,
@@ -101275,6 +101694,7 @@ def test_approve_display_video360_advertiser_link_proposal_rest_interceptors(
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_cancel_display_video360_advertiser_link_proposal_rest_bad_request(
@@ -101375,10 +101795,14 @@ def test_cancel_display_video360_advertiser_link_proposal_rest_interceptors(
         "post_cancel_display_video360_advertiser_link_proposal",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_cancel_display_video360_advertiser_link_proposal_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_cancel_display_video360_advertiser_link_proposal",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = (
             analytics_admin.CancelDisplayVideo360AdvertiserLinkProposalRequest.pb(
                 analytics_admin.CancelDisplayVideo360AdvertiserLinkProposalRequest()
@@ -101406,6 +101830,10 @@ def test_cancel_display_video360_advertiser_link_proposal_rest_interceptors(
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DisplayVideo360AdvertiserLinkProposal()
+        post_with_metadata.return_value = (
+            resources.DisplayVideo360AdvertiserLinkProposal(),
+            metadata,
+        )
 
         client.cancel_display_video360_advertiser_link_proposal(
             request,
@@ -101417,6 +101845,7 @@ def test_cancel_display_video360_advertiser_link_proposal_rest_interceptors(
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_custom_dimension_rest_bad_request(
@@ -101588,10 +102017,14 @@ def test_create_custom_dimension_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_custom_dimension"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_custom_dimension_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_custom_dimension"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateCustomDimensionRequest.pb(
             analytics_admin.CreateCustomDimensionRequest()
         )
@@ -101615,6 +102048,7 @@ def test_create_custom_dimension_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.CustomDimension()
+        post_with_metadata.return_value = resources.CustomDimension(), metadata
 
         client.create_custom_dimension(
             request,
@@ -101626,6 +102060,7 @@ def test_create_custom_dimension_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_custom_dimension_rest_bad_request(
@@ -101801,10 +102236,14 @@ def test_update_custom_dimension_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_custom_dimension"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_custom_dimension_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_custom_dimension"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateCustomDimensionRequest.pb(
             analytics_admin.UpdateCustomDimensionRequest()
         )
@@ -101828,6 +102267,7 @@ def test_update_custom_dimension_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.CustomDimension()
+        post_with_metadata.return_value = resources.CustomDimension(), metadata
 
         client.update_custom_dimension(
             request,
@@ -101839,6 +102279,7 @@ def test_update_custom_dimension_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_custom_dimensions_rest_bad_request(
@@ -101923,10 +102364,14 @@ def test_list_custom_dimensions_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_custom_dimensions"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_custom_dimensions_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_custom_dimensions"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListCustomDimensionsRequest.pb(
             analytics_admin.ListCustomDimensionsRequest()
         )
@@ -101952,6 +102397,10 @@ def test_list_custom_dimensions_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListCustomDimensionsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListCustomDimensionsResponse(),
+            metadata,
+        )
 
         client.list_custom_dimensions(
             request,
@@ -101963,6 +102412,7 @@ def test_list_custom_dimensions_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_archive_custom_dimension_rest_bad_request(
@@ -102166,10 +102616,14 @@ def test_get_custom_dimension_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_custom_dimension"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_custom_dimension_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_custom_dimension"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetCustomDimensionRequest.pb(
             analytics_admin.GetCustomDimensionRequest()
         )
@@ -102193,6 +102647,7 @@ def test_get_custom_dimension_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.CustomDimension()
+        post_with_metadata.return_value = resources.CustomDimension(), metadata
 
         client.get_custom_dimension(
             request,
@@ -102204,6 +102659,7 @@ def test_get_custom_dimension_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_custom_metric_rest_bad_request(
@@ -102380,10 +102836,14 @@ def test_create_custom_metric_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_custom_metric"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_custom_metric_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_custom_metric"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateCustomMetricRequest.pb(
             analytics_admin.CreateCustomMetricRequest()
         )
@@ -102407,6 +102867,7 @@ def test_create_custom_metric_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.CustomMetric()
+        post_with_metadata.return_value = resources.CustomMetric(), metadata
 
         client.create_custom_metric(
             request,
@@ -102418,6 +102879,7 @@ def test_create_custom_metric_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_custom_metric_rest_bad_request(
@@ -102598,10 +103060,14 @@ def test_update_custom_metric_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_custom_metric"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_custom_metric_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_custom_metric"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateCustomMetricRequest.pb(
             analytics_admin.UpdateCustomMetricRequest()
         )
@@ -102625,6 +103091,7 @@ def test_update_custom_metric_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.CustomMetric()
+        post_with_metadata.return_value = resources.CustomMetric(), metadata
 
         client.update_custom_metric(
             request,
@@ -102636,6 +103103,7 @@ def test_update_custom_metric_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_custom_metrics_rest_bad_request(
@@ -102720,10 +103188,14 @@ def test_list_custom_metrics_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_custom_metrics"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_custom_metrics_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_custom_metrics"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListCustomMetricsRequest.pb(
             analytics_admin.ListCustomMetricsRequest()
         )
@@ -102749,6 +103221,10 @@ def test_list_custom_metrics_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListCustomMetricsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListCustomMetricsResponse(),
+            metadata,
+        )
 
         client.list_custom_metrics(
             request,
@@ -102760,6 +103236,7 @@ def test_list_custom_metrics_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_archive_custom_metric_rest_bad_request(
@@ -102969,10 +103446,14 @@ def test_get_custom_metric_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_custom_metric"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_custom_metric_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_custom_metric"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetCustomMetricRequest.pb(
             analytics_admin.GetCustomMetricRequest()
         )
@@ -102996,6 +103477,7 @@ def test_get_custom_metric_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.CustomMetric()
+        post_with_metadata.return_value = resources.CustomMetric(), metadata
 
         client.get_custom_metric(
             request,
@@ -103007,6 +103489,7 @@ def test_get_custom_metric_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_data_retention_settings_rest_bad_request(
@@ -103056,6 +103539,7 @@ def test_get_data_retention_settings_rest_call_success(request_type):
         return_value = resources.DataRetentionSettings(
             name="name_value",
             event_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
+            user_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
             reset_user_data_on_new_activity=True,
         )
 
@@ -103076,6 +103560,10 @@ def test_get_data_retention_settings_rest_call_success(request_type):
     assert response.name == "name_value"
     assert (
         response.event_data_retention
+        == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
+    )
+    assert (
+        response.user_data_retention
         == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
     )
     assert response.reset_user_data_on_new_activity is True
@@ -103100,10 +103588,14 @@ def test_get_data_retention_settings_rest_interceptors(null_interceptor):
         "post_get_data_retention_settings",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_data_retention_settings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_get_data_retention_settings",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetDataRetentionSettingsRequest.pb(
             analytics_admin.GetDataRetentionSettingsRequest()
         )
@@ -103129,6 +103621,7 @@ def test_get_data_retention_settings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DataRetentionSettings()
+        post_with_metadata.return_value = resources.DataRetentionSettings(), metadata
 
         client.get_data_retention_settings(
             request,
@@ -103140,6 +103633,7 @@ def test_get_data_retention_settings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_data_retention_settings_rest_bad_request(
@@ -103188,6 +103682,7 @@ def test_update_data_retention_settings_rest_call_success(request_type):
     request_init["data_retention_settings"] = {
         "name": "properties/sample1/dataRetentionSettings",
         "event_data_retention": 1,
+        "user_data_retention": 1,
         "reset_user_data_on_new_activity": True,
     }
     # The version of a generated dependency at test runtime may differ from the version used during generation.
@@ -103269,6 +103764,7 @@ def test_update_data_retention_settings_rest_call_success(request_type):
         return_value = resources.DataRetentionSettings(
             name="name_value",
             event_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
+            user_data_retention=resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS,
             reset_user_data_on_new_activity=True,
         )
 
@@ -103289,6 +103785,10 @@ def test_update_data_retention_settings_rest_call_success(request_type):
     assert response.name == "name_value"
     assert (
         response.event_data_retention
+        == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
+    )
+    assert (
+        response.user_data_retention
         == resources.DataRetentionSettings.RetentionDuration.TWO_MONTHS
     )
     assert response.reset_user_data_on_new_activity is True
@@ -103313,10 +103813,14 @@ def test_update_data_retention_settings_rest_interceptors(null_interceptor):
         "post_update_data_retention_settings",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_data_retention_settings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_update_data_retention_settings",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateDataRetentionSettingsRequest.pb(
             analytics_admin.UpdateDataRetentionSettingsRequest()
         )
@@ -103342,6 +103846,7 @@ def test_update_data_retention_settings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DataRetentionSettings()
+        post_with_metadata.return_value = resources.DataRetentionSettings(), metadata
 
         client.update_data_retention_settings(
             request,
@@ -103353,6 +103858,7 @@ def test_update_data_retention_settings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_data_stream_rest_bad_request(
@@ -103528,10 +104034,14 @@ def test_create_data_stream_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_data_stream"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_data_stream_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_data_stream"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateDataStreamRequest.pb(
             analytics_admin.CreateDataStreamRequest()
         )
@@ -103555,6 +104065,7 @@ def test_create_data_stream_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DataStream()
+        post_with_metadata.return_value = resources.DataStream(), metadata
 
         client.create_data_stream(
             request,
@@ -103566,6 +104077,7 @@ def test_create_data_stream_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_data_stream_rest_bad_request(
@@ -103850,10 +104362,14 @@ def test_update_data_stream_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_data_stream"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_data_stream_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_data_stream"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateDataStreamRequest.pb(
             analytics_admin.UpdateDataStreamRequest()
         )
@@ -103877,6 +104393,7 @@ def test_update_data_stream_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DataStream()
+        post_with_metadata.return_value = resources.DataStream(), metadata
 
         client.update_data_stream(
             request,
@@ -103888,6 +104405,7 @@ def test_update_data_stream_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_data_streams_rest_bad_request(
@@ -103972,10 +104490,14 @@ def test_list_data_streams_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_data_streams"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_data_streams_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_data_streams"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListDataStreamsRequest.pb(
             analytics_admin.ListDataStreamsRequest()
         )
@@ -104001,6 +104523,10 @@ def test_list_data_streams_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListDataStreamsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListDataStreamsResponse(),
+            metadata,
+        )
 
         client.list_data_streams(
             request,
@@ -104012,6 +104538,7 @@ def test_list_data_streams_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_data_stream_rest_bad_request(
@@ -104100,10 +104627,14 @@ def test_get_data_stream_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_data_stream"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_data_stream_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_data_stream"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetDataStreamRequest.pb(
             analytics_admin.GetDataStreamRequest()
         )
@@ -104127,6 +104658,7 @@ def test_get_data_stream_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DataStream()
+        post_with_metadata.return_value = resources.DataStream(), metadata
 
         client.get_data_stream(
             request,
@@ -104138,6 +104670,7 @@ def test_get_data_stream_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_audience_rest_bad_request(request_type=analytics_admin.GetAudienceRequest):
@@ -104233,10 +104766,14 @@ def test_get_audience_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_audience"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_audience_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_audience"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetAudienceRequest.pb(
             analytics_admin.GetAudienceRequest()
         )
@@ -104260,6 +104797,7 @@ def test_get_audience_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = audience.Audience()
+        post_with_metadata.return_value = audience.Audience(), metadata
 
         client.get_audience(
             request,
@@ -104271,6 +104809,7 @@ def test_get_audience_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_audiences_rest_bad_request(
@@ -104355,10 +104894,14 @@ def test_list_audiences_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_audiences"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_audiences_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_audiences"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListAudiencesRequest.pb(
             analytics_admin.ListAudiencesRequest()
         )
@@ -104384,6 +104927,10 @@ def test_list_audiences_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListAudiencesResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListAudiencesResponse(),
+            metadata,
+        )
 
         client.list_audiences(
             request,
@@ -104395,6 +104942,7 @@ def test_list_audiences_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_audience_rest_bad_request(
@@ -104620,10 +105168,14 @@ def test_create_audience_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_audience"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_audience_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_audience"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateAudienceRequest.pb(
             analytics_admin.CreateAudienceRequest()
         )
@@ -104647,6 +105199,7 @@ def test_create_audience_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = gaa_audience.Audience()
+        post_with_metadata.return_value = gaa_audience.Audience(), metadata
 
         client.create_audience(
             request,
@@ -104658,6 +105211,7 @@ def test_create_audience_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_audience_rest_bad_request(
@@ -104883,10 +105437,14 @@ def test_update_audience_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_audience"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_audience_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_audience"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateAudienceRequest.pb(
             analytics_admin.UpdateAudienceRequest()
         )
@@ -104910,6 +105468,7 @@ def test_update_audience_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = gaa_audience.Audience()
+        post_with_metadata.return_value = gaa_audience.Audience(), metadata
 
         client.update_audience(
             request,
@@ -104921,6 +105480,7 @@ def test_update_audience_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_archive_audience_rest_bad_request(
@@ -105118,10 +105678,14 @@ def test_get_search_ads360_link_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_search_ads360_link"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_search_ads360_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_search_ads360_link"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetSearchAds360LinkRequest.pb(
             analytics_admin.GetSearchAds360LinkRequest()
         )
@@ -105145,6 +105709,7 @@ def test_get_search_ads360_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.SearchAds360Link()
+        post_with_metadata.return_value = resources.SearchAds360Link(), metadata
 
         client.get_search_ads360_link(
             request,
@@ -105156,6 +105721,7 @@ def test_get_search_ads360_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_search_ads360_links_rest_bad_request(
@@ -105240,10 +105806,14 @@ def test_list_search_ads360_links_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_search_ads360_links"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_search_ads360_links_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_search_ads360_links"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListSearchAds360LinksRequest.pb(
             analytics_admin.ListSearchAds360LinksRequest()
         )
@@ -105269,6 +105839,10 @@ def test_list_search_ads360_links_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListSearchAds360LinksResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListSearchAds360LinksResponse(),
+            metadata,
+        )
 
         client.list_search_ads360_links(
             request,
@@ -105280,6 +105854,7 @@ def test_list_search_ads360_links_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_search_ads360_link_rest_bad_request(
@@ -105447,10 +106022,14 @@ def test_create_search_ads360_link_rest_interceptors(null_interceptor):
         transports.AnalyticsAdminServiceRestInterceptor,
         "post_create_search_ads360_link",
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_search_ads360_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_search_ads360_link"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateSearchAds360LinkRequest.pb(
             analytics_admin.CreateSearchAds360LinkRequest()
         )
@@ -105474,6 +106053,7 @@ def test_create_search_ads360_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.SearchAds360Link()
+        post_with_metadata.return_value = resources.SearchAds360Link(), metadata
 
         client.create_search_ads360_link(
             request,
@@ -105485,6 +106065,7 @@ def test_create_search_ads360_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_search_ads360_link_rest_bad_request(
@@ -105765,10 +106346,14 @@ def test_update_search_ads360_link_rest_interceptors(null_interceptor):
         transports.AnalyticsAdminServiceRestInterceptor,
         "post_update_search_ads360_link",
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_search_ads360_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_search_ads360_link"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateSearchAds360LinkRequest.pb(
             analytics_admin.UpdateSearchAds360LinkRequest()
         )
@@ -105792,6 +106377,7 @@ def test_update_search_ads360_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.SearchAds360Link()
+        post_with_metadata.return_value = resources.SearchAds360Link(), metadata
 
         client.update_search_ads360_link(
             request,
@@ -105803,6 +106389,7 @@ def test_update_search_ads360_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_attribution_settings_rest_bad_request(
@@ -105907,10 +106494,14 @@ def test_get_attribution_settings_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_attribution_settings"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_attribution_settings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_attribution_settings"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetAttributionSettingsRequest.pb(
             analytics_admin.GetAttributionSettingsRequest()
         )
@@ -105936,6 +106527,7 @@ def test_get_attribution_settings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.AttributionSettings()
+        post_with_metadata.return_value = resources.AttributionSettings(), metadata
 
         client.get_attribution_settings(
             request,
@@ -105947,6 +106539,7 @@ def test_get_attribution_settings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_attribution_settings_rest_bad_request(
@@ -106135,10 +106728,14 @@ def test_update_attribution_settings_rest_interceptors(null_interceptor):
         "post_update_attribution_settings",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_attribution_settings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_update_attribution_settings",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateAttributionSettingsRequest.pb(
             analytics_admin.UpdateAttributionSettingsRequest()
         )
@@ -106164,6 +106761,7 @@ def test_update_attribution_settings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.AttributionSettings()
+        post_with_metadata.return_value = resources.AttributionSettings(), metadata
 
         client.update_attribution_settings(
             request,
@@ -106175,6 +106773,7 @@ def test_update_attribution_settings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_run_access_report_rest_bad_request(
@@ -106259,10 +106858,14 @@ def test_run_access_report_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_run_access_report"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_run_access_report_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_run_access_report"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.RunAccessReportRequest.pb(
             analytics_admin.RunAccessReportRequest()
         )
@@ -106288,6 +106891,10 @@ def test_run_access_report_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.RunAccessReportResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.RunAccessReportResponse(),
+            metadata,
+        )
 
         client.run_access_report(
             request,
@@ -106299,6 +106906,7 @@ def test_run_access_report_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_access_binding_rest_bad_request(
@@ -106460,10 +107068,14 @@ def test_create_access_binding_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_access_binding"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_access_binding_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_access_binding"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateAccessBindingRequest.pb(
             analytics_admin.CreateAccessBindingRequest()
         )
@@ -106487,6 +107099,7 @@ def test_create_access_binding_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.AccessBinding()
+        post_with_metadata.return_value = resources.AccessBinding(), metadata
 
         client.create_access_binding(
             request,
@@ -106498,6 +107111,7 @@ def test_create_access_binding_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_access_binding_rest_bad_request(
@@ -106585,10 +107199,14 @@ def test_get_access_binding_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_access_binding"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_access_binding_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_access_binding"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetAccessBindingRequest.pb(
             analytics_admin.GetAccessBindingRequest()
         )
@@ -106612,6 +107230,7 @@ def test_get_access_binding_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.AccessBinding()
+        post_with_metadata.return_value = resources.AccessBinding(), metadata
 
         client.get_access_binding(
             request,
@@ -106623,6 +107242,7 @@ def test_get_access_binding_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_access_binding_rest_bad_request(
@@ -106788,10 +107408,14 @@ def test_update_access_binding_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_access_binding"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_access_binding_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_access_binding"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateAccessBindingRequest.pb(
             analytics_admin.UpdateAccessBindingRequest()
         )
@@ -106815,6 +107439,7 @@ def test_update_access_binding_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.AccessBinding()
+        post_with_metadata.return_value = resources.AccessBinding(), metadata
 
         client.update_access_binding(
             request,
@@ -106826,6 +107451,7 @@ def test_update_access_binding_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_access_binding_rest_bad_request(
@@ -107019,10 +107645,14 @@ def test_list_access_bindings_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_access_bindings"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_access_bindings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_access_bindings"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListAccessBindingsRequest.pb(
             analytics_admin.ListAccessBindingsRequest()
         )
@@ -107048,6 +107678,10 @@ def test_list_access_bindings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListAccessBindingsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListAccessBindingsResponse(),
+            metadata,
+        )
 
         client.list_access_bindings(
             request,
@@ -107059,6 +107693,7 @@ def test_list_access_bindings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_batch_create_access_bindings_rest_bad_request(
@@ -107144,10 +107779,14 @@ def test_batch_create_access_bindings_rest_interceptors(null_interceptor):
         "post_batch_create_access_bindings",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_batch_create_access_bindings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_batch_create_access_bindings",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.BatchCreateAccessBindingsRequest.pb(
             analytics_admin.BatchCreateAccessBindingsRequest()
         )
@@ -107173,6 +107812,10 @@ def test_batch_create_access_bindings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.BatchCreateAccessBindingsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.BatchCreateAccessBindingsResponse(),
+            metadata,
+        )
 
         client.batch_create_access_bindings(
             request,
@@ -107184,6 +107827,7 @@ def test_batch_create_access_bindings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_batch_get_access_bindings_rest_bad_request(
@@ -107266,10 +107910,14 @@ def test_batch_get_access_bindings_rest_interceptors(null_interceptor):
         transports.AnalyticsAdminServiceRestInterceptor,
         "post_batch_get_access_bindings",
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_batch_get_access_bindings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_batch_get_access_bindings"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.BatchGetAccessBindingsRequest.pb(
             analytics_admin.BatchGetAccessBindingsRequest()
         )
@@ -107295,6 +107943,10 @@ def test_batch_get_access_bindings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.BatchGetAccessBindingsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.BatchGetAccessBindingsResponse(),
+            metadata,
+        )
 
         client.batch_get_access_bindings(
             request,
@@ -107306,6 +107958,7 @@ def test_batch_get_access_bindings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_batch_update_access_bindings_rest_bad_request(
@@ -107391,10 +108044,14 @@ def test_batch_update_access_bindings_rest_interceptors(null_interceptor):
         "post_batch_update_access_bindings",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_batch_update_access_bindings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_batch_update_access_bindings",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.BatchUpdateAccessBindingsRequest.pb(
             analytics_admin.BatchUpdateAccessBindingsRequest()
         )
@@ -107420,6 +108077,10 @@ def test_batch_update_access_bindings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.BatchUpdateAccessBindingsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.BatchUpdateAccessBindingsResponse(),
+            metadata,
+        )
 
         client.batch_update_access_bindings(
             request,
@@ -107431,6 +108092,7 @@ def test_batch_update_access_bindings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_batch_delete_access_bindings_rest_bad_request(
@@ -107633,10 +108295,14 @@ def test_get_expanded_data_set_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_expanded_data_set"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_expanded_data_set_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_expanded_data_set"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetExpandedDataSetRequest.pb(
             analytics_admin.GetExpandedDataSetRequest()
         )
@@ -107662,6 +108328,7 @@ def test_get_expanded_data_set_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = expanded_data_set.ExpandedDataSet()
+        post_with_metadata.return_value = expanded_data_set.ExpandedDataSet(), metadata
 
         client.get_expanded_data_set(
             request,
@@ -107673,6 +108340,7 @@ def test_get_expanded_data_set_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_expanded_data_sets_rest_bad_request(
@@ -107757,10 +108425,14 @@ def test_list_expanded_data_sets_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_expanded_data_sets"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_expanded_data_sets_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_expanded_data_sets"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListExpandedDataSetsRequest.pb(
             analytics_admin.ListExpandedDataSetsRequest()
         )
@@ -107786,6 +108458,10 @@ def test_list_expanded_data_sets_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListExpandedDataSetsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListExpandedDataSetsResponse(),
+            metadata,
+        )
 
         client.list_expanded_data_sets(
             request,
@@ -107797,6 +108473,7 @@ def test_list_expanded_data_sets_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_expanded_data_set_rest_bad_request(
@@ -107982,10 +108659,14 @@ def test_create_expanded_data_set_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_expanded_data_set"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_expanded_data_set_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_expanded_data_set"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateExpandedDataSetRequest.pb(
             analytics_admin.CreateExpandedDataSetRequest()
         )
@@ -108011,6 +108692,10 @@ def test_create_expanded_data_set_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = gaa_expanded_data_set.ExpandedDataSet()
+        post_with_metadata.return_value = (
+            gaa_expanded_data_set.ExpandedDataSet(),
+            metadata,
+        )
 
         client.create_expanded_data_set(
             request,
@@ -108022,6 +108707,7 @@ def test_create_expanded_data_set_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_expanded_data_set_rest_bad_request(
@@ -108211,10 +108897,14 @@ def test_update_expanded_data_set_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_expanded_data_set"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_expanded_data_set_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_expanded_data_set"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateExpandedDataSetRequest.pb(
             analytics_admin.UpdateExpandedDataSetRequest()
         )
@@ -108240,6 +108930,10 @@ def test_update_expanded_data_set_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = gaa_expanded_data_set.ExpandedDataSet()
+        post_with_metadata.return_value = (
+            gaa_expanded_data_set.ExpandedDataSet(),
+            metadata,
+        )
 
         client.update_expanded_data_set(
             request,
@@ -108251,6 +108945,7 @@ def test_update_expanded_data_set_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_expanded_data_set_rest_bad_request(
@@ -108452,10 +109147,14 @@ def test_get_channel_group_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_channel_group"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_channel_group_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_channel_group"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetChannelGroupRequest.pb(
             analytics_admin.GetChannelGroupRequest()
         )
@@ -108479,6 +109178,7 @@ def test_get_channel_group_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = channel_group.ChannelGroup()
+        post_with_metadata.return_value = channel_group.ChannelGroup(), metadata
 
         client.get_channel_group(
             request,
@@ -108490,6 +109190,7 @@ def test_get_channel_group_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_channel_groups_rest_bad_request(
@@ -108574,10 +109275,14 @@ def test_list_channel_groups_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_channel_groups"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_channel_groups_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_channel_groups"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListChannelGroupsRequest.pb(
             analytics_admin.ListChannelGroupsRequest()
         )
@@ -108603,6 +109308,10 @@ def test_list_channel_groups_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListChannelGroupsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListChannelGroupsResponse(),
+            metadata,
+        )
 
         client.list_channel_groups(
             request,
@@ -108614,6 +109323,7 @@ def test_list_channel_groups_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_channel_group_rest_bad_request(
@@ -108797,10 +109507,14 @@ def test_create_channel_group_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_channel_group"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_channel_group_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_channel_group"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateChannelGroupRequest.pb(
             analytics_admin.CreateChannelGroupRequest()
         )
@@ -108826,6 +109540,7 @@ def test_create_channel_group_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = gaa_channel_group.ChannelGroup()
+        post_with_metadata.return_value = gaa_channel_group.ChannelGroup(), metadata
 
         client.create_channel_group(
             request,
@@ -108837,6 +109552,7 @@ def test_create_channel_group_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_channel_group_rest_bad_request(
@@ -109024,10 +109740,14 @@ def test_update_channel_group_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_channel_group"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_channel_group_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_channel_group"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateChannelGroupRequest.pb(
             analytics_admin.UpdateChannelGroupRequest()
         )
@@ -109053,6 +109773,7 @@ def test_update_channel_group_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = gaa_channel_group.ChannelGroup()
+        post_with_metadata.return_value = gaa_channel_group.ChannelGroup(), metadata
 
         client.update_channel_group(
             request,
@@ -109064,6 +109785,7 @@ def test_update_channel_group_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_channel_group_rest_bad_request(
@@ -109260,10 +109982,14 @@ def test_set_automated_ga4_configuration_opt_out_rest_interceptors(null_intercep
         "post_set_automated_ga4_configuration_opt_out",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_set_automated_ga4_configuration_opt_out_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_set_automated_ga4_configuration_opt_out",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.SetAutomatedGa4ConfigurationOptOutRequest.pb(
             analytics_admin.SetAutomatedGa4ConfigurationOptOutRequest()
         )
@@ -109291,6 +110017,10 @@ def test_set_automated_ga4_configuration_opt_out_rest_interceptors(null_intercep
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.SetAutomatedGa4ConfigurationOptOutResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.SetAutomatedGa4ConfigurationOptOutResponse(),
+            metadata,
+        )
 
         client.set_automated_ga4_configuration_opt_out(
             request,
@@ -109302,6 +110032,7 @@ def test_set_automated_ga4_configuration_opt_out_rest_interceptors(null_intercep
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_fetch_automated_ga4_configuration_opt_out_rest_bad_request(
@@ -109392,10 +110123,14 @@ def test_fetch_automated_ga4_configuration_opt_out_rest_interceptors(null_interc
         "post_fetch_automated_ga4_configuration_opt_out",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_fetch_automated_ga4_configuration_opt_out_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_fetch_automated_ga4_configuration_opt_out",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.FetchAutomatedGa4ConfigurationOptOutRequest.pb(
             analytics_admin.FetchAutomatedGa4ConfigurationOptOutRequest()
         )
@@ -109425,6 +110160,10 @@ def test_fetch_automated_ga4_configuration_opt_out_rest_interceptors(null_interc
         post.return_value = (
             analytics_admin.FetchAutomatedGa4ConfigurationOptOutResponse()
         )
+        post_with_metadata.return_value = (
+            analytics_admin.FetchAutomatedGa4ConfigurationOptOutResponse(),
+            metadata,
+        )
 
         client.fetch_automated_ga4_configuration_opt_out(
             request,
@@ -109436,6 +110175,7 @@ def test_fetch_automated_ga4_configuration_opt_out_rest_interceptors(null_interc
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_big_query_link_rest_bad_request(
@@ -109615,10 +110355,14 @@ def test_create_big_query_link_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_big_query_link"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_big_query_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_big_query_link"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateBigQueryLinkRequest.pb(
             analytics_admin.CreateBigQueryLinkRequest()
         )
@@ -109642,6 +110386,7 @@ def test_create_big_query_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.BigQueryLink()
+        post_with_metadata.return_value = resources.BigQueryLink(), metadata
 
         client.create_big_query_link(
             request,
@@ -109653,6 +110398,7 @@ def test_create_big_query_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_big_query_link_rest_bad_request(
@@ -109753,10 +110499,14 @@ def test_get_big_query_link_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_big_query_link"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_big_query_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_big_query_link"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetBigQueryLinkRequest.pb(
             analytics_admin.GetBigQueryLinkRequest()
         )
@@ -109780,6 +110530,7 @@ def test_get_big_query_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.BigQueryLink()
+        post_with_metadata.return_value = resources.BigQueryLink(), metadata
 
         client.get_big_query_link(
             request,
@@ -109791,6 +110542,7 @@ def test_get_big_query_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_big_query_links_rest_bad_request(
@@ -109875,10 +110627,14 @@ def test_list_big_query_links_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_big_query_links"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_big_query_links_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_big_query_links"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListBigQueryLinksRequest.pb(
             analytics_admin.ListBigQueryLinksRequest()
         )
@@ -109904,6 +110660,10 @@ def test_list_big_query_links_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListBigQueryLinksResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListBigQueryLinksResponse(),
+            metadata,
+        )
 
         client.list_big_query_links(
             request,
@@ -109915,6 +110675,7 @@ def test_list_big_query_links_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_big_query_link_rest_bad_request(
@@ -110207,10 +110968,14 @@ def test_update_big_query_link_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_big_query_link"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_big_query_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_big_query_link"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateBigQueryLinkRequest.pb(
             analytics_admin.UpdateBigQueryLinkRequest()
         )
@@ -110234,6 +110999,7 @@ def test_update_big_query_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.BigQueryLink()
+        post_with_metadata.return_value = resources.BigQueryLink(), metadata
 
         client.update_big_query_link(
             request,
@@ -110245,6 +111011,7 @@ def test_update_big_query_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_enhanced_measurement_settings_rest_bad_request(
@@ -110355,10 +111122,14 @@ def test_get_enhanced_measurement_settings_rest_interceptors(null_interceptor):
         "post_get_enhanced_measurement_settings",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_enhanced_measurement_settings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_get_enhanced_measurement_settings",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetEnhancedMeasurementSettingsRequest.pb(
             analytics_admin.GetEnhancedMeasurementSettingsRequest()
         )
@@ -110384,6 +111155,10 @@ def test_get_enhanced_measurement_settings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.EnhancedMeasurementSettings()
+        post_with_metadata.return_value = (
+            resources.EnhancedMeasurementSettings(),
+            metadata,
+        )
 
         client.get_enhanced_measurement_settings(
             request,
@@ -110395,6 +111170,7 @@ def test_get_enhanced_measurement_settings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_enhanced_measurement_settings_rest_bad_request(
@@ -110597,10 +111373,14 @@ def test_update_enhanced_measurement_settings_rest_interceptors(null_interceptor
         "post_update_enhanced_measurement_settings",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_enhanced_measurement_settings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_update_enhanced_measurement_settings",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateEnhancedMeasurementSettingsRequest.pb(
             analytics_admin.UpdateEnhancedMeasurementSettingsRequest()
         )
@@ -110626,6 +111406,10 @@ def test_update_enhanced_measurement_settings_rest_interceptors(null_interceptor
         ]
         pre.return_value = request, metadata
         post.return_value = resources.EnhancedMeasurementSettings()
+        post_with_metadata.return_value = (
+            resources.EnhancedMeasurementSettings(),
+            metadata,
+        )
 
         client.update_enhanced_measurement_settings(
             request,
@@ -110637,6 +111421,7 @@ def test_update_enhanced_measurement_settings_rest_interceptors(null_interceptor
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_connected_site_tag_rest_bad_request(
@@ -110719,10 +111504,14 @@ def test_create_connected_site_tag_rest_interceptors(null_interceptor):
         transports.AnalyticsAdminServiceRestInterceptor,
         "post_create_connected_site_tag",
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_connected_site_tag_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_connected_site_tag"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateConnectedSiteTagRequest.pb(
             analytics_admin.CreateConnectedSiteTagRequest()
         )
@@ -110748,6 +111537,10 @@ def test_create_connected_site_tag_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.CreateConnectedSiteTagResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.CreateConnectedSiteTagResponse(),
+            metadata,
+        )
 
         client.create_connected_site_tag(
             request,
@@ -110759,6 +111552,7 @@ def test_create_connected_site_tag_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_connected_site_tag_rest_bad_request(
@@ -110949,10 +111743,14 @@ def test_list_connected_site_tags_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_connected_site_tags"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_connected_site_tags_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_connected_site_tags"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListConnectedSiteTagsRequest.pb(
             analytics_admin.ListConnectedSiteTagsRequest()
         )
@@ -110978,6 +111776,10 @@ def test_list_connected_site_tags_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListConnectedSiteTagsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListConnectedSiteTagsResponse(),
+            metadata,
+        )
 
         client.list_connected_site_tags(
             request,
@@ -110989,6 +111791,7 @@ def test_list_connected_site_tags_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_fetch_connected_ga4_property_rest_bad_request(
@@ -111077,10 +111880,14 @@ def test_fetch_connected_ga4_property_rest_interceptors(null_interceptor):
         "post_fetch_connected_ga4_property",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_fetch_connected_ga4_property_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_fetch_connected_ga4_property",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.FetchConnectedGa4PropertyRequest.pb(
             analytics_admin.FetchConnectedGa4PropertyRequest()
         )
@@ -111106,6 +111913,10 @@ def test_fetch_connected_ga4_property_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.FetchConnectedGa4PropertyResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.FetchConnectedGa4PropertyResponse(),
+            metadata,
+        )
 
         client.fetch_connected_ga4_property(
             request,
@@ -111117,6 +111928,7 @@ def test_fetch_connected_ga4_property_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_ad_sense_link_rest_bad_request(
@@ -111203,10 +112015,14 @@ def test_get_ad_sense_link_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_ad_sense_link"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_ad_sense_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_ad_sense_link"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetAdSenseLinkRequest.pb(
             analytics_admin.GetAdSenseLinkRequest()
         )
@@ -111230,6 +112046,7 @@ def test_get_ad_sense_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.AdSenseLink()
+        post_with_metadata.return_value = resources.AdSenseLink(), metadata
 
         client.get_ad_sense_link(
             request,
@@ -111241,6 +112058,7 @@ def test_get_ad_sense_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_ad_sense_link_rest_bad_request(
@@ -111398,10 +112216,14 @@ def test_create_ad_sense_link_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_ad_sense_link"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_ad_sense_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_ad_sense_link"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateAdSenseLinkRequest.pb(
             analytics_admin.CreateAdSenseLinkRequest()
         )
@@ -111425,6 +112247,7 @@ def test_create_ad_sense_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.AdSenseLink()
+        post_with_metadata.return_value = resources.AdSenseLink(), metadata
 
         client.create_ad_sense_link(
             request,
@@ -111436,6 +112259,7 @@ def test_create_ad_sense_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_ad_sense_link_rest_bad_request(
@@ -111629,10 +112453,14 @@ def test_list_ad_sense_links_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_ad_sense_links"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_ad_sense_links_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_ad_sense_links"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListAdSenseLinksRequest.pb(
             analytics_admin.ListAdSenseLinksRequest()
         )
@@ -111658,6 +112486,10 @@ def test_list_ad_sense_links_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListAdSenseLinksResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListAdSenseLinksResponse(),
+            metadata,
+        )
 
         client.list_ad_sense_links(
             request,
@@ -111669,6 +112501,7 @@ def test_list_ad_sense_links_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_event_create_rule_rest_bad_request(
@@ -111761,10 +112594,14 @@ def test_get_event_create_rule_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_event_create_rule"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_event_create_rule_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_event_create_rule"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetEventCreateRuleRequest.pb(
             analytics_admin.GetEventCreateRuleRequest()
         )
@@ -111790,6 +112627,10 @@ def test_get_event_create_rule_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = event_create_and_edit.EventCreateRule()
+        post_with_metadata.return_value = (
+            event_create_and_edit.EventCreateRule(),
+            metadata,
+        )
 
         client.get_event_create_rule(
             request,
@@ -111801,6 +112642,7 @@ def test_get_event_create_rule_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_event_create_rules_rest_bad_request(
@@ -111885,10 +112727,14 @@ def test_list_event_create_rules_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_event_create_rules"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_event_create_rules_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_event_create_rules"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListEventCreateRulesRequest.pb(
             analytics_admin.ListEventCreateRulesRequest()
         )
@@ -111914,6 +112760,10 @@ def test_list_event_create_rules_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListEventCreateRulesResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListEventCreateRulesResponse(),
+            metadata,
+        )
 
         client.list_event_create_rules(
             request,
@@ -111925,6 +112775,7 @@ def test_list_event_create_rules_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_event_create_rule_rest_bad_request(
@@ -112098,10 +112949,14 @@ def test_create_event_create_rule_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_event_create_rule"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_event_create_rule_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_event_create_rule"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateEventCreateRuleRequest.pb(
             analytics_admin.CreateEventCreateRuleRequest()
         )
@@ -112127,6 +112982,10 @@ def test_create_event_create_rule_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = event_create_and_edit.EventCreateRule()
+        post_with_metadata.return_value = (
+            event_create_and_edit.EventCreateRule(),
+            metadata,
+        )
 
         client.create_event_create_rule(
             request,
@@ -112138,6 +112997,7 @@ def test_create_event_create_rule_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_event_create_rule_rest_bad_request(
@@ -112319,10 +113179,14 @@ def test_update_event_create_rule_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_event_create_rule"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_event_create_rule_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_event_create_rule"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateEventCreateRuleRequest.pb(
             analytics_admin.UpdateEventCreateRuleRequest()
         )
@@ -112348,6 +113212,10 @@ def test_update_event_create_rule_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = event_create_and_edit.EventCreateRule()
+        post_with_metadata.return_value = (
+            event_create_and_edit.EventCreateRule(),
+            metadata,
+        )
 
         client.update_event_create_rule(
             request,
@@ -112359,6 +113227,7 @@ def test_update_event_create_rule_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_event_create_rule_rest_bad_request(
@@ -112564,10 +113433,14 @@ def test_get_event_edit_rule_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_event_edit_rule"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_event_edit_rule_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_event_edit_rule"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetEventEditRuleRequest.pb(
             analytics_admin.GetEventEditRuleRequest()
         )
@@ -112593,6 +113466,10 @@ def test_get_event_edit_rule_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = event_create_and_edit.EventEditRule()
+        post_with_metadata.return_value = (
+            event_create_and_edit.EventEditRule(),
+            metadata,
+        )
 
         client.get_event_edit_rule(
             request,
@@ -112604,6 +113481,7 @@ def test_get_event_edit_rule_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_event_edit_rules_rest_bad_request(
@@ -112688,10 +113566,14 @@ def test_list_event_edit_rules_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_event_edit_rules"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_event_edit_rules_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_event_edit_rules"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListEventEditRulesRequest.pb(
             analytics_admin.ListEventEditRulesRequest()
         )
@@ -112717,6 +113599,10 @@ def test_list_event_edit_rules_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListEventEditRulesResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListEventEditRulesResponse(),
+            metadata,
+        )
 
         client.list_event_edit_rules(
             request,
@@ -112728,6 +113614,7 @@ def test_list_event_edit_rules_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_event_edit_rule_rest_bad_request(
@@ -112901,10 +113788,14 @@ def test_create_event_edit_rule_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_event_edit_rule"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_event_edit_rule_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_event_edit_rule"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateEventEditRuleRequest.pb(
             analytics_admin.CreateEventEditRuleRequest()
         )
@@ -112930,6 +113821,10 @@ def test_create_event_edit_rule_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = event_create_and_edit.EventEditRule()
+        post_with_metadata.return_value = (
+            event_create_and_edit.EventEditRule(),
+            metadata,
+        )
 
         client.create_event_edit_rule(
             request,
@@ -112941,6 +113836,7 @@ def test_create_event_edit_rule_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_event_edit_rule_rest_bad_request(
@@ -113122,10 +114018,14 @@ def test_update_event_edit_rule_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_event_edit_rule"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_event_edit_rule_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_event_edit_rule"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateEventEditRuleRequest.pb(
             analytics_admin.UpdateEventEditRuleRequest()
         )
@@ -113151,6 +114051,10 @@ def test_update_event_edit_rule_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = event_create_and_edit.EventEditRule()
+        post_with_metadata.return_value = (
+            event_create_and_edit.EventEditRule(),
+            metadata,
+        )
 
         client.update_event_edit_rule(
             request,
@@ -113162,6 +114066,7 @@ def test_update_event_edit_rule_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_event_edit_rule_rest_bad_request(
@@ -113564,10 +114469,14 @@ def test_update_data_redaction_settings_rest_interceptors(null_interceptor):
         "post_update_data_redaction_settings",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_data_redaction_settings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_update_data_redaction_settings",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateDataRedactionSettingsRequest.pb(
             analytics_admin.UpdateDataRedactionSettingsRequest()
         )
@@ -113593,6 +114502,7 @@ def test_update_data_redaction_settings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DataRedactionSettings()
+        post_with_metadata.return_value = resources.DataRedactionSettings(), metadata
 
         client.update_data_redaction_settings(
             request,
@@ -113604,6 +114514,7 @@ def test_update_data_redaction_settings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_data_redaction_settings_rest_bad_request(
@@ -113700,10 +114611,14 @@ def test_get_data_redaction_settings_rest_interceptors(null_interceptor):
         "post_get_data_redaction_settings",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_data_redaction_settings_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_get_data_redaction_settings",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetDataRedactionSettingsRequest.pb(
             analytics_admin.GetDataRedactionSettingsRequest()
         )
@@ -113729,6 +114644,7 @@ def test_get_data_redaction_settings_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.DataRedactionSettings()
+        post_with_metadata.return_value = resources.DataRedactionSettings(), metadata
 
         client.get_data_redaction_settings(
             request,
@@ -113740,6 +114656,7 @@ def test_get_data_redaction_settings_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_calculated_metric_rest_bad_request(
@@ -113842,10 +114759,14 @@ def test_get_calculated_metric_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_get_calculated_metric"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_calculated_metric_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_get_calculated_metric"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetCalculatedMetricRequest.pb(
             analytics_admin.GetCalculatedMetricRequest()
         )
@@ -113869,6 +114790,7 @@ def test_get_calculated_metric_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.CalculatedMetric()
+        post_with_metadata.return_value = resources.CalculatedMetric(), metadata
 
         client.get_calculated_metric(
             request,
@@ -113880,6 +114802,7 @@ def test_get_calculated_metric_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_calculated_metric_rest_bad_request(
@@ -114061,10 +114984,14 @@ def test_create_calculated_metric_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_calculated_metric"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_calculated_metric_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_calculated_metric"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateCalculatedMetricRequest.pb(
             analytics_admin.CreateCalculatedMetricRequest()
         )
@@ -114088,6 +115015,7 @@ def test_create_calculated_metric_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.CalculatedMetric()
+        post_with_metadata.return_value = resources.CalculatedMetric(), metadata
 
         client.create_calculated_metric(
             request,
@@ -114099,6 +115027,7 @@ def test_create_calculated_metric_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_calculated_metrics_rest_bad_request(
@@ -114183,10 +115112,14 @@ def test_list_calculated_metrics_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_list_calculated_metrics"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_calculated_metrics_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_list_calculated_metrics"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListCalculatedMetricsRequest.pb(
             analytics_admin.ListCalculatedMetricsRequest()
         )
@@ -114212,6 +115145,10 @@ def test_list_calculated_metrics_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListCalculatedMetricsResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListCalculatedMetricsResponse(),
+            metadata,
+        )
 
         client.list_calculated_metrics(
             request,
@@ -114223,6 +115160,7 @@ def test_list_calculated_metrics_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_calculated_metric_rest_bad_request(
@@ -114408,10 +115346,14 @@ def test_update_calculated_metric_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_update_calculated_metric"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_calculated_metric_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_update_calculated_metric"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateCalculatedMetricRequest.pb(
             analytics_admin.UpdateCalculatedMetricRequest()
         )
@@ -114435,6 +115377,7 @@ def test_update_calculated_metric_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.CalculatedMetric()
+        post_with_metadata.return_value = resources.CalculatedMetric(), metadata
 
         client.update_calculated_metric(
             request,
@@ -114446,6 +115389,7 @@ def test_update_calculated_metric_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_calculated_metric_rest_bad_request(
@@ -114636,10 +115580,14 @@ def test_create_rollup_property_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_create_rollup_property"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_rollup_property_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_create_rollup_property"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateRollupPropertyRequest.pb(
             analytics_admin.CreateRollupPropertyRequest()
         )
@@ -114665,6 +115613,10 @@ def test_create_rollup_property_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.CreateRollupPropertyResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.CreateRollupPropertyResponse(),
+            metadata,
+        )
 
         client.create_rollup_property(
             request,
@@ -114676,6 +115628,7 @@ def test_create_rollup_property_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_rollup_property_source_link_rest_bad_request(
@@ -114764,10 +115717,14 @@ def test_get_rollup_property_source_link_rest_interceptors(null_interceptor):
         "post_get_rollup_property_source_link",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_rollup_property_source_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_get_rollup_property_source_link",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetRollupPropertySourceLinkRequest.pb(
             analytics_admin.GetRollupPropertySourceLinkRequest()
         )
@@ -114793,6 +115750,7 @@ def test_get_rollup_property_source_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.RollupPropertySourceLink()
+        post_with_metadata.return_value = resources.RollupPropertySourceLink(), metadata
 
         client.get_rollup_property_source_link(
             request,
@@ -114804,6 +115762,7 @@ def test_get_rollup_property_source_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_rollup_property_source_links_rest_bad_request(
@@ -114892,10 +115851,14 @@ def test_list_rollup_property_source_links_rest_interceptors(null_interceptor):
         "post_list_rollup_property_source_links",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_rollup_property_source_links_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_list_rollup_property_source_links",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListRollupPropertySourceLinksRequest.pb(
             analytics_admin.ListRollupPropertySourceLinksRequest()
         )
@@ -114921,6 +115884,10 @@ def test_list_rollup_property_source_links_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListRollupPropertySourceLinksResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListRollupPropertySourceLinksResponse(),
+            metadata,
+        )
 
         client.list_rollup_property_source_links(
             request,
@@ -114932,6 +115899,7 @@ def test_list_rollup_property_source_links_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_rollup_property_source_link_rest_bad_request(
@@ -115097,10 +116065,14 @@ def test_create_rollup_property_source_link_rest_interceptors(null_interceptor):
         "post_create_rollup_property_source_link",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_rollup_property_source_link_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_create_rollup_property_source_link",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateRollupPropertySourceLinkRequest.pb(
             analytics_admin.CreateRollupPropertySourceLinkRequest()
         )
@@ -115126,6 +116098,7 @@ def test_create_rollup_property_source_link_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = resources.RollupPropertySourceLink()
+        post_with_metadata.return_value = resources.RollupPropertySourceLink(), metadata
 
         client.create_rollup_property_source_link(
             request,
@@ -115137,6 +116110,7 @@ def test_create_rollup_property_source_link_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_rollup_property_source_link_rest_bad_request(
@@ -115328,10 +116302,14 @@ def test_provision_subproperty_rest_interceptors(null_interceptor):
     ) as transcode, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "post_provision_subproperty"
     ) as post, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
+        "post_provision_subproperty_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor, "pre_provision_subproperty"
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ProvisionSubpropertyRequest.pb(
             analytics_admin.ProvisionSubpropertyRequest()
         )
@@ -115357,6 +116335,10 @@ def test_provision_subproperty_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ProvisionSubpropertyResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ProvisionSubpropertyResponse(),
+            metadata,
+        )
 
         client.provision_subproperty(
             request,
@@ -115368,6 +116350,7 @@ def test_provision_subproperty_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_create_subproperty_event_filter_rest_bad_request(
@@ -115551,10 +116534,14 @@ def test_create_subproperty_event_filter_rest_interceptors(null_interceptor):
         "post_create_subproperty_event_filter",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_create_subproperty_event_filter_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_create_subproperty_event_filter",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.CreateSubpropertyEventFilterRequest.pb(
             analytics_admin.CreateSubpropertyEventFilterRequest()
         )
@@ -115580,6 +116567,10 @@ def test_create_subproperty_event_filter_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = gaa_subproperty_event_filter.SubpropertyEventFilter()
+        post_with_metadata.return_value = (
+            gaa_subproperty_event_filter.SubpropertyEventFilter(),
+            metadata,
+        )
 
         client.create_subproperty_event_filter(
             request,
@@ -115591,6 +116582,7 @@ def test_create_subproperty_event_filter_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_get_subproperty_event_filter_rest_bad_request(
@@ -115679,10 +116671,14 @@ def test_get_subproperty_event_filter_rest_interceptors(null_interceptor):
         "post_get_subproperty_event_filter",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_get_subproperty_event_filter_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_get_subproperty_event_filter",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.GetSubpropertyEventFilterRequest.pb(
             analytics_admin.GetSubpropertyEventFilterRequest()
         )
@@ -115708,6 +116704,10 @@ def test_get_subproperty_event_filter_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = subproperty_event_filter.SubpropertyEventFilter()
+        post_with_metadata.return_value = (
+            subproperty_event_filter.SubpropertyEventFilter(),
+            metadata,
+        )
 
         client.get_subproperty_event_filter(
             request,
@@ -115719,6 +116719,7 @@ def test_get_subproperty_event_filter_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_list_subproperty_event_filters_rest_bad_request(
@@ -115807,10 +116808,14 @@ def test_list_subproperty_event_filters_rest_interceptors(null_interceptor):
         "post_list_subproperty_event_filters",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_list_subproperty_event_filters_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_list_subproperty_event_filters",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.ListSubpropertyEventFiltersRequest.pb(
             analytics_admin.ListSubpropertyEventFiltersRequest()
         )
@@ -115836,6 +116841,10 @@ def test_list_subproperty_event_filters_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = analytics_admin.ListSubpropertyEventFiltersResponse()
+        post_with_metadata.return_value = (
+            analytics_admin.ListSubpropertyEventFiltersResponse(),
+            metadata,
+        )
 
         client.list_subproperty_event_filters(
             request,
@@ -115847,6 +116856,7 @@ def test_list_subproperty_event_filters_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_update_subproperty_event_filter_rest_bad_request(
@@ -116038,10 +117048,14 @@ def test_update_subproperty_event_filter_rest_interceptors(null_interceptor):
         "post_update_subproperty_event_filter",
     ) as post, mock.patch.object(
         transports.AnalyticsAdminServiceRestInterceptor,
+        "post_update_subproperty_event_filter_with_metadata",
+    ) as post_with_metadata, mock.patch.object(
+        transports.AnalyticsAdminServiceRestInterceptor,
         "pre_update_subproperty_event_filter",
     ) as pre:
         pre.assert_not_called()
         post.assert_not_called()
+        post_with_metadata.assert_not_called()
         pb_message = analytics_admin.UpdateSubpropertyEventFilterRequest.pb(
             analytics_admin.UpdateSubpropertyEventFilterRequest()
         )
@@ -116067,6 +117081,10 @@ def test_update_subproperty_event_filter_rest_interceptors(null_interceptor):
         ]
         pre.return_value = request, metadata
         post.return_value = gaa_subproperty_event_filter.SubpropertyEventFilter()
+        post_with_metadata.return_value = (
+            gaa_subproperty_event_filter.SubpropertyEventFilter(),
+            metadata,
+        )
 
         client.update_subproperty_event_filter(
             request,
@@ -116078,6 +117096,7 @@ def test_update_subproperty_event_filter_rest_interceptors(null_interceptor):
 
         pre.assert_called_once()
         post.assert_called_once()
+        post_with_metadata.assert_called_once()
 
 
 def test_delete_subproperty_event_filter_rest_bad_request(
