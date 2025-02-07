@@ -18817,6 +18817,8 @@ class Commitment(proto.Message):
                 No description available.
             ACCELERATOR_OPTIMIZED_A3_MEGA (156517459):
                 No description available.
+            ACCELERATOR_OPTIMIZED_A3_ULTRA (27812811):
+                No description available.
             COMPUTE_OPTIMIZED (158349023):
                 No description available.
             COMPUTE_OPTIMIZED_C2D (383246453):
@@ -18864,6 +18866,7 @@ class Commitment(proto.Message):
         ACCELERATOR_OPTIMIZED = 280848403
         ACCELERATOR_OPTIMIZED_A3 = 158574526
         ACCELERATOR_OPTIMIZED_A3_MEGA = 156517459
+        ACCELERATOR_OPTIMIZED_A3_ULTRA = 27812811
         COMPUTE_OPTIMIZED = 158349023
         COMPUTE_OPTIMIZED_C2D = 383246453
         COMPUTE_OPTIMIZED_C3 = 428004784
@@ -90880,6 +90883,13 @@ class Scheduling(proto.Message):
             attached to the instance.
 
             This field is a member of `oneof`_ ``_availability_domain``.
+        host_error_timeout_seconds (int):
+            Specify the time in seconds for host error detection, the
+            value must be within the range of [90, 330] with the
+            increment of 30, if unset, the default behavior of host
+            error recovery will be used.
+
+            This field is a member of `oneof`_ ``_host_error_timeout_seconds``.
         instance_termination_action (str):
             Specifies the termination action for the
             instance. Check the InstanceTerminationAction
@@ -91028,6 +91038,11 @@ class Scheduling(proto.Message):
     availability_domain: int = proto.Field(
         proto.INT32,
         number=252514344,
+        optional=True,
+    )
+    host_error_timeout_seconds: int = proto.Field(
+        proto.INT32,
+        number=408317459,
         optional=True,
     )
     instance_termination_action: str = proto.Field(
