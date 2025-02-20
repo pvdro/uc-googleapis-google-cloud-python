@@ -41,6 +41,7 @@ __protobuf__ = proto.module(
         "AddInstanceTargetPoolRequest",
         "AddInstancesInstanceGroupRequest",
         "AddNodesNodeGroupRequest",
+        "AddPacketMirroringRuleNetworkFirewallPolicyRequest",
         "AddPeeringNetworkRequest",
         "AddResourcePoliciesDiskRequest",
         "AddResourcePoliciesInstanceRequest",
@@ -165,6 +166,9 @@ __protobuf__ = proto.module(
         "BfdPacket",
         "BfdStatus",
         "BfdStatusPacketCounts",
+        "BgpRoute",
+        "BgpRouteAsPath",
+        "BgpRouteNetworkLayerReachabilityInformation",
         "Binding",
         "BulkInsertDiskRequest",
         "BulkInsertDiskResource",
@@ -267,6 +271,7 @@ __protobuf__ = proto.module(
         "DeleteRegionUrlMapRequest",
         "DeleteReservationRequest",
         "DeleteResourcePolicyRequest",
+        "DeleteRoutePolicyRouterRequest",
         "DeleteRouteRequest",
         "DeleteRouterRequest",
         "DeleteSecurityPolicyRequest",
@@ -442,6 +447,7 @@ __protobuf__ = proto.module(
         "GetNodeTemplateRequest",
         "GetNodeTypeRequest",
         "GetPacketMirroringRequest",
+        "GetPacketMirroringRuleNetworkFirewallPolicyRequest",
         "GetProjectRequest",
         "GetPublicAdvertisedPrefixeRequest",
         "GetPublicDelegatedPrefixeRequest",
@@ -470,6 +476,7 @@ __protobuf__ = proto.module(
         "GetRegionUrlMapRequest",
         "GetReservationRequest",
         "GetResourcePolicyRequest",
+        "GetRoutePolicyRouterRequest",
         "GetRouteRequest",
         "GetRouterRequest",
         "GetRouterStatusRouterRequest",
@@ -762,6 +769,7 @@ __protobuf__ = proto.module(
         "ListAvailableFeaturesSslPoliciesRequest",
         "ListBackendBucketsRequest",
         "ListBackendServicesRequest",
+        "ListBgpRoutesRoutersRequest",
         "ListDiskTypesRequest",
         "ListDisksRequest",
         "ListDisksStoragePoolsRequest",
@@ -842,6 +850,7 @@ __protobuf__ = proto.module(
         "ListRegionsRequest",
         "ListReservationsRequest",
         "ListResourcePoliciesRequest",
+        "ListRoutePoliciesRoutersRequest",
         "ListRoutersRequest",
         "ListRoutesRequest",
         "ListSecurityPoliciesRequest",
@@ -996,6 +1005,7 @@ __protobuf__ = proto.module(
         "PatchNetworkRequest",
         "PatchNodeGroupRequest",
         "PatchPacketMirroringRequest",
+        "PatchPacketMirroringRuleNetworkFirewallPolicyRequest",
         "PatchPerInstanceConfigsInstanceGroupManagerRequest",
         "PatchPerInstanceConfigsRegionInstanceGroupManagerRequest",
         "PatchPublicAdvertisedPrefixeRequest",
@@ -1011,6 +1021,7 @@ __protobuf__ = proto.module(
         "PatchRegionTargetHttpsProxyRequest",
         "PatchRegionUrlMapRequest",
         "PatchResourcePolicyRequest",
+        "PatchRoutePolicyRouterRequest",
         "PatchRouterRequest",
         "PatchRuleFirewallPolicyRequest",
         "PatchRuleNetworkFirewallPolicyRequest",
@@ -1105,6 +1116,7 @@ __protobuf__ = proto.module(
         "RemoveHealthCheckTargetPoolRequest",
         "RemoveInstanceTargetPoolRequest",
         "RemoveInstancesInstanceGroupRequest",
+        "RemovePacketMirroringRuleNetworkFirewallPolicyRequest",
         "RemovePeeringNetworkRequest",
         "RemoveResourcePoliciesDiskRequest",
         "RemoveResourcePoliciesInstanceRequest",
@@ -1155,6 +1167,8 @@ __protobuf__ = proto.module(
         "Route",
         "RouteAsPath",
         "RouteList",
+        "RoutePolicy",
+        "RoutePolicyPolicyTerm",
         "Router",
         "RouterAdvertisedIpRange",
         "RouterAggregatedList",
@@ -1175,6 +1189,9 @@ __protobuf__ = proto.module(
         "RouterStatusNatStatus",
         "RouterStatusNatStatusNatRuleStatus",
         "RouterStatusResponse",
+        "RoutersGetRoutePolicyResponse",
+        "RoutersListBgpRoutes",
+        "RoutersListRoutePolicies",
         "RoutersPreviewResponse",
         "RoutersScopedList",
         "SSLHealthCheck",
@@ -1494,6 +1511,7 @@ __protobuf__ = proto.module(
         "UpdateRegionHealthCheckRequest",
         "UpdateRegionUrlMapRequest",
         "UpdateReservationRequest",
+        "UpdateRoutePolicyRouterRequest",
         "UpdateRouterRequest",
         "UpdateShieldedInstanceConfigInstanceRequest",
         "UpdateStoragePoolRequest",
@@ -2809,6 +2827,85 @@ class AddNodesNodeGroupRequest(proto.Message):
     zone: str = proto.Field(
         proto.STRING,
         number=3744684,
+    )
+
+
+class AddPacketMirroringRuleNetworkFirewallPolicyRequest(proto.Message):
+    r"""A request message for
+    NetworkFirewallPolicies.AddPacketMirroringRule. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        firewall_policy (str):
+            Name of the firewall policy to update.
+        firewall_policy_rule_resource (google.cloud.compute_v1.types.FirewallPolicyRule):
+            The body resource for this request
+        max_priority (int):
+            When rule.priority is not specified, auto
+            choose a unused priority between minPriority and
+            maxPriority>. This field is exclusive with
+            rule.priority.
+
+            This field is a member of `oneof`_ ``_max_priority``.
+        min_priority (int):
+            When rule.priority is not specified, auto
+            choose a unused priority between minPriority and
+            maxPriority>. This field is exclusive with
+            rule.priority.
+
+            This field is a member of `oneof`_ ``_min_priority``.
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed. For example, consider a situation
+            where you make an initial request and the
+            request times out. If you make the request again
+            with the same request ID, the server can check
+            if original operation with the same request ID
+            was received, and if so, will ignore the second
+            request. This prevents clients from accidentally
+            creating duplicate commitments. The request ID
+            must be a valid UUID with the exception that
+            zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+    """
+
+    firewall_policy: str = proto.Field(
+        proto.STRING,
+        number=498173265,
+    )
+    firewall_policy_rule_resource: "FirewallPolicyRule" = proto.Field(
+        proto.MESSAGE,
+        number=250523523,
+        message="FirewallPolicyRule",
+    )
+    max_priority: int = proto.Field(
+        proto.INT32,
+        number=329635359,
+        optional=True,
+    )
+    min_priority: int = proto.Field(
+        proto.INT32,
+        number=267190513,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
     )
 
 
@@ -11218,17 +11315,23 @@ class AllocationAggregateReservation(proto.Message):
                 No description available.
             VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP (18705267):
                 No description available.
+            VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E (398926997):
+                No description available.
             VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P (517384376):
                 No description available.
             VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P (517384407):
+                No description available.
+            VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P (517384438):
                 No description available.
         """
         UNDEFINED_VM_FAMILY = 0
         VM_FAMILY_CLOUD_TPU_DEVICE_CT3 = 42845948
         VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L = 108020067
         VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP = 18705267
+        VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E = 398926997
         VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P = 517384376
         VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P = 517384407
+        VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P = 517384438
 
     class WorkloadType(proto.Enum):
         r"""The workload type of the instances that will target this
@@ -17556,6 +17659,151 @@ class BfdStatusPacketCounts(proto.Message):
     )
 
 
+class BgpRoute(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        as_paths (MutableSequence[google.cloud.compute_v1.types.BgpRouteAsPath]):
+            [Output only] AS-PATH for the route
+        communities (MutableSequence[str]):
+            [Output only] BGP communities in human-readable A:B format.
+        destination (google.cloud.compute_v1.types.BgpRouteNetworkLayerReachabilityInformation):
+            [Output only] Destination IP range for the route, in
+            human-readable CIDR format
+
+            This field is a member of `oneof`_ ``_destination``.
+        med (int):
+            [Output only] BGP multi-exit discriminator
+
+            This field is a member of `oneof`_ ``_med``.
+        origin (str):
+            [Output only] BGP origin (EGP, IGP or INCOMPLETE) Check the
+            Origin enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_origin``.
+    """
+
+    class Origin(proto.Enum):
+        r"""[Output only] BGP origin (EGP, IGP or INCOMPLETE)
+
+        Values:
+            UNDEFINED_ORIGIN (0):
+                A value indicating that the enum field is not
+                set.
+            BGP_ORIGIN_EGP (378906473):
+                No description available.
+            BGP_ORIGIN_IGP (378910317):
+                No description available.
+            BGP_ORIGIN_INCOMPLETE (452839811):
+                No description available.
+        """
+        UNDEFINED_ORIGIN = 0
+        BGP_ORIGIN_EGP = 378906473
+        BGP_ORIGIN_IGP = 378910317
+        BGP_ORIGIN_INCOMPLETE = 452839811
+
+    as_paths: MutableSequence["BgpRouteAsPath"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=137568929,
+        message="BgpRouteAsPath",
+    )
+    communities: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=188262983,
+    )
+    destination: "BgpRouteNetworkLayerReachabilityInformation" = proto.Field(
+        proto.MESSAGE,
+        number=180765710,
+        optional=True,
+        message="BgpRouteNetworkLayerReachabilityInformation",
+    )
+    med: int = proto.Field(
+        proto.UINT32,
+        number=107980,
+        optional=True,
+    )
+    origin: str = proto.Field(
+        proto.STRING,
+        number=65122086,
+        optional=True,
+    )
+
+
+class BgpRouteAsPath(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        asns (MutableSequence[int]):
+            [Output only] ASNs in the path segment. When type is
+            SEQUENCE, these are ordered.
+        type_ (str):
+            [Output only] Type of AS-PATH segment (SEQUENCE or SET)
+            Check the Type enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_type``.
+    """
+
+    class Type(proto.Enum):
+        r"""[Output only] Type of AS-PATH segment (SEQUENCE or SET)
+
+        Values:
+            UNDEFINED_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            AS_PATH_TYPE_SEQUENCE (362887609):
+                No description available.
+            AS_PATH_TYPE_SET (302584650):
+                No description available.
+        """
+        UNDEFINED_TYPE = 0
+        AS_PATH_TYPE_SEQUENCE = 362887609
+        AS_PATH_TYPE_SET = 302584650
+
+    asns: MutableSequence[int] = proto.RepeatedField(
+        proto.INT32,
+        number=3003767,
+    )
+    type_: str = proto.Field(
+        proto.STRING,
+        number=3575610,
+        optional=True,
+    )
+
+
+class BgpRouteNetworkLayerReachabilityInformation(proto.Message):
+    r"""Network Layer Reachability Information (NLRI) for a route.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        path_id (int):
+            If the BGP session supports multiple paths
+            (RFC 7911), the path identifier for this route.
+
+            This field is a member of `oneof`_ ``_path_id``.
+        prefix (str):
+            Human readable CIDR notation for a prefix.
+            E.g. 10.42.0.0/16.
+
+            This field is a member of `oneof`_ ``_prefix``.
+    """
+
+    path_id: int = proto.Field(
+        proto.UINT32,
+        number=282287989,
+        optional=True,
+    )
+    prefix: str = proto.Field(
+        proto.STRING,
+        number=93631122,
+        optional=True,
+    )
+
+
 class Binding(proto.Message):
     r"""Associates ``members``, or principals, with a ``role``.
 
@@ -18573,38 +18821,45 @@ class CloneRulesRegionNetworkFirewallPolicyRequest(proto.Message):
 
 
 class Commitment(proto.Message):
-    r"""Represents a regional Commitment resource. Creating a
-    commitment resource means that you are purchasing a committed
-    use contract with an explicit start and end time. You can create
-    commitments based on vCPUs and memory usage and receive
-    discounted rates. For full details, read Signing Up for
-    Committed Use Discounts.
+    r"""Represents a regional resource-based commitment resource.
+    Creating this commitment resource means that you are purchasing
+    a resource-based committed use contract, with an explicit start
+    and end time. You can purchase resource-based commitments for
+    both hardware and software resources. For more information, read
+    Resource-based committed use discounts
 
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
         auto_renew (bool):
-            Specifies whether to enable automatic renewal
-            for the commitment. The default value is false
-            if not specified. The field can be updated until
-            the day of the commitment expiration at 12:00am
-            PST. If the field is set to true, the commitment
-            will be automatically renewed for either one or
-            three years according to the terms of the
-            existing commitment.
+            Specifies whether to automatically renew the
+            commitment at the end of its current term. The
+            default value is false. If you set the field to
+            true, each time your commitment reaches the end
+            of its term, Compute Engine automatically renews
+            it for another term. You can update this field
+            anytime before the commitment expires. For
+            example, if the commitment is set to expire at
+            12 AM UTC-8 on January 3, 2027, you can update
+            this field until 11:59 PM UTC-8 on January 2,
+            2027.
 
             This field is a member of `oneof`_ ``_auto_renew``.
         category (str):
-            The category of the commitment. Category
-            MACHINE specifies commitments composed of
-            machine resources such as VCPU or MEMORY, listed
-            in resources. Category LICENSE specifies
-            commitments composed of software licenses,
-            listed in licenseResources. Note that only
-            MACHINE commitments should have a Type
-            specified. Check the Category enum for the list
-            of possible values.
+            The category of the commitment; specifies
+            whether the commitment is for hardware or
+            software resources. Category MACHINE specifies
+            that you are committing to hardware machine
+            resources such as VCPU or MEMORY, listed in
+            resources. Category LICENSE specifies that you
+            are committing to software licenses, listed in
+            licenseResources. Note that if you specify
+            MACHINE commitments, then you must also specify
+            a type to indicate the machine series of the
+            hardware resource that you are committing to.
+            Check the Category enum for the list of possible
+            values.
 
             This field is a member of `oneof`_ ``_category``.
         creation_timestamp (str):
@@ -18612,16 +18867,16 @@ class Commitment(proto.Message):
 
             This field is a member of `oneof`_ ``_creation_timestamp``.
         custom_end_timestamp (str):
-            [Input Only] Optional, specifies the CUD end time requested
-            by the customer in RFC3339 text format. Needed when the
-            customer wants CUD's end date is later than the start date +
+            [Input Only] Optional, specifies the requested commitment
+            end time in RFC3339 text format. Use this option when the
+            desired commitment's end date is later than the start date +
             term duration.
 
             This field is a member of `oneof`_ ``_custom_end_timestamp``.
         description (str):
-            An optional description of this resource.
-            Provide this property when you create the
-            resource.
+            An optional description of the commitment.
+            You can provide this property when you create
+            the resource.
 
             This field is a member of `oneof`_ ``_description``.
         end_timestamp (str):
@@ -18629,14 +18884,7 @@ class Commitment(proto.Message):
 
             This field is a member of `oneof`_ ``_end_timestamp``.
         existing_reservations (MutableSequence[str]):
-            Specifies the already existing reservations
-            to attach to the Commitment. This field is
-            optional, and it can be a full or partial URL.
-            For example, the following are valid URLs to an
-            reservation: -
-            https://www.googleapis.com/compute/v1/projects/project/zones/zone
-            /reservations/reservation -
-            projects/project/zones/zone/reservations/reservation
+
         id (int):
             [Output Only] The unique identifier for the resource. This
             identifier is defined by the server.
@@ -18653,13 +18901,14 @@ class Commitment(proto.Message):
 
             This field is a member of `oneof`_ ``_license_resource``.
         merge_source_commitments (MutableSequence[str]):
-            List of source commitments to be merged into
-            a new commitment.
+            The list of source commitments that you are
+            merging to create the new merged commitment. For
+            more information, see Merging commitments.
         name (str):
-            Name of the resource. Provided by the client when the
-            resource is created. The name must be 1-63 characters long,
-            and comply with RFC1035. Specifically, the name must be 1-63
-            characters long and match the regular expression
+            Name of the commitment. You must specify a name when you
+            purchase the commitment. The name must be 1-63 characters
+            long, and comply with RFC1035. Specifically, the name must
+            be 1-63 characters long and match the regular expression
             ``[a-z]([-a-z0-9]*[a-z0-9])?`` which means the first
             character must be a lowercase letter, and all following
             characters must be a dash, lowercase letter, or digit,
@@ -18667,35 +18916,51 @@ class Commitment(proto.Message):
 
             This field is a member of `oneof`_ ``_name``.
         plan (str):
-            The plan for this commitment, which determines duration and
-            discount rate. The currently supported plans are
-            TWELVE_MONTH (1 year), and THIRTY_SIX_MONTH (3 years). Check
-            the Plan enum for the list of possible values.
+            The minimum time duration that you commit to purchasing
+            resources. The plan that you choose determines the preset
+            term length of the commitment (which is 1 year or 3 years)
+            and affects the discount rate that you receive for your
+            resources. Committing to a longer time duration typically
+            gives you a higher discount rate. The supported values for
+            this field are TWELVE_MONTH (1 year), and THIRTY_SIX_MONTH
+            (3 years). Check the Plan enum for the list of possible
+            values.
 
             This field is a member of `oneof`_ ``_plan``.
         region (str):
-            [Output Only] URL of the region where this commitment may be
-            used.
+            [Output Only] URL of the region where the commitment and
+            committed resources are located.
 
             This field is a member of `oneof`_ ``_region``.
         reservations (MutableSequence[google.cloud.compute_v1.types.Reservation]):
-            List of create-on-create reservations for
-            this commitment.
+            The list of new reservations that you want to
+            create and attach to this commitment. You must
+            attach reservations to your commitment if your
+            commitment specifies any GPUs or Local SSD
+            disks. For more information, see Attach
+            reservations to resource-based commitments.
+            Specify this property only if you want to create
+            new reservations to attach. To attach existing
+            reservations, specify the existingReservations
+            property instead.
         resource_status (google.cloud.compute_v1.types.CommitmentResourceStatus):
             [Output Only] Status information for Commitment resource.
 
             This field is a member of `oneof`_ ``_resource_status``.
         resources (MutableSequence[google.cloud.compute_v1.types.ResourceCommitment]):
-            A list of commitment amounts for particular
-            resources. Note that VCPU and MEMORY resource
-            commitments must occur together.
+            The list of all the hardware resources, with
+            their types and amounts, that you want to commit
+            to. Specify as a separate entry in the list for
+            each individual resource type.
         self_link (str):
             [Output Only] Server-defined URL for the resource.
 
             This field is a member of `oneof`_ ``_self_link``.
         split_source_commitment (str):
-            Source commitment to be split into a new
-            commitment.
+            The source commitment from which you are
+            transferring resources to create the new split
+            commitment. For more information, see Split
+            commitments.
 
             This field is a member of `oneof`_ ``_split_source_commitment``.
         start_timestamp (str):
@@ -18705,9 +18970,9 @@ class Commitment(proto.Message):
         status (str):
             [Output Only] Status of the commitment with regards to
             eventual expiration (each commitment has an end date
-            defined). One of the following values: NOT_YET_ACTIVE,
-            ACTIVE, EXPIRED. Check the Status enum for the list of
-            possible values.
+            defined). Status can be one of the following values:
+            NOT_YET_ACTIVE, ACTIVE, or EXPIRED. Check the Status enum
+            for the list of possible values.
 
             This field is a member of `oneof`_ ``_status``.
         status_message (str):
@@ -18716,23 +18981,38 @@ class Commitment(proto.Message):
 
             This field is a member of `oneof`_ ``_status_message``.
         type_ (str):
-            The type of commitment, which affects the discount rate and
-            the eligible resources. Type MEMORY_OPTIMIZED specifies a
-            commitment that will only apply to memory optimized
-            machines. Type ACCELERATOR_OPTIMIZED specifies a commitment
-            that will only apply to accelerator optimized machines.
+            The type of commitment; specifies the machine series for
+            which you want to commit to purchasing resources. The choice
+            of machine series affects the discount rate and the eligible
+            resource types. The type must be one of the following:
+            ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,
+            ACCELERATOR_OPTIMIZED_A3_MEGA, COMPUTE_OPTIMIZED,
+            COMPUTE_OPTIMIZED_C2D, COMPUTE_OPTIMIZED_C3,
+            COMPUTE_OPTIMIZED_C3D, COMPUTE_OPTIMIZED_H3,
+            GENERAL_PURPOSE, GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,
+            GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D, GENERAL_PURPOSE_N4,
+            GENERAL_PURPOSE_T2D, GRAPHICS_OPTIMIZED, MEMORY_OPTIMIZED,
+            MEMORY_OPTIMIZED_M3, MEMORY_OPTIMIZED_X4,
+            STORAGE_OPTIMIZED_Z3. For example, type MEMORY_OPTIMIZED
+            specifies a commitment that applies only to eligible
+            resources of memory optimized M1 and M2 machine series. Type
+            GENERAL_PURPOSE specifies a commitment that applies only to
+            eligible resources of general purpose N1 machine series.
             Check the Type enum for the list of possible values.
 
             This field is a member of `oneof`_ ``_type``.
     """
 
     class Category(proto.Enum):
-        r"""The category of the commitment. Category MACHINE specifies
-        commitments composed of machine resources such as VCPU or
-        MEMORY, listed in resources. Category LICENSE specifies
-        commitments composed of software licenses, listed in
-        licenseResources. Note that only MACHINE commitments should have
-        a Type specified.
+        r"""The category of the commitment; specifies whether the
+        commitment is for hardware or software resources. Category
+        MACHINE specifies that you are committing to hardware machine
+        resources such as VCPU or MEMORY, listed in resources. Category
+        LICENSE specifies that you are committing to software licenses,
+        listed in licenseResources. Note that if you specify MACHINE
+        commitments, then you must also specify a type to indicate the
+        machine series of the hardware resource that you are committing
+        to.
 
         Values:
             UNDEFINED_CATEGORY (0):
@@ -18751,8 +19031,12 @@ class Commitment(proto.Message):
         MACHINE = 469553191
 
     class Plan(proto.Enum):
-        r"""The plan for this commitment, which determines duration and discount
-        rate. The currently supported plans are TWELVE_MONTH (1 year), and
+        r"""The minimum time duration that you commit to purchasing resources.
+        The plan that you choose determines the preset term length of the
+        commitment (which is 1 year or 3 years) and affects the discount
+        rate that you receive for your resources. Committing to a longer
+        time duration typically gives you a higher discount rate. The
+        supported values for this field are TWELVE_MONTH (1 year), and
         THIRTY_SIX_MONTH (3 years).
 
         Values:
@@ -18773,8 +19057,8 @@ class Commitment(proto.Message):
 
     class Status(proto.Enum):
         r"""[Output Only] Status of the commitment with regards to eventual
-        expiration (each commitment has an end date defined). One of the
-        following values: NOT_YET_ACTIVE, ACTIVE, EXPIRED.
+        expiration (each commitment has an end date defined). Status can be
+        one of the following values: NOT_YET_ACTIVE, ACTIVE, or EXPIRED.
 
         Values:
             UNDEFINED_STATUS (0):
@@ -18801,11 +19085,21 @@ class Commitment(proto.Message):
         NOT_YET_ACTIVE = 20607337
 
     class Type(proto.Enum):
-        r"""The type of commitment, which affects the discount rate and the
-        eligible resources. Type MEMORY_OPTIMIZED specifies a commitment
-        that will only apply to memory optimized machines. Type
-        ACCELERATOR_OPTIMIZED specifies a commitment that will only apply to
-        accelerator optimized machines.
+        r"""The type of commitment; specifies the machine series for which you
+        want to commit to purchasing resources. The choice of machine series
+        affects the discount rate and the eligible resource types. The type
+        must be one of the following: ACCELERATOR_OPTIMIZED,
+        ACCELERATOR_OPTIMIZED_A3, ACCELERATOR_OPTIMIZED_A3_MEGA,
+        COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D, COMPUTE_OPTIMIZED_C3,
+        COMPUTE_OPTIMIZED_C3D, COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,
+        GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2, GENERAL_PURPOSE_N2,
+        GENERAL_PURPOSE_N2D, GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,
+        GRAPHICS_OPTIMIZED, MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,
+        MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3. For example, type
+        MEMORY_OPTIMIZED specifies a commitment that applies only to
+        eligible resources of memory optimized M1 and M2 machine series.
+        Type GENERAL_PURPOSE specifies a commitment that applies only to
+        eligible resources of general purpose N1 machine series.
 
         Values:
             UNDEFINED_TYPE (0):
@@ -18860,7 +19154,10 @@ class Commitment(proto.Message):
             STORAGE_OPTIMIZED_Z3 (316796085):
                 No description available.
             TYPE_UNSPECIFIED (437714322):
-                No description available.
+                Note for internal users: When adding a new enum Type for v1,
+                make sure to also add it in the comment for the
+                ``optional Type type`` definition. This ensures that the
+                public documentation displays the new enum Type.
         """
         UNDEFINED_TYPE = 0
         ACCELERATOR_OPTIMIZED = 280848403
@@ -19191,7 +19488,8 @@ class CommitmentsScopedList(proto.Message):
 
     Attributes:
         commitments (MutableSequence[google.cloud.compute_v1.types.Commitment]):
-            [Output Only] A list of commitments contained in this scope.
+            [Output Only] The list of commitments contained in this
+            scope.
         warning (google.cloud.compute_v1.types.Warning):
             [Output Only] Informational warning which replaces the list
             of commitments when the list is empty.
@@ -23260,6 +23558,70 @@ class DeleteResourcePolicyRequest(proto.Message):
     resource_policy: str = proto.Field(
         proto.STRING,
         number=159240835,
+    )
+
+
+class DeleteRoutePolicyRouterRequest(proto.Message):
+    r"""A request message for Routers.DeleteRoutePolicy. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        policy (str):
+            The Policy name for this request. Name must
+            conform to RFC1035
+
+            This field is a member of `oneof`_ ``_policy``.
+        project (str):
+            Project ID for this request.
+        region (str):
+            Name of the region for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed. For example, consider a situation
+            where you make an initial request and the
+            request times out. If you make the request again
+            with the same request ID, the server can check
+            if original operation with the same request ID
+            was received, and if so, will ignore the second
+            request. This prevents clients from accidentally
+            creating duplicate commitments. The request ID
+            must be a valid UUID with the exception that
+            zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        router (str):
+            Name of the Router resource where Route
+            Policy is defined.
+    """
+
+    policy: str = proto.Field(
+        proto.STRING,
+        number=91071794,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    router: str = proto.Field(
+        proto.STRING,
+        number=148608841,
     )
 
 
@@ -28251,6 +28613,9 @@ class FirewallPolicy(proto.Message):
             which uniquely identifies the Organization Firewall Policy.
 
             This field is a member of `oneof`_ ``_name``.
+        packet_mirroring_rules (MutableSequence[google.cloud.compute_v1.types.FirewallPolicyRule]):
+            A list of packet mirroring rules that belong
+            to this policy.
         parent (str):
             [Output Only] The parent of the firewall policy. This field
             is not applicable to network firewall policies.
@@ -28340,6 +28705,11 @@ class FirewallPolicy(proto.Message):
         proto.STRING,
         number=3373707,
         optional=True,
+    )
+    packet_mirroring_rules: MutableSequence["FirewallPolicyRule"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=531644356,
+        message="FirewallPolicyRule",
     )
     parent: str = proto.Field(
         proto.STRING,
@@ -32632,6 +33002,42 @@ class GetPacketMirroringRequest(proto.Message):
     )
 
 
+class GetPacketMirroringRuleNetworkFirewallPolicyRequest(proto.Message):
+    r"""A request message for
+    NetworkFirewallPolicies.GetPacketMirroringRule. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        firewall_policy (str):
+            Name of the firewall policy to which the
+            queried rule belongs.
+        priority (int):
+            The priority of the rule to get from the
+            firewall policy.
+
+            This field is a member of `oneof`_ ``_priority``.
+        project (str):
+            Project ID for this request.
+    """
+
+    firewall_policy: str = proto.Field(
+        proto.STRING,
+        number=498173265,
+    )
+    priority: int = proto.Field(
+        proto.INT32,
+        number=445151652,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+
+
 class GetProjectRequest(proto.Message):
     r"""A request message for Projects.Get. See the method
     description for details.
@@ -33380,6 +33786,48 @@ class GetResourcePolicyRequest(proto.Message):
     resource_policy: str = proto.Field(
         proto.STRING,
         number=159240835,
+    )
+
+
+class GetRoutePolicyRouterRequest(proto.Message):
+    r"""A request message for Routers.GetRoutePolicy. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        policy (str):
+            The Policy name for this request. Name must
+            conform to RFC1035
+
+            This field is a member of `oneof`_ ``_policy``.
+        project (str):
+            Project ID for this request.
+        region (str):
+            Name of the region for this request.
+        router (str):
+            Name of the Router resource to query for the
+            route policy. The name should conform to
+            RFC1035.
+    """
+
+    policy: str = proto.Field(
+        proto.STRING,
+        number=91071794,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    router: str = proto.Field(
+        proto.STRING,
+        number=148608841,
     )
 
 
@@ -47349,6 +47797,9 @@ class InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Messag
             [Output Only] The name of the firewall policy.
 
             This field is a member of `oneof`_ ``_name``.
+        packet_mirroring_rules (MutableSequence[google.cloud.compute_v1.types.FirewallPolicyRule]):
+            [Output Only] The packet mirroring rules that apply to the
+            instance.
         priority (int):
             [Output only] Priority of firewall policy association. Not
             applicable for type=HIERARCHY.
@@ -47411,6 +47862,11 @@ class InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Messag
         proto.STRING,
         number=3373707,
         optional=True,
+    )
+    packet_mirroring_rules: MutableSequence["FirewallPolicyRule"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=531644356,
+        message="FirewallPolicyRule",
     )
     priority: int = proto.Field(
         proto.INT32,
@@ -52169,16 +52625,15 @@ class LicenseResourceCommitment(proto.Message):
 
     Attributes:
         amount (int):
-            The number of licenses purchased.
+            The number of licenses you plan to purchase.
 
             This field is a member of `oneof`_ ``_amount``.
         cores_per_license (str):
-            Specifies the core range of the instance for
-            which this license applies.
+            The number of cores per license.
 
             This field is a member of `oneof`_ ``_cores_per_license``.
         license_ (str):
-            Any applicable license URI.
+            The applicable license URI.
 
             This field is a member of `oneof`_ ``_license``.
     """
@@ -53213,6 +53668,237 @@ class ListBackendServicesRequest(proto.Message):
         proto.BOOL,
         number=517198390,
         optional=True,
+    )
+
+
+class ListBgpRoutesRoutersRequest(proto.Message):
+    r"""A request message for Routers.ListBgpRoutes. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        address_family (str):
+            (Required) limit results to this address
+            family (either IPv4 or IPv6) Check the
+            AddressFamily enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_address_family``.
+        destination_prefix (str):
+            Limit results to destinations that are
+            subnets of this CIDR range
+
+            This field is a member of `oneof`_ ``_destination_prefix``.
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request. If you want to use AIP-160, your
+            expression must specify the field name, an operator, and the
+            value that you want to use for filtering. The value must be
+            a string, a number, or a boolean. The operator must be
+            either ``=``, ``!=``, ``>``, ``<``, ``<=``, ``>=`` or ``:``.
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``. The ``:*``
+            comparison can be used to test whether a key has been
+            defined. For example, to find all objects with ``owner``
+            label use: ``labels.owner:*`` You can also filter nested
+            fields. For example, you could specify
+            ``scheduling.automaticRestart = false`` to include instances
+            only if they are not scheduled for automatic restarts. You
+            can use filtering on nested fields to filter based on
+            resource labels. To filter on multiple expressions, provide
+            each separate expression within parentheses. For example:
+            ``(scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake")``
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+            ``(cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true)``
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")`` The
+            literal value is interpreted as a regular expression using
+            Google RE2 library syntax. The literal value must match the
+            entire field. For example, to filter for instances that do
+            not end with name "instance", you would use
+            ``name ne .*instance``. You cannot combine constraints on
+            multiple fields using regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name. You can also sort results in descending order based on
+            the creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first. Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        peer (str):
+            (Required) limit results to the BGP peer with
+            the given name. Name should conform to RFC1035.
+
+            This field is a member of `oneof`_ ``_peer``.
+        policy_applied (bool):
+            When true, the method returns post-policy
+            routes. Otherwise, it returns pre-policy routes.
+
+            This field is a member of `oneof`_ ``_policy_applied``.
+        project (str):
+            Project ID for this request.
+        region (str):
+            Name of the region for this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false. For example, when
+            partial success behavior is enabled,
+            aggregatedList for a single zone scope either
+            returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+        route_type (str):
+            (Required) limit results to this type of
+            route (either LEARNED or ADVERTISED) Check the
+            RouteType enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_route_type``.
+        router (str):
+            Name or id of the resource for this request.
+            Name should conform to RFC1035.
+    """
+
+    class AddressFamily(proto.Enum):
+        r"""(Required) limit results to this address family (either IPv4
+        or IPv6)
+
+        Values:
+            UNDEFINED_ADDRESS_FAMILY (0):
+                A value indicating that the enum field is not
+                set.
+            IPV4 (2254341):
+                No description available.
+            IPV6 (2254343):
+                No description available.
+            UNSPECIFIED_IP_VERSION (72938440):
+                No description available.
+        """
+        UNDEFINED_ADDRESS_FAMILY = 0
+        IPV4 = 2254341
+        IPV6 = 2254343
+        UNSPECIFIED_IP_VERSION = 72938440
+
+    class RouteType(proto.Enum):
+        r"""(Required) limit results to this type of route (either
+        LEARNED or ADVERTISED)
+
+        Values:
+            UNDEFINED_ROUTE_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            ADVERTISED (20302109):
+                No description available.
+            LEARNED (231892419):
+                No description available.
+            UNSPECIFIED_ROUTE_TYPE (248064440):
+                No description available.
+        """
+        UNDEFINED_ROUTE_TYPE = 0
+        ADVERTISED = 20302109
+        LEARNED = 231892419
+        UNSPECIFIED_ROUTE_TYPE = 248064440
+
+    address_family: str = proto.Field(
+        proto.STRING,
+        number=173744655,
+        optional=True,
+    )
+    destination_prefix: str = proto.Field(
+        proto.STRING,
+        number=263872483,
+        optional=True,
+    )
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    peer: str = proto.Field(
+        proto.STRING,
+        number=3436898,
+        optional=True,
+    )
+    policy_applied: bool = proto.Field(
+        proto.BOOL,
+        number=379464304,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+    route_type: str = proto.Field(
+        proto.STRING,
+        number=375888752,
+        optional=True,
+    )
+    router: str = proto.Field(
+        proto.STRING,
+        number=148608841,
     )
 
 
@@ -63772,6 +64458,144 @@ class ListResourcePoliciesRequest(proto.Message):
     )
 
 
+class ListRoutePoliciesRoutersRequest(proto.Message):
+    r"""A request message for Routers.ListRoutePolicies. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request. If you want to use AIP-160, your
+            expression must specify the field name, an operator, and the
+            value that you want to use for filtering. The value must be
+            a string, a number, or a boolean. The operator must be
+            either ``=``, ``!=``, ``>``, ``<``, ``<=``, ``>=`` or ``:``.
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``. The ``:*``
+            comparison can be used to test whether a key has been
+            defined. For example, to find all objects with ``owner``
+            label use: ``labels.owner:*`` You can also filter nested
+            fields. For example, you could specify
+            ``scheduling.automaticRestart = false`` to include instances
+            only if they are not scheduled for automatic restarts. You
+            can use filtering on nested fields to filter based on
+            resource labels. To filter on multiple expressions, provide
+            each separate expression within parentheses. For example:
+            ``(scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake")``
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+            ``(cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true)``
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")`` The
+            literal value is interpreted as a regular expression using
+            Google RE2 library syntax. The literal value must match the
+            entire field. For example, to filter for instances that do
+            not end with name "instance", you would use
+            ``name ne .*instance``. You cannot combine constraints on
+            multiple fields using regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name. You can also sort results in descending order based on
+            the creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first. Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        project (str):
+            Project ID for this request.
+        region (str):
+            Name of the region for this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false. For example, when
+            partial success behavior is enabled,
+            aggregatedList for a single zone scope either
+            returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+        router (str):
+            Name or id of the resource for this request.
+            Name should conform to RFC1035.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+    router: str = proto.Field(
+        proto.STRING,
+        number=148608841,
+    )
+
+
 class ListRoutersRequest(proto.Message):
     r"""A request message for Routers.List. See the method
     description for details.
@@ -71871,7 +72695,6 @@ class NetworkProfile(proto.Message):
 
             This field is a member of `oneof`_ ``_self_link_with_id``.
         zone (str):
-            [Output Only] Zone to which the network is restricted.
 
             This field is a member of `oneof`_ ``_zone``.
     """
@@ -72983,6 +73806,9 @@ class NetworksGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Message
             [Output Only] The name of the firewall policy.
 
             This field is a member of `oneof`_ ``_name``.
+        packet_mirroring_rules (MutableSequence[google.cloud.compute_v1.types.FirewallPolicyRule]):
+            [Output Only] The packet mirroring rules that apply to the
+            network.
         priority (int):
             [Output only] Priority of firewall policy association. Not
             applicable for type=HIERARCHY.
@@ -73032,6 +73858,11 @@ class NetworksGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Message
         proto.STRING,
         number=3373707,
         optional=True,
+    )
+    packet_mirroring_rules: MutableSequence["FirewallPolicyRule"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=531644356,
+        message="FirewallPolicyRule",
     )
     priority: int = proto.Field(
         proto.INT32,
@@ -74505,6 +75336,11 @@ class NodeType(proto.Message):
             in GB.
 
             This field is a member of `oneof`_ ``_local_ssd_gb``.
+        max_vms (int):
+            [Output Only] Maximum number of VMs that can be created for
+            this node type.
+
+            This field is a member of `oneof`_ ``_max_vms``.
         memory_mb (int):
             [Output Only] The amount of physical memory available to the
             node type, defined in MB.
@@ -74564,6 +75400,11 @@ class NodeType(proto.Message):
     local_ssd_gb: int = proto.Field(
         proto.INT32,
         number=329237578,
+        optional=True,
+    )
+    max_vms: int = proto.Field(
+        proto.INT32,
+        number=307579713,
         optional=True,
     )
     memory_mb: int = proto.Field(
@@ -77585,6 +78426,70 @@ class PatchPacketMirroringRequest(proto.Message):
     )
 
 
+class PatchPacketMirroringRuleNetworkFirewallPolicyRequest(proto.Message):
+    r"""A request message for
+    NetworkFirewallPolicies.PatchPacketMirroringRule. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        firewall_policy (str):
+            Name of the firewall policy to update.
+        firewall_policy_rule_resource (google.cloud.compute_v1.types.FirewallPolicyRule):
+            The body resource for this request
+        priority (int):
+            The priority of the rule to patch.
+
+            This field is a member of `oneof`_ ``_priority``.
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed. For example, consider a situation
+            where you make an initial request and the
+            request times out. If you make the request again
+            with the same request ID, the server can check
+            if original operation with the same request ID
+            was received, and if so, will ignore the second
+            request. This prevents clients from accidentally
+            creating duplicate commitments. The request ID
+            must be a valid UUID with the exception that
+            zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+    """
+
+    firewall_policy: str = proto.Field(
+        proto.STRING,
+        number=498173265,
+    )
+    firewall_policy_rule_resource: "FirewallPolicyRule" = proto.Field(
+        proto.MESSAGE,
+        number=250523523,
+        message="FirewallPolicyRule",
+    )
+    priority: int = proto.Field(
+        proto.INT32,
+        number=445151652,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+
+
 class PatchPerInstanceConfigsInstanceGroupManagerRequest(proto.Message):
     r"""A request message for
     InstanceGroupManagers.PatchPerInstanceConfigs. See the method
@@ -78500,6 +79405,67 @@ class PatchResourcePolicyRequest(proto.Message):
         proto.STRING,
         number=500079778,
         optional=True,
+    )
+
+
+class PatchRoutePolicyRouterRequest(proto.Message):
+    r"""A request message for Routers.PatchRoutePolicy. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        region (str):
+            Name of the region for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed. For example, consider a situation
+            where you make an initial request and the
+            request times out. If you make the request again
+            with the same request ID, the server can check
+            if original operation with the same request ID
+            was received, and if so, will ignore the second
+            request. This prevents clients from accidentally
+            creating duplicate commitments. The request ID
+            must be a valid UUID with the exception that
+            zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        route_policy_resource (google.cloud.compute_v1.types.RoutePolicy):
+            The body resource for this request
+        router (str):
+            Name of the Router resource where Route
+            Policy is defined.
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    route_policy_resource: "RoutePolicy" = proto.Field(
+        proto.MESSAGE,
+        number=116219525,
+        message="RoutePolicy",
+    )
+    router: str = proto.Field(
+        proto.STRING,
+        number=148608841,
     )
 
 
@@ -84221,6 +85187,14 @@ class RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewal
             [Output Only] The name of the firewall policy.
 
             This field is a member of `oneof`_ ``_name``.
+        packet_mirroring_rules (MutableSequence[google.cloud.compute_v1.types.FirewallPolicyRule]):
+            [Output only] The packet mirroring rules that apply to the
+            network.
+        priority (int):
+            [Output only] Priority of firewall policy association. Not
+            applicable for type=HIERARCHY.
+
+            This field is a member of `oneof`_ ``_priority``.
         rules (MutableSequence[google.cloud.compute_v1.types.FirewallPolicyRule]):
             [Output only] The rules that apply to the network.
         type_ (str):
@@ -84247,6 +85221,10 @@ class RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewal
                 No description available.
             NETWORK_REGIONAL (190804272):
                 No description available.
+            SYSTEM_GLOBAL (60099507):
+                No description available.
+            SYSTEM_REGIONAL (161777199):
+                No description available.
             UNSPECIFIED (526786327):
                 No description available.
         """
@@ -84254,6 +85232,8 @@ class RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewal
         HIERARCHY = 69902869
         NETWORK = 413984270
         NETWORK_REGIONAL = 190804272
+        SYSTEM_GLOBAL = 60099507
+        SYSTEM_REGIONAL = 161777199
         UNSPECIFIED = 526786327
 
     display_name: str = proto.Field(
@@ -84264,6 +85244,16 @@ class RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewal
     name: str = proto.Field(
         proto.STRING,
         number=3373707,
+        optional=True,
+    )
+    packet_mirroring_rules: MutableSequence["FirewallPolicyRule"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=531644356,
+        message="FirewallPolicyRule",
+    )
+    priority: int = proto.Field(
+        proto.INT32,
+        number=445151652,
         optional=True,
     )
     rules: MutableSequence["FirewallPolicyRule"] = proto.RepeatedField(
@@ -84742,6 +85732,64 @@ class RemoveInstancesInstanceGroupRequest(proto.Message):
     zone: str = proto.Field(
         proto.STRING,
         number=3744684,
+    )
+
+
+class RemovePacketMirroringRuleNetworkFirewallPolicyRequest(proto.Message):
+    r"""A request message for
+    NetworkFirewallPolicies.RemovePacketMirroringRule. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        firewall_policy (str):
+            Name of the firewall policy to update.
+        priority (int):
+            The priority of the rule to remove from the
+            firewall policy.
+
+            This field is a member of `oneof`_ ``_priority``.
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed. For example, consider a situation
+            where you make an initial request and the
+            request times out. If you make the request again
+            with the same request ID, the server can check
+            if original operation with the same request ID
+            was received, and if so, will ignore the second
+            request. This prevents clients from accidentally
+            creating duplicate commitments. The request ID
+            must be a valid UUID with the exception that
+            zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+    """
+
+    firewall_policy: str = proto.Field(
+        proto.STRING,
+        number=498173265,
+    )
+    priority: int = proto.Field(
+        proto.INT32,
+        number=445151652,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
     )
 
 
@@ -86118,38 +87166,48 @@ class ResizeReservationRequest(proto.Message):
 
 
 class ResourceCommitment(proto.Message):
-    r"""Commitment for a particular resource (a Commitment is
-    composed of one or more of these).
+    r"""Commitment for a particular hardware resource (a commitment
+    is composed of one or more of these).
 
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
         accelerator_type (str):
-            Name of the accelerator type resource.
-            Applicable only when the type is ACCELERATOR.
+            Name of the accelerator type or GPU resource.
+            Specify this field only when the type of
+            hardware resource is ACCELERATOR.
 
             This field is a member of `oneof`_ ``_accelerator_type``.
         amount (int):
-            The amount of the resource purchased (in a
-            type-dependent unit, such as bytes). For vCPUs,
-            this can just be an integer. For memory, this
-            must be provided in MB. Memory must be a
-            multiple of 256 MB, with up to 6.5GB of memory
-            per every vCPU.
+            The quantity of the hardware resource that
+            you want to commit to purchasing (in a
+            type-dependent unit). - For vCPUs, you must
+            specify an integer value. - For memory, you
+            specify the amount of MB that you want. The
+            value you specify must be a multiple of 256 MB,
+            with up to 6.5 GB of memory per every vCPU. -
+            For GPUs, you must specify an integer value. -
+            For Local SSD disks, you must specify the amount
+            in GB. The size of a single Local SSD disk is
+            375 GB.
 
             This field is a member of `oneof`_ ``_amount``.
         type_ (str):
-            Type of resource for which this commitment applies. Possible
-            values are VCPU, MEMORY, LOCAL_SSD, and ACCELERATOR. Check
-            the Type enum for the list of possible values.
+            The type of hardware resource that you want to specify. You
+            can specify any of the following values: - VCPU - MEMORY -
+            LOCAL_SSD - ACCELERATOR Specify as a separate entry in the
+            list for each individual resource type. Check the Type enum
+            for the list of possible values.
 
             This field is a member of `oneof`_ ``_type``.
     """
 
     class Type(proto.Enum):
-        r"""Type of resource for which this commitment applies. Possible values
-        are VCPU, MEMORY, LOCAL_SSD, and ACCELERATOR.
+        r"""The type of hardware resource that you want to specify. You can
+        specify any of the following values: - VCPU - MEMORY - LOCAL_SSD -
+        ACCELERATOR Specify as a separate entry in the list for each
+        individual resource type.
 
         Values:
             UNDEFINED_TYPE (0):
@@ -87932,6 +88990,131 @@ class RouteList(proto.Message):
     )
 
 
+class RoutePolicy(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        description (str):
+            An optional description of route policy.
+
+            This field is a member of `oneof`_ ``_description``.
+        fingerprint (str):
+            A fingerprint for the Route Policy being
+            applied to this Router, which is essentially a
+            hash of the Route Policy used for optimistic
+            locking. The fingerprint is initially generated
+            by Compute Engine and changes after every
+            request to modify or update Route Policy. You
+            must always provide an up-to-date fingerprint
+            hash in order to update or change labels. To see
+            the latest fingerprint, make a getRoutePolicy()
+            request to retrieve a Route Policy.
+
+            This field is a member of `oneof`_ ``_fingerprint``.
+        name (str):
+            Route Policy name, which must be a resource
+            ID segment and unique within all the router's
+            Route Policies. Name should conform to RFC1035.
+
+            This field is a member of `oneof`_ ``_name``.
+        terms (MutableSequence[google.cloud.compute_v1.types.RoutePolicyPolicyTerm]):
+            List of terms (the order in the list is not
+            important, they are evaluated in order of
+            priority). Order of policies is not retained and
+            might change when getting policy later.
+        type_ (str):
+            Check the Type enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_type``.
+    """
+
+    class Type(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            ROUTE_POLICY_TYPE_EXPORT (293086882):
+                The Route Policy is an Export Policy.
+            ROUTE_POLICY_TYPE_IMPORT (397444755):
+                The Route Policy is an Import Policy.
+        """
+        UNDEFINED_TYPE = 0
+        ROUTE_POLICY_TYPE_EXPORT = 293086882
+        ROUTE_POLICY_TYPE_IMPORT = 397444755
+
+    description: str = proto.Field(
+        proto.STRING,
+        number=422937596,
+        optional=True,
+    )
+    fingerprint: str = proto.Field(
+        proto.STRING,
+        number=234678500,
+        optional=True,
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+    terms: MutableSequence["RoutePolicyPolicyTerm"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=110250375,
+        message="RoutePolicyPolicyTerm",
+    )
+    type_: str = proto.Field(
+        proto.STRING,
+        number=3575610,
+        optional=True,
+    )
+
+
+class RoutePolicyPolicyTerm(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        actions (MutableSequence[google.cloud.compute_v1.types.Expr]):
+            CEL expressions to evaluate to modify a route
+            when this term matches.
+        match (google.cloud.compute_v1.types.Expr):
+            CEL expression evaluated against a route to
+            determine if this term applies. When not set,
+            the term applies to all routes.
+
+            This field is a member of `oneof`_ ``_match``.
+        priority (int):
+            The evaluation priority for this term, which
+            must be between 0 (inclusive) and 2^31
+            (exclusive), and unique within the list.
+
+            This field is a member of `oneof`_ ``_priority``.
+    """
+
+    actions: MutableSequence["Expr"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=448809213,
+        message="Expr",
+    )
+    match: "Expr" = proto.Field(
+        proto.MESSAGE,
+        number=103668165,
+        optional=True,
+        message="Expr",
+    )
+    priority: int = proto.Field(
+        proto.INT32,
+        number=445151652,
+        optional=True,
+    )
+
+
 class Router(proto.Message):
     r"""Represents a Cloud Router resource. For more information
     about Cloud Router, read the Cloud Router overview.
@@ -88406,15 +89589,11 @@ class RouterBgpPeer(proto.Message):
         export_policies (MutableSequence[str]):
             List of export policies applied to this peer, in the order
             they must be evaluated. The name must correspond to an
-            existing policy that has ROUTE_POLICY_TYPE_EXPORT type. Note
-            that Route Policies are currently available in preview.
-            Please use Beta API to use Route Policies.
+            existing policy that has ROUTE_POLICY_TYPE_EXPORT type.
         import_policies (MutableSequence[str]):
             List of import policies applied to this peer, in the order
             they must be evaluated. The name must correspond to an
-            existing policy that has ROUTE_POLICY_TYPE_IMPORT type. Note
-            that Route Policies are currently available in preview.
-            Please use Beta API to use Route Policies.
+            existing policy that has ROUTE_POLICY_TYPE_IMPORT type.
         interface_name (str):
             Name of the interface the BGP peer is
             associated with.
@@ -88838,8 +90017,8 @@ class RouterInterface(proto.Message):
             unique local address (ULA) range from
             fdff:1::/64 with a mask length of 126 or less.
             This value should be a CIDR-formatted string,
-            for example, fc00:0:1:1::1/112. Within the
-            router's VPC, this IPv6 prefix will be reserved
+            for example, fdff:1::1/112. Within the router's
+            VPC, this IPv6 prefix will be reserved
             exclusively for this connection and cannot be
             used for any other purpose.
 
@@ -90213,6 +91392,202 @@ class RouterStatusResponse(proto.Message):
         number=139315229,
         optional=True,
         message="RouterStatus",
+    )
+
+
+class RoutersGetRoutePolicyResponse(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        resource (google.cloud.compute_v1.types.RoutePolicy):
+
+            This field is a member of `oneof`_ ``_resource``.
+    """
+
+    resource: "RoutePolicy" = proto.Field(
+        proto.MESSAGE,
+        number=195806222,
+        optional=True,
+        message="RoutePolicy",
+    )
+
+
+class RoutersListBgpRoutes(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        etag (str):
+
+            This field is a member of `oneof`_ ``_etag``.
+        id (str):
+            [Output Only] The unique identifier for the resource. This
+            identifier is defined by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        kind (str):
+            [Output Only] Type of resource. Always
+            compute#routersListBgpRoutes for lists of bgp routes.
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            [Output Only] This token allows you to get the next page of
+            results for list requests. If the number of results is
+            larger than maxResults, use the nextPageToken as a value for
+            the query parameter pageToken in the next list request.
+            Subsequent list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        result (MutableSequence[google.cloud.compute_v1.types.BgpRoute]):
+            [Output Only] A list of bgp routes.
+        self_link (str):
+            [Output Only] Server-defined URL for this resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        unreachables (MutableSequence[str]):
+            [Output Only] Unreachable resources.
+        warning (google.cloud.compute_v1.types.Warning):
+            [Output Only] Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    etag: str = proto.Field(
+        proto.STRING,
+        number=3123477,
+        optional=True,
+    )
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    result: MutableSequence["BgpRoute"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=139315229,
+        message="BgpRoute",
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    unreachables: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=243372063,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
+class RoutersListRoutePolicies(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        etag (str):
+
+            This field is a member of `oneof`_ ``_etag``.
+        id (str):
+            [Output Only] The unique identifier for the resource. This
+            identifier is defined by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        kind (str):
+            [Output Only] Type of resource. Always
+            compute#routersListRoutePolicies for lists of route
+            policies.
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            [Output Only] This token allows you to get the next page of
+            results for list requests. If the number of results is
+            larger than maxResults, use the nextPageToken as a value for
+            the query parameter pageToken in the next list request.
+            Subsequent list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        result (MutableSequence[google.cloud.compute_v1.types.RoutePolicy]):
+            [Output Only] A list of route policies.
+        self_link (str):
+            [Output Only] Server-defined URL for this resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        unreachables (MutableSequence[str]):
+            [Output Only] Unreachable resources.
+        warning (google.cloud.compute_v1.types.Warning):
+            [Output Only] Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    etag: str = proto.Field(
+        proto.STRING,
+        number=3123477,
+        optional=True,
+    )
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    result: MutableSequence["RoutePolicy"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=139315229,
+        message="RoutePolicy",
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    unreachables: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=243372063,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
     )
 
 
@@ -92035,11 +93410,14 @@ class SecurityPolicyDdosProtectionConfig(proto.Message):
                 set.
             ADVANCED (63789090):
                 No description available.
+            ADVANCED_PREVIEW (40905867):
+                No description available.
             STANDARD (484642493):
                 No description available.
         """
         UNDEFINED_DDOS_PROTECTION = 0
         ADVANCED = 63789090
+        ADVANCED_PREVIEW = 40905867
         STANDARD = 484642493
 
     ddos_protection: str = proto.Field(
@@ -99385,11 +100763,11 @@ class Snapshot(proto.Message):
         source_instant_snapshot_id (str):
             [Output Only] The unique ID of the instant snapshot used to
             create this snapshot. This value identifies the exact
-            instant snapshot that was used to create this persistent
-            disk. For example, if you created the persistent disk from
-            an instant snapshot that was later deleted and recreated
-            under the same name, the source instant snapshot ID would
-            identify the exact instant snapshot that was used.
+            instant snapshot that was used to create this snapshot. For
+            example, if you created the snapshot from an instant
+            snapshot that was later deleted and recreated under the same
+            name, the source instant snapshot ID would identify the
+            exact instant snapshot that was used.
 
             This field is a member of `oneof`_ ``_source_instant_snapshot_id``.
         source_snapshot_schedule_policy (str):
@@ -103349,20 +104727,22 @@ class Subnetwork(proto.Message):
         purpose (str):
             The purpose of the resource. This field can be either
             PRIVATE, GLOBAL_MANAGED_PROXY, REGIONAL_MANAGED_PROXY,
-            PEER_MIGRATION or PRIVATE_SERVICE_CONNECT. PRIVATE is the
-            default purpose for user-created subnets or subnets that are
-            automatically created in auto mode networks. Subnets with
-            purpose set to GLOBAL_MANAGED_PROXY or
-            REGIONAL_MANAGED_PROXY are user-created subnetworks that are
-            reserved for Envoy-based load balancers. A subnet with
+            PEER_MIGRATION, PRIVATE_SERVICE_CONNECT or PRIVATE_NAT.
+            PRIVATE is the default purpose for user-created subnets or
+            subnets that are automatically created in auto mode
+            networks. Subnets with purpose set to GLOBAL_MANAGED_PROXY
+            or REGIONAL_MANAGED_PROXY are user-created subnetworks that
+            are reserved for Envoy-based load balancers. A subnet with
             purpose set to PRIVATE_SERVICE_CONNECT is used to publish
             services using Private Service Connect. A subnet with
             purpose set to PEER_MIGRATION is used for subnet migration
-            from one peered VPC to another. If unspecified, the subnet
-            purpose defaults to PRIVATE. The enableFlowLogs field isn't
-            supported if the subnet purpose field is set to
-            GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY. Check the
-            Purpose enum for the list of possible values.
+            from one peered VPC to another. A subnet with purpose set to
+            PRIVATE_NAT is used for Private NAT IP address by Private
+            NAT Gateway. If unspecified, the subnet purpose defaults to
+            PRIVATE. The enableFlowLogs field isn't supported if the
+            subnet purpose field is set to GLOBAL_MANAGED_PROXY or
+            REGIONAL_MANAGED_PROXY. Check the Purpose enum for the list
+            of possible values.
 
             This field is a member of `oneof`_ ``_purpose``.
         region (str):
@@ -103472,18 +104852,20 @@ class Subnetwork(proto.Message):
 
     class Purpose(proto.Enum):
         r"""The purpose of the resource. This field can be either PRIVATE,
-        GLOBAL_MANAGED_PROXY, REGIONAL_MANAGED_PROXY, PEER_MIGRATION or
-        PRIVATE_SERVICE_CONNECT. PRIVATE is the default purpose for
-        user-created subnets or subnets that are automatically created in
-        auto mode networks. Subnets with purpose set to GLOBAL_MANAGED_PROXY
-        or REGIONAL_MANAGED_PROXY are user-created subnetworks that are
-        reserved for Envoy-based load balancers. A subnet with purpose set
-        to PRIVATE_SERVICE_CONNECT is used to publish services using Private
-        Service Connect. A subnet with purpose set to PEER_MIGRATION is used
-        for subnet migration from one peered VPC to another. If unspecified,
-        the subnet purpose defaults to PRIVATE. The enableFlowLogs field
-        isn't supported if the subnet purpose field is set to
-        GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY.
+        GLOBAL_MANAGED_PROXY, REGIONAL_MANAGED_PROXY, PEER_MIGRATION,
+        PRIVATE_SERVICE_CONNECT or PRIVATE_NAT. PRIVATE is the default
+        purpose for user-created subnets or subnets that are automatically
+        created in auto mode networks. Subnets with purpose set to
+        GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY are user-created
+        subnetworks that are reserved for Envoy-based load balancers. A
+        subnet with purpose set to PRIVATE_SERVICE_CONNECT is used to
+        publish services using Private Service Connect. A subnet with
+        purpose set to PEER_MIGRATION is used for subnet migration from one
+        peered VPC to another. A subnet with purpose set to PRIVATE_NAT is
+        used for Private NAT IP address by Private NAT Gateway. If
+        unspecified, the subnet purpose defaults to PRIVATE. The
+        enableFlowLogs field isn't supported if the subnet purpose field is
+        set to GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY.
 
         Values:
             UNDEFINED_PURPOSE (0):
@@ -110022,8 +111404,8 @@ class UpdateRegionCommitmentRequest(proto.Message):
 
     Attributes:
         commitment (str):
-            Name of the commitment for which auto renew
-            is being updated.
+            Name of the commitment that you want to
+            update.
         commitment_resource (google.cloud.compute_v1.types.Commitment):
             The body resource for this request
         paths (str):
@@ -110352,6 +111734,67 @@ class UpdateReservationRequest(proto.Message):
     zone: str = proto.Field(
         proto.STRING,
         number=3744684,
+    )
+
+
+class UpdateRoutePolicyRouterRequest(proto.Message):
+    r"""A request message for Routers.UpdateRoutePolicy. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        region (str):
+            Name of the region for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed. For example, consider a situation
+            where you make an initial request and the
+            request times out. If you make the request again
+            with the same request ID, the server can check
+            if original operation with the same request ID
+            was received, and if so, will ignore the second
+            request. This prevents clients from accidentally
+            creating duplicate commitments. The request ID
+            must be a valid UUID with the exception that
+            zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        route_policy_resource (google.cloud.compute_v1.types.RoutePolicy):
+            The body resource for this request
+        router (str):
+            Name of the Router resource where Route
+            Policy is defined.
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    route_policy_resource: "RoutePolicy" = proto.Field(
+        proto.MESSAGE,
+        number=116219525,
+        message="RoutePolicy",
+    )
+    router: str = proto.Field(
+        proto.STRING,
+        number=148608841,
     )
 
 
@@ -111419,20 +112862,22 @@ class UsableSubnetwork(proto.Message):
         purpose (str):
             The purpose of the resource. This field can be either
             PRIVATE, GLOBAL_MANAGED_PROXY, REGIONAL_MANAGED_PROXY,
-            PEER_MIGRATION or PRIVATE_SERVICE_CONNECT. PRIVATE is the
-            default purpose for user-created subnets or subnets that are
-            automatically created in auto mode networks. Subnets with
-            purpose set to GLOBAL_MANAGED_PROXY or
-            REGIONAL_MANAGED_PROXY are user-created subnetworks that are
-            reserved for Envoy-based load balancers. A subnet with
+            PEER_MIGRATION, PRIVATE_SERVICE_CONNECT or PRIVATE_NAT.
+            PRIVATE is the default purpose for user-created subnets or
+            subnets that are automatically created in auto mode
+            networks. Subnets with purpose set to GLOBAL_MANAGED_PROXY
+            or REGIONAL_MANAGED_PROXY are user-created subnetworks that
+            are reserved for Envoy-based load balancers. A subnet with
             purpose set to PRIVATE_SERVICE_CONNECT is used to publish
             services using Private Service Connect. A subnet with
             purpose set to PEER_MIGRATION is used for subnet migration
-            from one peered VPC to another. If unspecified, the subnet
-            purpose defaults to PRIVATE. The enableFlowLogs field isn't
-            supported if the subnet purpose field is set to
-            GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY. Check the
-            Purpose enum for the list of possible values.
+            from one peered VPC to another. A subnet with purpose set to
+            PRIVATE_NAT is used for Private NAT IP address by Private
+            NAT Gateway. If unspecified, the subnet purpose defaults to
+            PRIVATE. The enableFlowLogs field isn't supported if the
+            subnet purpose field is set to GLOBAL_MANAGED_PROXY or
+            REGIONAL_MANAGED_PROXY. Check the Purpose enum for the list
+            of possible values.
 
             This field is a member of `oneof`_ ``_purpose``.
         role (str):
@@ -111489,18 +112934,20 @@ class UsableSubnetwork(proto.Message):
 
     class Purpose(proto.Enum):
         r"""The purpose of the resource. This field can be either PRIVATE,
-        GLOBAL_MANAGED_PROXY, REGIONAL_MANAGED_PROXY, PEER_MIGRATION or
-        PRIVATE_SERVICE_CONNECT. PRIVATE is the default purpose for
-        user-created subnets or subnets that are automatically created in
-        auto mode networks. Subnets with purpose set to GLOBAL_MANAGED_PROXY
-        or REGIONAL_MANAGED_PROXY are user-created subnetworks that are
-        reserved for Envoy-based load balancers. A subnet with purpose set
-        to PRIVATE_SERVICE_CONNECT is used to publish services using Private
-        Service Connect. A subnet with purpose set to PEER_MIGRATION is used
-        for subnet migration from one peered VPC to another. If unspecified,
-        the subnet purpose defaults to PRIVATE. The enableFlowLogs field
-        isn't supported if the subnet purpose field is set to
-        GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY.
+        GLOBAL_MANAGED_PROXY, REGIONAL_MANAGED_PROXY, PEER_MIGRATION,
+        PRIVATE_SERVICE_CONNECT or PRIVATE_NAT. PRIVATE is the default
+        purpose for user-created subnets or subnets that are automatically
+        created in auto mode networks. Subnets with purpose set to
+        GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY are user-created
+        subnetworks that are reserved for Envoy-based load balancers. A
+        subnet with purpose set to PRIVATE_SERVICE_CONNECT is used to
+        publish services using Private Service Connect. A subnet with
+        purpose set to PEER_MIGRATION is used for subnet migration from one
+        peered VPC to another. A subnet with purpose set to PRIVATE_NAT is
+        used for Private NAT IP address by Private NAT Gateway. If
+        unspecified, the subnet purpose defaults to PRIVATE. The
+        enableFlowLogs field isn't supported if the subnet purpose field is
+        set to GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY.
 
         Values:
             UNDEFINED_PURPOSE (0):
