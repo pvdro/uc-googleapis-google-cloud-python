@@ -107,6 +107,7 @@ __protobuf__ = proto.module(
         "AllocationAggregateReservation",
         "AllocationAggregateReservationReservedResourceInfo",
         "AllocationAggregateReservationReservedResourceInfoAccelerator",
+        "AllocationReservationSharingPolicy",
         "AllocationResourceStatus",
         "AllocationResourceStatusSpecificSKUAllocation",
         "AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk",
@@ -144,12 +145,14 @@ __protobuf__ = proto.module(
         "BackendBucketCdnPolicyNegativeCachingPolicy",
         "BackendBucketList",
         "BackendBucketUsedBy",
+        "BackendCustomMetric",
         "BackendService",
         "BackendServiceAggregatedList",
         "BackendServiceCdnPolicy",
         "BackendServiceCdnPolicyBypassCacheOnRequestHeader",
         "BackendServiceCdnPolicyNegativeCachingPolicy",
         "BackendServiceConnectionTrackingPolicy",
+        "BackendServiceCustomMetric",
         "BackendServiceFailoverPolicy",
         "BackendServiceGroupHealth",
         "BackendServiceHttpCookie",
@@ -652,6 +655,7 @@ __protobuf__ = proto.module(
         "InstanceGroupManagerResizeRequestStatus",
         "InstanceGroupManagerResizeRequestStatusLastAttempt",
         "InstanceGroupManagerResizeRequestsListResponse",
+        "InstanceGroupManagerResourcePolicies",
         "InstanceGroupManagerStandbyPolicy",
         "InstanceGroupManagerStatus",
         "InstanceGroupManagerStatusAllInstancesConfig",
@@ -706,6 +710,8 @@ __protobuf__ = proto.module(
         "InstancesGetEffectiveFirewallsResponse",
         "InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy",
         "InstancesRemoveResourcePoliciesRequest",
+        "InstancesReportHostAsFaultyRequest",
+        "InstancesReportHostAsFaultyRequestFaultReason",
         "InstancesScopedList",
         "InstancesSetLabelsRequest",
         "InstancesSetMachineResourcesRequest",
@@ -1126,6 +1132,7 @@ __protobuf__ = proto.module(
         "RemoveRuleRegionNetworkFirewallPolicyRequest",
         "RemoveRuleRegionSecurityPolicyRequest",
         "RemoveRuleSecurityPolicyRequest",
+        "ReportHostAsFaultyInstanceRequest",
         "RequestMirrorPolicy",
         "Reservation",
         "ReservationAffinity",
@@ -1160,6 +1167,7 @@ __protobuf__ = proto.module(
         "ResourcePolicyWeeklyCycle",
         "ResourcePolicyWeeklyCycleDayOfWeek",
         "ResourceStatus",
+        "ResourceStatusPhysicalHostTopology",
         "ResourceStatusScheduling",
         "ResumeInstanceRequest",
         "ResumeInstancesInstanceGroupManagerRequest",
@@ -11433,6 +11441,47 @@ class AllocationAggregateReservationReservedResourceInfoAccelerator(proto.Messag
     )
 
 
+class AllocationReservationSharingPolicy(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        service_share_type (str):
+            Sharing config for all Google Cloud services.
+            Check the ServiceShareType enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_service_share_type``.
+    """
+
+    class ServiceShareType(proto.Enum):
+        r"""Sharing config for all Google Cloud services.
+
+        Values:
+            UNDEFINED_SERVICE_SHARE_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            ALLOW_ALL (475536235):
+                Allow all Google Cloud managed services to
+                share reservations.
+            DISALLOW_ALL (277786301):
+                [Default] Disallow sharing with all Google Cloud services.
+            SERVICE_SHARE_TYPE_UNSPECIFIED (279057148):
+                No description available.
+        """
+        UNDEFINED_SERVICE_SHARE_TYPE = 0
+        ALLOW_ALL = 475536235
+        DISALLOW_ALL = 277786301
+        SERVICE_SHARE_TYPE_UNSPECIFIED = 279057148
+
+    service_share_type: str = proto.Field(
+        proto.STRING,
+        number=514508644,
+        optional=True,
+    )
+
+
 class AllocationResourceStatus(proto.Message):
     r"""[Output Only] Contains output only fields.
 
@@ -11466,12 +11515,20 @@ class AllocationResourceStatusSpecificSKUAllocation(proto.Message):
             reservation properties.
 
             This field is a member of `oneof`_ ``_source_instance_template_id``.
+        utilizations (MutableMapping[str, int]):
+            Per service utilization breakdown. The Key is
+            the Google Cloud managed service name.
     """
 
     source_instance_template_id: str = proto.Field(
         proto.STRING,
         number=111196154,
         optional=True,
+    )
+    utilizations: MutableMapping[str, int] = proto.MapField(
+        proto.STRING,
+        proto.INT64,
+        number=402495121,
     )
 
 
@@ -14096,6 +14153,9 @@ class Backend(proto.Message):
             serverless NEGs, and PSC NEGs.
 
             This field is a member of `oneof`_ ``_capacity_scaler``.
+        custom_metrics (MutableSequence[google.cloud.compute_v1.types.BackendCustomMetric]):
+            List of custom metrics that are used for CUSTOM_METRICS
+            BalancingMode.
         description (str):
             An optional description of this resource.
             Provide this property when you create the
@@ -14209,6 +14269,8 @@ class Backend(proto.Message):
             CONNECTION (246311646):
                 Balance based on the number of simultaneous
                 connections.
+            CUSTOM_METRICS (331575765):
+                Based on custom defined and reported metrics.
             RATE (2508000):
                 Balance based on requests per second (RPS).
             UTILIZATION (157008386):
@@ -14216,6 +14278,7 @@ class Backend(proto.Message):
         """
         UNDEFINED_BALANCING_MODE = 0
         CONNECTION = 246311646
+        CUSTOM_METRICS = 331575765
         RATE = 2508000
         UTILIZATION = 157008386
 
@@ -14255,6 +14318,11 @@ class Backend(proto.Message):
         proto.FLOAT,
         number=315958157,
         optional=True,
+    )
+    custom_metrics: MutableSequence["BackendCustomMetric"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=429453813,
+        message="BackendCustomMetric",
     )
     description: str = proto.Field(
         proto.STRING,
@@ -14924,6 +14992,57 @@ class BackendBucketUsedBy(proto.Message):
     )
 
 
+class BackendCustomMetric(proto.Message):
+    r"""Custom Metrics are used for CUSTOM_METRICS balancing_mode.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        dry_run (bool):
+            If true, the metric data is collected and
+            reported to Cloud Monitoring, but is not used
+            for load balancing.
+
+            This field is a member of `oneof`_ ``_dry_run``.
+        max_utilization (float):
+            Optional parameter to define a target utilization for the
+            Custom Metrics balancing mode. The valid range is [0.0,
+            1.0].
+
+            This field is a member of `oneof`_ ``_max_utilization``.
+        name (str):
+            Name of a custom utilization signal. The name must be 1-64
+            characters long and match the regular expression
+            `a-z <[-_.a-z0-9]*[a-z0-9]>`__? which means the first
+            character must be a lowercase letter, and all following
+            characters must be a dash, period, underscore, lowercase
+            letter, or digit, except the last character, which cannot be
+            a dash, period, or underscore. For usage guidelines, see
+            Custom Metrics balancing mode. This field can only be used
+            for a global or regional backend service with the
+            loadBalancingScheme set to EXTERNAL_MANAGED,
+            INTERNAL_MANAGED INTERNAL_SELF_MANAGED.
+
+            This field is a member of `oneof`_ ``_name``.
+    """
+
+    dry_run: bool = proto.Field(
+        proto.BOOL,
+        number=323854839,
+        optional=True,
+    )
+    max_utilization: float = proto.Field(
+        proto.FLOAT,
+        number=148192199,
+        optional=True,
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+
+
 class BackendService(proto.Message):
     r"""Represents a Backend Service resource. A backend service defines how
     Google Cloud load balancers distribute traffic. The backend service
@@ -15006,6 +15125,9 @@ class BackendService(proto.Message):
             [Output Only] Creation timestamp in RFC3339 text format.
 
             This field is a member of `oneof`_ ``_creation_timestamp``.
+        custom_metrics (MutableSequence[google.cloud.compute_v1.types.BackendServiceCustomMetric]):
+            List of custom metrics that are used for the
+            WEIGHTED_ROUND_ROBIN locality_lb_policy.
         custom_request_headers (MutableSequence[str]):
             Headers that the load balancer adds to proxied requests. See
             `Creating custom
@@ -15547,6 +15669,14 @@ class BackendService(proto.Message):
                 either reported a valid weight or had UNAVAILABLE_WEIGHT.
                 Otherwise, Load Balancing remains equal-weight. This option
                 is only supported in Network Load Balancing.
+            WEIGHTED_ROUND_ROBIN (5584977):
+                Per-endpoint weighted round-robin Load Balancing using
+                weights computed from Backend reported Custom Metrics. If
+                set, the Backend Service responses are expected to contain
+                non-standard HTTP response header field
+                X-Endpoint-Load-Metrics. The reported metrics to use for
+                computing the weights are specified via the
+                backends[].customMetrics fields.
         """
         UNDEFINED_LOCALITY_LB_POLICY = 0
         INVALID_LB_POLICY = 323318707
@@ -15557,6 +15687,7 @@ class BackendService(proto.Message):
         RING_HASH = 432795069
         ROUND_ROBIN = 153895801
         WEIGHTED_MAGLEV = 254930962
+        WEIGHTED_ROUND_ROBIN = 5584977
 
     class Protocol(proto.Enum):
         r"""The protocol this BackendService uses to communicate with
@@ -15722,6 +15853,11 @@ class BackendService(proto.Message):
         proto.STRING,
         number=30525366,
         optional=True,
+    )
+    custom_metrics: MutableSequence["BackendServiceCustomMetric"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=429453813,
+        message="BackendServiceCustomMetric",
     )
     custom_request_headers: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -16465,6 +16601,45 @@ class BackendServiceConnectionTrackingPolicy(proto.Message):
     )
 
 
+class BackendServiceCustomMetric(proto.Message):
+    r"""Custom Metrics are used for WEIGHTED_ROUND_ROBIN locality_lb_policy.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        dry_run (bool):
+            If true, the metric data is not used for load
+            balancing.
+
+            This field is a member of `oneof`_ ``_dry_run``.
+        name (str):
+            Name of a custom utilization signal. The name must be 1-64
+            characters long and match the regular expression
+            `a-z <[-_.a-z0-9]*[a-z0-9]>`__? which means the first
+            character must be a lowercase letter, and all following
+            characters must be a dash, period, underscore, lowercase
+            letter, or digit, except the last character, which cannot be
+            a dash, period, or underscore. For usage guidelines, see
+            Custom Metrics balancing mode. This field can only be used
+            for a global or regional backend service with the
+            loadBalancingScheme set to EXTERNAL_MANAGED,
+            INTERNAL_MANAGED INTERNAL_SELF_MANAGED.
+
+            This field is a member of `oneof`_ ``_name``.
+    """
+
+    dry_run: bool = proto.Field(
+        proto.BOOL,
+        number=323854839,
+        optional=True,
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+
+
 class BackendServiceFailoverPolicy(proto.Message):
     r"""For load balancers that have configurable failover: `Internal
     passthrough Network Load
@@ -16962,6 +17137,14 @@ class BackendServiceLocalityLoadBalancingPolicyConfigPolicy(proto.Message):
                 either reported a valid weight or had UNAVAILABLE_WEIGHT.
                 Otherwise, Load Balancing remains equal-weight. This option
                 is only supported in Network Load Balancing.
+            WEIGHTED_ROUND_ROBIN (5584977):
+                Per-endpoint weighted round-robin Load Balancing using
+                weights computed from Backend reported Custom Metrics. If
+                set, the Backend Service responses are expected to contain
+                non-standard HTTP response header field
+                X-Endpoint-Load-Metrics. The reported metrics to use for
+                computing the weights are specified via the
+                backends[].customMetrics fields.
         """
         UNDEFINED_NAME = 0
         INVALID_LB_POLICY = 323318707
@@ -16972,6 +17155,7 @@ class BackendServiceLocalityLoadBalancingPolicyConfigPolicy(proto.Message):
         RING_HASH = 432795069
         ROUND_ROBIN = 153895801
         WEIGHTED_MAGLEV = 254930962
+        WEIGHTED_ROUND_ROBIN = 5584977
 
     name: str = proto.Field(
         proto.STRING,
@@ -19145,6 +19329,8 @@ class Commitment(proto.Message):
                 No description available.
             MEMORY_OPTIMIZED_M3 (276301372):
                 No description available.
+            MEMORY_OPTIMIZED_M4 (276301373):
+                No description available.
             MEMORY_OPTIMIZED_X4_16TB (183089120):
                 No description available.
             MEMORY_OPTIMIZED_X4_24TB (183116989):
@@ -19180,6 +19366,7 @@ class Commitment(proto.Message):
         GRAPHICS_OPTIMIZED = 68500563
         MEMORY_OPTIMIZED = 281753417
         MEMORY_OPTIMIZED_M3 = 276301372
+        MEMORY_OPTIMIZED_M4 = 276301373
         MEMORY_OPTIMIZED_X4_16TB = 183089120
         MEMORY_OPTIMIZED_X4_24TB = 183116989
         MEMORY_OPTIMIZED_X4_32TB = 183144858
@@ -44018,6 +44205,11 @@ class InstanceGroupManager(proto.Message):
             instance group resides (for regional resources).
 
             This field is a member of `oneof`_ ``_region``.
+        resource_policies (google.cloud.compute_v1.types.InstanceGroupManagerResourcePolicies):
+            Resource policies for this managed instance
+            group.
+
+            This field is a member of `oneof`_ ``_resource_policies``.
         satisfies_pzi (bool):
             [Output Only] Reserved for future use.
 
@@ -44225,6 +44417,12 @@ class InstanceGroupManager(proto.Message):
         proto.STRING,
         number=138946292,
         optional=True,
+    )
+    resource_policies: "InstanceGroupManagerResourcePolicies" = proto.Field(
+        proto.MESSAGE,
+        number=22220385,
+        optional=True,
+        message="InstanceGroupManagerResourcePolicies",
     )
     satisfies_pzi: bool = proto.Field(
         proto.BOOL,
@@ -45142,6 +45340,33 @@ class InstanceGroupManagerResizeRequestsListResponse(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class InstanceGroupManagerResourcePolicies(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        workload_policy (str):
+            The URL of the workload policy that is
+            specified for this managed instance group. It
+            can be a full or partial URL. For example, the
+            following are all valid URLs to a workload
+            policy: -
+            https://www.googleapis.com/compute/v1/projects/project/regions/region
+            /resourcePolicies/resourcePolicy -
+            projects/project/regions/region/resourcePolicies/resourcePolicy
+            - regions/region/resourcePolicies/resourcePolicy
+
+            This field is a member of `oneof`_ ``_workload_policy``.
+    """
+
+    workload_policy: str = proto.Field(
+        proto.STRING,
+        number=114721530,
+        optional=True,
     )
 
 
@@ -47902,6 +48127,106 @@ class InstancesRemoveResourcePoliciesRequest(proto.Message):
     resource_policies: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=22220385,
+    )
+
+
+class InstancesReportHostAsFaultyRequest(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        disruption_schedule (str):
+            The disruption schedule for the VM. Default
+            to IMMEDIATE. Check the DisruptionSchedule enum
+            for the list of possible values.
+
+            This field is a member of `oneof`_ ``_disruption_schedule``.
+        fault_reasons (MutableSequence[google.cloud.compute_v1.types.InstancesReportHostAsFaultyRequestFaultReason]):
+
+    """
+
+    class DisruptionSchedule(proto.Enum):
+        r"""The disruption schedule for the VM. Default to IMMEDIATE.
+
+        Values:
+            UNDEFINED_DISRUPTION_SCHEDULE (0):
+                A value indicating that the enum field is not
+                set.
+            DISRUPTION_SCHEDULE_UNSPECIFIED (332543835):
+                Not used. Required as per aip/126.
+            FUTURE (474513859):
+                Delay disruption for caller control. Will be
+                default soon.
+            IMMEDIATE (152881041):
+                Default value. Disrupt the VM immediately.
+        """
+        UNDEFINED_DISRUPTION_SCHEDULE = 0
+        DISRUPTION_SCHEDULE_UNSPECIFIED = 332543835
+        FUTURE = 474513859
+        IMMEDIATE = 152881041
+
+    disruption_schedule: str = proto.Field(
+        proto.STRING,
+        number=95871619,
+        optional=True,
+    )
+    fault_reasons: MutableSequence[
+        "InstancesReportHostAsFaultyRequestFaultReason"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=168056210,
+        message="InstancesReportHostAsFaultyRequestFaultReason",
+    )
+
+
+class InstancesReportHostAsFaultyRequestFaultReason(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        behavior (str):
+            Check the Behavior enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_behavior``.
+        description (str):
+
+            This field is a member of `oneof`_ ``_description``.
+    """
+
+    class Behavior(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_BEHAVIOR (0):
+                A value indicating that the enum field is not
+                set.
+            BEHAVIOR_UNSPECIFIED (85734570):
+                Public reportable behaviors
+            PERFORMANCE (135701520):
+                No description available.
+            SILENT_DATA_CORRUPTION (111360678):
+                No description available.
+            UNRECOVERABLE_GPU_ERROR (363710747):
+                No description available.
+        """
+        UNDEFINED_BEHAVIOR = 0
+        BEHAVIOR_UNSPECIFIED = 85734570
+        PERFORMANCE = 135701520
+        SILENT_DATA_CORRUPTION = 111360678
+        UNRECOVERABLE_GPU_ERROR = 363710747
+
+    behavior: str = proto.Field(
+        proto.STRING,
+        number=437170770,
+        optional=True,
+    )
+    description: str = proto.Field(
+        proto.STRING,
+        number=422937596,
+        optional=True,
     )
 
 
@@ -82310,10 +82635,15 @@ class PublicDelegatedPrefix(proto.Message):
                 The public delegated prefix is used for
                 creating forwarding rules only. Such prefixes
                 cannot set publicDelegatedSubPrefixes.
+            EXTERNAL_IPV6_SUBNETWORK_CREATION (61198284):
+                The public delegated prefix is used for
+                creating dual-mode subnetworks only. Such
+                prefixes cannot set publicDelegatedSubPrefixes.
         """
         UNDEFINED_MODE = 0
         DELEGATION = 264149288
         EXTERNAL_IPV6_FORWARDING_RULE_CREATION = 398684356
+        EXTERNAL_IPV6_SUBNETWORK_CREATION = 61198284
 
     class Status(proto.Enum):
         r"""[Output Only] The status of the public delegated prefix, which can
@@ -82665,10 +82995,15 @@ class PublicDelegatedPrefixPublicDelegatedSubPrefix(proto.Message):
                 The public delegated prefix is used for
                 creating forwarding rules only. Such prefixes
                 cannot set publicDelegatedSubPrefixes.
+            EXTERNAL_IPV6_SUBNETWORK_CREATION (61198284):
+                The public delegated prefix is used for
+                creating dual-mode subnetworks only. Such
+                prefixes cannot set publicDelegatedSubPrefixes.
         """
         UNDEFINED_MODE = 0
         DELEGATION = 264149288
         EXTERNAL_IPV6_FORWARDING_RULE_CREATION = 398684356
+        EXTERNAL_IPV6_SUBNETWORK_CREATION = 61198284
 
     class Status(proto.Enum):
         r"""[Output Only] The status of the sub public delegated prefix.
@@ -86276,6 +86611,66 @@ class RemoveRuleSecurityPolicyRequest(proto.Message):
     )
 
 
+class ReportHostAsFaultyInstanceRequest(proto.Message):
+    r"""A request message for Instances.ReportHostAsFaulty. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        instance (str):
+            Name of the instance scoping this request.
+        instances_report_host_as_faulty_request_resource (google.cloud.compute_v1.types.InstancesReportHostAsFaultyRequest):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed. For example, consider a situation
+            where you make an initial request and the
+            request times out. If you make the request again
+            with the same request ID, the server can check
+            if original operation with the same request ID
+            was received, and if so, will ignore the second
+            request. This prevents clients from accidentally
+            creating duplicate commitments. The request ID
+            must be a valid UUID with the exception that
+            zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        zone (str):
+            The name of the zone for this request.
+    """
+
+    instance: str = proto.Field(
+        proto.STRING,
+        number=18257045,
+    )
+    instances_report_host_as_faulty_request_resource: "InstancesReportHostAsFaultyRequest" = proto.Field(
+        proto.MESSAGE,
+        number=494094886,
+        message="InstancesReportHostAsFaultyRequest",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class RequestMirrorPolicy(proto.Message):
     r"""A policy that specifies how requests intended for the route's
     backends are shadowed to a separate mirrored backend service.
@@ -86358,6 +86753,12 @@ class Reservation(proto.Message):
             digit, except the last character, which cannot be a dash.
 
             This field is a member of `oneof`_ ``_name``.
+        reservation_sharing_policy (google.cloud.compute_v1.types.AllocationReservationSharingPolicy):
+            Specify the reservation sharing policy. If
+            unspecified, the reservation will not be shared
+            with Google Cloud managed services.
+
+            This field is a member of `oneof`_ ``_reservation_sharing_policy``.
         resource_policies (MutableMapping[str, str]):
             Resource policies to be added to this
             reservation. The key is defined by user, and the
@@ -86480,6 +86881,12 @@ class Reservation(proto.Message):
         proto.STRING,
         number=3373707,
         optional=True,
+    )
+    reservation_sharing_policy: "AllocationReservationSharingPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=205970120,
+        optional=True,
+        message="AllocationReservationSharingPolicy",
     )
     resource_policies: MutableMapping[str, str] = proto.MapField(
         proto.STRING,
@@ -88245,6 +88652,13 @@ class ResourceStatus(proto.Message):
             blockId/subBlockId/hostId.
 
             This field is a member of `oneof`_ ``_physical_host``.
+        physical_host_topology (google.cloud.compute_v1.types.ResourceStatusPhysicalHostTopology):
+            [Output Only] A series of fields containing the global name
+            of the Compute Engine cluster, as well as the ID of the
+            block, sub-block, and host on which the running instance is
+            located.
+
+            This field is a member of `oneof`_ ``_physical_host_topology``.
         scheduling (google.cloud.compute_v1.types.ResourceStatusScheduling):
 
             This field is a member of `oneof`_ ``_scheduling``.
@@ -88258,6 +88672,12 @@ class ResourceStatus(proto.Message):
         number=464370704,
         optional=True,
     )
+    physical_host_topology: "ResourceStatusPhysicalHostTopology" = proto.Field(
+        proto.MESSAGE,
+        number=390842814,
+        optional=True,
+        message="ResourceStatusPhysicalHostTopology",
+    )
     scheduling: "ResourceStatusScheduling" = proto.Field(
         proto.MESSAGE,
         number=386688404,
@@ -88269,6 +88689,62 @@ class ResourceStatus(proto.Message):
         number=227348592,
         optional=True,
         message="UpcomingMaintenance",
+    )
+
+
+class ResourceStatusPhysicalHostTopology(proto.Message):
+    r"""Represents the physical host topology of the host on which
+    the VM is running.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        block (str):
+            [Output Only] The ID of the block in which the running
+            instance is located. Instances within the same block
+            experience low network latency.
+
+            This field is a member of `oneof`_ ``_block``.
+        cluster (str):
+            [Output Only] The global name of the Compute Engine cluster
+            where the running instance is located.
+
+            This field is a member of `oneof`_ ``_cluster``.
+        host (str):
+            [Output Only] The ID of the host on which the running
+            instance is located. Instances on the same host experience
+            the lowest possible network latency.
+
+            This field is a member of `oneof`_ ``_host``.
+        subblock (str):
+            [Output Only] The ID of the sub-block in which the running
+            instance is located. Instances in the same sub-block
+            experience lower network latency than instances in the same
+            block.
+
+            This field is a member of `oneof`_ ``_subblock``.
+    """
+
+    block: str = proto.Field(
+        proto.STRING,
+        number=93832333,
+        optional=True,
+    )
+    cluster: str = proto.Field(
+        proto.STRING,
+        number=335221242,
+        optional=True,
+    )
+    host: str = proto.Field(
+        proto.STRING,
+        number=3208616,
+        optional=True,
+    )
+    subblock: str = proto.Field(
+        proto.STRING,
+        number=70446669,
+        optional=True,
     )
 
 
@@ -92395,6 +92871,9 @@ class Scheduling(proto.Message):
             UNDEFINED_PROVISIONING_MODEL (0):
                 A value indicating that the enum field is not
                 set.
+            RESERVATION_BOUND (293538571):
+                Bound to the lifecycle of the reservation in
+                which it is provisioned.
             SPOT (2552066):
                 Heavily discounted, no guaranteed runtime.
             STANDARD (484642493):
@@ -92402,6 +92881,7 @@ class Scheduling(proto.Message):
                 runtime, no discounts.
         """
         UNDEFINED_PROVISIONING_MODEL = 0
+        RESERVATION_BOUND = 293538571
         SPOT = 2552066
         STANDARD = 484642493
 
@@ -104667,6 +105147,20 @@ class Subnetwork(proto.Message):
             expandIpCidrRange.
 
             This field is a member of `oneof`_ ``_ip_cidr_range``.
+        ip_collection (str):
+            Reference to the source of IP, like a PublicDelegatedPrefix
+            (PDP) for BYOIP. The PDP must be a sub-PDP in
+            EXTERNAL_IPV6_SUBNETWORK_CREATION mode. Use one of the
+            following formats to specify a sub-PDP when creating a dual
+            stack subnetwork with external access using BYOIP: - Full
+            resource URL, as in
+            https://www.googleapis.com/compute/v1/projects/projectId/regions/region
+            /publicDelegatedPrefixes/sub-pdp-name - Partial URL, as in -
+            projects/projectId/regions/region/publicDelegatedPrefixes/
+            sub-pdp-name -
+            regions/region/publicDelegatedPrefixes/sub-pdp-name
+
+            This field is a member of `oneof`_ ``_ip_collection``.
         ipv6_access_type (str):
             The access type of IPv6 address this subnet holds. It's
             immutable and can only be specified during creation or the
@@ -104679,6 +105173,20 @@ class Subnetwork(proto.Message):
             [Output Only] This field is for internal use.
 
             This field is a member of `oneof`_ ``_ipv6_cidr_range``.
+        ipv6_gce_endpoint (str):
+            [Output Only] Possible endpoints of this subnetwork. It can
+            be one of the following: - VM_ONLY: The subnetwork can be
+            used for creating instances and IPv6 addresses with VM
+            endpoint type. Such a subnetwork gets external IPv6 ranges
+            from a public delegated prefix and cannot be used to create
+            NetLb. - VM_AND_FR: The subnetwork can be used for creating
+            both VM instances and Forwarding Rules. It can also be used
+            to reserve IPv6 addresses with both VM and FR endpoint
+            types. Such a subnetwork gets its IPv6 range from Google IP
+            Pool directly. Check the Ipv6GceEndpoint enum for the list
+            of possible values.
+
+            This field is a member of `oneof`_ ``_ipv6_gce_endpoint``.
         kind (str):
             [Output Only] Type of the resource. Always
             compute#subnetwork for Subnetwork resources.
@@ -104826,6 +105334,30 @@ class Subnetwork(proto.Message):
         EXTERNAL = 35607499
         INTERNAL = 279295677
         UNSPECIFIED_IPV6_ACCESS_TYPE = 313080613
+
+    class Ipv6GceEndpoint(proto.Enum):
+        r"""[Output Only] Possible endpoints of this subnetwork. It can be one
+        of the following: - VM_ONLY: The subnetwork can be used for creating
+        instances and IPv6 addresses with VM endpoint type. Such a
+        subnetwork gets external IPv6 ranges from a public delegated prefix
+        and cannot be used to create NetLb. - VM_AND_FR: The subnetwork can
+        be used for creating both VM instances and Forwarding Rules. It can
+        also be used to reserve IPv6 addresses with both VM and FR endpoint
+        types. Such a subnetwork gets its IPv6 range from Google IP Pool
+        directly.
+
+        Values:
+            UNDEFINED_IPV6_GCE_ENDPOINT (0):
+                A value indicating that the enum field is not
+                set.
+            VM_AND_FR (41830108):
+                No description available.
+            VM_ONLY (236773428):
+                No description available.
+        """
+        UNDEFINED_IPV6_GCE_ENDPOINT = 0
+        VM_AND_FR = 41830108
+        VM_ONLY = 236773428
 
     class PrivateIpv6GoogleAccess(proto.Enum):
         r"""This field is for internal use. This field can be both set at
@@ -105026,6 +105558,11 @@ class Subnetwork(proto.Message):
         number=98117322,
         optional=True,
     )
+    ip_collection: str = proto.Field(
+        proto.STRING,
+        number=176818358,
+        optional=True,
+    )
     ipv6_access_type: str = proto.Field(
         proto.STRING,
         number=504658653,
@@ -105034,6 +105571,11 @@ class Subnetwork(proto.Message):
     ipv6_cidr_range: str = proto.Field(
         proto.STRING,
         number=273141258,
+        optional=True,
+    )
+    ipv6_gce_endpoint: str = proto.Field(
+        proto.STRING,
+        number=320382307,
         optional=True,
     )
     kind: str = proto.Field(
@@ -106826,11 +107368,15 @@ class TargetHttpsProxy(proto.Message):
             serverTlsPolicy only applies to a global TargetHttpsProxy
             attached to globalForwardingRules with the
             loadBalancingScheme set to INTERNAL_SELF_MANAGED or EXTERNAL
-            or EXTERNAL_MANAGED. For details which ServerTlsPolicy
-            resources are accepted with INTERNAL_SELF_MANAGED and which
-            with EXTERNAL, EXTERNAL_MANAGED loadBalancingScheme consult
-            ServerTlsPolicy documentation. If left blank, communications
-            are not encrypted.
+            or EXTERNAL_MANAGED or INTERNAL_MANAGED. It also applies to
+            a regional TargetHttpsProxy attached to regional
+            forwardingRules with the loadBalancingScheme set to
+            EXTERNAL_MANAGED or INTERNAL_MANAGED. For details which
+            ServerTlsPolicy resources are accepted with
+            INTERNAL_SELF_MANAGED and which with EXTERNAL,
+            INTERNAL_MANAGED, EXTERNAL_MANAGED loadBalancingScheme
+            consult ServerTlsPolicy documentation. If left blank,
+            communications are not encrypted.
 
             This field is a member of `oneof`_ ``_server_tls_policy``.
         ssl_certificates (MutableSequence[str]):
