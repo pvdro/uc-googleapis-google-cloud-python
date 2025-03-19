@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Copyright 2024 Google LLC
+# Copyright 2025 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -898,6 +898,7 @@ __protobuf__ = proto.module(
         "ManagedInstance",
         "ManagedInstanceInstanceHealth",
         "ManagedInstanceLastAttempt",
+        "ManagedInstanceLastAttemptErrors",
         "ManagedInstancePropertiesFromFlexibilityPolicy",
         "ManagedInstanceVersion",
         "Metadata",
@@ -69663,17 +69664,34 @@ class ManagedInstanceLastAttempt(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
-        errors (google.cloud.compute_v1.types.Errors):
+        errors (google.cloud.compute_v1.types.ManagedInstanceLastAttemptErrors):
             [Output Only] Encountered errors during the last attempt to
             create or delete the instance.
 
             This field is a member of `oneof`_ ``_errors``.
     """
 
-    errors: "Errors" = proto.Field(
+    errors: "ManagedInstanceLastAttemptErrors" = proto.Field(
         proto.MESSAGE,
         number=315977579,
         optional=True,
+        message="ManagedInstanceLastAttemptErrors",
+    )
+
+
+class ManagedInstanceLastAttemptErrors(proto.Message):
+    r"""[Output Only] Encountered errors during the last attempt to create
+    or delete the instance.
+
+    Attributes:
+        errors (MutableSequence[google.cloud.compute_v1.types.Errors]):
+            [Output Only] The array of errors encountered while
+            processing this operation.
+    """
+
+    errors: MutableSequence["Errors"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=315977579,
         message="Errors",
     )
 
