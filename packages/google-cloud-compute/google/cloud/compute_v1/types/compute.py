@@ -155,6 +155,7 @@ __protobuf__ = proto.module(
         "BackendServiceCustomMetric",
         "BackendServiceFailoverPolicy",
         "BackendServiceGroupHealth",
+        "BackendServiceHAPolicy",
         "BackendServiceHttpCookie",
         "BackendServiceIAP",
         "BackendServiceList",
@@ -14176,7 +14177,9 @@ class Backend(proto.Message):
             overview <https://cloud.google.com/load-balancing/docs/backend-service#backends>`__.
             You must use the *fully-qualified* URL (starting with
             https://www.googleapis.com/) to specify the instance group
-            or NEG. Partial URLs are not supported.
+            or NEG. Partial URLs are not supported. If haPolicy is
+            specified, backends must refer to NEG resources of type
+            GCE_VM_IP.
 
             This field is a member of `oneof`_ ``_group``.
         max_connections (int):
@@ -15096,6 +15099,8 @@ class BackendService(proto.Message):
 
             This field is a member of `oneof`_ ``_compression_mode``.
         connection_draining (google.cloud.compute_v1.types.ConnectionDraining):
+            connectionDraining cannot be specified with
+            haPolicy.
 
             This field is a member of `oneof`_ ``_connection_draining``.
         connection_tracking_policy (google.cloud.compute_v1.types.BackendServiceConnectionTrackingPolicy):
@@ -15104,6 +15109,8 @@ class BackendService(proto.Message):
             settings are only available for external
             passthrough Network Load Balancers and internal
             passthrough Network Load Balancers.
+            connectionTrackingPolicy cannot be specified
+            with haPolicy.
 
             This field is a member of `oneof`_ ``_connection_tracking_policy``.
         consistent_hash (google.cloud.compute_v1.types.ConsistentHashLoadBalancerSettings):
@@ -15161,6 +15168,7 @@ class BackendService(proto.Message):
             Balancers <https://cloud.google.com/load-balancing/docs/internal/failover-overview>`__
             and `external passthrough Network Load
             Balancers <https://cloud.google.com/load-balancing/docs/network/networklb-failover-overview>`__.
+            failoverPolicy cannot be specified with haPolicy.
 
             This field is a member of `oneof`_ ``_failover_policy``.
         fingerprint (str):
@@ -15176,18 +15184,42 @@ class BackendService(proto.Message):
             BackendService.
 
             This field is a member of `oneof`_ ``_fingerprint``.
+        ha_policy (google.cloud.compute_v1.types.BackendServiceHAPolicy):
+            Configures self-managed High Availability (HA) for External
+            and Internal Protocol Forwarding. The backends of this
+            regional backend service must only specify zonal network
+            endpoint groups (NEGs) of type GCE_VM_IP. When haPolicy is
+            set for an Internal Passthrough Network Load Balancer, the
+            regional backend service must set the network field. All
+            zonal NEGs must belong to the same network. However,
+            individual NEGs can belong to different subnetworks of that
+            network. When haPolicy is specified, the set of attached
+            network endpoints across all backends comprise an High
+            Availability domain from which one endpoint is selected as
+            the active endpoint (the leader) that receives all traffic.
+            haPolicy can be added only at backend service creation time.
+            Once set up, it cannot be deleted. Note that haPolicy is not
+            for load balancing, and therefore cannot be specified with
+            sessionAffinity, connectionTrackingPolicy, and
+            failoverPolicy. haPolicy requires customers to be
+            responsible for tracking backend endpoint health and
+            electing a leader among the healthy endpoints. Therefore,
+            haPolicy cannot be specified with healthChecks. haPolicy can
+            only be specified for External Passthrough Network Load
+            Balancers and Internal Passthrough Network Load Balancers.
+
+            This field is a member of `oneof`_ ``_ha_policy``.
         health_checks (MutableSequence[str]):
-            The list of URLs to the healthChecks,
-            httpHealthChecks (legacy), or httpsHealthChecks
-            (legacy) resource for health checking this
-            backend service. Not all backend services
-            support legacy health checks. See Load balancer
-            guide. Currently, at most one health check can
-            be specified for each backend service. Backend
-            services with instance group or zonal NEG
-            backends must have a health check. Backend
-            services with internet or serverless NEG
-            backends must not have a health check.
+            The list of URLs to the healthChecks, httpHealthChecks
+            (legacy), or httpsHealthChecks (legacy) resource for health
+            checking this backend service. Not all backend services
+            support legacy health checks. See Load balancer guide.
+            Currently, at most one health check can be specified for
+            each backend service. Backend services with instance group
+            or zonal NEG backends must have a health check unless
+            haPolicy is specified. Backend services with internet or
+            serverless NEG backends must not have a health check.
+            healthChecks[] cannot be specified with haPolicy.
         iap (google.cloud.compute_v1.types.BackendServiceIAP):
             The configurations for Identity-Aware Proxy
             on this resource. Not available for internal
@@ -15288,8 +15320,9 @@ class BackendService(proto.Message):
             MAGLEV. Only ROUND_ROBIN and RING_HASH are supported when
             the backend service is referenced by a URL map that is bound
             to target gRPC proxy that has validateForProxyless field set
-            to true. Check the LocalityLbPolicy enum for the list of
-            possible values.
+            to true. localityLbPolicy cannot be specified with haPolicy.
+            Check the LocalityLbPolicy enum for the list of possible
+            values.
 
             This field is a member of `oneof`_ ``_locality_lb_policy``.
         log_config (google.cloud.compute_v1.types.BackendServiceLogConfig):
@@ -15329,9 +15362,13 @@ class BackendService(proto.Message):
             This field is a member of `oneof`_ ``_name``.
         network (str):
             The URL of the network to which this backend
-            service belongs. This field can only be
-            specified when the load balancing scheme is set
-            to INTERNAL.
+            service belongs. This field must be set for
+            Internal Passthrough Network Load Balancers when
+            the haPolicy is enabled, and for External
+            Passthrough Network Load Balancers when the
+            haPolicy fastIpMove is enabled. This field can
+            only be specified when the load balancing scheme
+            is set to INTERNAL.
 
             This field is a member of `oneof`_ ``_network``.
         outlier_detection (google.cloud.compute_v1.types.OutlierDetection):
@@ -15441,8 +15478,8 @@ class BackendService(proto.Message):
             proxy that has validateForProxyless field set to true. For
             more details, see: `Session
             Affinity <https://cloud.google.com/load-balancing/docs/backend-service#session_affinity>`__.
-            Check the SessionAffinity enum for the list of possible
-            values.
+            sessionAffinity cannot be specified with haPolicy. Check the
+            SessionAffinity enum for the list of possible values.
 
             This field is a member of `oneof`_ ``_session_affinity``.
         strong_session_affinity_cookie (google.cloud.compute_v1.types.BackendServiceHttpCookie):
@@ -15452,6 +15489,7 @@ class BackendService(proto.Message):
 
             This field is a member of `oneof`_ ``_strong_session_affinity_cookie``.
         subsetting (google.cloud.compute_v1.types.Subsetting):
+            subsetting cannot be specified with haPolicy.
 
             This field is a member of `oneof`_ ``_subsetting``.
         timeout_sec (int):
@@ -15618,7 +15656,8 @@ class BackendService(proto.Message):
         default value for localityLbPolicy is MAGLEV. Only ROUND_ROBIN and
         RING_HASH are supported when the backend service is referenced by a
         URL map that is bound to target gRPC proxy that has
-        validateForProxyless field set to true.
+        validateForProxyless field set to true. localityLbPolicy cannot be
+        specified with haPolicy.
 
         Values:
             UNDEFINED_LOCALITY_LB_POLICY (0):
@@ -15739,6 +15778,7 @@ class BackendService(proto.Message):
         validateForProxyless field set to true. For more details, see:
         `Session
         Affinity <https://cloud.google.com/load-balancing/docs/backend-service#session_affinity>`__.
+        sessionAffinity cannot be specified with haPolicy.
 
         Values:
             UNDEFINED_SESSION_AFFINITY (0):
@@ -15893,6 +15933,12 @@ class BackendService(proto.Message):
         proto.STRING,
         number=234678500,
         optional=True,
+    )
+    ha_policy: "BackendServiceHAPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=519879480,
+        optional=True,
+        message="BackendServiceHAPolicy",
     )
     health_checks: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -16745,6 +16791,155 @@ class BackendServiceGroupHealth(proto.Message):
     kind: str = proto.Field(
         proto.STRING,
         number=3292052,
+        optional=True,
+    )
+
+
+class BackendServiceHAPolicy(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        fast_i_p_move (str):
+            Specifies whether fast IP move is enabled, and if so, the
+            mechanism to achieve it. Supported values are: - DISABLED:
+            Fast IP Move is disabled. You can only use the
+            haPolicy.leader API to update the leader. - >GARP_RA:
+            Provides a method to very quickly define a new network
+            endpoint as the leader. This method is faster than updating
+            the leader using the haPolicy.leader API. Fast IP move works
+            as follows: The VM hosting the network endpoint that should
+            become the new leader sends either a Gratuitous ARP (GARP)
+            packet (IPv4) or an ICMPv6 Router Advertisement(RA) packet
+            (IPv6). Google Cloud immediately but temporarily associates
+            the forwarding rule IP address with that VM, and both new
+            and in-flight packets are quickly delivered to that VM. Note
+            the important properties of the Fast IP Move functionality:
+            - The GARP/RA-initiated re-routing stays active for
+            approximately 20 minutes. After triggering fast failover,
+            you must also appropriately set the haPolicy.leader. - The
+            new leader instance should continue to send GARP/RA packets
+            periodically every 10 seconds until at least 10 minutes
+            after updating the haPolicy.leader (but stop immediately if
+            it is no longer the leader). - After triggering a fast
+            failover, we recommend that you wait at least 3 seconds
+            before sending another GARP/RA packet from a different VM
+            instance to avoid race conditions. - Don't send GARP/RA
+            packets from different VM instances at the same time. If
+            multiple instances continue to send GARP/RA packets, traffic
+            might be routed to different destinations in an alternating
+            order. This condition ceases when a single instance issues a
+            GARP/RA packet. - The GARP/RA request always takes priority
+            over the leader API. Using the haPolicy.leader API to change
+            the leader to a different instance will have no effect until
+            the GARP/RA request becomes inactive. - The GARP/RA packets
+            should follow the GARP/RA Packet Specifications.. - When
+            multiple forwarding rules refer to a regional backend
+            service, you need only send a GARP or RA packet for a single
+            forwarding rule virtual IP. The virtual IPs for all
+            forwarding rules targeting the same backend service will
+            also be moved to the sender of the GARP or RA packet. The
+            following are the Fast IP Move limitations (that is, when
+            fastIPMove is not DISABLED): - Multiple forwarding rules
+            cannot use the same IP address if one of them refers to a
+            regional backend service with fastIPMove. - The regional
+            backend service must set the network field, and all NEGs
+            must belong to that network. However, individual NEGs can
+            belong to different subnetworks of that network. - The
+            maximum number of network endpoints across all backends of a
+            backend service with fastIPMove is 64. - The maximum number
+            of backend services with fastIPMove that can have the same
+            network endpoint attached to one of its backends is 64. -
+            The maximum number of backend services with fastIPMove in a
+            VPC in a region is 64. - The network endpoints that are
+            attached to a backend of a backend service with fastIPMove
+            cannot resolve to C3 machines. - Traffic directed to the
+            leader by a static route next hop will not be redirected to
+            a new leader by fast failover. Such traffic will only be
+            redirected once an haPolicy.leader update has taken effect.
+            Only traffic to the forwarding rule's virtual IP will be
+            redirected to a new leader by fast failover.
+            haPolicy.fastIPMove can be set only at backend service
+            creation time. Once set, it cannot be updated. By default,
+            fastIpMove is set to DISABLED. Check the FastIPMove enum for
+            the list of possible values.
+
+            This field is a member of `oneof`_ ``_fast_i_p_move``.
+    """
+
+    class FastIPMove(proto.Enum):
+        r"""Specifies whether fast IP move is enabled, and if so, the mechanism
+        to achieve it. Supported values are: - DISABLED: Fast IP Move is
+        disabled. You can only use the haPolicy.leader API to update the
+        leader. - >GARP_RA: Provides a method to very quickly define a new
+        network endpoint as the leader. This method is faster than updating
+        the leader using the haPolicy.leader API. Fast IP move works as
+        follows: The VM hosting the network endpoint that should become the
+        new leader sends either a Gratuitous ARP (GARP) packet (IPv4) or an
+        ICMPv6 Router Advertisement(RA) packet (IPv6). Google Cloud
+        immediately but temporarily associates the forwarding rule IP
+        address with that VM, and both new and in-flight packets are quickly
+        delivered to that VM. Note the important properties of the Fast IP
+        Move functionality: - The GARP/RA-initiated re-routing stays active
+        for approximately 20 minutes. After triggering fast failover, you
+        must also appropriately set the haPolicy.leader. - The new leader
+        instance should continue to send GARP/RA packets periodically every
+        10 seconds until at least 10 minutes after updating the
+        haPolicy.leader (but stop immediately if it is no longer the
+        leader). - After triggering a fast failover, we recommend that you
+        wait at least 3 seconds before sending another GARP/RA packet from a
+        different VM instance to avoid race conditions. - Don't send GARP/RA
+        packets from different VM instances at the same time. If multiple
+        instances continue to send GARP/RA packets, traffic might be routed
+        to different destinations in an alternating order. This condition
+        ceases when a single instance issues a GARP/RA packet. - The GARP/RA
+        request always takes priority over the leader API. Using the
+        haPolicy.leader API to change the leader to a different instance
+        will have no effect until the GARP/RA request becomes inactive. -
+        The GARP/RA packets should follow the GARP/RA Packet
+        Specifications.. - When multiple forwarding rules refer to a
+        regional backend service, you need only send a GARP or RA packet for
+        a single forwarding rule virtual IP. The virtual IPs for all
+        forwarding rules targeting the same backend service will also be
+        moved to the sender of the GARP or RA packet. The following are the
+        Fast IP Move limitations (that is, when fastIPMove is not DISABLED):
+        - Multiple forwarding rules cannot use the same IP address if one of
+        them refers to a regional backend service with fastIPMove. - The
+        regional backend service must set the network field, and all NEGs
+        must belong to that network. However, individual NEGs can belong to
+        different subnetworks of that network. - The maximum number of
+        network endpoints across all backends of a backend service with
+        fastIPMove is 64. - The maximum number of backend services with
+        fastIPMove that can have the same network endpoint attached to one
+        of its backends is 64. - The maximum number of backend services with
+        fastIPMove in a VPC in a region is 64. - The network endpoints that
+        are attached to a backend of a backend service with fastIPMove
+        cannot resolve to C3 machines. - Traffic directed to the leader by a
+        static route next hop will not be redirected to a new leader by fast
+        failover. Such traffic will only be redirected once an
+        haPolicy.leader update has taken effect. Only traffic to the
+        forwarding rule's virtual IP will be redirected to a new leader by
+        fast failover. haPolicy.fastIPMove can be set only at backend
+        service creation time. Once set, it cannot be updated. By default,
+        fastIpMove is set to DISABLED.
+
+        Values:
+            UNDEFINED_FAST_I_P_MOVE (0):
+                A value indicating that the enum field is not
+                set.
+            DISABLED (516696700):
+                No description available.
+            GARP_RA (527352630):
+                No description available.
+        """
+        UNDEFINED_FAST_I_P_MOVE = 0
+        DISABLED = 516696700
+        GARP_RA = 527352630
+
+    fast_i_p_move: str = proto.Field(
+        proto.STRING,
+        number=222633817,
         optional=True,
     )
 
@@ -49083,9 +49278,11 @@ class Interconnect(proto.Message):
             Type of link requested, which can take one of the following
             values: - LINK_TYPE_ETHERNET_10G_LR: A 10G Ethernet with LR
             optics - LINK_TYPE_ETHERNET_100G_LR: A 100G Ethernet with LR
-            optics. Note that this field indicates the speed of each of
-            the links in the bundle, not the speed of the entire bundle.
-            Check the LinkType enum for the list of possible values.
+            optics. - LINK_TYPE_ETHERNET_400G_LR4: A 400G Ethernet with
+            LR4 optics. Note that this field indicates the speed of each
+            of the links in the bundle, not the speed of the entire
+            bundle. Check the LinkType enum for the list of possible
+            values.
 
             This field is a member of `oneof`_ ``_link_type``.
         location (str):
@@ -49240,7 +49437,8 @@ class Interconnect(proto.Message):
     class LinkType(proto.Enum):
         r"""Type of link requested, which can take one of the following values:
         - LINK_TYPE_ETHERNET_10G_LR: A 10G Ethernet with LR optics -
-        LINK_TYPE_ETHERNET_100G_LR: A 100G Ethernet with LR optics. Note
+        LINK_TYPE_ETHERNET_100G_LR: A 100G Ethernet with LR optics. -
+        LINK_TYPE_ETHERNET_400G_LR4: A 400G Ethernet with LR4 optics. Note
         that this field indicates the speed of each of the links in the
         bundle, not the speed of the entire bundle.
 
@@ -49252,10 +49450,13 @@ class Interconnect(proto.Message):
                 100G Ethernet, LR Optics.
             LINK_TYPE_ETHERNET_10G_LR (236739749):
                 10G Ethernet, LR Optics. [(rate_bps) = 10000000000];
+            LINK_TYPE_ETHERNET_400G_LR4 (127023690):
+                400G Ethernet, LR4 Optics.
         """
         UNDEFINED_LINK_TYPE = 0
         LINK_TYPE_ETHERNET_100G_LR = 337672551
         LINK_TYPE_ETHERNET_10G_LR = 236739749
+        LINK_TYPE_ETHERNET_400G_LR4 = 127023690
 
     class OperationalStatus(proto.Enum):
         r"""[Output Only] The current status of this Interconnect's
@@ -51321,10 +51522,13 @@ class InterconnectLocation(proto.Message):
                 100G Ethernet, LR Optics.
             LINK_TYPE_ETHERNET_10G_LR (236739749):
                 10G Ethernet, LR Optics. [(rate_bps) = 10000000000];
+            LINK_TYPE_ETHERNET_400G_LR4 (127023690):
+                400G Ethernet, LR4 Optics.
         """
         UNDEFINED_AVAILABLE_LINK_TYPES = 0
         LINK_TYPE_ETHERNET_100G_LR = 337672551
         LINK_TYPE_ETHERNET_10G_LR = 236739749
+        LINK_TYPE_ETHERNET_400G_LR4 = 127023690
 
     class Continent(proto.Enum):
         r"""[Output Only] Continent for this location, which can take one of the
