@@ -478,6 +478,7 @@ __protobuf__ = proto.module(
         "GetRegionTargetHttpsProxyRequest",
         "GetRegionTargetTcpProxyRequest",
         "GetRegionUrlMapRequest",
+        "GetReservationBlockRequest",
         "GetReservationRequest",
         "GetResourcePolicyRequest",
         "GetRoutePolicyRouterRequest",
@@ -523,6 +524,7 @@ __protobuf__ = proto.module(
         "GlobalOrganizationSetPolicyRequest",
         "GlobalSetLabelsRequest",
         "GlobalSetPolicyRequest",
+        "GroupMaintenanceInfo",
         "GuestAttributes",
         "GuestAttributesEntry",
         "GuestAttributesValue",
@@ -855,6 +857,7 @@ __protobuf__ = proto.module(
         "ListRegionUrlMapsRequest",
         "ListRegionZonesRequest",
         "ListRegionsRequest",
+        "ListReservationBlocksRequest",
         "ListReservationsRequest",
         "ListResourcePoliciesRequest",
         "ListRoutePoliciesRoutersRequest",
@@ -1050,6 +1053,8 @@ __protobuf__ = proto.module(
         "PerInstanceConfig",
         "PerformMaintenanceInstanceRequest",
         "PerformMaintenanceNodeGroupRequest",
+        "PerformMaintenanceReservationBlockRequest",
+        "PerformMaintenanceReservationRequest",
         "Policy",
         "PreconfiguredWafSet",
         "PreservedState",
@@ -1139,7 +1144,13 @@ __protobuf__ = proto.module(
         "Reservation",
         "ReservationAffinity",
         "ReservationAggregatedList",
+        "ReservationBlock",
+        "ReservationBlockPhysicalTopology",
+        "ReservationBlocksGetResponse",
+        "ReservationBlocksListResponse",
         "ReservationList",
+        "ReservationsBlocksPerformMaintenanceRequest",
+        "ReservationsPerformMaintenanceRequest",
         "ReservationsResizeRequest",
         "ReservationsScopedList",
         "ResetInstanceRequest",
@@ -1194,6 +1205,7 @@ __protobuf__ = proto.module(
         "RouterNatRule",
         "RouterNatRuleAction",
         "RouterNatSubnetworkToNat",
+        "RouterNatSubnetworkToNat64",
         "RouterStatus",
         "RouterStatusBgpPeerStatus",
         "RouterStatusNatStatus",
@@ -1308,6 +1320,7 @@ __protobuf__ = proto.module(
         "SetLabelsInstantSnapshotRequest",
         "SetLabelsInterconnectAttachmentRequest",
         "SetLabelsInterconnectRequest",
+        "SetLabelsMachineImageRequest",
         "SetLabelsRegionDiskRequest",
         "SetLabelsRegionInstantSnapshotRequest",
         "SetLabelsRegionSecurityPolicyRequest",
@@ -11490,12 +11503,32 @@ class AllocationResourceStatus(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        reservation_block_count (int):
+            The number of reservation blocks associated
+            with this reservation.
+
+            This field is a member of `oneof`_ ``_reservation_block_count``.
+        reservation_maintenance (google.cloud.compute_v1.types.GroupMaintenanceInfo):
+            Maintenance information for this reservation
+
+            This field is a member of `oneof`_ ``_reservation_maintenance``.
         specific_sku_allocation (google.cloud.compute_v1.types.AllocationResourceStatusSpecificSKUAllocation):
             Allocation Properties of this reservation.
 
             This field is a member of `oneof`_ ``_specific_sku_allocation``.
     """
 
+    reservation_block_count: int = proto.Field(
+        proto.INT32,
+        number=161835754,
+        optional=True,
+    )
+    reservation_maintenance: "GroupMaintenanceInfo" = proto.Field(
+        proto.MESSAGE,
+        number=340607776,
+        optional=True,
+        message="GroupMaintenanceInfo",
+    )
     specific_sku_allocation: "AllocationResourceStatusSpecificSKUAllocation" = (
         proto.Field(
             proto.MESSAGE,
@@ -14608,7 +14641,7 @@ class BackendBucketCdnPolicy(proto.Message):
         default_ttl (int):
             Specifies the default TTL for cached content served by this
             origin for responses that do not have an existing valid TTL
-            (max-age or s-max-age). Setting a TTL of "0" means "always
+            (max-age or s-maxage). Setting a TTL of "0" means "always
             revalidate". The value of defaultTTL cannot be set to a
             value greater than that of maxTTL, but can be equal. When
             the cacheMode is set to FORCE_CACHE_ALL, the defaultTTL will
@@ -14680,7 +14713,7 @@ class BackendBucketCdnPolicy(proto.Message):
             configured here will not be served. The default
             limit (max-stale) is 86400s (1 day), which will
             allow stale content to be served up to this
-            limit beyond the max-age (or s-max-age) of a
+            limit beyond the max-age (or s-maxage) of a
             cached response. The maximum allowed value is
             604800 (1 week). Set this to zero (0) to disable
             serve-while-stale.
@@ -15161,6 +15194,36 @@ class BackendService(proto.Message):
             Balancer.
 
             This field is a member of `oneof`_ ``_enable_c_d_n``.
+        external_managed_migration_state (str):
+            Specifies the canary migration state. Possible values are
+            PREPARE, TEST_BY_PERCENTAGE, and TEST_ALL_TRAFFIC. To begin
+            the migration from EXTERNAL to EXTERNAL_MANAGED, the state
+            must be changed to PREPARE. The state must be changed to
+            TEST_ALL_TRAFFIC before the loadBalancingScheme can be
+            changed to EXTERNAL_MANAGED. Optionally, the
+            TEST_BY_PERCENTAGE state can be used to migrate traffic by
+            percentage using externalManagedMigrationTestingPercentage.
+            Rolling back a migration requires the states to be set in
+            reverse order. So changing the scheme from EXTERNAL_MANAGED
+            to EXTERNAL requires the state to be set to TEST_ALL_TRAFFIC
+            at the same time. Optionally, the TEST_BY_PERCENTAGE state
+            can be used to migrate some traffic back to EXTERNAL or
+            PREPARE can be used to migrate all traffic back to EXTERNAL.
+            Check the ExternalManagedMigrationState enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_external_managed_migration_state``.
+        external_managed_migration_testing_percentage (float):
+            Determines the fraction of requests that should be processed
+            by the Global external Application Load Balancer. The value
+            of this field must be in the range [0, 100]. Session
+            affinity options will slightly affect this routing behavior,
+            for more details, see: Session Affinity. This value can only
+            be set if the loadBalancingScheme in the BackendService is
+            set to EXTERNAL (when using the classic Application Load
+            Balancer) and the migration state is TEST_BY_PERCENTAGE.
+
+            This field is a member of `oneof`_ ``_external_managed_migration_testing_percentage``.
         failover_policy (google.cloud.compute_v1.types.BackendServiceFailoverPolicy):
             Requires at least one backend instance group to be defined
             as a backup (failover) backend. For load balancers that have
@@ -15532,6 +15595,37 @@ class BackendService(proto.Message):
         UNDEFINED_COMPRESSION_MODE = 0
         AUTOMATIC = 165298699
         DISABLED = 516696700
+
+    class ExternalManagedMigrationState(proto.Enum):
+        r"""Specifies the canary migration state. Possible values are PREPARE,
+        TEST_BY_PERCENTAGE, and TEST_ALL_TRAFFIC. To begin the migration
+        from EXTERNAL to EXTERNAL_MANAGED, the state must be changed to
+        PREPARE. The state must be changed to TEST_ALL_TRAFFIC before the
+        loadBalancingScheme can be changed to EXTERNAL_MANAGED. Optionally,
+        the TEST_BY_PERCENTAGE state can be used to migrate traffic by
+        percentage using externalManagedMigrationTestingPercentage. Rolling
+        back a migration requires the states to be set in reverse order. So
+        changing the scheme from EXTERNAL_MANAGED to EXTERNAL requires the
+        state to be set to TEST_ALL_TRAFFIC at the same time. Optionally,
+        the TEST_BY_PERCENTAGE state can be used to migrate some traffic
+        back to EXTERNAL or PREPARE can be used to migrate all traffic back
+        to EXTERNAL.
+
+        Values:
+            UNDEFINED_EXTERNAL_MANAGED_MIGRATION_STATE (0):
+                A value indicating that the enum field is not
+                set.
+            PREPARE (399612135):
+                No description available.
+            TEST_ALL_TRAFFIC (79728882):
+                No description available.
+            TEST_BY_PERCENTAGE (513738389):
+                No description available.
+        """
+        UNDEFINED_EXTERNAL_MANAGED_MIGRATION_STATE = 0
+        PREPARE = 399612135
+        TEST_ALL_TRAFFIC = 79728882
+        TEST_BY_PERCENTAGE = 513738389
 
     class IpAddressSelectionPolicy(proto.Enum):
         r"""Specifies a preference for traffic sent from the proxy to the
@@ -15923,6 +16017,16 @@ class BackendService(proto.Message):
         number=250733499,
         optional=True,
     )
+    external_managed_migration_state: str = proto.Field(
+        proto.STRING,
+        number=66947020,
+        optional=True,
+    )
+    external_managed_migration_testing_percentage: float = proto.Field(
+        proto.FLOAT,
+        number=507232462,
+        optional=True,
+    )
     failover_policy: "BackendServiceFailoverPolicy" = proto.Field(
         proto.MESSAGE,
         number=105658655,
@@ -16227,7 +16331,7 @@ class BackendServiceCdnPolicy(proto.Message):
         default_ttl (int):
             Specifies the default TTL for cached content served by this
             origin for responses that do not have an existing valid TTL
-            (max-age or s-max-age). Setting a TTL of "0" means "always
+            (max-age or s-maxage). Setting a TTL of "0" means "always
             revalidate". The value of defaultTTL cannot be set to a
             value greater than that of maxTTL, but can be equal. When
             the cacheMode is set to FORCE_CACHE_ALL, the defaultTTL will
@@ -16299,7 +16403,7 @@ class BackendServiceCdnPolicy(proto.Message):
             configured here will not be served. The default
             limit (max-stale) is 86400s (1 day), which will
             allow stale content to be served up to this
-            limit beyond the max-age (or s-max-age) of a
+            limit beyond the max-age (or s-maxage) of a
             cached response. The maximum allowed value is
             604800 (1 week). Set this to zero (0) to disable
             serve-while-stale.
@@ -16854,12 +16958,12 @@ class BackendServiceHAPolicy(proto.Message):
             The maximum number of backend services with fastIPMove in a
             VPC in a region is 64. - The network endpoints that are
             attached to a backend of a backend service with fastIPMove
-            cannot resolve to C3 machines. - Traffic directed to the
-            leader by a static route next hop will not be redirected to
-            a new leader by fast failover. Such traffic will only be
-            redirected once an haPolicy.leader update has taken effect.
-            Only traffic to the forwarding rule's virtual IP will be
-            redirected to a new leader by fast failover.
+            cannot resolve to Gen3+ machines for IPv6. - Traffic
+            directed to the leader by a static route next hop will not
+            be redirected to a new leader by fast failover. Such traffic
+            will only be redirected once an haPolicy.leader update has
+            taken effect. Only traffic to the forwarding rule's virtual
+            IP will be redirected to a new leader by fast failover.
             haPolicy.fastIPMove can be set only at backend service
             creation time. Once set, it cannot be updated. By default,
             fastIpMove is set to DISABLED. Check the FastIPMove enum for
@@ -16915,10 +17019,10 @@ class BackendServiceHAPolicy(proto.Message):
         of its backends is 64. - The maximum number of backend services with
         fastIPMove in a VPC in a region is 64. - The network endpoints that
         are attached to a backend of a backend service with fastIPMove
-        cannot resolve to C3 machines. - Traffic directed to the leader by a
-        static route next hop will not be redirected to a new leader by fast
-        failover. Such traffic will only be redirected once an
-        haPolicy.leader update has taken effect. Only traffic to the
+        cannot resolve to Gen3+ machines for IPv6. - Traffic directed to the
+        leader by a static route next hop will not be redirected to a new
+        leader by fast failover. Such traffic will only be redirected once
+        an haPolicy.leader update has taken effect. Only traffic to the
         forwarding rule's virtual IP will be redirected to a new leader by
         fast failover. haPolicy.fastIPMove can be set only at backend
         service creation time. Once set, it cannot be updated. By default,
@@ -18780,6 +18884,16 @@ class CacheInvalidationRule(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        cache_tags (MutableSequence[str]):
+            A list of cache tags used to identify cached objects. -
+            Cache tags are specified when the response is first cached,
+            by setting the ``Cache-Tag`` response header at the origin.
+            - Multiple cache tags in the same invalidation request are
+            treated as Boolean ``OR`` - for example,
+            ``tag1 OR tag2 OR tag3``. - If other fields are also
+            specified, these are treated as Boolean ``AND`` with any
+            tags. Up to 10 tags can be specified in a single
+            invalidation request.
         host (str):
             If set, this invalidation rule will only
             apply to requests with a Host header matching
@@ -18791,6 +18905,10 @@ class CacheInvalidationRule(proto.Message):
             This field is a member of `oneof`_ ``_path``.
     """
 
+    cache_tags: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=29073078,
+    )
     host: str = proto.Field(
         proto.STRING,
         number=3208616,
@@ -19493,6 +19611,8 @@ class Commitment(proto.Message):
                 No description available.
             ACCELERATOR_OPTIMIZED_A3_ULTRA (27812811):
                 No description available.
+            ACCELERATOR_OPTIMIZED_A4 (158574527):
+                No description available.
             COMPUTE_OPTIMIZED (158349023):
                 No description available.
             COMPUTE_OPTIMIZED_C2D (383246453):
@@ -19546,6 +19666,7 @@ class Commitment(proto.Message):
         ACCELERATOR_OPTIMIZED_A3 = 158574526
         ACCELERATOR_OPTIMIZED_A3_MEGA = 156517459
         ACCELERATOR_OPTIMIZED_A3_ULTRA = 27812811
+        ACCELERATOR_OPTIMIZED_A4 = 158574527
         COMPUTE_OPTIMIZED = 158349023
         COMPUTE_OPTIMIZED_C2D = 383246453
         COMPUTE_OPTIMIZED_C3 = 428004784
@@ -34118,6 +34239,42 @@ class GetRegionUrlMapRequest(proto.Message):
     )
 
 
+class GetReservationBlockRequest(proto.Message):
+    r"""A request message for ReservationBlocks.Get. See the method
+    description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        reservation (str):
+            The name of the reservation. Name should
+            conform to RFC1035 or be a resource ID.
+        reservation_block (str):
+            The name of the reservation block. Name
+            should conform to RFC1035 or be a resource ID.
+        zone (str):
+            Name of the zone for this request. Zone name
+            should conform to RFC1035.
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    reservation: str = proto.Field(
+        proto.STRING,
+        number=47530956,
+    )
+    reservation_block: str = proto.Field(
+        proto.STRING,
+        number=532832858,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class GetReservationRequest(proto.Message):
     r"""A request message for Reservations.Get. See the method
     description for details.
@@ -35480,6 +35637,81 @@ class GlobalSetPolicyRequest(proto.Message):
     )
 
 
+class GroupMaintenanceInfo(proto.Message):
+    r"""Maintenance Info for ReservationBlocks.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        maintenance_ongoing_count (int):
+            Progress for ongoing maintenance for this
+            group of VMs/hosts. Describes number of hosts in
+            the block that have ongoing maintenance.
+
+            This field is a member of `oneof`_ ``_maintenance_ongoing_count``.
+        maintenance_pending_count (int):
+            Progress for ongoing maintenance for this
+            group of VMs/hosts. Describes number of hosts in
+            the block that have pending maintenance.
+
+            This field is a member of `oneof`_ ``_maintenance_pending_count``.
+        scheduling_type (str):
+            The type of maintenance for the reservation.
+            Check the SchedulingType enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_scheduling_type``.
+        upcoming_group_maintenance (google.cloud.compute_v1.types.UpcomingMaintenance):
+            Maintenance information on this group of VMs.
+
+            This field is a member of `oneof`_ ``_upcoming_group_maintenance``.
+    """
+
+    class SchedulingType(proto.Enum):
+        r"""The type of maintenance for the reservation.
+
+        Values:
+            UNDEFINED_SCHEDULING_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            GROUPED (474540862):
+                Maintenance on all reserved instances in the
+                reservation is synchronized.
+            GROUP_MAINTENANCE_TYPE_UNSPECIFIED (447183678):
+                Unknown maintenance type.
+            INDEPENDENT (127011674):
+                Maintenance is not synchronized for this
+                reservation. Instead, each instance has its own
+                maintenance window.
+        """
+        UNDEFINED_SCHEDULING_TYPE = 0
+        GROUPED = 474540862
+        GROUP_MAINTENANCE_TYPE_UNSPECIFIED = 447183678
+        INDEPENDENT = 127011674
+
+    maintenance_ongoing_count: int = proto.Field(
+        proto.INT32,
+        number=219781919,
+        optional=True,
+    )
+    maintenance_pending_count: int = proto.Field(
+        proto.INT32,
+        number=158783547,
+        optional=True,
+    )
+    scheduling_type: str = proto.Field(
+        proto.STRING,
+        number=199835397,
+        optional=True,
+    )
+    upcoming_group_maintenance: "UpcomingMaintenance" = proto.Field(
+        proto.MESSAGE,
+        number=393438448,
+        optional=True,
+        message="UpcomingMaintenance",
+    )
+
+
 class GuestAttributes(proto.Message):
     r"""A guest attributes entry.
 
@@ -35612,9 +35844,10 @@ class GuestOsFeature(proto.Message):
             following values: - VIRTIO_SCSI_MULTIQUEUE - WINDOWS -
             MULTI_IP_SUBNET - UEFI_COMPATIBLE - GVNIC - SEV_CAPABLE -
             SUSPEND_RESUME_COMPATIBLE - SEV_LIVE_MIGRATABLE_V2 -
-            SEV_SNP_CAPABLE - TDX_CAPABLE - IDPF For more information,
-            see Enabling guest operating system features. Check the Type
-            enum for the list of possible values.
+            SEV_SNP_CAPABLE - TDX_CAPABLE - IDPF - SNP_SVSM_CAPABLE For
+            more information, see Enabling guest operating system
+            features. Check the Type enum for the list of possible
+            values.
 
             This field is a member of `oneof`_ ``_type``.
     """
@@ -35624,8 +35857,9 @@ class GuestOsFeature(proto.Message):
         separate values. Set to one or more of the following values: -
         VIRTIO_SCSI_MULTIQUEUE - WINDOWS - MULTI_IP_SUBNET - UEFI_COMPATIBLE
         - GVNIC - SEV_CAPABLE - SUSPEND_RESUME_COMPATIBLE -
-        SEV_LIVE_MIGRATABLE_V2 - SEV_SNP_CAPABLE - TDX_CAPABLE - IDPF For
-        more information, see Enabling guest operating system features.
+        SEV_LIVE_MIGRATABLE_V2 - SEV_SNP_CAPABLE - TDX_CAPABLE - IDPF -
+        SNP_SVSM_CAPABLE For more information, see Enabling guest operating
+        system features.
 
         Values:
             UNDEFINED_TYPE (0):
@@ -48333,9 +48567,10 @@ class InstancesReportHostAsFaultyRequest(proto.Message):
 
     Attributes:
         disruption_schedule (str):
-            The disruption schedule for the VM. Default
-            to IMMEDIATE. Check the DisruptionSchedule enum
-            for the list of possible values.
+            The disruption schedule for the VM. Required
+            field, only allows IMMEDIATE. Check the
+            DisruptionSchedule enum for the list of possible
+            values.
 
             This field is a member of `oneof`_ ``_disruption_schedule``.
         fault_reasons (MutableSequence[google.cloud.compute_v1.types.InstancesReportHostAsFaultyRequestFaultReason]):
@@ -48343,7 +48578,8 @@ class InstancesReportHostAsFaultyRequest(proto.Message):
     """
 
     class DisruptionSchedule(proto.Enum):
-        r"""The disruption schedule for the VM. Default to IMMEDIATE.
+        r"""The disruption schedule for the VM. Required field, only
+        allows IMMEDIATE.
 
         Values:
             UNDEFINED_DISRUPTION_SCHEDULE (0):
@@ -51421,8 +51657,9 @@ class InterconnectLocation(proto.Message):
             [Output only] List of link types available at this
             InterconnectLocation, which can take one of the following
             values: - LINK_TYPE_ETHERNET_10G_LR -
-            LINK_TYPE_ETHERNET_100G_LR Check the AvailableLinkTypes enum
-            for the list of possible values.
+            LINK_TYPE_ETHERNET_100G_LR - LINK_TYPE_ETHERNET_400G_LR4
+            Check the AvailableLinkTypes enum for the list of possible
+            values.
         city (str):
             [Output Only] Metropolitan area designator that indicates
             which city an interconnect is located. For example:
@@ -64726,6 +64963,145 @@ class ListRegionsRequest(proto.Message):
     )
 
 
+class ListReservationBlocksRequest(proto.Message):
+    r"""A request message for ReservationBlocks.List. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request. If you want to use AIP-160, your
+            expression must specify the field name, an operator, and the
+            value that you want to use for filtering. The value must be
+            a string, a number, or a boolean. The operator must be
+            either ``=``, ``!=``, ``>``, ``<``, ``<=``, ``>=`` or ``:``.
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``. The ``:*``
+            comparison can be used to test whether a key has been
+            defined. For example, to find all objects with ``owner``
+            label use: ``labels.owner:*`` You can also filter nested
+            fields. For example, you could specify
+            ``scheduling.automaticRestart = false`` to include instances
+            only if they are not scheduled for automatic restarts. You
+            can use filtering on nested fields to filter based on
+            resource labels. To filter on multiple expressions, provide
+            each separate expression within parentheses. For example:
+            ``(scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake")``
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+            ``(cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true)``
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")`` The
+            literal value is interpreted as a regular expression using
+            Google RE2 library syntax. The literal value must match the
+            entire field. For example, to filter for instances that do
+            not end with name "instance", you would use
+            ``name ne .*instance``. You cannot combine constraints on
+            multiple fields using regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name. You can also sort results in descending order based on
+            the creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first. Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        project (str):
+            Project ID for this request.
+        reservation (str):
+            The name of the reservation. Name should
+            conform to RFC1035 or be a resource ID.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false. For example, when
+            partial success behavior is enabled,
+            aggregatedList for a single zone scope either
+            returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+        zone (str):
+            Name of the zone for this request. Zone name
+            should conform to RFC1035.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    reservation: str = proto.Field(
+        proto.STRING,
+        number=47530956,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class ListReservationsRequest(proto.Message):
     r"""A request message for Reservations.List. See the method
     description for details.
@@ -68843,6 +69219,22 @@ class MachineImage(proto.Message):
             compute#machineImage for machine image.
 
             This field is a member of `oneof`_ ``_kind``.
+        label_fingerprint (str):
+            A fingerprint for the labels being applied to
+            this machine image, which is essentially a hash
+            of the labels set used for optimistic locking.
+            The fingerprint is initially generated by
+            Compute Engine and changes after every request
+            to modify or update labels. You must always
+            provide an up-to-date fingerprint hash in order
+            to update or change labels. To see the latest
+            fingerprint, make get() request to the machine
+            image.
+
+            This field is a member of `oneof`_ ``_label_fingerprint``.
+        labels (MutableMapping[str, str]):
+            Labels to apply to this machine image. These
+            can be later modified by the setLabels method.
         machine_image_encryption_key (google.cloud.compute_v1.types.CustomerEncryptionKey):
             Encrypts the machine image using a
             customer-supplied encryption key. After you
@@ -68983,6 +69375,16 @@ class MachineImage(proto.Message):
         proto.STRING,
         number=3292052,
         optional=True,
+    )
+    label_fingerprint: str = proto.Field(
+        proto.STRING,
+        number=178124825,
+        optional=True,
+    )
+    labels: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=500195327,
     )
     machine_image_encryption_key: "CustomerEncryptionKey" = proto.Field(
         proto.MESSAGE,
@@ -73031,7 +73433,8 @@ class NetworkPeering(proto.Message):
 
             This field is a member of `oneof`_ ``_network``.
         peer_mtu (int):
-            Maximum Transmission Unit in bytes.
+            [Output Only] Maximum Transmission Unit in bytes of the peer
+            network.
 
             This field is a member of `oneof`_ ``_peer_mtu``.
         stack_type (str):
@@ -73387,6 +73790,12 @@ class NetworkProfileNetworkFeatures(proto.Message):
             list of possible values.
 
             This field is a member of `oneof`_ ``_allow_cloud_router``.
+        allow_default_nic_attachment (str):
+            Specifies whether default NIC attachment is
+            allowed. Check the AllowDefaultNicAttachment
+            enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_allow_default_nic_attachment``.
         allow_external_ip_access (str):
             Specifies whether VMs are allowed to have
             external IP access on network interfaces
@@ -73401,6 +73810,12 @@ class NetworkProfileNetworkFeatures(proto.Message):
             the list of possible values.
 
             This field is a member of `oneof`_ ``_allow_interconnect``.
+        allow_ip_forwarding (str):
+            Specifies whether IP forwarding is allowed.
+            Check the AllowIpForwarding enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_allow_ip_forwarding``.
         allow_load_balancing (str):
             Specifies whether cloud load balancing is
             allowed. Check the AllowLoadBalancing enum for
@@ -73414,6 +73829,18 @@ class NetworkProfileNetworkFeatures(proto.Message):
             possible values.
 
             This field is a member of `oneof`_ ``_allow_multi_nic_in_same_network``.
+        allow_ncc (str):
+            Specifies whether NCC is allowed.
+            Check the AllowNcc enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_allow_ncc``.
+        allow_network_migration (str):
+            Specifies whether VM network migration is
+            allowed. Check the AllowNetworkMigration enum
+            for the list of possible values.
+
+            This field is a member of `oneof`_ ``_allow_network_migration``.
         allow_packet_mirroring (str):
             Specifies whether Packet Mirroring 1.0 is
             supported. Check the AllowPacketMirroring enum
@@ -73476,6 +73903,14 @@ class NetworkProfileNetworkFeatures(proto.Message):
             Specifies which subnetwork stack types are
             supported. Check the SubnetStackTypes enum for
             the list of possible values.
+        subnetwork_purposes (MutableSequence[str]):
+            Specifies which subnetwork purposes are
+            supported. Check the SubnetworkPurposes enum for
+            the list of possible values.
+        subnetwork_stack_types (MutableSequence[str]):
+            Specifies which subnetwork stack types are
+            supported. Check the SubnetworkStackTypes enum
+            for the list of possible values.
         unicast (str):
             Specifies which type of unicast is supported.
             Check the Unicast enum for the list of possible
@@ -73485,7 +73920,8 @@ class NetworkProfileNetworkFeatures(proto.Message):
     """
 
     class AddressPurposes(proto.Enum):
-        r"""
+        r"""Additional supported values which may be not listed in the enum
+        directly due to technical reasons: PRIVATE_SERVICE_CONNECT
 
         Values:
             UNDEFINED_ADDRESS_PURPOSES (0):
@@ -73511,10 +73947,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
                 External IP automatically reserved for Cloud
                 NAT.
             PRIVATE_SERVICE_CONNECT (48134724):
-                A private network IP address that can be used
-                to configure Private Service Connect. This
-                purpose can be specified only for GLOBAL
-                addresses of Type INTERNAL
+                No description available.
             SERVERLESS (270492508):
                 A regional internal IP address range reserved
                 for Serverless.
@@ -73617,6 +74050,22 @@ class NetworkProfileNetworkFeatures(proto.Message):
         CLOUD_ROUTER_ALLOWED = 365388284
         CLOUD_ROUTER_BLOCKED = 181551680
 
+    class AllowDefaultNicAttachment(proto.Enum):
+        r"""Specifies whether default NIC attachment is allowed.
+
+        Values:
+            UNDEFINED_ALLOW_DEFAULT_NIC_ATTACHMENT (0):
+                A value indicating that the enum field is not
+                set.
+            DEFAULT_NIC_ATTACHMENT_ALLOWED (11570689):
+                No description available.
+            DEFAULT_NIC_ATTACHMENT_BLOCKED (364604997):
+                No description available.
+        """
+        UNDEFINED_ALLOW_DEFAULT_NIC_ATTACHMENT = 0
+        DEFAULT_NIC_ATTACHMENT_ALLOWED = 11570689
+        DEFAULT_NIC_ATTACHMENT_BLOCKED = 364604997
+
     class AllowExternalIpAccess(proto.Enum):
         r"""Specifies whether VMs are allowed to have external IP access
         on network interfaces connected to this VPC.
@@ -73650,6 +74099,22 @@ class NetworkProfileNetworkFeatures(proto.Message):
         INTERCONNECT_ALLOWED = 162845399
         INTERCONNECT_BLOCKED = 515879707
 
+    class AllowIpForwarding(proto.Enum):
+        r"""Specifies whether IP forwarding is allowed.
+
+        Values:
+            UNDEFINED_ALLOW_IP_FORWARDING (0):
+                A value indicating that the enum field is not
+                set.
+            IP_FORWARDING_ALLOWED (152595550):
+                No description available.
+            IP_FORWARDING_BLOCKED (505629858):
+                No description available.
+        """
+        UNDEFINED_ALLOW_IP_FORWARDING = 0
+        IP_FORWARDING_ALLOWED = 152595550
+        IP_FORWARDING_BLOCKED = 505629858
+
     class AllowLoadBalancing(proto.Enum):
         r"""Specifies whether cloud load balancing is allowed.
 
@@ -73681,6 +74146,38 @@ class NetworkProfileNetworkFeatures(proto.Message):
         UNDEFINED_ALLOW_MULTI_NIC_IN_SAME_NETWORK = 0
         MULTI_NIC_IN_SAME_NETWORK_ALLOWED = 457555419
         MULTI_NIC_IN_SAME_NETWORK_BLOCKED = 273718815
+
+    class AllowNcc(proto.Enum):
+        r"""Specifies whether NCC is allowed.
+
+        Values:
+            UNDEFINED_ALLOW_NCC (0):
+                A value indicating that the enum field is not
+                set.
+            NCC_ALLOWED (467227511):
+                No description available.
+            NCC_BLOCKED (283390907):
+                No description available.
+        """
+        UNDEFINED_ALLOW_NCC = 0
+        NCC_ALLOWED = 467227511
+        NCC_BLOCKED = 283390907
+
+    class AllowNetworkMigration(proto.Enum):
+        r"""Specifies whether VM network migration is allowed.
+
+        Values:
+            UNDEFINED_ALLOW_NETWORK_MIGRATION (0):
+                A value indicating that the enum field is not
+                set.
+            NETWORK_MIGRATION_ALLOWED (14389766):
+                No description available.
+            NETWORK_MIGRATION_BLOCKED (367424074):
+                No description available.
+        """
+        UNDEFINED_ALLOW_NETWORK_MIGRATION = 0
+        NETWORK_MIGRATION_ALLOWED = 14389766
+        NETWORK_MIGRATION_BLOCKED = 367424074
 
     class AllowPacketMirroring(proto.Enum):
         r"""Specifies whether Packet Mirroring 1.0 is supported.
@@ -73873,6 +74370,69 @@ class NetworkProfileNetworkFeatures(proto.Message):
         SUBNET_STACK_TYPE_IPV4_ONLY = 41631034
         SUBNET_STACK_TYPE_IPV6_ONLY = 98889336
 
+    class SubnetworkPurposes(proto.Enum):
+        r"""Additional supported values which may be not listed in the enum
+        directly due to technical reasons: PRIVATE_SERVICE_CONNECT
+
+        Values:
+            UNDEFINED_SUBNETWORK_PURPOSES (0):
+                A value indicating that the enum field is not
+                set.
+            GLOBAL_MANAGED_PROXY (236463602):
+                Subnet reserved for Global Envoy-based Load
+                Balancing.
+            INTERNAL_HTTPS_LOAD_BALANCER (248748889):
+                Subnet reserved for Internal HTTP(S) Load Balancing. This is
+                a legacy purpose, please use REGIONAL_MANAGED_PROXY instead.
+            PEER_MIGRATION (491902225):
+                Subnetwork will be used for Migration from
+                one peered VPC to another. (a transient state of
+                subnetwork while migrating resources from one
+                project to another).
+            PRIVATE (403485027):
+                Regular user created or automatically created
+                subnet.
+            PRIVATE_NAT (367764517):
+                Subnetwork used as source range for Private
+                NAT Gateways.
+            PRIVATE_RFC_1918 (254902107):
+                Regular user created or automatically created
+                subnet.
+            REGIONAL_MANAGED_PROXY (153049966):
+                Subnetwork used for Regional Envoy-based Load
+                Balancing.
+        """
+        UNDEFINED_SUBNETWORK_PURPOSES = 0
+        GLOBAL_MANAGED_PROXY = 236463602
+        INTERNAL_HTTPS_LOAD_BALANCER = 248748889
+        PEER_MIGRATION = 491902225
+        PRIVATE = 403485027
+        PRIVATE_NAT = 367764517
+        PRIVATE_RFC_1918 = 254902107
+        REGIONAL_MANAGED_PROXY = 153049966
+
+    class SubnetworkStackTypes(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_SUBNETWORK_STACK_TYPES (0):
+                A value indicating that the enum field is not
+                set.
+            IPV4_IPV6 (22197249):
+                New VMs in this subnet can have both IPv4 and
+                IPv6 addresses.
+            IPV4_ONLY (22373798):
+                New VMs in this subnet will only be assigned
+                IPv4 addresses.
+            IPV6_ONLY (79632100):
+                New VMs in this subnet will only be assigned
+                IPv6 addresses.
+        """
+        UNDEFINED_SUBNETWORK_STACK_TYPES = 0
+        IPV4_IPV6 = 22197249
+        IPV4_ONLY = 22373798
+        IPV6_ONLY = 79632100
+
     class Unicast(proto.Enum):
         r"""Specifies which type of unicast is supported.
 
@@ -73918,6 +74478,11 @@ class NetworkProfileNetworkFeatures(proto.Message):
         number=451110345,
         optional=True,
     )
+    allow_default_nic_attachment: str = proto.Field(
+        proto.STRING,
+        number=53917486,
+        optional=True,
+    )
     allow_external_ip_access: str = proto.Field(
         proto.STRING,
         number=131538110,
@@ -73928,6 +74493,11 @@ class NetworkProfileNetworkFeatures(proto.Message):
         number=280512964,
         optional=True,
     )
+    allow_ip_forwarding: str = proto.Field(
+        proto.STRING,
+        number=500838047,
+        optional=True,
+    )
     allow_load_balancing: str = proto.Field(
         proto.STRING,
         number=223366198,
@@ -73936,6 +74506,16 @@ class NetworkProfileNetworkFeatures(proto.Message):
     allow_multi_nic_in_same_network: str = proto.Field(
         proto.STRING,
         number=88251004,
+        optional=True,
+    )
+    allow_ncc: str = proto.Field(
+        proto.STRING,
+        number=372354904,
+        optional=True,
+    )
+    allow_network_migration: str = proto.Field(
+        proto.STRING,
+        number=239588231,
         optional=True,
     )
     allow_packet_mirroring: str = proto.Field(
@@ -73989,6 +74569,14 @@ class NetworkProfileNetworkFeatures(proto.Message):
     subnet_stack_types: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=521008672,
+    )
+    subnetwork_purposes: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=528240710,
+    )
+    subnetwork_stack_types: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=436827441,
     )
     unicast: str = proto.Field(
         proto.STRING,
@@ -81437,6 +82025,137 @@ class PerformMaintenanceNodeGroupRequest(proto.Message):
     )
 
 
+class PerformMaintenanceReservationBlockRequest(proto.Message):
+    r"""A request message for ReservationBlocks.PerformMaintenance.
+    See the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed. For example, consider a situation
+            where you make an initial request and the
+            request times out. If you make the request again
+            with the same request ID, the server can check
+            if original operation with the same request ID
+            was received, and if so, will ignore the second
+            request. This prevents clients from accidentally
+            creating duplicate commitments. The request ID
+            must be a valid UUID with the exception that
+            zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        reservation (str):
+            The name of the reservation. Name should
+            conform to RFC1035 or be a resource ID.
+        reservation_block (str):
+            The name of the reservation block. Name
+            should conform to RFC1035 or be a resource ID.
+        reservations_blocks_perform_maintenance_request_resource (google.cloud.compute_v1.types.ReservationsBlocksPerformMaintenanceRequest):
+            The body resource for this request
+        zone (str):
+            Name of the zone for this request. Zone name
+            should conform to RFC1035.
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    reservation: str = proto.Field(
+        proto.STRING,
+        number=47530956,
+    )
+    reservation_block: str = proto.Field(
+        proto.STRING,
+        number=532832858,
+    )
+    reservations_blocks_perform_maintenance_request_resource: "ReservationsBlocksPerformMaintenanceRequest" = proto.Field(
+        proto.MESSAGE,
+        number=485823625,
+        message="ReservationsBlocksPerformMaintenanceRequest",
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
+class PerformMaintenanceReservationRequest(proto.Message):
+    r"""A request message for Reservations.PerformMaintenance. See
+    the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed. For example, consider a situation
+            where you make an initial request and the
+            request times out. If you make the request again
+            with the same request ID, the server can check
+            if original operation with the same request ID
+            was received, and if so, will ignore the second
+            request. This prevents clients from accidentally
+            creating duplicate commitments. The request ID
+            must be a valid UUID with the exception that
+            zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        reservation (str):
+            The name of the reservation. Name should
+            conform to RFC1035 or be a resource ID.
+        reservations_perform_maintenance_request_resource (google.cloud.compute_v1.types.ReservationsPerformMaintenanceRequest):
+            The body resource for this request
+        zone (str):
+            Name of the zone for this request. Zone name
+            should conform to RFC1035.
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    reservation: str = proto.Field(
+        proto.STRING,
+        number=47530956,
+    )
+    reservations_perform_maintenance_request_resource: "ReservationsPerformMaintenanceRequest" = proto.Field(
+        proto.MESSAGE,
+        number=29702816,
+        message="ReservationsPerformMaintenanceRequest",
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class Policy(proto.Message):
     r"""An Identity and Access Management (IAM) policy, which specifies
     access controls for Google Cloud resources. A ``Policy`` is a
@@ -86948,6 +87667,12 @@ class Reservation(proto.Message):
             [Output Only] Creation timestamp in RFC3339 text format.
 
             This field is a member of `oneof`_ ``_creation_timestamp``.
+        deployment_type (str):
+            Specifies the deployment strategy for this
+            reservation. Check the DeploymentType enum for
+            the list of possible values.
+
+            This field is a member of `oneof`_ ``_deployment_type``.
         description (str):
             An optional description of this resource.
             Provide this property when you create the
@@ -86964,6 +87689,10 @@ class Reservation(proto.Message):
             compute#reservations for reservations.
 
             This field is a member of `oneof`_ ``_kind``.
+        linked_commitments (MutableSequence[str]):
+            [Output Only] Full or partial URL to parent commitments.
+            This field displays for reservations that are tied to
+            multiple commitments.
         name (str):
             The name of the resource, provided by the client when
             initially creating the resource. The resource name must be
@@ -87038,6 +87767,23 @@ class Reservation(proto.Message):
             This field is a member of `oneof`_ ``_zone``.
     """
 
+    class DeploymentType(proto.Enum):
+        r"""Specifies the deployment strategy for this reservation.
+
+        Values:
+            UNDEFINED_DEPLOYMENT_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            DENSE (64932607):
+                The reserved capacity is made up of densely
+                deployed reservation blocks.
+            DEPLOYMENT_TYPE_UNSPECIFIED (234847180):
+                No description available.
+        """
+        UNDEFINED_DEPLOYMENT_TYPE = 0
+        DENSE = 64932607
+        DEPLOYMENT_TYPE_UNSPECIFIED = 234847180
+
     class Status(proto.Enum):
         r"""[Output Only] The status of the reservation. - CREATING: Reservation
         resources are being allocated. - READY: Reservation resources have
@@ -87084,6 +87830,11 @@ class Reservation(proto.Message):
         number=30525366,
         optional=True,
     )
+    deployment_type: str = proto.Field(
+        proto.STRING,
+        number=396722292,
+        optional=True,
+    )
     description: str = proto.Field(
         proto.STRING,
         number=422937596,
@@ -87098,6 +87849,10 @@ class Reservation(proto.Message):
         proto.STRING,
         number=3292052,
         optional=True,
+    )
+    linked_commitments: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=470957784,
     )
     name: str = proto.Field(
         proto.STRING,
@@ -87314,6 +88069,286 @@ class ReservationAggregatedList(proto.Message):
     )
 
 
+class ReservationBlock(proto.Message):
+    r"""Represents a reservation block resource.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        count (int):
+            [Output Only] The number of resources that are allocated in
+            this reservation block.
+
+            This field is a member of `oneof`_ ``_count``.
+        creation_timestamp (str):
+            [Output Only] Creation timestamp in RFC3339 text format.
+
+            This field is a member of `oneof`_ ``_creation_timestamp``.
+        id (int):
+            [Output Only] The unique identifier for the resource. This
+            identifier is defined by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        in_use_count (int):
+            [Output Only] The number of instances that are currently in
+            use on this reservation block.
+
+            This field is a member of `oneof`_ ``_in_use_count``.
+        kind (str):
+            [Output Only] Type of the resource. Always
+            compute#reservationBlock for reservation blocks.
+
+            This field is a member of `oneof`_ ``_kind``.
+        name (str):
+            [Output Only] The name of this reservation block generated
+            by Google Compute Engine. The name must be 1-63 characters
+            long, and comply with RFC1035 @pattern
+            `a-z <?:[-a-z0-9]{0,61}[a-z0-9]>`__?
+
+            This field is a member of `oneof`_ ``_name``.
+        physical_topology (google.cloud.compute_v1.types.ReservationBlockPhysicalTopology):
+            [Output Only] The physical topology of the reservation
+            block.
+
+            This field is a member of `oneof`_ ``_physical_topology``.
+        reservation_maintenance (google.cloud.compute_v1.types.GroupMaintenanceInfo):
+            [Output Only] Maintenance information for this reservation
+            block.
+
+            This field is a member of `oneof`_ ``_reservation_maintenance``.
+        self_link (str):
+            [Output Only] Server-defined fully-qualified URL for this
+            resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        self_link_with_id (str):
+            [Output Only] Server-defined URL for this resource with the
+            resource id.
+
+            This field is a member of `oneof`_ ``_self_link_with_id``.
+        status (str):
+            [Output Only] Status of the reservation block. Check the
+            Status enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_status``.
+        zone (str):
+            [Output Only] Zone in which the reservation block resides.
+
+            This field is a member of `oneof`_ ``_zone``.
+    """
+
+    class Status(proto.Enum):
+        r"""[Output Only] Status of the reservation block.
+
+        Values:
+            UNDEFINED_STATUS (0):
+                A value indicating that the enum field is not
+                set.
+            CREATING (455564985):
+                Resources are being allocated for the
+                reservation block.
+            DELETING (528602024):
+                Reservation block is currently being deleted.
+            INVALID (530283991):
+                No description available.
+            READY (77848963):
+                Reservation block has allocated all its
+                resources.
+        """
+        UNDEFINED_STATUS = 0
+        CREATING = 455564985
+        DELETING = 528602024
+        INVALID = 530283991
+        READY = 77848963
+
+    count: int = proto.Field(
+        proto.INT32,
+        number=94851343,
+        optional=True,
+    )
+    creation_timestamp: str = proto.Field(
+        proto.STRING,
+        number=30525366,
+        optional=True,
+    )
+    id: int = proto.Field(
+        proto.UINT64,
+        number=3355,
+        optional=True,
+    )
+    in_use_count: int = proto.Field(
+        proto.INT32,
+        number=493458877,
+        optional=True,
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+    physical_topology: "ReservationBlockPhysicalTopology" = proto.Field(
+        proto.MESSAGE,
+        number=279778519,
+        optional=True,
+        message="ReservationBlockPhysicalTopology",
+    )
+    reservation_maintenance: "GroupMaintenanceInfo" = proto.Field(
+        proto.MESSAGE,
+        number=340607776,
+        optional=True,
+        message="GroupMaintenanceInfo",
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    self_link_with_id: str = proto.Field(
+        proto.STRING,
+        number=44520962,
+        optional=True,
+    )
+    status: str = proto.Field(
+        proto.STRING,
+        number=181260274,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+        optional=True,
+    )
+
+
+class ReservationBlockPhysicalTopology(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        block (str):
+            The hash of the capacity block within the
+            cluster.
+
+            This field is a member of `oneof`_ ``_block``.
+        cluster (str):
+            The cluster name of the reservation block.
+
+            This field is a member of `oneof`_ ``_cluster``.
+    """
+
+    block: str = proto.Field(
+        proto.STRING,
+        number=93832333,
+        optional=True,
+    )
+    cluster: str = proto.Field(
+        proto.STRING,
+        number=335221242,
+        optional=True,
+    )
+
+
+class ReservationBlocksGetResponse(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        resource (google.cloud.compute_v1.types.ReservationBlock):
+
+            This field is a member of `oneof`_ ``_resource``.
+    """
+
+    resource: "ReservationBlock" = proto.Field(
+        proto.MESSAGE,
+        number=195806222,
+        optional=True,
+        message="ReservationBlock",
+    )
+
+
+class ReservationBlocksListResponse(proto.Message):
+    r"""A list of reservation blocks under a single reservation.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        id (str):
+            Unique identifier for the resource; defined
+            by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        items (MutableSequence[google.cloud.compute_v1.types.ReservationBlock]):
+            A list of reservation block resources.
+        kind (str):
+            Type of the resource. Always
+            compute#reservationBlock for a list of
+            reservation blocks.
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            This token allows you to get the next page of
+            results for list requests. If the number of
+            results is larger than maxResults, use the
+            nextPageToken as a value for the query parameter
+            pageToken in the next list request. Subsequent
+            list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        self_link (str):
+            Server-defined URL for this resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        warning (google.cloud.compute_v1.types.Warning):
+            Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    items: MutableSequence["ReservationBlock"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=100526016,
+        message="ReservationBlock",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
 class ReservationList(proto.Message):
     r"""
 
@@ -87385,6 +88420,110 @@ class ReservationList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class ReservationsBlocksPerformMaintenanceRequest(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        maintenance_scope (str):
+            Specifies if all, running or unused hosts are
+            in scope for this request. Check the
+            MaintenanceScope enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_maintenance_scope``.
+    """
+
+    class MaintenanceScope(proto.Enum):
+        r"""Specifies if all, running or unused hosts are in scope for
+        this request.
+
+        Values:
+            UNDEFINED_MAINTENANCE_SCOPE (0):
+                A value indicating that the enum field is not
+                set.
+            ALL (64897):
+                Trigger maintenance for all hosts belonging
+                to this reservation irrespective of whether VMs
+                are running on them or not.
+            MAINTENANCE_SCOPE_UNSPECIFIED (78827328):
+                Internal only
+            RUNNING_VMS (535770588):
+                Trigger maintenance only on the hosts
+                belonging to this reservation which have VMs
+                running on them.
+            UNUSED_CAPACITY (212724995):
+                Trigger maintenance only on the hosts
+                belonging to this reservation which do not have
+                any VMs running on them. This is not allowed for
+                Standard ExR
+        """
+        UNDEFINED_MAINTENANCE_SCOPE = 0
+        ALL = 64897
+        MAINTENANCE_SCOPE_UNSPECIFIED = 78827328
+        RUNNING_VMS = 535770588
+        UNUSED_CAPACITY = 212724995
+
+    maintenance_scope: str = proto.Field(
+        proto.STRING,
+        number=140687912,
+        optional=True,
+    )
+
+
+class ReservationsPerformMaintenanceRequest(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        maintenance_scope (str):
+            Specifies if all, running or unused hosts are
+            in scope for this request. Check the
+            MaintenanceScope enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_maintenance_scope``.
+    """
+
+    class MaintenanceScope(proto.Enum):
+        r"""Specifies if all, running or unused hosts are in scope for
+        this request.
+
+        Values:
+            UNDEFINED_MAINTENANCE_SCOPE (0):
+                A value indicating that the enum field is not
+                set.
+            ALL (64897):
+                Trigger maintenance for all hosts belonging
+                to this reservation irrespective of whether VMs
+                are running on them or not.
+            MAINTENANCE_SCOPE_UNSPECIFIED (78827328):
+                Internal only
+            RUNNING_VMS (535770588):
+                Trigger maintenance only on the hosts
+                belonging to this reservation which have VMs
+                running on them.
+            UNUSED_CAPACITY (212724995):
+                Trigger maintenance only on the hosts
+                belonging to this reservation which do not have
+                any VMs running on them. This is not allowed for
+                Standard ExR
+        """
+        UNDEFINED_MAINTENANCE_SCOPE = 0
+        ALL = 64897
+        MAINTENANCE_SCOPE_UNSPECIFIED = 78827328
+        RUNNING_VMS = 535770588
+        UNUSED_CAPACITY = 212724995
+
+    maintenance_scope: str = proto.Field(
+        proto.STRING,
+        number=140687912,
+        optional=True,
     )
 
 
@@ -91088,6 +92227,11 @@ class RouterNat(proto.Message):
             RFC1035.
 
             This field is a member of `oneof`_ ``_name``.
+        nat64_subnetworks (MutableSequence[google.cloud.compute_v1.types.RouterNatSubnetworkToNat64]):
+            List of Subnetwork resources whose traffic should be
+            translated by NAT64 Gateway. It is used only when
+            LIST_OF_IPV6_SUBNETWORKS is selected for the
+            SubnetworkIpRangeToNat64Option above.
         nat_ip_allocate_option (str):
             Specify the NatIpAllocateOption, which can take one of the
             following values: - MANUAL_ONLY: Uses only Nat IP addresses
@@ -91122,6 +92266,21 @@ class RouterNat(proto.Message):
             values.
 
             This field is a member of `oneof`_ ``_source_subnetwork_ip_ranges_to_nat``.
+        source_subnetwork_ip_ranges_to_nat64 (str):
+            Specify the Nat option for NAT64, which can take one of the
+            following values: - ALL_IPV6_SUBNETWORKS: All of the IP
+            ranges in every Subnetwork are allowed to Nat. -
+            LIST_OF_IPV6_SUBNETWORKS: A list of Subnetworks are allowed
+            to Nat (specified in the field nat64_subnetwork below) The
+            default is NAT64_OPTION_UNSPECIFIED. Note that if this field
+            contains NAT64_ALL_V6_SUBNETWORKS no other Router.Nat
+            section in this region can also enable NAT64 for any
+            Subnetworks in this network. Other Router.Nat sections can
+            still be present to enable NAT44 only. Check the
+            SourceSubnetworkIpRangesToNat64 enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_source_subnetwork_ip_ranges_to_nat64``.
         subnetworks (MutableSequence[google.cloud.compute_v1.types.RouterNatSubnetworkToNat]):
             A list of Subnetwork resources whose traffic should be
             translated by NAT Gateway. It is used only when
@@ -91262,6 +92421,35 @@ class RouterNat(proto.Message):
         ALL_SUBNETWORKS_ALL_PRIMARY_IP_RANGES = 185573819
         LIST_OF_SUBNETWORKS = 517542270
 
+    class SourceSubnetworkIpRangesToNat64(proto.Enum):
+        r"""Specify the Nat option for NAT64, which can take one of the
+        following values: - ALL_IPV6_SUBNETWORKS: All of the IP ranges in
+        every Subnetwork are allowed to Nat. - LIST_OF_IPV6_SUBNETWORKS: A
+        list of Subnetworks are allowed to Nat (specified in the field
+        nat64_subnetwork below) The default is NAT64_OPTION_UNSPECIFIED.
+        Note that if this field contains NAT64_ALL_V6_SUBNETWORKS no other
+        Router.Nat section in this region can also enable NAT64 for any
+        Subnetworks in this network. Other Router.Nat sections can still be
+        present to enable NAT44 only.
+
+        Values:
+            UNDEFINED_SOURCE_SUBNETWORK_IP_RANGES_TO_NAT64 (0):
+                A value indicating that the enum field is not
+                set.
+            ALL_IPV6_SUBNETWORKS (341632747):
+                NAT64 is enabled for all the IPv6 subnet
+                ranges. In dual stack subnets, NAT64 will only
+                be enabled for IPv6-only VMs.
+            LIST_OF_IPV6_SUBNETWORKS (521079860):
+                NAT64 is enabled for a list of IPv6 subnet ranges. In dual
+                stack subnets, NAT64 will only be enabled for IPv6-only VMs.
+                If this option is used, the nat64_subnetworks field must be
+                specified.
+        """
+        UNDEFINED_SOURCE_SUBNETWORK_IP_RANGES_TO_NAT64 = 0
+        ALL_IPV6_SUBNETWORKS = 341632747
+        LIST_OF_IPV6_SUBNETWORKS = 521079860
+
     class Type(proto.Enum):
         r"""Indicates whether this NAT is used for public or private IP
         translation. If unspecified, it defaults to PUBLIC.
@@ -91329,6 +92517,13 @@ class RouterNat(proto.Message):
         number=3373707,
         optional=True,
     )
+    nat64_subnetworks: MutableSequence[
+        "RouterNatSubnetworkToNat64"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=63585701,
+        message="RouterNatSubnetworkToNat64",
+    )
     nat_ip_allocate_option: str = proto.Field(
         proto.STRING,
         number=429726845,
@@ -91346,6 +92541,11 @@ class RouterNat(proto.Message):
     source_subnetwork_ip_ranges_to_nat: str = proto.Field(
         proto.STRING,
         number=252213211,
+        optional=True,
+    )
+    source_subnetwork_ip_ranges_to_nat64: str = proto.Field(
+        proto.STRING,
+        number=248116185,
         optional=True,
     )
     subnetworks: MutableSequence["RouterNatSubnetworkToNat"] = proto.RepeatedField(
@@ -91606,6 +92806,26 @@ class RouterNatSubnetworkToNat(proto.Message):
     source_ip_ranges_to_nat: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=388310386,
+    )
+
+
+class RouterNatSubnetworkToNat64(proto.Message):
+    r"""Specifies a subnetwork to enable NAT64.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        name (str):
+            URL for the subnetwork resource that will use
+            NAT64.
+
+            This field is a member of `oneof`_ ``_name``.
+    """
+
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
     )
 
 
@@ -98415,6 +99635,34 @@ class SetLabelsInterconnectRequest(proto.Message):
     )
 
 
+class SetLabelsMachineImageRequest(proto.Message):
+    r"""A request message for MachineImages.SetLabels. See the method
+    description for details.
+
+    Attributes:
+        global_set_labels_request_resource (google.cloud.compute_v1.types.GlobalSetLabelsRequest):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+    """
+
+    global_set_labels_request_resource: "GlobalSetLabelsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=319917189,
+        message="GlobalSetLabelsRequest",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+
+
 class SetLabelsRegionDiskRequest(proto.Message):
     r"""A request message for RegionDisks.SetLabels. See the method
     description for details.
@@ -101273,6 +102521,7 @@ class Snapshot(proto.Message):
     r"""Represents a Persistent Disk Snapshot resource. You can use
     snapshots to back up data on a regular interval. For more
     information, read Creating persistent disk snapshots.
+    LINT.IfChange
 
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
@@ -101331,6 +102580,12 @@ class Snapshot(proto.Message):
             from source disk.
 
             This field is a member of `oneof`_ ``_enable_confidential_compute``.
+        guest_flush (bool):
+            [Input Only] Whether to attempt an application consistent
+            snapshot by informing the OS to prepare for the snapshot
+            process.
+
+            This field is a member of `oneof`_ ``_guest_flush``.
         guest_os_features (MutableSequence[google.cloud.compute_v1.types.GuestOsFeature]):
             [Output Only] A list of features to enable on the guest
             operating system. Applicable only for bootable images. Read
@@ -101635,6 +102890,11 @@ class Snapshot(proto.Message):
     enable_confidential_compute: bool = proto.Field(
         proto.BOOL,
         number=102135228,
+        optional=True,
+    )
+    guest_flush: bool = proto.Field(
+        proto.BOOL,
+        number=385550813,
         optional=True,
     )
     guest_os_features: MutableSequence["GuestOsFeature"] = proto.RepeatedField(
@@ -105455,24 +106715,8 @@ class Subnetwork(proto.Message):
 
             This field is a member of `oneof`_ ``_private_ipv6_google_access``.
         purpose (str):
-            The purpose of the resource. This field can be either
-            PRIVATE, GLOBAL_MANAGED_PROXY, REGIONAL_MANAGED_PROXY,
-            PEER_MIGRATION, PRIVATE_SERVICE_CONNECT or PRIVATE_NAT.
-            PRIVATE is the default purpose for user-created subnets or
-            subnets that are automatically created in auto mode
-            networks. Subnets with purpose set to GLOBAL_MANAGED_PROXY
-            or REGIONAL_MANAGED_PROXY are user-created subnetworks that
-            are reserved for Envoy-based load balancers. A subnet with
-            purpose set to PRIVATE_SERVICE_CONNECT is used to publish
-            services using Private Service Connect. A subnet with
-            purpose set to PEER_MIGRATION is used for subnet migration
-            from one peered VPC to another. A subnet with purpose set to
-            PRIVATE_NAT is used for Private NAT IP address by Private
-            NAT Gateway. If unspecified, the subnet purpose defaults to
-            PRIVATE. The enableFlowLogs field isn't supported if the
-            subnet purpose field is set to GLOBAL_MANAGED_PROXY or
-            REGIONAL_MANAGED_PROXY. Check the Purpose enum for the list
-            of possible values.
+            Check the Purpose enum for the list of
+            possible values.
 
             This field is a member of `oneof`_ ``_purpose``.
         region (str):
@@ -105605,21 +106849,7 @@ class Subnetwork(proto.Message):
         ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE = 288210263
 
     class Purpose(proto.Enum):
-        r"""The purpose of the resource. This field can be either PRIVATE,
-        GLOBAL_MANAGED_PROXY, REGIONAL_MANAGED_PROXY, PEER_MIGRATION,
-        PRIVATE_SERVICE_CONNECT or PRIVATE_NAT. PRIVATE is the default
-        purpose for user-created subnets or subnets that are automatically
-        created in auto mode networks. Subnets with purpose set to
-        GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY are user-created
-        subnetworks that are reserved for Envoy-based load balancers. A
-        subnet with purpose set to PRIVATE_SERVICE_CONNECT is used to
-        publish services using Private Service Connect. A subnet with
-        purpose set to PEER_MIGRATION is used for subnet migration from one
-        peered VPC to another. A subnet with purpose set to PRIVATE_NAT is
-        used for Private NAT IP address by Private NAT Gateway. If
-        unspecified, the subnet purpose defaults to PRIVATE. The
-        enableFlowLogs field isn't supported if the subnet purpose field is
-        set to GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY.
+        r"""
 
         Values:
             UNDEFINED_PURPOSE (0):
@@ -113628,24 +114858,8 @@ class UsableSubnetwork(proto.Message):
 
             This field is a member of `oneof`_ ``_network``.
         purpose (str):
-            The purpose of the resource. This field can be either
-            PRIVATE, GLOBAL_MANAGED_PROXY, REGIONAL_MANAGED_PROXY,
-            PEER_MIGRATION, PRIVATE_SERVICE_CONNECT or PRIVATE_NAT.
-            PRIVATE is the default purpose for user-created subnets or
-            subnets that are automatically created in auto mode
-            networks. Subnets with purpose set to GLOBAL_MANAGED_PROXY
-            or REGIONAL_MANAGED_PROXY are user-created subnetworks that
-            are reserved for Envoy-based load balancers. A subnet with
-            purpose set to PRIVATE_SERVICE_CONNECT is used to publish
-            services using Private Service Connect. A subnet with
-            purpose set to PEER_MIGRATION is used for subnet migration
-            from one peered VPC to another. A subnet with purpose set to
-            PRIVATE_NAT is used for Private NAT IP address by Private
-            NAT Gateway. If unspecified, the subnet purpose defaults to
-            PRIVATE. The enableFlowLogs field isn't supported if the
-            subnet purpose field is set to GLOBAL_MANAGED_PROXY or
-            REGIONAL_MANAGED_PROXY. Check the Purpose enum for the list
-            of possible values.
+            Check the Purpose enum for the list of
+            possible values.
 
             This field is a member of `oneof`_ ``_purpose``.
         role (str):
@@ -113701,21 +114915,7 @@ class UsableSubnetwork(proto.Message):
         INTERNAL = 279295677
 
     class Purpose(proto.Enum):
-        r"""The purpose of the resource. This field can be either PRIVATE,
-        GLOBAL_MANAGED_PROXY, REGIONAL_MANAGED_PROXY, PEER_MIGRATION,
-        PRIVATE_SERVICE_CONNECT or PRIVATE_NAT. PRIVATE is the default
-        purpose for user-created subnets or subnets that are automatically
-        created in auto mode networks. Subnets with purpose set to
-        GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY are user-created
-        subnetworks that are reserved for Envoy-based load balancers. A
-        subnet with purpose set to PRIVATE_SERVICE_CONNECT is used to
-        publish services using Private Service Connect. A subnet with
-        purpose set to PEER_MIGRATION is used for subnet migration from one
-        peered VPC to another. A subnet with purpose set to PRIVATE_NAT is
-        used for Private NAT IP address by Private NAT Gateway. If
-        unspecified, the subnet purpose defaults to PRIVATE. The
-        enableFlowLogs field isn't supported if the subnet purpose field is
-        set to GLOBAL_MANAGED_PROXY or REGIONAL_MANAGED_PROXY.
+        r"""
 
         Values:
             UNDEFINED_PURPOSE (0):
@@ -115730,7 +116930,7 @@ class WaitZoneOperationRequest(proto.Message):
 
 
 class Warning(proto.Message):
-    r"""[Output Only] Informational warning message.
+    r"""Informational warning message.
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
