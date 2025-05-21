@@ -768,9 +768,12 @@ __protobuf__ = proto.module(
         "InstanceGroupManagerStandbyPolicy",
         "InstanceGroupManagerStatus",
         "InstanceGroupManagerStatusAllInstancesConfig",
+        "InstanceGroupManagerStatusBulkInstanceOperation",
+        "InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck",
         "InstanceGroupManagerStatusStateful",
         "InstanceGroupManagerStatusStatefulPerInstanceConfigs",
         "InstanceGroupManagerStatusVersionTarget",
+        "InstanceGroupManagerTargetSizePolicy",
         "InstanceGroupManagerUpdatePolicy",
         "InstanceGroupManagerVersion",
         "InstanceGroupManagersAbandonInstancesRequest",
@@ -16557,7 +16560,9 @@ class BackendService(proto.Message):
             Passthrough Network Load Balancers when the
             haPolicy fastIpMove is enabled. This field can
             only be specified when the load balancing scheme
-            is set to INTERNAL.
+            is set to INTERNAL, or when the load balancing
+            scheme is set to EXTERNAL and haPolicy
+            fastIpMove is enabled.
 
             This field is a member of `oneof`_ ``_network``.
         network_pass_through_lb_traffic_policy (google.cloud.compute_v1beta.types.BackendServiceNetworkPassThroughLbTrafficPolicy):
@@ -21526,6 +21531,8 @@ class Commitment(proto.Message):
                 No description available.
             MEMORY_OPTIMIZED_M4 (276301373):
                 No description available.
+            MEMORY_OPTIMIZED_M4_6TB (210543650):
+                No description available.
             MEMORY_OPTIMIZED_X4_16TB (183089120):
                 No description available.
             MEMORY_OPTIMIZED_X4_24TB (183116989):
@@ -21565,6 +21572,7 @@ class Commitment(proto.Message):
         MEMORY_OPTIMIZED = 281753417
         MEMORY_OPTIMIZED_M3 = 276301372
         MEMORY_OPTIMIZED_M4 = 276301373
+        MEMORY_OPTIMIZED_M4_6TB = 210543650
         MEMORY_OPTIMIZED_X4_16TB = 183089120
         MEMORY_OPTIMIZED_X4_24TB = 183116989
         MEMORY_OPTIMIZED_X4_32TB = 183144858
@@ -32598,6 +32606,12 @@ class FirewallPolicyRuleMatcher(proto.Message):
             possible values.
 
             This field is a member of `oneof`_ ``_dest_network_scope``.
+        dest_network_type (str):
+            Network type of the traffic destination. Allowed values are:
+            - UNSPECIFIED - INTERNET - NON_INTERNET Check the
+            DestNetworkType enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_dest_network_type``.
         dest_region_codes (MutableSequence[str]):
             Region codes whose IP addresses will be used
             to match for destination of traffic. Should be
@@ -32629,6 +32643,13 @@ class FirewallPolicyRuleMatcher(proto.Message):
             possible values.
 
             This field is a member of `oneof`_ ``_src_network_scope``.
+        src_network_type (str):
+            Network type of the traffic source. Allowed values are: -
+            UNSPECIFIED - INTERNET - INTRA_VPC - NON_INTERNET -
+            VPC_NETWORKS Check the SrcNetworkType enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_src_network_type``.
         src_networks (MutableSequence[str]):
             Networks of the traffic source. It can be
             either a full or partial url.
@@ -32664,6 +32685,19 @@ class FirewallPolicyRuleMatcher(proto.Message):
         """
         UNDEFINED_DEST_NETWORK_SCOPE = 0
 
+    class DestNetworkType(proto.Enum):
+        r"""Network type of the traffic destination. Allowed values are: -
+        UNSPECIFIED - INTERNET - NON_INTERNET Additional supported values
+        which may be not listed in the enum directly due to technical
+        reasons: INTERNET INTRA_VPC NON_INTERNET UNSPECIFIED VPC_NETWORKS
+
+        Values:
+            UNDEFINED_DEST_NETWORK_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+        """
+        UNDEFINED_DEST_NETWORK_TYPE = 0
+
     class SrcNetworkScope(proto.Enum):
         r"""Network scope of the traffic source. Additional supported values
         which may be not listed in the enum directly due to technical
@@ -32675,6 +32709,20 @@ class FirewallPolicyRuleMatcher(proto.Message):
                 set.
         """
         UNDEFINED_SRC_NETWORK_SCOPE = 0
+
+    class SrcNetworkType(proto.Enum):
+        r"""Network type of the traffic source. Allowed values are: -
+        UNSPECIFIED - INTERNET - INTRA_VPC - NON_INTERNET - VPC_NETWORKS
+        Additional supported values which may be not listed in the enum
+        directly due to technical reasons: INTERNET INTRA_VPC NON_INTERNET
+        UNSPECIFIED VPC_NETWORKS
+
+        Values:
+            UNDEFINED_SRC_NETWORK_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+        """
+        UNDEFINED_SRC_NETWORK_TYPE = 0
 
     dest_address_groups: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -32691,6 +32739,11 @@ class FirewallPolicyRuleMatcher(proto.Message):
     dest_network_scope: str = proto.Field(
         proto.STRING,
         number=355839526,
+        optional=True,
+    )
+    dest_network_type: str = proto.Field(
+        proto.STRING,
+        number=409853224,
         optional=True,
     )
     dest_region_codes: MutableSequence[str] = proto.RepeatedField(
@@ -32723,6 +32776,11 @@ class FirewallPolicyRuleMatcher(proto.Message):
     src_network_scope: str = proto.Field(
         proto.STRING,
         number=476025320,
+        optional=True,
+    )
+    src_network_type: str = proto.Field(
+        proto.STRING,
+        number=309819686,
         optional=True,
     )
     src_networks: MutableSequence[str] = proto.RepeatedField(
@@ -51241,6 +51299,11 @@ class InstanceGroupManager(proto.Message):
             Resizing the group also changes this number.
 
             This field is a member of `oneof`_ ``_target_size``.
+        target_size_policy (google.cloud.compute_v1beta.types.InstanceGroupManagerTargetSizePolicy):
+            The policy that specifies how the MIG creates
+            its VMs to achieve the target size.
+
+            This field is a member of `oneof`_ ``_target_size_policy``.
         target_stopped_size (int):
             The target number of stopped instances for
             this managed instance group. This number changes
@@ -51493,6 +51556,12 @@ class InstanceGroupManager(proto.Message):
         proto.INT32,
         number=62880239,
         optional=True,
+    )
+    target_size_policy: "InstanceGroupManagerTargetSizePolicy" = proto.Field(
+        proto.MESSAGE,
+        number=128773506,
+        optional=True,
+        message="InstanceGroupManagerTargetSizePolicy",
     )
     target_stopped_size: int = proto.Field(
         proto.INT32,
@@ -52625,6 +52694,10 @@ class InstanceGroupManagerStatus(proto.Message):
             instance group manager.
 
             This field is a member of `oneof`_ ``_autoscaler``.
+        bulk_instance_operation (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusBulkInstanceOperation):
+            [Output Only] The status of bulk instance operation.
+
+            This field is a member of `oneof`_ ``_bulk_instance_operation``.
         is_stable (bool):
             [Output Only] A bit indicating whether the managed instance
             group is in a stable state. A stable state means that: none
@@ -52658,6 +52731,14 @@ class InstanceGroupManagerStatus(proto.Message):
         proto.STRING,
         number=517258967,
         optional=True,
+    )
+    bulk_instance_operation: "InstanceGroupManagerStatusBulkInstanceOperation" = (
+        proto.Field(
+            proto.MESSAGE,
+            number=501667466,
+            optional=True,
+            message="InstanceGroupManagerStatusBulkInstanceOperation",
+        )
     )
     is_stable: bool = proto.Field(
         proto.BOOL,
@@ -52704,6 +52785,70 @@ class InstanceGroupManagerStatusAllInstancesConfig(proto.Message):
     effective: bool = proto.Field(
         proto.BOOL,
         number=141961639,
+        optional=True,
+    )
+
+
+class InstanceGroupManagerStatusBulkInstanceOperation(proto.Message):
+    r"""Bulk instance operation is the creation of VMs in a MIG when
+    the targetSizePolicy.mode is set to BULK.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        in_progress (bool):
+            [Output Only] Informs whether bulk instance operation is in
+            progress.
+
+            This field is a member of `oneof`_ ``_in_progress``.
+        last_progress_check (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck):
+            [Output Only] Information from the last progress check of
+            bulk instance operation.
+
+            This field is a member of `oneof`_ ``_last_progress_check``.
+    """
+
+    in_progress: bool = proto.Field(
+        proto.BOOL,
+        number=320200711,
+        optional=True,
+    )
+    last_progress_check: "InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck" = proto.Field(
+        proto.MESSAGE,
+        number=208638271,
+        optional=True,
+        message="InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck",
+    )
+
+
+class InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        error (google.cloud.compute_v1beta.types.Error):
+            [Output Only] Errors encountered during bulk instance
+            operation.
+
+            This field is a member of `oneof`_ ``_error``.
+        timestamp (str):
+            [Output Only] Timestamp of the last progress check of bulk
+            instance operation. Timestamp is in RFC3339 text format.
+
+            This field is a member of `oneof`_ ``_timestamp``.
+    """
+
+    error: "Error" = proto.Field(
+        proto.MESSAGE,
+        number=96784904,
+        optional=True,
+        message="Error",
+    )
+    timestamp: str = proto.Field(
+        proto.STRING,
+        number=55126294,
         optional=True,
     )
 
@@ -52804,6 +52949,56 @@ class InstanceGroupManagerStatusVersionTarget(proto.Message):
     is_reached: bool = proto.Field(
         proto.BOOL,
         number=433209149,
+        optional=True,
+    )
+
+
+class InstanceGroupManagerTargetSizePolicy(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        mode (str):
+            The mode of target size policy based on which
+            the MIG creates its VMs individually or all at
+            once. Check the Mode enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_mode``.
+    """
+
+    class Mode(proto.Enum):
+        r"""The mode of target size policy based on which the MIG creates
+        its VMs individually or all at once.
+
+        Values:
+            UNDEFINED_MODE (0):
+                A value indicating that the enum field is not
+                set.
+            BULK (2050322):
+                The mode in which the MIG creates VMs all at
+                once. In this mode, if the MIG is unable to
+                create even one VM, the MIG waits until all VMs
+                can be created at the same time.
+            INDIVIDUAL (438800025):
+                The mode in which the MIG creates VMs
+                individually. In this mode, if the MIG is unable
+                to create a VM, the MIG will continue to create
+                the other VMs in the group. This is the default
+                mode.
+            UNSPECIFIED_MODE (53715403):
+                If mode is unspecified, MIG will behave as in the default
+                ``INDIVIDUAL`` mode.
+        """
+        UNDEFINED_MODE = 0
+        BULK = 2050322
+        INDIVIDUAL = 438800025
+        UNSPECIFIED_MODE = 53715403
+
+    mode: str = proto.Field(
+        proto.STRING,
+        number=3357091,
         optional=True,
     )
 
@@ -84652,6 +84847,14 @@ class NetworkInterface(proto.Message):
             fingerprint is out of date.
 
             This field is a member of `oneof`_ ``_fingerprint``.
+        igmp_query (str):
+            Indicate whether igmp query is enabled on the
+            network interface or not. If enabled, also
+            indicates the version of IGMP supported. Check
+            the IgmpQuery enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_igmp_query``.
         internal_ipv6_prefix_length (int):
             The prefix length of the primary internal
             IPv6 range.
@@ -84774,6 +84977,26 @@ class NetworkInterface(proto.Message):
             This field is a member of `oneof`_ ``_vlan``.
     """
 
+    class IgmpQuery(proto.Enum):
+        r"""Indicate whether igmp query is enabled on the network
+        interface or not. If enabled, also indicates the version of IGMP
+        supported.
+
+        Values:
+            UNDEFINED_IGMP_QUERY (0):
+                A value indicating that the enum field is not
+                set.
+            IGMP_QUERY_DISABLED (28285169):
+                The network interface has disabled IGMP
+                query.
+            IGMP_QUERY_V2 (333493457):
+                The network interface has enabled IGMP query
+                - v2.
+        """
+        UNDEFINED_IGMP_QUERY = 0
+        IGMP_QUERY_DISABLED = 28285169
+        IGMP_QUERY_V2 = 333493457
+
     class Ipv6AccessType(proto.Enum):
         r"""[Output Only] One of EXTERNAL, INTERNAL to indicate whether the IP
         can be accessed from the Internet. This field is always inherited
@@ -84868,6 +85091,11 @@ class NetworkInterface(proto.Message):
     fingerprint: str = proto.Field(
         proto.STRING,
         number=234678500,
+        optional=True,
+    )
+    igmp_query: str = proto.Field(
+        proto.STRING,
+        number=30249546,
         optional=True,
     )
     internal_ipv6_prefix_length: int = proto.Field(
