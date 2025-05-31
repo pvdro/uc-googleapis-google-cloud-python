@@ -61693,7 +61693,7 @@ class InterconnectOutageNotification(proto.Message):
             window. - PARTIAL_OUTAGE: Some circuits comprising the
             Interconnect as a whole should remain up, but with reduced
             bandwidth. Note that the versions of this enum prefixed with
-            `IT_` have been deprecated in favor of the unprefixed
+            "IT_" have been deprecated in favor of the unprefixed
             values. Check the IssueType enum for the list of possible
             values.
 
@@ -61724,7 +61724,7 @@ class InterconnectOutageNotification(proto.Message):
             outage associated with this notification was cancelled
             before the outage was due to start. - COMPLETED: The outage
             associated with this notification is complete. Note that the
-            versions of this enum prefixed with `NS_` have been
+            versions of this enum prefixed with "NS_" have been
             deprecated in favor of the unprefixed values. Check the
             State enum for the list of possible values.
 
@@ -61737,7 +61737,7 @@ class InterconnectOutageNotification(proto.Message):
         of service for some or all of the specified window. -
         PARTIAL_OUTAGE: Some circuits comprising the Interconnect as a whole
         should remain up, but with reduced bandwidth. Note that the versions
-        of this enum prefixed with `IT_` have been deprecated in favor of
+        of this enum prefixed with "IT_" have been deprecated in favor of
         the unprefixed values.
 
         Values:
@@ -61793,7 +61793,7 @@ class InterconnectOutageNotification(proto.Message):
         end_time for scheduling. - CANCELLED: The outage associated with
         this notification was cancelled before the outage was due to start.
         - COMPLETED: The outage associated with this notification is
-        complete. Note that the versions of this enum prefixed with `NS_`
+        complete. Note that the versions of this enum prefixed with "NS_"
         have been deprecated in favor of the unprefixed values.
 
         Values:
@@ -132728,7 +132728,7 @@ class UrlRewrite(proto.Message):
             path_template_match field - You can omit variables from the
             rewritten URL - The \* and \*\* operators cannot be matched
             unless they have a corresponding variable name - e.g.
-            {format=*} or {var=**}. For example, a path_template_match
+            {format=*} or {var=\ **}. For example, a path_template_match
             of /static/{format=**} could be rewritten as
             /static/content/{format} to prefix /content to the URL.
             Variables can also be re-ordered in a rewrite, so that
