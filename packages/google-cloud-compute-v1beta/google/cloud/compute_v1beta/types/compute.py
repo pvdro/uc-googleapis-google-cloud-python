@@ -571,6 +571,7 @@ __protobuf__ = proto.module(
         "GetRegionUrlMapRequest",
         "GetReservationBlockRequest",
         "GetReservationRequest",
+        "GetReservationSubBlockRequest",
         "GetResourcePolicyRequest",
         "GetRoutePolicyRouterRequest",
         "GetRouteRequest",
@@ -758,6 +759,7 @@ __protobuf__ = proto.module(
         "InstanceGroupManagerInstanceFlexibilityPolicyInstanceSelection",
         "InstanceGroupManagerInstanceFlexibilityPolicyProvisioningModelMix",
         "InstanceGroupManagerInstanceLifecyclePolicy",
+        "InstanceGroupManagerInstanceLifecyclePolicyOnRepair",
         "InstanceGroupManagerList",
         "InstanceGroupManagerParams",
         "InstanceGroupManagerResizeRequest",
@@ -1020,6 +1022,7 @@ __protobuf__ = proto.module(
         "ListRegionZonesRequest",
         "ListRegionsRequest",
         "ListReservationBlocksRequest",
+        "ListReservationSubBlocksRequest",
         "ListReservationsRequest",
         "ListResourcePoliciesRequest",
         "ListRoutePoliciesRoutersRequest",
@@ -1358,6 +1361,10 @@ __protobuf__ = proto.module(
         "ReservationBlocksGetResponse",
         "ReservationBlocksListResponse",
         "ReservationList",
+        "ReservationSubBlock",
+        "ReservationSubBlockPhysicalTopology",
+        "ReservationSubBlocksGetResponse",
+        "ReservationSubBlocksListResponse",
         "ReservationsBlocksPerformMaintenanceRequest",
         "ReservationsPerformMaintenanceRequest",
         "ReservationsResizeRequest",
@@ -1421,6 +1428,7 @@ __protobuf__ = proto.module(
         "RouterNatRuleAction",
         "RouterNatSubnetworkToNat",
         "RouterNatSubnetworkToNat64",
+        "RouterParams",
         "RouterStatus",
         "RouterStatusBgpPeerStatus",
         "RouterStatusNatStatus",
@@ -1860,7 +1868,10 @@ __protobuf__ = proto.module(
         "VpnGatewaysScopedList",
         "VpnTunnel",
         "VpnTunnelAggregatedList",
+        "VpnTunnelCipherSuite",
         "VpnTunnelList",
+        "VpnTunnelPhase1Algorithms",
+        "VpnTunnelPhase2Algorithms",
         "VpnTunnelsScopedList",
         "WafExpressionSet",
         "WafExpressionSetExpression",
@@ -18163,7 +18174,7 @@ class BackendServiceHAPolicy(proto.Message):
             must belong to that network. However, individual NEGs can
             belong to different subnetworks of that network. - The
             maximum number of network endpoints across all backends of a
-            backend service with fastIPMove is 64. - The maximum number
+            backend service with fastIPMove is 32. - The maximum number
             of backend services with fastIPMove that can have the same
             network endpoint attached to one of its backends is 64. -
             The maximum number of backend services with fastIPMove in a
@@ -18240,7 +18251,7 @@ class BackendServiceHAPolicy(proto.Message):
         must belong to that network. However, individual NEGs can belong to
         different subnetworks of that network. - The maximum number of
         network endpoints across all backends of a backend service with
-        fastIPMove is 64. - The maximum number of backend services with
+        fastIPMove is 32. - The maximum number of backend services with
         fastIPMove that can have the same network endpoint attached to one
         of its backends is 64. - The maximum number of backend services with
         fastIPMove in a VPC in a region is 64. - The network endpoints that
@@ -32108,6 +32119,13 @@ class FirewallPolicy(proto.Message):
             is not applicable to network firewall policies.
 
             This field is a member of `oneof`_ ``_parent``.
+        policy_type (str):
+            The type of the firewall policy. This field can be either
+            VPC_POLICY or RDMA_ROCE_POLICY. Note: if not specified then
+            VPC_POLICY will be used. Check the PolicyType enum for the
+            list of possible values.
+
+            This field is a member of `oneof`_ ``_policy_type``.
         region (str):
             [Output Only] URL of the region where the regional firewall
             policy resides. This field is not applicable to global
@@ -32152,6 +32170,24 @@ class FirewallPolicy(proto.Message):
 
             This field is a member of `oneof`_ ``_short_name``.
     """
+
+    class PolicyType(proto.Enum):
+        r"""The type of the firewall policy. This field can be either VPC_POLICY
+        or RDMA_ROCE_POLICY. Note: if not specified then VPC_POLICY will be
+        used.
+
+        Values:
+            UNDEFINED_POLICY_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            RDMA_ROCE_POLICY (148757145):
+                No description available.
+            VPC_POLICY (74319208):
+                No description available.
+        """
+        UNDEFINED_POLICY_TYPE = 0
+        RDMA_ROCE_POLICY = 148757145
+        VPC_POLICY = 74319208
 
     associations: MutableSequence["FirewallPolicyAssociation"] = proto.RepeatedField(
         proto.MESSAGE,
@@ -32201,6 +32237,11 @@ class FirewallPolicy(proto.Message):
     parent: str = proto.Field(
         proto.STRING,
         number=78317738,
+        optional=True,
+    )
+    policy_type: str = proto.Field(
+        proto.STRING,
+        number=18158119,
         optional=True,
     )
     region: str = proto.Field(
@@ -33372,6 +33413,11 @@ class ForwardingRule(proto.Message):
             [Output Only] Server-defined URL for the resource.
 
             This field is a member of `oneof`_ ``_self_link``.
+        self_link_with_id (str):
+            [Output Only] Server-defined URL for this resource with the
+            resource id.
+
+            This field is a member of `oneof`_ ``_self_link_with_id``.
         service_directory_registrations (MutableSequence[google.cloud.compute_v1beta.types.ForwardingRuleServiceDirectoryRegistration]):
             Service Directory resources to register this
             forwarding rule with. Currently, only supports a
@@ -33778,6 +33824,11 @@ class ForwardingRule(proto.Message):
     self_link: str = proto.Field(
         proto.STRING,
         number=456214797,
+        optional=True,
+    )
+    self_link_with_id: str = proto.Field(
+        proto.STRING,
+        number=44520962,
         optional=True,
     )
     service_directory_registrations: MutableSequence[
@@ -40051,6 +40102,43 @@ class GetReservationRequest(proto.Message):
     )
 
 
+class GetReservationSubBlockRequest(proto.Message):
+    r"""A request message for ReservationSubBlocks.Get. See the
+    method description for details.
+
+    Attributes:
+        parent_name (str):
+            The name of the parent reservation and parent block. In the
+            format of
+            reservations/{reservation_name}/reservationBlocks/{reservation_block_name}
+        project (str):
+            Project ID for this request.
+        reservation_sub_block (str):
+            The name of the reservation subBlock. Name
+            should conform to RFC1035 or be a resource ID.
+        zone (str):
+            Name of the zone for this request. Zone name
+            should conform to RFC1035.
+    """
+
+    parent_name: str = proto.Field(
+        proto.STRING,
+        number=478151936,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    reservation_sub_block: str = proto.Field(
+        proto.STRING,
+        number=22750491,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class GetResourcePolicyRequest(proto.Message):
     r"""A request message for ResourcePolicies.Get. See the method
     description for details.
@@ -43913,7 +44001,9 @@ class HttpHeaderOption(proto.Message):
             values that already exist for the header. If
             true, headerValue is set for the header,
             discarding any values that were set for that
-            header. The default value is false.
+            header. The default value is true, unless a
+            variable is present in headerValue, in which
+            case the default value is false. .
 
             This field is a member of `oneof`_ ``_replace``.
     """
@@ -50070,8 +50160,8 @@ class Instance(proto.Message):
             This field is a member of `oneof`_ ``_machine_type``.
         metadata (google.cloud.compute_v1beta.types.Metadata):
             The metadata key/value pairs assigned to this
-            instance. This includes custom metadata and
-            predefined keys.
+            instance. This includes metadata keys that were
+            explicitly defined for the instance.
 
             This field is a member of `oneof`_ ``_metadata``.
         min_cpu_platform (str):
@@ -52054,6 +52144,10 @@ class InstanceGroupManagerInstanceLifecyclePolicy(proto.Message):
             values.
 
             This field is a member of `oneof`_ ``_on_failed_health_check``.
+        on_repair (google.cloud.compute_v1beta.types.InstanceGroupManagerInstanceLifecyclePolicyOnRepair):
+            Configuration for VM repairs in the MIG.
+
+            This field is a member of `oneof`_ ``_on_repair``.
     """
 
     class DefaultActionOnFailure(proto.Enum):
@@ -52144,6 +52238,52 @@ class InstanceGroupManagerInstanceLifecyclePolicy(proto.Message):
     on_failed_health_check: str = proto.Field(
         proto.STRING,
         number=39807943,
+        optional=True,
+    )
+    on_repair: "InstanceGroupManagerInstanceLifecyclePolicyOnRepair" = proto.Field(
+        proto.MESSAGE,
+        number=371820013,
+        optional=True,
+        message="InstanceGroupManagerInstanceLifecyclePolicyOnRepair",
+    )
+
+
+class InstanceGroupManagerInstanceLifecyclePolicyOnRepair(proto.Message):
+    r"""Configuration for VM repairs in the MIG.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        allow_changing_zone (str):
+            Specifies whether the MIG can change a VM's
+            zone during a repair. Check the
+            AllowChangingZone enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_allow_changing_zone``.
+    """
+
+    class AllowChangingZone(proto.Enum):
+        r"""Specifies whether the MIG can change a VM's zone during a
+        repair.
+
+        Values:
+            UNDEFINED_ALLOW_CHANGING_ZONE (0):
+                A value indicating that the enum field is not
+                set.
+            NO (2497):
+                [Default] MIG cannot change a VM's zone during a repair.
+            YES (87751):
+                MIG can select a different zone for the VM
+                during a repair.
+        """
+        UNDEFINED_ALLOW_CHANGING_ZONE = 0
+        NO = 2497
+        YES = 87751
+
+    allow_changing_zone: str = proto.Field(
+        proto.STRING,
+        number=426055112,
         optional=True,
     )
 
@@ -76096,6 +76236,146 @@ class ListReservationBlocksRequest(proto.Message):
     reservation: str = proto.Field(
         proto.STRING,
         number=47530956,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
+class ListReservationSubBlocksRequest(proto.Message):
+    r"""A request message for ReservationSubBlocks.List. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request. If you want to use AIP-160, your
+            expression must specify the field name, an operator, and the
+            value that you want to use for filtering. The value must be
+            a string, a number, or a boolean. The operator must be
+            either ``=``, ``!=``, ``>``, ``<``, ``<=``, ``>=`` or ``:``.
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``. The ``:*``
+            comparison can be used to test whether a key has been
+            defined. For example, to find all objects with ``owner``
+            label use: ``labels.owner:*`` You can also filter nested
+            fields. For example, you could specify
+            ``scheduling.automaticRestart = false`` to include instances
+            only if they are not scheduled for automatic restarts. You
+            can use filtering on nested fields to filter based on
+            resource labels. To filter on multiple expressions, provide
+            each separate expression within parentheses. For example:
+            ``(scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake")``
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+            ``(cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true)``
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")`` The
+            literal value is interpreted as a regular expression using
+            Google RE2 library syntax. The literal value must match the
+            entire field. For example, to filter for instances that do
+            not end with name "instance", you would use
+            ``name ne .*instance``. You cannot combine constraints on
+            multiple fields using regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name. You can also sort results in descending order based on
+            the creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first. Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        parent_name (str):
+            The name of the parent reservation and parent block. In the
+            format of
+            reservations/{reservation_name}/reservationBlocks/{reservation_block_name}
+        project (str):
+            Project ID for this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false. For example, when
+            partial success behavior is enabled,
+            aggregatedList for a single zone scope either
+            returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+        zone (str):
+            Name of the zone for this request. Zone name
+            should conform to RFC1035.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    parent_name: str = proto.Field(
+        proto.STRING,
+        number=478151936,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
     )
     return_partial_success: bool = proto.Field(
         proto.BOOL,
@@ -101722,8 +102002,9 @@ class Reservation(proto.Message):
 
             This field is a member of `oneof`_ ``_description``.
         enable_emergent_maintenance (bool):
-            Indicates if this group of VMs have emergent
-            maintenance enabled.
+            Indicates whether Compute Engine allows
+            unplanned maintenance for your VMs; for example,
+            to fix hardware errors.
 
             This field is a member of `oneof`_ ``_enable_emergent_maintenance``.
         id (int):
@@ -102234,6 +102515,17 @@ class ReservationBlock(proto.Message):
             block.
 
             This field is a member of `oneof`_ ``_reservation_maintenance``.
+        reservation_sub_block_count (int):
+            [Output Only] The number of reservation subBlocks associated
+            with this reservation block.
+
+            This field is a member of `oneof`_ ``_reservation_sub_block_count``.
+        reservation_sub_block_in_use_count (int):
+            [Output Only] The number of in-use reservation subBlocks
+            associated with this reservation block. If at least one VM
+            is running on a subBlock, it is considered in-use.
+
+            This field is a member of `oneof`_ ``_reservation_sub_block_in_use_count``.
         self_link (str):
             [Output Only] Server-defined fully-qualified URL for this
             resource.
@@ -102320,6 +102612,16 @@ class ReservationBlock(proto.Message):
         number=340607776,
         optional=True,
         message="GroupMaintenanceInfo",
+    )
+    reservation_sub_block_count: int = proto.Field(
+        proto.INT32,
+        number=330782955,
+        optional=True,
+    )
+    reservation_sub_block_in_use_count: int = proto.Field(
+        proto.INT32,
+        number=186007137,
+        optional=True,
     )
     self_link: str = proto.Field(
         proto.STRING,
@@ -102517,6 +102819,287 @@ class ReservationList(proto.Message):
         proto.MESSAGE,
         number=100526016,
         message="Reservation",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
+class ReservationSubBlock(proto.Message):
+    r"""Represents a reservation subBlock resource.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        count (int):
+            [Output Only] The number of hosts that are allocated in this
+            reservation subBlock.
+
+            This field is a member of `oneof`_ ``_count``.
+        creation_timestamp (str):
+            [Output Only] Creation timestamp in RFC3339 text format.
+
+            This field is a member of `oneof`_ ``_creation_timestamp``.
+        id (int):
+            [Output Only] The unique identifier for the resource. This
+            identifier is defined by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        in_use_count (int):
+            [Output Only] The number of instances that are currently in
+            use on this reservation subBlock.
+
+            This field is a member of `oneof`_ ``_in_use_count``.
+        kind (str):
+            [Output Only] Type of the resource. Always
+            compute#reservationSubBlock for reservation subBlocks.
+
+            This field is a member of `oneof`_ ``_kind``.
+        name (str):
+            [Output Only] The name of this reservation subBlock
+            generated by Google Compute Engine. The name must be 1-63
+            characters long, and comply with RFC1035 @pattern
+            `a-z <?:[-a-z0-9]{0,61}[a-z0-9]>`__?
+
+            This field is a member of `oneof`_ ``_name``.
+        physical_topology (google.cloud.compute_v1beta.types.ReservationSubBlockPhysicalTopology):
+            [Output Only] The physical topology of the reservation
+            subBlock.
+
+            This field is a member of `oneof`_ ``_physical_topology``.
+        self_link (str):
+            [Output Only] Server-defined fully-qualified URL for this
+            resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        self_link_with_id (str):
+            [Output Only] Server-defined URL for this resource with the
+            resource id.
+
+            This field is a member of `oneof`_ ``_self_link_with_id``.
+        status (str):
+            [Output Only] Status of the reservation subBlock. Check the
+            Status enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_status``.
+        zone (str):
+            [Output Only] Zone in which the reservation subBlock
+            resides.
+
+            This field is a member of `oneof`_ ``_zone``.
+    """
+
+    class Status(proto.Enum):
+        r"""[Output Only] Status of the reservation subBlock.
+
+        Values:
+            UNDEFINED_STATUS (0):
+                A value indicating that the enum field is not
+                set.
+            CREATING (455564985):
+                Resources are being allocated for the
+                reservation subBlock.
+            DELETING (528602024):
+                Reservation subBlock is currently being
+                deleted.
+            INVALID (530283991):
+                No description available.
+            READY (77848963):
+                Reservation subBlock has allocated all its
+                resources.
+        """
+        UNDEFINED_STATUS = 0
+        CREATING = 455564985
+        DELETING = 528602024
+        INVALID = 530283991
+        READY = 77848963
+
+    count: int = proto.Field(
+        proto.INT32,
+        number=94851343,
+        optional=True,
+    )
+    creation_timestamp: str = proto.Field(
+        proto.STRING,
+        number=30525366,
+        optional=True,
+    )
+    id: int = proto.Field(
+        proto.UINT64,
+        number=3355,
+        optional=True,
+    )
+    in_use_count: int = proto.Field(
+        proto.INT32,
+        number=493458877,
+        optional=True,
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+    physical_topology: "ReservationSubBlockPhysicalTopology" = proto.Field(
+        proto.MESSAGE,
+        number=279778519,
+        optional=True,
+        message="ReservationSubBlockPhysicalTopology",
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    self_link_with_id: str = proto.Field(
+        proto.STRING,
+        number=44520962,
+        optional=True,
+    )
+    status: str = proto.Field(
+        proto.STRING,
+        number=181260274,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+        optional=True,
+    )
+
+
+class ReservationSubBlockPhysicalTopology(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        block (str):
+            The hash of the capacity block within the
+            cluster.
+
+            This field is a member of `oneof`_ ``_block``.
+        cluster (str):
+            The cluster name of the reservation subBlock.
+
+            This field is a member of `oneof`_ ``_cluster``.
+        sub_block (str):
+            The hash of the capacity sub-block within the
+            capacity block.
+
+            This field is a member of `oneof`_ ``_sub_block``.
+    """
+
+    block: str = proto.Field(
+        proto.STRING,
+        number=93832333,
+        optional=True,
+    )
+    cluster: str = proto.Field(
+        proto.STRING,
+        number=335221242,
+        optional=True,
+    )
+    sub_block: str = proto.Field(
+        proto.STRING,
+        number=478033358,
+        optional=True,
+    )
+
+
+class ReservationSubBlocksGetResponse(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        resource (google.cloud.compute_v1beta.types.ReservationSubBlock):
+
+            This field is a member of `oneof`_ ``_resource``.
+    """
+
+    resource: "ReservationSubBlock" = proto.Field(
+        proto.MESSAGE,
+        number=195806222,
+        optional=True,
+        message="ReservationSubBlock",
+    )
+
+
+class ReservationSubBlocksListResponse(proto.Message):
+    r"""A list of reservation subBlocks under a single reservation.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        id (str):
+            Unique identifier for the resource; defined
+            by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        items (MutableSequence[google.cloud.compute_v1beta.types.ReservationSubBlock]):
+            A list of reservation subBlock resources.
+        kind (str):
+            Type of the resource. Always
+            compute#reservationSubBlock for a list of
+            reservation subBlocks.
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            This token allows you to get the next page of
+            results for list requests. If the number of
+            results is larger than maxResults, use the
+            nextPageToken as a value for the query parameter
+            pageToken in the next list request. Subsequent
+            list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        self_link (str):
+            Server-defined URL for this resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        warning (google.cloud.compute_v1beta.types.Warning):
+            Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    items: MutableSequence["ReservationSubBlock"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=100526016,
+        message="ReservationSubBlock",
     )
     kind: str = proto.Field(
         proto.STRING,
@@ -105593,6 +106176,11 @@ class Router(proto.Message):
             belongs.
 
             This field is a member of `oneof`_ ``_network``.
+        params (google.cloud.compute_v1beta.types.RouterParams):
+            Input only. [Input Only] Additional params passed with the
+            request, but not persisted as part of resource payload.
+
+            This field is a member of `oneof`_ ``_params``.
         region (str):
             [Output Only] URI of the region where the router resides.
             You must specify this field as part of the HTTP request URL.
@@ -105672,6 +106260,12 @@ class Router(proto.Message):
         proto.STRING,
         number=232872494,
         optional=True,
+    )
+    params: "RouterParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="RouterParams",
     )
     region: str = proto.Field(
         proto.STRING,
@@ -107401,6 +107995,33 @@ class RouterNatSubnetworkToNat64(proto.Message):
     )
 
 
+class RouterParams(proto.Message):
+    r"""Additional router parameters.
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Tag keys/values directly bound to this resource. Tag keys
+            and values have the same definition as resource manager
+            tags. The field is allowed for INSERT only. The keys/values
+            to set on the resource should be specified in either ID { :
+            } or Namespaced format { : }. For example the following are
+            valid inputs: \* {"tagKeys/333" : "tagValues/444",
+            "tagKeys/123" : "tagValues/456"} \* {"123/environment" :
+            "production", "345/abc" : "xyz"} Note: \* Invalid
+            combinations of ID & namespaced format is not supported. For
+            instance: {"123/environment" : "tagValues/444"} is invalid.
+            \* Inconsistent format is not supported. For instance:
+            {"tagKeys/333" : "tagValues/444", "123/env" : "prod"} is
+            invalid.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
+    )
+
+
 class RouterStatus(proto.Message):
     r"""
 
@@ -108845,6 +109466,13 @@ class Scheduling(proto.Message):
             the list of possible values.
 
             This field is a member of `oneof`_ ``_provisioning_model``.
+        skip_guest_os_shutdown (bool):
+            Default is false and there will be 120
+            seconds between GCE ACPI G2 Soft Off and ACPI G3
+            Mechanical Off for Standard VMs and 30 seconds
+            for Spot VMs.
+
+            This field is a member of `oneof`_ ``_skip_guest_os_shutdown``.
         termination_time (str):
             Specifies the timestamp, when the instance
             will be terminated, in RFC3339 text format. If
@@ -109046,6 +109674,11 @@ class Scheduling(proto.Message):
     provisioning_model: str = proto.Field(
         proto.STRING,
         number=494423,
+        optional=True,
+    )
+    skip_guest_os_shutdown: bool = proto.Field(
+        proto.BOOL,
+        number=201662378,
         optional=True,
     )
     termination_time: str = proto.Field(
@@ -134156,6 +134789,11 @@ class VpnTunnel(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        cipher_suite (google.cloud.compute_v1beta.types.VpnTunnelCipherSuite):
+            User specified list of ciphers to use for the
+            phase 1 and phase 2 of the IKE protocol.
+
+            This field is a member of `oneof`_ ``_cipher_suite``.
         creation_timestamp (str):
             [Output Only] Creation timestamp in RFC3339 text format.
 
@@ -134421,6 +135059,12 @@ class VpnTunnel(proto.Message):
         STOPPED = 444276141
         WAITING_FOR_FULL_CONFIG = 41640522
 
+    cipher_suite: "VpnTunnelCipherSuite" = proto.Field(
+        proto.MESSAGE,
+        number=443788228,
+        optional=True,
+        message="VpnTunnelCipherSuite",
+    )
     creation_timestamp: str = proto.Field(
         proto.STRING,
         number=30525366,
@@ -134622,6 +135266,34 @@ class VpnTunnelAggregatedList(proto.Message):
     )
 
 
+class VpnTunnelCipherSuite(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        phase1 (google.cloud.compute_v1beta.types.VpnTunnelPhase1Algorithms):
+
+            This field is a member of `oneof`_ ``_phase1``.
+        phase2 (google.cloud.compute_v1beta.types.VpnTunnelPhase2Algorithms):
+
+            This field is a member of `oneof`_ ``_phase2``.
+    """
+
+    phase1: "VpnTunnelPhase1Algorithms" = proto.Field(
+        proto.MESSAGE,
+        number=84289046,
+        optional=True,
+        message="VpnTunnelPhase1Algorithms",
+    )
+    phase2: "VpnTunnelPhase2Algorithms" = proto.Field(
+        proto.MESSAGE,
+        number=84289047,
+        optional=True,
+        message="VpnTunnelPhase2Algorithms",
+    )
+
+
 class VpnTunnelList(proto.Message):
     r"""Contains a list of VpnTunnel resources.
 
@@ -134693,6 +135365,64 @@ class VpnTunnelList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class VpnTunnelPhase1Algorithms(proto.Message):
+    r"""
+
+    Attributes:
+        dh (MutableSequence[str]):
+
+        encryption (MutableSequence[str]):
+
+        integrity (MutableSequence[str]):
+
+        prf (MutableSequence[str]):
+
+    """
+
+    dh: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=3204,
+    )
+    encryption: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=97980291,
+    )
+    integrity: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=492830541,
+    )
+    prf: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=111268,
+    )
+
+
+class VpnTunnelPhase2Algorithms(proto.Message):
+    r"""
+
+    Attributes:
+        encryption (MutableSequence[str]):
+
+        integrity (MutableSequence[str]):
+
+        pfs (MutableSequence[str]):
+
+    """
+
+    encryption: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=97980291,
+    )
+    integrity: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=492830541,
+    )
+    pfs: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=110909,
     )
 
 
@@ -135424,6 +136154,11 @@ class WireGroup(proto.Message):
             except the last character, which cannot be a dash.
 
             This field is a member of `oneof`_ ``_name``.
+        reconciling (bool):
+            [Output Only] Indicates whether there are wire changes yet
+            to be processed.
+
+            This field is a member of `oneof`_ ``_reconciling``.
         self_link (str):
             [Output Only] Server-defined URL for the resource.
 
@@ -135480,6 +136215,11 @@ class WireGroup(proto.Message):
     name: str = proto.Field(
         proto.STRING,
         number=3373707,
+        optional=True,
+    )
+    reconciling: bool = proto.Field(
+        proto.BOOL,
+        number=432155787,
         optional=True,
     )
     self_link: str = proto.Field(
