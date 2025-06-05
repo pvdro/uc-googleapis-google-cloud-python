@@ -156,6 +156,8 @@ __protobuf__ = proto.module(
         "BackendServiceFailoverPolicy",
         "BackendServiceGroupHealth",
         "BackendServiceHAPolicy",
+        "BackendServiceHAPolicyLeader",
+        "BackendServiceHAPolicyLeaderNetworkEndpoint",
         "BackendServiceHttpCookie",
         "BackendServiceIAP",
         "BackendServiceList",
@@ -182,6 +184,9 @@ __protobuf__ = proto.module(
         "BulkInsertOperationStatus",
         "BulkInsertRegionDiskRequest",
         "BulkInsertRegionInstanceRequest",
+        "BulkSetLabelsDiskRequest",
+        "BulkSetLabelsRequest",
+        "BulkZoneSetLabelsRequest",
         "CacheInvalidationRule",
         "CacheKeyPolicy",
         "CancelInstanceGroupManagerResizeRequestRequest",
@@ -201,6 +206,7 @@ __protobuf__ = proto.module(
         "CorsPolicy",
         "CreateInstancesInstanceGroupManagerRequest",
         "CreateInstancesRegionInstanceGroupManagerRequest",
+        "CreateMembersInterconnectGroupRequest",
         "CreateSnapshotDiskRequest",
         "CreateSnapshotRegionDiskRequest",
         "CustomErrorResponsePolicy",
@@ -236,7 +242,9 @@ __protobuf__ = proto.module(
         "DeleteInstancesInstanceGroupManagerRequest",
         "DeleteInstancesRegionInstanceGroupManagerRequest",
         "DeleteInstantSnapshotRequest",
+        "DeleteInterconnectAttachmentGroupRequest",
         "DeleteInterconnectAttachmentRequest",
+        "DeleteInterconnectGroupRequest",
         "DeleteInterconnectRequest",
         "DeleteLicenseRequest",
         "DeleteMachineImageRequest",
@@ -350,6 +358,7 @@ __protobuf__ = proto.module(
         "Firewall",
         "FirewallList",
         "FirewallLogConfig",
+        "FirewallParams",
         "FirewallPoliciesListAssociationsResponse",
         "FirewallPoliciesScopedList",
         "FirewallPolicy",
@@ -405,6 +414,8 @@ __protobuf__ = proto.module(
         "GetIamPolicyInstanceRequest",
         "GetIamPolicyInstanceTemplateRequest",
         "GetIamPolicyInstantSnapshotRequest",
+        "GetIamPolicyInterconnectAttachmentGroupRequest",
+        "GetIamPolicyInterconnectGroupRequest",
         "GetIamPolicyLicenseRequest",
         "GetIamPolicyMachineImageRequest",
         "GetIamPolicyNetworkAttachmentRequest",
@@ -430,7 +441,9 @@ __protobuf__ = proto.module(
         "GetInstanceSettingRequest",
         "GetInstanceTemplateRequest",
         "GetInstantSnapshotRequest",
+        "GetInterconnectAttachmentGroupRequest",
         "GetInterconnectAttachmentRequest",
+        "GetInterconnectGroupRequest",
         "GetInterconnectLocationRequest",
         "GetInterconnectRemoteLocationRequest",
         "GetInterconnectRequest",
@@ -450,6 +463,8 @@ __protobuf__ = proto.module(
         "GetNodeGroupRequest",
         "GetNodeTemplateRequest",
         "GetNodeTypeRequest",
+        "GetOperationalStatusInterconnectAttachmentGroupRequest",
+        "GetOperationalStatusInterconnectGroupRequest",
         "GetPacketMirroringRequest",
         "GetPacketMirroringRuleNetworkFirewallPolicyRequest",
         "GetProjectRequest",
@@ -480,6 +495,7 @@ __protobuf__ = proto.module(
         "GetRegionUrlMapRequest",
         "GetReservationBlockRequest",
         "GetReservationRequest",
+        "GetReservationSubBlockRequest",
         "GetResourcePolicyRequest",
         "GetRoutePolicyRouterRequest",
         "GetRouteRequest",
@@ -583,7 +599,9 @@ __protobuf__ = proto.module(
         "InsertInstanceRequest",
         "InsertInstanceTemplateRequest",
         "InsertInstantSnapshotRequest",
+        "InsertInterconnectAttachmentGroupRequest",
         "InsertInterconnectAttachmentRequest",
+        "InsertInterconnectGroupRequest",
         "InsertInterconnectRequest",
         "InsertLicenseRequest",
         "InsertMachineImageRequest",
@@ -735,6 +753,21 @@ __protobuf__ = proto.module(
         "InterconnectAttachmentAggregatedList",
         "InterconnectAttachmentConfigurationConstraints",
         "InterconnectAttachmentConfigurationConstraintsBgpPeerASNRange",
+        "InterconnectAttachmentGroup",
+        "InterconnectAttachmentGroupAttachment",
+        "InterconnectAttachmentGroupConfigured",
+        "InterconnectAttachmentGroupConfiguredAvailabilitySLA",
+        "InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers",
+        "InterconnectAttachmentGroupIntent",
+        "InterconnectAttachmentGroupLogicalStructure",
+        "InterconnectAttachmentGroupLogicalStructureRegion",
+        "InterconnectAttachmentGroupLogicalStructureRegionMetro",
+        "InterconnectAttachmentGroupLogicalStructureRegionMetroFacility",
+        "InterconnectAttachmentGroupLogicalStructureRegionMetroFacilityZone",
+        "InterconnectAttachmentGroupsGetOperationalStatusResponse",
+        "InterconnectAttachmentGroupsListResponse",
+        "InterconnectAttachmentGroupsOperationalStatus",
+        "InterconnectAttachmentGroupsOperationalStatusAttachmentStatus",
         "InterconnectAttachmentList",
         "InterconnectAttachmentPartnerMetadata",
         "InterconnectAttachmentPrivateInfo",
@@ -746,6 +779,23 @@ __protobuf__ = proto.module(
         "InterconnectDiagnosticsLinkOpticalPower",
         "InterconnectDiagnosticsLinkStatus",
         "InterconnectDiagnosticsMacsecStatus",
+        "InterconnectGroup",
+        "InterconnectGroupConfigured",
+        "InterconnectGroupConfiguredTopologyCapability",
+        "InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers",
+        "InterconnectGroupIntent",
+        "InterconnectGroupInterconnect",
+        "InterconnectGroupPhysicalStructure",
+        "InterconnectGroupPhysicalStructureMetros",
+        "InterconnectGroupPhysicalStructureMetrosFacilities",
+        "InterconnectGroupPhysicalStructureMetrosFacilitiesZones",
+        "InterconnectGroupsCreateMembers",
+        "InterconnectGroupsCreateMembersInterconnectInput",
+        "InterconnectGroupsCreateMembersRequest",
+        "InterconnectGroupsGetOperationalStatusResponse",
+        "InterconnectGroupsListResponse",
+        "InterconnectGroupsOperationalStatus",
+        "InterconnectGroupsOperationalStatusInterconnectStatus",
         "InterconnectList",
         "InterconnectLocation",
         "InterconnectLocationList",
@@ -804,7 +854,9 @@ __protobuf__ = proto.module(
         "ListInstancesRegionInstanceGroupsRequest",
         "ListInstancesRequest",
         "ListInstantSnapshotsRequest",
+        "ListInterconnectAttachmentGroupsRequest",
         "ListInterconnectAttachmentsRequest",
+        "ListInterconnectGroupsRequest",
         "ListInterconnectLocationsRequest",
         "ListInterconnectRemoteLocationsRequest",
         "ListInterconnectsRequest",
@@ -858,6 +910,7 @@ __protobuf__ = proto.module(
         "ListRegionZonesRequest",
         "ListRegionsRequest",
         "ListReservationBlocksRequest",
+        "ListReservationSubBlocksRequest",
         "ListReservationsRequest",
         "ListResourcePoliciesRequest",
         "ListRoutePoliciesRoutersRequest",
@@ -943,6 +996,7 @@ __protobuf__ = proto.module(
         "NetworkFirewallPolicyAggregatedList",
         "NetworkInterface",
         "NetworkList",
+        "NetworkParams",
         "NetworkPeering",
         "NetworkPerformanceConfig",
         "NetworkProfile",
@@ -1008,7 +1062,9 @@ __protobuf__ = proto.module(
         "PatchImageRequest",
         "PatchInstanceGroupManagerRequest",
         "PatchInstanceSettingRequest",
+        "PatchInterconnectAttachmentGroupRequest",
         "PatchInterconnectAttachmentRequest",
+        "PatchInterconnectGroupRequest",
         "PatchInterconnectRequest",
         "PatchNetworkAttachmentRequest",
         "PatchNetworkEdgeSecurityServiceRequest",
@@ -1149,6 +1205,10 @@ __protobuf__ = proto.module(
         "ReservationBlocksGetResponse",
         "ReservationBlocksListResponse",
         "ReservationList",
+        "ReservationSubBlock",
+        "ReservationSubBlockPhysicalTopology",
+        "ReservationSubBlocksGetResponse",
+        "ReservationSubBlocksListResponse",
         "ReservationsBlocksPerformMaintenanceRequest",
         "ReservationsPerformMaintenanceRequest",
         "ReservationsResizeRequest",
@@ -1179,6 +1239,7 @@ __protobuf__ = proto.module(
         "ResourcePolicySnapshotSchedulePolicySnapshotProperties",
         "ResourcePolicyWeeklyCycle",
         "ResourcePolicyWeeklyCycleDayOfWeek",
+        "ResourcePolicyWorkloadPolicy",
         "ResourceStatus",
         "ResourceStatusPhysicalHostTopology",
         "ResourceStatusScheduling",
@@ -1188,6 +1249,7 @@ __protobuf__ = proto.module(
         "Route",
         "RouteAsPath",
         "RouteList",
+        "RouteParams",
         "RoutePolicy",
         "RoutePolicyPolicyTerm",
         "Router",
@@ -1223,7 +1285,6 @@ __protobuf__ = proto.module(
         "Scheduling",
         "SchedulingNodeAffinity",
         "SchedulingOnInstanceStopAction",
-        "ScratchDisks",
         "Screenshot",
         "SecurityPoliciesAggregatedList",
         "SecurityPoliciesListPreconfiguredExpressionSetsResponse",
@@ -1291,6 +1352,8 @@ __protobuf__ = proto.module(
         "SetIamPolicyInstanceRequest",
         "SetIamPolicyInstanceTemplateRequest",
         "SetIamPolicyInstantSnapshotRequest",
+        "SetIamPolicyInterconnectAttachmentGroupRequest",
+        "SetIamPolicyInterconnectGroupRequest",
         "SetIamPolicyLicenseRequest",
         "SetIamPolicyMachineImageRequest",
         "SetIamPolicyNetworkAttachmentRequest",
@@ -1426,9 +1489,11 @@ __protobuf__ = proto.module(
         "SubnetworkAggregatedList",
         "SubnetworkList",
         "SubnetworkLogConfig",
+        "SubnetworkParams",
         "SubnetworkSecondaryRange",
         "SubnetworksExpandIpCidrRangeRequest",
         "SubnetworksScopedList",
+        "SubnetworksScopedWarning",
         "SubnetworksSetPrivateIpGoogleAccessRequest",
         "Subsetting",
         "SuspendInstanceRequest",
@@ -1490,6 +1555,8 @@ __protobuf__ = proto.module(
         "TestIamPermissionsInstanceRequest",
         "TestIamPermissionsInstanceTemplateRequest",
         "TestIamPermissionsInstantSnapshotRequest",
+        "TestIamPermissionsInterconnectAttachmentGroupRequest",
+        "TestIamPermissionsInterconnectGroupRequest",
         "TestIamPermissionsLicenseCodeRequest",
         "TestIamPermissionsLicenseRequest",
         "TestIamPermissionsMachineImageRequest",
@@ -1523,6 +1590,7 @@ __protobuf__ = proto.module(
         "UpdateFirewallRequest",
         "UpdateHealthCheckRequest",
         "UpdateInstanceRequest",
+        "UpdateLicenseRequest",
         "UpdateNetworkInterfaceInstanceRequest",
         "UpdatePeeringNetworkRequest",
         "UpdatePerInstanceConfigsInstanceGroupManagerRequest",
@@ -14476,6 +14544,15 @@ class BackendBucket(proto.Message):
             Type of the resource.
 
             This field is a member of `oneof`_ ``_kind``.
+        load_balancing_scheme (str):
+            The value can only be INTERNAL_MANAGED for cross-region
+            internal layer 7 load balancer. If loadBalancingScheme is
+            not specified, the backend bucket can be used by classic
+            global external load balancers, or global application
+            external load balancers, or both. Check the
+            LoadBalancingScheme enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_load_balancing_scheme``.
         name (str):
             Name of the resource. Provided by the client when the
             resource is created. The name must be 1-63 characters long,
@@ -14516,6 +14593,23 @@ class BackendBucket(proto.Message):
         UNDEFINED_COMPRESSION_MODE = 0
         AUTOMATIC = 165298699
         DISABLED = 516696700
+
+    class LoadBalancingScheme(proto.Enum):
+        r"""The value can only be INTERNAL_MANAGED for cross-region internal
+        layer 7 load balancer. If loadBalancingScheme is not specified, the
+        backend bucket can be used by classic global external load
+        balancers, or global application external load balancers, or both.
+
+        Values:
+            UNDEFINED_LOAD_BALANCING_SCHEME (0):
+                A value indicating that the enum field is not
+                set.
+            INTERNAL_MANAGED (37350397):
+                Signifies that this will be used for internal
+                Application Load Balancers.
+        """
+        UNDEFINED_LOAD_BALANCING_SCHEME = 0
+        INTERNAL_MANAGED = 37350397
 
     bucket_name: str = proto.Field(
         proto.STRING,
@@ -14565,6 +14659,11 @@ class BackendBucket(proto.Message):
     kind: str = proto.Field(
         proto.STRING,
         number=3292052,
+        optional=True,
+    )
+    load_balancing_scheme: str = proto.Field(
+        proto.STRING,
+        number=363890244,
         optional=True,
     )
     name: str = proto.Field(
@@ -15157,7 +15256,7 @@ class BackendService(proto.Message):
             field is only applicable when localityLbPolicy is set to
             MAGLEV or RING_HASH. This field is applicable to either: - A
             regional backend service with the service_protocol set to
-            HTTP, HTTPS, or HTTP2, and load_balancing_scheme set to
+            HTTP, HTTPS, HTTP2 or H2C, and load_balancing_scheme set to
             INTERNAL_MANAGED. - A global backend service with the
             load_balancing_scheme set to INTERNAL_SELF_MANAGED.
 
@@ -15371,7 +15470,7 @@ class BackendService(proto.Message):
             For more information about Maglev, see
             https://ai.google/research/pubs/pub44824 This field is
             applicable to either: - A regional backend service with the
-            service_protocol set to HTTP, HTTPS, or HTTP2, and
+            service_protocol set to HTTP, HTTPS, HTTP2 or H2C, and
             load_balancing_scheme set to INTERNAL_MANAGED. - A global
             backend service with the load_balancing_scheme set to
             INTERNAL_SELF_MANAGED, INTERNAL_MANAGED, or
@@ -15431,7 +15530,9 @@ class BackendService(proto.Message):
             Passthrough Network Load Balancers when the
             haPolicy fastIpMove is enabled. This field can
             only be specified when the load balancing scheme
-            is set to INTERNAL.
+            is set to INTERNAL, or when the load balancing
+            scheme is set to EXTERNAL and haPolicy
+            fastIpMove is enabled.
 
             This field is a member of `oneof`_ ``_network``.
         outlier_detection (google.cloud.compute_v1.types.OutlierDetection):
@@ -15460,7 +15561,7 @@ class BackendService(proto.Message):
             be: - A global backend service with the loadBalancingScheme
             set to INTERNAL_SELF_MANAGED or EXTERNAL_MANAGED. - A
             regional backend service with the serviceProtocol set to
-            HTTP, HTTPS, or HTTP2, and loadBalancingScheme set to
+            HTTP, HTTPS, HTTP2 or H2C, and loadBalancingScheme set to
             INTERNAL_MANAGED or EXTERNAL_MANAGED. Not supported for
             Serverless NEGs. Not supported when the backend service is
             referenced by a URL map that is bound to target gRPC proxy
@@ -15488,7 +15589,7 @@ class BackendService(proto.Message):
         protocol (str):
             The protocol this BackendService uses to
             communicate with backends. Possible values are
-            HTTP, HTTPS, HTTP2, TCP, SSL, UDP or GRPC.
+            HTTP, HTTPS, HTTP2, H2C, TCP, SSL, UDP or GRPC.
             depending on the chosen load balancer or Traffic
             Director configuration. Refer to the
             documentation for the load balancers or for
@@ -15740,7 +15841,7 @@ class BackendService(proto.Message):
         information about Maglev, see
         https://ai.google/research/pubs/pub44824 This field is applicable to
         either: - A regional backend service with the service_protocol set
-        to HTTP, HTTPS, or HTTP2, and load_balancing_scheme set to
+        to HTTP, HTTPS, HTTP2 or H2C, and load_balancing_scheme set to
         INTERNAL_MANAGED. - A global backend service with the
         load_balancing_scheme set to INTERNAL_SELF_MANAGED,
         INTERNAL_MANAGED, or EXTERNAL_MANAGED. If sessionAffinity is not
@@ -15825,8 +15926,8 @@ class BackendService(proto.Message):
 
     class Protocol(proto.Enum):
         r"""The protocol this BackendService uses to communicate with
-        backends. Possible values are HTTP, HTTPS, HTTP2, TCP, SSL, UDP
-        or GRPC. depending on the chosen load balancer or Traffic
+        backends. Possible values are HTTP, HTTPS, HTTP2, H2C, TCP, SSL,
+        UDP or GRPC. depending on the chosen load balancer or Traffic
         Director configuration. Refer to the documentation for the load
         balancers or for Traffic Director for more information. Must be
         set to GRPC when the backend service is referenced by a URL map
@@ -15838,6 +15939,8 @@ class BackendService(proto.Message):
                 set.
             GRPC (2196510):
                 gRPC (available for Traffic Director).
+            H2C (70809):
+                HTTP2 over cleartext
             HTTP (2228360):
                 No description available.
             HTTP2 (69079210):
@@ -15857,6 +15960,7 @@ class BackendService(proto.Message):
         """
         UNDEFINED_PROTOCOL = 0
         GRPC = 2196510
+        H2C = 70809
         HTTP = 2228360
         HTTP2 = 69079210
         HTTPS = 69079243
@@ -16952,7 +17056,7 @@ class BackendServiceHAPolicy(proto.Message):
             must belong to that network. However, individual NEGs can
             belong to different subnetworks of that network. - The
             maximum number of network endpoints across all backends of a
-            backend service with fastIPMove is 64. - The maximum number
+            backend service with fastIPMove is 32. - The maximum number
             of backend services with fastIPMove that can have the same
             network endpoint attached to one of its backends is 64. -
             The maximum number of backend services with fastIPMove in a
@@ -16970,6 +17074,21 @@ class BackendServiceHAPolicy(proto.Message):
             the list of possible values.
 
             This field is a member of `oneof`_ ``_fast_i_p_move``.
+        leader (google.cloud.compute_v1.types.BackendServiceHAPolicyLeader):
+            Selects one of the network endpoints attached
+            to the backend NEGs of this service as the
+            active endpoint (the leader) that receives all
+            traffic. When the leader changes, there is no
+            connection draining to persist existing
+            connections on the old leader. You are
+            responsible for selecting a suitable endpoint as
+            the leader. For example, preferring a healthy
+            endpoint over unhealthy ones. Note that this
+            service does not track backend endpoint health,
+            and selects the configured leader
+            unconditionally.
+
+            This field is a member of `oneof`_ ``_leader``.
     """
 
     class FastIPMove(proto.Enum):
@@ -17014,7 +17133,7 @@ class BackendServiceHAPolicy(proto.Message):
         must belong to that network. However, individual NEGs can belong to
         different subnetworks of that network. - The maximum number of
         network endpoints across all backends of a backend service with
-        fastIPMove is 64. - The maximum number of backend services with
+        fastIPMove is 32. - The maximum number of backend services with
         fastIPMove that can have the same network endpoint attached to one
         of its backends is 64. - The maximum number of backend services with
         fastIPMove in a VPC in a region is 64. - The network endpoints that
@@ -17044,6 +17163,79 @@ class BackendServiceHAPolicy(proto.Message):
     fast_i_p_move: str = proto.Field(
         proto.STRING,
         number=222633817,
+        optional=True,
+    )
+    leader: "BackendServiceHAPolicyLeader" = proto.Field(
+        proto.MESSAGE,
+        number=503858441,
+        optional=True,
+        message="BackendServiceHAPolicyLeader",
+    )
+
+
+class BackendServiceHAPolicyLeader(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        backend_group (str):
+            A fully-qualified URL (starting with
+            https://www.googleapis.com/) of the zonal Network Endpoint
+            Group (NEG) with ``GCE_VM_IP`` endpoints that the leader is
+            attached to. The leader's backendGroup must already be
+            specified as a backend of this backend service. Removing a
+            backend that is designated as the leader's backendGroup is
+            not permitted.
+
+            This field is a member of `oneof`_ ``_backend_group``.
+        network_endpoint (google.cloud.compute_v1.types.BackendServiceHAPolicyLeaderNetworkEndpoint):
+            The network endpoint within the
+            leader.backendGroup that is designated as the
+            leader. This network endpoint cannot be detached
+            from the NEG specified in the
+            haPolicy.leader.backendGroup until the leader is
+            updated with another network endpoint, or the
+            leader is removed from the haPolicy.
+
+            This field is a member of `oneof`_ ``_network_endpoint``.
+    """
+
+    backend_group: str = proto.Field(
+        proto.STRING,
+        number=457777428,
+        optional=True,
+    )
+    network_endpoint: "BackendServiceHAPolicyLeaderNetworkEndpoint" = proto.Field(
+        proto.MESSAGE,
+        number=56789126,
+        optional=True,
+        message="BackendServiceHAPolicyLeaderNetworkEndpoint",
+    )
+
+
+class BackendServiceHAPolicyLeaderNetworkEndpoint(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        instance (str):
+            The name of the VM instance of the leader
+            network endpoint. The instance must already be
+            attached to the NEG specified in the
+            haPolicy.leader.backendGroup. The name must be
+            1-63 characters long, and comply with RFC1035.
+            Authorization requires the following IAM
+            permission on the specified resource instance:
+            compute.instances.use
+
+            This field is a member of `oneof`_ ``_instance``.
+    """
+
+    instance: str = proto.Field(
+        proto.STRING,
+        number=18257045,
         optional=True,
     )
 
@@ -18878,6 +19070,117 @@ class BulkInsertRegionInstanceRequest(proto.Message):
     )
 
 
+class BulkSetLabelsDiskRequest(proto.Message):
+    r"""A request message for Disks.BulkSetLabels. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        bulk_zone_set_labels_request_resource (google.cloud.compute_v1.types.BulkZoneSetLabelsRequest):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed. For example, consider a situation
+            where you make an initial request and the
+            request times out. If you make the request again
+            with the same request ID, the server can check
+            if original operation with the same request ID
+            was received, and if so, will ignore the second
+            request. This prevents clients from accidentally
+            creating duplicate commitments. The request ID
+            must be a valid UUID with the exception that
+            zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        resource (str):
+            Name or id of the resource for this request.
+
+            This field is a member of `oneof`_ ``_resource``.
+        zone (str):
+            The name of the zone for this request.
+    """
+
+    bulk_zone_set_labels_request_resource: "BulkZoneSetLabelsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=531305115,
+        message="BulkZoneSetLabelsRequest",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
+class BulkSetLabelsRequest(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        label_fingerprint (str):
+            The fingerprint of the previous set of labels
+            for this resource, used to detect conflicts. The
+            fingerprint is initially generated by Compute
+            Engine and changes after every request to modify
+            or update labels. You may optionally provide an
+            up-to-date fingerprint hash in order to update
+            or change labels. Make a get() request to the
+            resource to get the latest fingerprint.
+
+            This field is a member of `oneof`_ ``_label_fingerprint``.
+        labels (MutableMapping[str, str]):
+            The labels to set for this resource.
+    """
+
+    label_fingerprint: str = proto.Field(
+        proto.STRING,
+        number=178124825,
+        optional=True,
+    )
+    labels: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=500195327,
+    )
+
+
+class BulkZoneSetLabelsRequest(proto.Message):
+    r"""
+
+    Attributes:
+        requests (MutableSequence[google.cloud.compute_v1.types.BulkSetLabelsRequest]):
+
+    """
+
+    requests: MutableSequence["BulkSetLabelsRequest"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=143613892,
+        message="BulkSetLabelsRequest",
+    )
+
+
 class CacheInvalidationRule(proto.Message):
     r"""
 
@@ -19623,11 +19926,15 @@ class Commitment(proto.Message):
                 No description available.
             COMPUTE_OPTIMIZED_H3 (428004939):
                 No description available.
+            COMPUTE_OPTIMIZED_H4D (383251320):
+                No description available.
             GENERAL_PURPOSE (299793543):
                 No description available.
             GENERAL_PURPOSE_C4 (301911817):
                 No description available.
             GENERAL_PURPOSE_C4A (232460888):
+                No description available.
+            GENERAL_PURPOSE_C4D (232460891):
                 No description available.
             GENERAL_PURPOSE_E2 (301911877):
                 No description available.
@@ -19646,6 +19953,8 @@ class Commitment(proto.Message):
             MEMORY_OPTIMIZED_M3 (276301372):
                 No description available.
             MEMORY_OPTIMIZED_M4 (276301373):
+                No description available.
+            MEMORY_OPTIMIZED_M4_6TB (210543650):
                 No description available.
             MEMORY_OPTIMIZED_X4_16TB (183089120):
                 No description available.
@@ -19672,9 +19981,11 @@ class Commitment(proto.Message):
         COMPUTE_OPTIMIZED_C3 = 428004784
         COMPUTE_OPTIMIZED_C3D = 383246484
         COMPUTE_OPTIMIZED_H3 = 428004939
+        COMPUTE_OPTIMIZED_H4D = 383251320
         GENERAL_PURPOSE = 299793543
         GENERAL_PURPOSE_C4 = 301911817
         GENERAL_PURPOSE_C4A = 232460888
+        GENERAL_PURPOSE_C4D = 232460891
         GENERAL_PURPOSE_E2 = 301911877
         GENERAL_PURPOSE_N2 = 301912156
         GENERAL_PURPOSE_N2D = 232471400
@@ -19684,6 +19995,7 @@ class Commitment(proto.Message):
         MEMORY_OPTIMIZED = 281753417
         MEMORY_OPTIMIZED_M3 = 276301372
         MEMORY_OPTIMIZED_M4 = 276301373
+        MEMORY_OPTIMIZED_M4_6TB = 210543650
         MEMORY_OPTIMIZED_X4_16TB = 183089120
         MEMORY_OPTIMIZED_X4_24TB = 183116989
         MEMORY_OPTIMIZED_X4_32TB = 183144858
@@ -20400,6 +20712,35 @@ class CreateInstancesRegionInstanceGroupManagerRequest(proto.Message):
         proto.STRING,
         number=37109963,
         optional=True,
+    )
+
+
+class CreateMembersInterconnectGroupRequest(proto.Message):
+    r"""A request message for InterconnectGroups.CreateMembers. See
+    the method description for details.
+
+    Attributes:
+        interconnect_group (str):
+            Name of the group resource to create members
+            for.
+        interconnect_groups_create_members_request_resource (google.cloud.compute_v1.types.InterconnectGroupsCreateMembersRequest):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+    """
+
+    interconnect_group: str = proto.Field(
+        proto.STRING,
+        number=388651918,
+    )
+    interconnect_groups_create_members_request_resource: "InterconnectGroupsCreateMembersRequest" = proto.Field(
+        proto.MESSAGE,
+        number=348323437,
+        message="InterconnectGroupsCreateMembersRequest",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
     )
 
 
@@ -22117,6 +22458,52 @@ class DeleteInstantSnapshotRequest(proto.Message):
     )
 
 
+class DeleteInterconnectAttachmentGroupRequest(proto.Message):
+    r"""A request message for InterconnectAttachmentGroups.Delete.
+    See the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        interconnect_attachment_group (str):
+            Name of the InterconnectAttachmentGroup
+            resource to delete.
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests. Specify a
+            unique request ID so that if you must retry your request,
+            the server will know to ignore the request if it has already
+            been completed. For example, consider a situation where you
+            make an initial request and the request times out. If you
+            make the request again with the same request ID, the server
+            can check if original operation with the same request ID was
+            received, and if so, will ignore the second request. This
+            prevents clients from accidentally creating duplicate
+            commitments. The request ID must be a valid UUID with the
+            exception that zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000). end_interface:
+            MixerMutationRequestBuilder
+
+            This field is a member of `oneof`_ ``_request_id``.
+    """
+
+    interconnect_attachment_group: str = proto.Field(
+        proto.STRING,
+        number=75905012,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+
+
 class DeleteInterconnectAttachmentRequest(proto.Message):
     r"""A request message for InterconnectAttachments.Delete. See the
     method description for details.
@@ -22163,6 +22550,52 @@ class DeleteInterconnectAttachmentRequest(proto.Message):
     region: str = proto.Field(
         proto.STRING,
         number=138946292,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+
+
+class DeleteInterconnectGroupRequest(proto.Message):
+    r"""A request message for InterconnectGroups.Delete. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        interconnect_group (str):
+            Name of the InterconnectGroup resource to
+            delete.
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests. Specify a
+            unique request ID so that if you must retry your request,
+            the server will know to ignore the request if it has already
+            been completed. For example, consider a situation where you
+            make an initial request and the request times out. If you
+            make the request again with the same request ID, the server
+            can check if original operation with the same request ID was
+            received, and if so, will ignore the second request. This
+            prevents clients from accidentally creating duplicate
+            commitments. The request ID must be a valid UUID with the
+            exception that zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000). end_interface:
+            MixerMutationRequestBuilder
+
+            This field is a member of `oneof`_ ``_request_id``.
+    """
+
+    interconnect_group: str = proto.Field(
+        proto.STRING,
+        number=388651918,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
     )
     request_id: str = proto.Field(
         proto.STRING,
@@ -28675,6 +29108,11 @@ class Firewall(proto.Message):
             - global/networks/default
 
             This field is a member of `oneof`_ ``_network``.
+        params (google.cloud.compute_v1.types.FirewallParams):
+            Input only. [Input Only] Additional params passed with the
+            request, but not persisted as part of resource payload.
+
+            This field is a member of `oneof`_ ``_params``.
         priority (int):
             Priority for this rule. This is an integer between ``0`` and
             ``65535``, both inclusive. The default value is ``1000``.
@@ -28838,6 +29276,12 @@ class Firewall(proto.Message):
         number=232872494,
         optional=True,
     )
+    params: "FirewallParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="FirewallParams",
+    )
     priority: int = proto.Field(
         proto.INT32,
         number=445151652,
@@ -28993,6 +29437,30 @@ class FirewallLogConfig(proto.Message):
         proto.STRING,
         number=86866735,
         optional=True,
+    )
+
+
+class FirewallParams(proto.Message):
+    r"""Additional firewall parameters.
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Tag keys/values directly bound to this resource. Tag keys
+            and values have the same definition as resource manager
+            tags. The field is allowed for INSERT only. The keys/values
+            to set on the resource should be specified in either ID { :
+            } or Namespaced format { : }. For example the following are
+            valid inputs: \* {"tagKeys/333" : "tagValues/444",
+            "tagKeys/123" : "tagValues/456"} \* {"123/environment" :
+            "production", "345/abc" : "xyz"} Note: \* Invalid
+            combinations of ID & namespaced format is not supported. For
+            instance: {"123/environment" : "tagValues/444"} is invalid.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -29586,6 +30054,9 @@ class FirewallPolicyRuleMatcher(proto.Message):
     r"""Represents a match condition that incoming traffic is
     evaluated against. Exactly one field must be specified.
 
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
     Attributes:
         dest_address_groups (MutableSequence[str]):
             Address groups which should be matched
@@ -29599,6 +30070,12 @@ class FirewallPolicyRuleMatcher(proto.Message):
         dest_ip_ranges (MutableSequence[str]):
             CIDR IP address range. Maximum number of
             destination CIDR IP ranges allowed is 5000.
+        dest_network_type (str):
+            Network type of the traffic destination. Allowed values are:
+            - UNSPECIFIED - INTERNET - NON_INTERNET Check the
+            DestNetworkType enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_dest_network_type``.
         dest_region_codes (MutableSequence[str]):
             Region codes whose IP addresses will be used
             to match for destination of traffic. Should be
@@ -29624,6 +30101,16 @@ class FirewallPolicyRuleMatcher(proto.Message):
         src_ip_ranges (MutableSequence[str]):
             CIDR IP address range. Maximum number of
             source CIDR IP ranges allowed is 5000.
+        src_network_type (str):
+            Network type of the traffic source. Allowed values are: -
+            UNSPECIFIED - INTERNET - INTRA_VPC - NON_INTERNET -
+            VPC_NETWORKS Check the SrcNetworkType enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_src_network_type``.
+        src_networks (MutableSequence[str]):
+            Networks of the traffic source. It can be
+            either a full or partial url.
         src_region_codes (MutableSequence[str]):
             Region codes whose IP addresses will be used
             to match for source of traffic. Should be
@@ -29644,6 +30131,33 @@ class FirewallPolicyRuleMatcher(proto.Message):
             traffic source.
     """
 
+    class DestNetworkType(proto.Enum):
+        r"""Network type of the traffic destination. Allowed values are: -
+        UNSPECIFIED - INTERNET - NON_INTERNET Additional supported values
+        which may be not listed in the enum directly due to technical
+        reasons: INTERNET INTRA_VPC NON_INTERNET UNSPECIFIED VPC_NETWORKS
+
+        Values:
+            UNDEFINED_DEST_NETWORK_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+        """
+        UNDEFINED_DEST_NETWORK_TYPE = 0
+
+    class SrcNetworkType(proto.Enum):
+        r"""Network type of the traffic source. Allowed values are: -
+        UNSPECIFIED - INTERNET - INTRA_VPC - NON_INTERNET - VPC_NETWORKS
+        Additional supported values which may be not listed in the enum
+        directly due to technical reasons: INTERNET INTRA_VPC NON_INTERNET
+        UNSPECIFIED VPC_NETWORKS
+
+        Values:
+            UNDEFINED_SRC_NETWORK_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+        """
+        UNDEFINED_SRC_NETWORK_TYPE = 0
+
     dest_address_groups: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=468760508,
@@ -29655,6 +30169,11 @@ class FirewallPolicyRuleMatcher(proto.Message):
     dest_ip_ranges: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=337357713,
+    )
+    dest_network_type: str = proto.Field(
+        proto.STRING,
+        number=409853224,
+        optional=True,
     )
     dest_region_codes: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -29682,6 +30201,15 @@ class FirewallPolicyRuleMatcher(proto.Message):
     src_ip_ranges: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=432128083,
+    )
+    src_network_type: str = proto.Field(
+        proto.STRING,
+        number=309819686,
+        optional=True,
+    )
+    src_networks: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=247119872,
     )
     src_region_codes: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -29952,6 +30480,38 @@ class ForwardingRule(proto.Message):
             resource.
 
             This field is a member of `oneof`_ ``_description``.
+        external_managed_backend_bucket_migration_state (str):
+            Specifies the canary migration state for the backend buckets
+            attached to this forwarding rule. Possible values are
+            PREPARE, TEST_BY_PERCENTAGE, and TEST_ALL_TRAFFIC. To begin
+            the migration from EXTERNAL to EXTERNAL_MANAGED, the state
+            must be changed to PREPARE. The state must be changed to
+            TEST_ALL_TRAFFIC before the loadBalancingScheme can be
+            changed to EXTERNAL_MANAGED. Optionally, the
+            TEST_BY_PERCENTAGE state can be used to migrate traffic to
+            backend buckets attached to this forwarding rule by
+            percentage using
+            externalManagedBackendBucketMigrationTestingPercentage.
+            Rolling back a migration requires the states to be set in
+            reverse order. So changing the scheme from EXTERNAL_MANAGED
+            to EXTERNAL requires the state to be set to TEST_ALL_TRAFFIC
+            at the same time. Optionally, the TEST_BY_PERCENTAGE state
+            can be used to migrate some traffic back to EXTERNAL or
+            PREPARE can be used to migrate all traffic back to EXTERNAL.
+            Check the ExternalManagedBackendBucketMigrationState enum
+            for the list of possible values.
+
+            This field is a member of `oneof`_ ``_external_managed_backend_bucket_migration_state``.
+        external_managed_backend_bucket_migration_testing_percentage (float):
+            Determines the fraction of requests to backend buckets that
+            should be processed by the global external Application Load
+            Balancer. The value of this field must be in the range [0,
+            100]. This value can only be set if the loadBalancingScheme
+            in the BackendService is set to EXTERNAL (when using the
+            classic Application Load Balancer) and the migration state
+            is TEST_BY_PERCENTAGE.
+
+            This field is a member of `oneof`_ ``_external_managed_backend_bucket_migration_testing_percentage``.
         fingerprint (str):
             Fingerprint of this resource. A hash of the
             contents stored in this object. This field is
@@ -30164,6 +30724,11 @@ class ForwardingRule(proto.Message):
             [Output Only] Server-defined URL for the resource.
 
             This field is a member of `oneof`_ ``_self_link``.
+        self_link_with_id (str):
+            [Output Only] Server-defined URL for this resource with the
+            resource id.
+
+            This field is a member of `oneof`_ ``_self_link_with_id``.
         service_directory_registrations (MutableSequence[google.cloud.compute_v1.types.ForwardingRuleServiceDirectoryRegistration]):
             Service Directory resources to register this
             forwarding rule with. Currently, only supports a
@@ -30228,6 +30793,39 @@ class ForwardingRule(proto.Message):
 
             This field is a member of `oneof`_ ``_target``.
     """
+
+    class ExternalManagedBackendBucketMigrationState(proto.Enum):
+        r"""Specifies the canary migration state for the backend buckets
+        attached to this forwarding rule. Possible values are PREPARE,
+        TEST_BY_PERCENTAGE, and TEST_ALL_TRAFFIC. To begin the migration
+        from EXTERNAL to EXTERNAL_MANAGED, the state must be changed to
+        PREPARE. The state must be changed to TEST_ALL_TRAFFIC before the
+        loadBalancingScheme can be changed to EXTERNAL_MANAGED. Optionally,
+        the TEST_BY_PERCENTAGE state can be used to migrate traffic to
+        backend buckets attached to this forwarding rule by percentage using
+        externalManagedBackendBucketMigrationTestingPercentage. Rolling back
+        a migration requires the states to be set in reverse order. So
+        changing the scheme from EXTERNAL_MANAGED to EXTERNAL requires the
+        state to be set to TEST_ALL_TRAFFIC at the same time. Optionally,
+        the TEST_BY_PERCENTAGE state can be used to migrate some traffic
+        back to EXTERNAL or PREPARE can be used to migrate all traffic back
+        to EXTERNAL.
+
+        Values:
+            UNDEFINED_EXTERNAL_MANAGED_BACKEND_BUCKET_MIGRATION_STATE (0):
+                A value indicating that the enum field is not
+                set.
+            PREPARE (399612135):
+                No description available.
+            TEST_ALL_TRAFFIC (79728882):
+                No description available.
+            TEST_BY_PERCENTAGE (513738389):
+                No description available.
+        """
+        UNDEFINED_EXTERNAL_MANAGED_BACKEND_BUCKET_MIGRATION_STATE = 0
+        PREPARE = 399612135
+        TEST_ALL_TRAFFIC = 79728882
+        TEST_BY_PERCENTAGE = 513738389
 
     class IPProtocolEnum(proto.Enum):
         r"""The IP protocol to which this rule applies. For protocol forwarding,
@@ -30425,6 +31023,16 @@ class ForwardingRule(proto.Message):
         number=422937596,
         optional=True,
     )
+    external_managed_backend_bucket_migration_state: str = proto.Field(
+        proto.STRING,
+        number=107811370,
+        optional=True,
+    )
+    external_managed_backend_bucket_migration_testing_percentage: float = proto.Field(
+        proto.FLOAT,
+        number=105676592,
+        optional=True,
+    )
     fingerprint: str = proto.Field(
         proto.STRING,
         number=234678500,
@@ -30522,6 +31130,11 @@ class ForwardingRule(proto.Message):
     self_link: str = proto.Field(
         proto.STRING,
         number=456214797,
+        optional=True,
+    )
+    self_link_with_id: str = proto.Field(
+        proto.STRING,
+        number=44520962,
         optional=True,
     )
     service_directory_registrations: MutableSequence[
@@ -32010,6 +32623,73 @@ class GetIamPolicyInstantSnapshotRequest(proto.Message):
     )
 
 
+class GetIamPolicyInterconnectAttachmentGroupRequest(proto.Message):
+    r"""A request message for
+    InterconnectAttachmentGroups.GetIamPolicy. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        options_requested_policy_version (int):
+            Requested IAM Policy version.
+
+            This field is a member of `oneof`_ ``_options_requested_policy_version``.
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+    """
+
+    options_requested_policy_version: int = proto.Field(
+        proto.INT32,
+        number=499220029,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+
+
+class GetIamPolicyInterconnectGroupRequest(proto.Message):
+    r"""A request message for InterconnectGroups.GetIamPolicy. See
+    the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        options_requested_policy_version (int):
+            Requested IAM Policy version.
+
+            This field is a member of `oneof`_ ``_options_requested_policy_version``.
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+    """
+
+    options_requested_policy_version: int = proto.Field(
+        proto.INT32,
+        number=499220029,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+
+
 class GetIamPolicyLicenseRequest(proto.Message):
     r"""A request message for Licenses.GetIamPolicy. See the method
     description for details.
@@ -32850,6 +33530,28 @@ class GetInstantSnapshotRequest(proto.Message):
     )
 
 
+class GetInterconnectAttachmentGroupRequest(proto.Message):
+    r"""A request message for InterconnectAttachmentGroups.Get. See
+    the method description for details.
+
+    Attributes:
+        interconnect_attachment_group (str):
+            Name of the InterconnectAttachmentGroup
+            resource to return.
+        project (str):
+            Project ID for this request.
+    """
+
+    interconnect_attachment_group: str = proto.Field(
+        proto.STRING,
+        number=75905012,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+
+
 class GetInterconnectAttachmentRequest(proto.Message):
     r"""A request message for InterconnectAttachments.Get. See the
     method description for details.
@@ -32875,6 +33577,28 @@ class GetInterconnectAttachmentRequest(proto.Message):
     region: str = proto.Field(
         proto.STRING,
         number=138946292,
+    )
+
+
+class GetInterconnectGroupRequest(proto.Message):
+    r"""A request message for InterconnectGroups.Get. See the method
+    description for details.
+
+    Attributes:
+        interconnect_group (str):
+            Name of the InterconnectGroup resource to
+            return.
+        project (str):
+            Project ID for this request.
+    """
+
+    interconnect_group: str = proto.Field(
+        proto.STRING,
+        number=388651918,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
     )
 
 
@@ -33475,6 +34199,52 @@ class GetNodeTypeRequest(proto.Message):
     zone: str = proto.Field(
         proto.STRING,
         number=3744684,
+    )
+
+
+class GetOperationalStatusInterconnectAttachmentGroupRequest(proto.Message):
+    r"""A request message for
+    InterconnectAttachmentGroups.GetOperationalStatus. See the
+    method description for details.
+
+    Attributes:
+        interconnect_attachment_group (str):
+            Name of the interconnectAttachmentGroup
+            resource to query.
+        project (str):
+            Project ID for this request.
+    """
+
+    interconnect_attachment_group: str = proto.Field(
+        proto.STRING,
+        number=75905012,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+
+
+class GetOperationalStatusInterconnectGroupRequest(proto.Message):
+    r"""A request message for
+    InterconnectGroups.GetOperationalStatus. See the method
+    description for details.
+
+    Attributes:
+        interconnect_group (str):
+            Name of the interconnectGroup resource to
+            query.
+        project (str):
+            Project ID for this request.
+    """
+
+    interconnect_group: str = proto.Field(
+        proto.STRING,
+        number=388651918,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
     )
 
 
@@ -34295,6 +35065,43 @@ class GetReservationRequest(proto.Message):
     reservation: str = proto.Field(
         proto.STRING,
         number=47530956,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
+class GetReservationSubBlockRequest(proto.Message):
+    r"""A request message for ReservationSubBlocks.Get. See the
+    method description for details.
+
+    Attributes:
+        parent_name (str):
+            The name of the parent reservation and parent block. In the
+            format of
+            reservations/{reservation_name}/reservationBlocks/{reservation_block_name}
+        project (str):
+            Project ID for this request.
+        reservation_sub_block (str):
+            The name of the reservation subBlock. Name
+            should conform to RFC1035 or be a resource ID.
+        zone (str):
+            Name of the zone for this request. Zone name
+            should conform to RFC1035.
+    """
+
+    parent_name: str = proto.Field(
+        proto.STRING,
+        number=478151936,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    reservation_sub_block: str = proto.Field(
+        proto.STRING,
+        number=22750491,
     )
     zone: str = proto.Field(
         proto.STRING,
@@ -35865,6 +36672,8 @@ class GuestOsFeature(proto.Message):
             UNDEFINED_TYPE (0):
                 A value indicating that the enum field is not
                 set.
+            BARE_METAL_LINUX_COMPATIBLE (354232740):
+                No description available.
             FEATURE_TYPE_UNSPECIFIED (531767259):
                 No description available.
             GVNIC (68209305):
@@ -35883,6 +36692,8 @@ class GuestOsFeature(proto.Message):
                 No description available.
             SEV_SNP_CAPABLE (426919):
                 No description available.
+            SNP_SVSM_CAPABLE (52921460):
+                No description available.
             TDX_CAPABLE (240446133):
                 No description available.
             UEFI_COMPATIBLE (195865408):
@@ -35893,6 +36704,7 @@ class GuestOsFeature(proto.Message):
                 No description available.
         """
         UNDEFINED_TYPE = 0
+        BARE_METAL_LINUX_COMPATIBLE = 354232740
         FEATURE_TYPE_UNSPECIFIED = 531767259
         GVNIC = 68209305
         IDPF = 2242641
@@ -35902,6 +36714,7 @@ class GuestOsFeature(proto.Message):
         SEV_LIVE_MIGRATABLE = 392039820
         SEV_LIVE_MIGRATABLE_V2 = 168551983
         SEV_SNP_CAPABLE = 426919
+        SNP_SVSM_CAPABLE = 52921460
         TDX_CAPABLE = 240446133
         UEFI_COMPATIBLE = 195865408
         VIRTIO_SCSI_MULTIQUEUE = 201597069
@@ -37978,7 +38791,9 @@ class HttpHeaderOption(proto.Message):
             values that already exist for the header. If
             true, headerValue is set for the header,
             discarding any values that were set for that
-            header. The default value is false.
+            header. The default value is true, unless a
+            variable is present in headerValue, in which
+            case the default value is false. .
 
             This field is a member of `oneof`_ ``_replace``.
     """
@@ -40470,6 +41285,52 @@ class InsertInstantSnapshotRequest(proto.Message):
     )
 
 
+class InsertInterconnectAttachmentGroupRequest(proto.Message):
+    r"""A request message for InterconnectAttachmentGroups.Insert.
+    See the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        interconnect_attachment_group_resource (google.cloud.compute_v1.types.InterconnectAttachmentGroup):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests. Specify a
+            unique request ID so that if you must retry your request,
+            the server will know to ignore the request if it has already
+            been completed. For example, consider a situation where you
+            make an initial request and the request times out. If you
+            make the request again with the same request ID, the server
+            can check if original operation with the same request ID was
+            received, and if so, will ignore the second request. This
+            prevents clients from accidentally creating duplicate
+            commitments. The request ID must be a valid UUID with the
+            exception that zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000). end_interface:
+            MixerMutationRequestBuilder
+
+            This field is a member of `oneof`_ ``_request_id``.
+    """
+
+    interconnect_attachment_group_resource: "InterconnectAttachmentGroup" = proto.Field(
+        proto.MESSAGE,
+        number=9990137,
+        message="InterconnectAttachmentGroup",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+
+
 class InsertInterconnectAttachmentRequest(proto.Message):
     r"""A request message for InterconnectAttachments.Insert. See the
     method description for details.
@@ -40529,6 +41390,52 @@ class InsertInterconnectAttachmentRequest(proto.Message):
     validate_only: bool = proto.Field(
         proto.BOOL,
         number=242744629,
+        optional=True,
+    )
+
+
+class InsertInterconnectGroupRequest(proto.Message):
+    r"""A request message for InterconnectGroups.Insert. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        interconnect_group_resource (google.cloud.compute_v1.types.InterconnectGroup):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests. Specify a
+            unique request ID so that if you must retry your request,
+            the server will know to ignore the request if it has already
+            been completed. For example, consider a situation where you
+            make an initial request and the request times out. If you
+            make the request again with the same request ID, the server
+            can check if original operation with the same request ID was
+            received, and if so, will ignore the second request. This
+            prevents clients from accidentally creating duplicate
+            commitments. The request ID must be a valid UUID with the
+            exception that zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000). end_interface:
+            MixerMutationRequestBuilder
+
+            This field is a member of `oneof`_ ``_request_id``.
+    """
+
+    interconnect_group_resource: "InterconnectGroup" = proto.Field(
+        proto.MESSAGE,
+        number=85571999,
+        message="InterconnectGroup",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
         optional=True,
     )
 
@@ -43549,8 +44456,8 @@ class Instance(proto.Message):
             This field is a member of `oneof`_ ``_machine_type``.
         metadata (google.cloud.compute_v1.types.Metadata):
             The metadata key/value pairs assigned to this
-            instance. This includes custom metadata and
-            predefined keys.
+            instance. This includes metadata keys that were
+            explicitly defined for the instance.
 
             This field is a member of `oneof`_ ``_metadata``.
         min_cpu_platform (str):
@@ -49475,6 +50382,9 @@ class Interconnect(proto.Message):
         interconnect_attachments (MutableSequence[str]):
             [Output Only] A list of the URLs of all
             InterconnectAttachments configured to use this Interconnect.
+        interconnect_groups (MutableSequence[str]):
+            [Output Only] URLs of InterconnectGroups that include this
+            Interconnect. Order is arbitrary and items are unique.
         interconnect_type (str):
             Type of interconnect, which can take one of the following
             values: - PARTNER: A partner-managed interconnection shared
@@ -49815,6 +50725,10 @@ class Interconnect(proto.Message):
         proto.STRING,
         number=425388415,
     )
+    interconnect_groups: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=237049509,
+    )
     interconnect_type: str = proto.Field(
         proto.STRING,
         number=515165259,
@@ -49928,6 +50842,11 @@ class InterconnectAttachment(proto.Message):
             present for PARTNER_PROVIDER.
 
             This field is a member of `oneof`_ ``_admin_enabled``.
+        attachment_group (str):
+            [Output Only] URL of the AttachmentGroup that includes this
+            Attachment.
+
+            This field is a member of `oneof`_ ``_attachment_group``.
         bandwidth (str):
             Provisioned bandwidth capacity for the interconnect
             attachment. For attachments of type DEDICATED, the user can
@@ -50106,8 +51025,9 @@ class InterconnectAttachment(proto.Message):
         mtu (int):
             Maximum Transmission Unit (MTU), in bytes, of
             packets passing through this interconnect
-            attachment. Only 1440 and 1500 are allowed. If
-            not specified, the value will default to 1440.
+            attachment. Valid values are 1440, 1460, 1500,
+            and 8896. If not specified, the value will
+            default to 1440.
 
             This field is a member of `oneof`_ ``_mtu``.
         name (str):
@@ -50513,6 +51433,11 @@ class InterconnectAttachment(proto.Message):
         number=445675089,
         optional=True,
     )
+    attachment_group: str = proto.Field(
+        proto.STRING,
+        number=63442019,
+        optional=True,
+    )
     bandwidth: str = proto.Field(
         proto.STRING,
         number=181715121,
@@ -50892,6 +51817,882 @@ class InterconnectAttachmentConfigurationConstraintsBgpPeerASNRange(proto.Messag
     min_: int = proto.Field(
         proto.UINT32,
         number=108114,
+        optional=True,
+    )
+
+
+class InterconnectAttachmentGroup(proto.Message):
+    r"""An interconnect attachment group resource allows customers to
+    create, analyze, and expand highly available deployments.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        attachments (MutableMapping[str, google.cloud.compute_v1.types.InterconnectAttachmentGroupAttachment]):
+            Attachments in the AttachmentGroup. Keys are
+            arbitrary user-specified strings. Users are
+            encouraged, but not required, to use their
+            preferred format for resource links as keys.
+            Note that there are add-members and
+            remove-members methods in gcloud. The size of
+            this map is limited by an "Attachments per
+            group" quota.
+        configured (google.cloud.compute_v1.types.InterconnectAttachmentGroupConfigured):
+
+            This field is a member of `oneof`_ ``_configured``.
+        creation_timestamp (str):
+            [Output Only] Creation timestamp in RFC3339 text format.
+
+            This field is a member of `oneof`_ ``_creation_timestamp``.
+        description (str):
+            An optional description of this resource.
+            Provide this property when you create the
+            resource.
+
+            This field is a member of `oneof`_ ``_description``.
+        etag (str):
+            Opaque system-generated token that uniquely
+            identifies the configuration. If provided when
+            patching a configuration in update mode, the
+            provided token must match the current token or
+            the update is rejected. This provides a reliable
+            means of doing read-modify-write (optimistic
+            locking) as described by AIP 154.
+
+            This field is a member of `oneof`_ ``_etag``.
+        id (int):
+            [Output Only] The unique identifier for the resource type.
+            The server generates this identifier.
+
+            This field is a member of `oneof`_ ``_id``.
+        intent (google.cloud.compute_v1.types.InterconnectAttachmentGroupIntent):
+
+            This field is a member of `oneof`_ ``_intent``.
+        interconnect_group (str):
+            The URL of an InterconnectGroup that groups
+            these Attachments' Interconnects. Customers do
+            not need to set this unless directed by Google
+            Support.
+
+            This field is a member of `oneof`_ ``_interconnect_group``.
+        kind (str):
+            [Output Only] Type of the resource. Always
+            compute#interconnectAttachmentGroup.
+
+            This field is a member of `oneof`_ ``_kind``.
+        logical_structure (google.cloud.compute_v1.types.InterconnectAttachmentGroupLogicalStructure):
+
+            This field is a member of `oneof`_ ``_logical_structure``.
+        name (str):
+            Name of the resource. Provided by the client when the
+            resource is created. The name must be 1-63 characters long,
+            and comply with RFC1035. Specifically, the name must be 1-63
+            characters long and match the regular expression
+            ``[a-z]([-a-z0-9]*[a-z0-9])?`` which means the first
+            character must be a lowercase letter, and all following
+            characters must be a dash, lowercase letter, or digit,
+            except the last character, which cannot be a dash.
+
+            This field is a member of `oneof`_ ``_name``.
+        self_link (str):
+            [Output Only] Server-defined URL for the resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+    """
+
+    attachments: MutableMapping[
+        str, "InterconnectAttachmentGroupAttachment"
+    ] = proto.MapField(
+        proto.STRING,
+        proto.MESSAGE,
+        number=334744496,
+        message="InterconnectAttachmentGroupAttachment",
+    )
+    configured: "InterconnectAttachmentGroupConfigured" = proto.Field(
+        proto.MESSAGE,
+        number=295631422,
+        optional=True,
+        message="InterconnectAttachmentGroupConfigured",
+    )
+    creation_timestamp: str = proto.Field(
+        proto.STRING,
+        number=30525366,
+        optional=True,
+    )
+    description: str = proto.Field(
+        proto.STRING,
+        number=422937596,
+        optional=True,
+    )
+    etag: str = proto.Field(
+        proto.STRING,
+        number=3123477,
+        optional=True,
+    )
+    id: int = proto.Field(
+        proto.UINT64,
+        number=3355,
+        optional=True,
+    )
+    intent: "InterconnectAttachmentGroupIntent" = proto.Field(
+        proto.MESSAGE,
+        number=426849948,
+        optional=True,
+        message="InterconnectAttachmentGroupIntent",
+    )
+    interconnect_group: str = proto.Field(
+        proto.STRING,
+        number=388651918,
+        optional=True,
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    logical_structure: "InterconnectAttachmentGroupLogicalStructure" = proto.Field(
+        proto.MESSAGE,
+        number=142412989,
+        optional=True,
+        message="InterconnectAttachmentGroupLogicalStructure",
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+
+
+class InterconnectAttachmentGroupAttachment(proto.Message):
+    r"""An Attachment in this AttachmentGroup.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        attachment (str):
+
+            This field is a member of `oneof`_ ``_attachment``.
+    """
+
+    attachment: str = proto.Field(
+        proto.STRING,
+        number=183982371,
+        optional=True,
+    )
+
+
+class InterconnectAttachmentGroupConfigured(proto.Message):
+    r"""[Output Only] The redundancy this group is configured to support.
+    The way a user queries what SLA their Attachment gets is by looking
+    at this field of the Attachment's AttachmentGroup.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        availability_sla (google.cloud.compute_v1.types.InterconnectAttachmentGroupConfiguredAvailabilitySLA):
+
+            This field is a member of `oneof`_ ``_availability_sla``.
+    """
+
+    availability_sla: "InterconnectAttachmentGroupConfiguredAvailabilitySLA" = (
+        proto.Field(
+            proto.MESSAGE,
+            number=472702020,
+            optional=True,
+            message="InterconnectAttachmentGroupConfiguredAvailabilitySLA",
+        )
+    )
+
+
+class InterconnectAttachmentGroupConfiguredAvailabilitySLA(proto.Message):
+    r"""[Output Only] Which SLA this group is configured to support, and why
+    this group does or does not meet that SLA's requirements.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        effective_sla (str):
+            Check the EffectiveSla enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_effective_sla``.
+        intended_sla_blockers (MutableSequence[google.cloud.compute_v1.types.InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers]):
+
+    """
+
+    class EffectiveSla(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_EFFECTIVE_SLA (0):
+                A value indicating that the enum field is not
+                set.
+            EFFECTIVE_SLA_UNSPECIFIED (491000744):
+                No description available.
+            NO_SLA (161460618):
+                No description available.
+            PRODUCTION_CRITICAL (470416485):
+                No description available.
+            PRODUCTION_NON_CRITICAL (117399223):
+                No description available.
+        """
+        UNDEFINED_EFFECTIVE_SLA = 0
+        EFFECTIVE_SLA_UNSPECIFIED = 491000744
+        NO_SLA = 161460618
+        PRODUCTION_CRITICAL = 470416485
+        PRODUCTION_NON_CRITICAL = 117399223
+
+    effective_sla: str = proto.Field(
+        proto.STRING,
+        number=144173712,
+        optional=True,
+    )
+    intended_sla_blockers: MutableSequence[
+        "InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=448370308,
+        message="InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers",
+    )
+
+
+class InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers(
+    proto.Message
+):
+    r"""[Output Only] Reasons why configuration.availabilitySLA.sla differs
+    from intent.availabilitySLA. This list is empty if and only if those
+    are the same.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        attachments (MutableSequence[str]):
+            [Output Only] URLs of any particular Attachments to explain
+            this blocker in more detail.
+        blocker_type (str):
+            Check the BlockerType enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_blocker_type``.
+        documentation_link (str):
+            [Output Only] The url of Google Cloud public documentation
+            explaining this requirement. This is set for every type of
+            requirement.
+
+            This field is a member of `oneof`_ ``_documentation_link``.
+        explanation (str):
+            [Output Only] A human-readable explanation of this
+            requirement and why it's not met. This is set for every type
+            of requirement.
+
+            This field is a member of `oneof`_ ``_explanation``.
+        metros (MutableSequence[str]):
+            [Output Only] Metros used to explain this blocker in more
+            detail. These are three-letter lowercase strings like "iad".
+            This will be set for some blockers (like
+            NO_ATTACHMENTS_IN_METRO_AND_ZONE) but does not apply to
+            others.
+        regions (MutableSequence[str]):
+            [Output Only] Regions used to explain this blocker in more
+            detail. These are region names formatted like "us-central1".
+            This will be set for some blockers (like
+            INCOMPATIBLE_REGIONS) but does not apply to others.
+        zones (MutableSequence[str]):
+            [Output Only] Zones used to explain this blocker in more
+            detail. Format is "zone1" and/or "zone2". This will be set
+            for some blockers (like MISSING_ZONE) but does not apply to
+            others.
+    """
+
+    class BlockerType(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_BLOCKER_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            BLOCKER_TYPE_UNSPECIFIED (429793623):
+                No description available.
+            INCOMPATIBLE_METROS (290410432):
+                No description available.
+            INCOMPATIBLE_REGIONS (6195033):
+                No description available.
+            MISSING_GLOBAL_ROUTING (165913635):
+                No description available.
+            NO_ATTACHMENTS (456535570):
+                No description available.
+            NO_ATTACHMENTS_IN_METRO_AND_ZONE (51684135):
+                No description available.
+            OTHER (75532016):
+                No description available.
+        """
+        UNDEFINED_BLOCKER_TYPE = 0
+        BLOCKER_TYPE_UNSPECIFIED = 429793623
+        INCOMPATIBLE_METROS = 290410432
+        INCOMPATIBLE_REGIONS = 6195033
+        MISSING_GLOBAL_ROUTING = 165913635
+        NO_ATTACHMENTS = 456535570
+        NO_ATTACHMENTS_IN_METRO_AND_ZONE = 51684135
+        OTHER = 75532016
+
+    attachments: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=334744496,
+    )
+    blocker_type: str = proto.Field(
+        proto.STRING,
+        number=381194847,
+        optional=True,
+    )
+    documentation_link: str = proto.Field(
+        proto.STRING,
+        number=93465183,
+        optional=True,
+    )
+    explanation: str = proto.Field(
+        proto.STRING,
+        number=504745497,
+        optional=True,
+    )
+    metros: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=533067386,
+    )
+    regions: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=12367871,
+    )
+    zones: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=116085319,
+    )
+
+
+class InterconnectAttachmentGroupIntent(proto.Message):
+    r"""The user's intent for this AttachmentGroup. This is the only
+    required field besides the name that must be specified on group
+    creation.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        availability_sla (str):
+            Check the AvailabilitySla enum for the list
+            of possible values.
+
+            This field is a member of `oneof`_ ``_availability_sla``.
+    """
+
+    class AvailabilitySla(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_AVAILABILITY_SLA (0):
+                A value indicating that the enum field is not
+                set.
+            AVAILABILITY_SLA_UNSPECIFIED (11186044):
+                No description available.
+            NO_SLA (161460618):
+                No description available.
+            PRODUCTION_CRITICAL (470416485):
+                No description available.
+            PRODUCTION_NON_CRITICAL (117399223):
+                No description available.
+        """
+        UNDEFINED_AVAILABILITY_SLA = 0
+        AVAILABILITY_SLA_UNSPECIFIED = 11186044
+        NO_SLA = 161460618
+        PRODUCTION_CRITICAL = 470416485
+        PRODUCTION_NON_CRITICAL = 117399223
+
+    availability_sla: str = proto.Field(
+        proto.STRING,
+        number=472702020,
+        optional=True,
+    )
+
+
+class InterconnectAttachmentGroupLogicalStructure(proto.Message):
+    r"""[Output Only] An analysis of the logical layout of Attachments in
+    this group. Every Attachment in the group is shown once in this
+    structure.
+
+    Attributes:
+        regions (MutableSequence[google.cloud.compute_v1.types.InterconnectAttachmentGroupLogicalStructureRegion]):
+
+    """
+
+    regions: MutableSequence[
+        "InterconnectAttachmentGroupLogicalStructureRegion"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=12367871,
+        message="InterconnectAttachmentGroupLogicalStructureRegion",
+    )
+
+
+class InterconnectAttachmentGroupLogicalStructureRegion(proto.Message):
+    r"""[Output Only] The regions Attachments in this group are in.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        metros (MutableSequence[google.cloud.compute_v1.types.InterconnectAttachmentGroupLogicalStructureRegionMetro]):
+
+        region (str):
+            [Output Only] The name of a region, like "us-central1".
+
+            This field is a member of `oneof`_ ``_region``.
+    """
+
+    metros: MutableSequence[
+        "InterconnectAttachmentGroupLogicalStructureRegionMetro"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=533067386,
+        message="InterconnectAttachmentGroupLogicalStructureRegionMetro",
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+        optional=True,
+    )
+
+
+class InterconnectAttachmentGroupLogicalStructureRegionMetro(proto.Message):
+    r"""[Output Only] The metros of Attachments in this group in this
+    region.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        facilities (MutableSequence[google.cloud.compute_v1.types.InterconnectAttachmentGroupLogicalStructureRegionMetroFacility]):
+
+        metro (str):
+            [Output Only] The name of the metro, as a three-letter
+            lowercase string like "iad". This is the first component of
+            the location of an Interconnect.
+
+            This field is a member of `oneof`_ ``_metro``.
+    """
+
+    facilities: MutableSequence[
+        "InterconnectAttachmentGroupLogicalStructureRegionMetroFacility"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=536683137,
+        message="InterconnectAttachmentGroupLogicalStructureRegionMetroFacility",
+    )
+    metro: str = proto.Field(
+        proto.STRING,
+        number=103787801,
+        optional=True,
+    )
+
+
+class InterconnectAttachmentGroupLogicalStructureRegionMetroFacility(proto.Message):
+    r"""[Output Only] The facilities used for this group's Attachments'
+    Interconnects.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        facility (str):
+            [Output Only] The name of a facility, like "iad-1234".
+
+            This field is a member of `oneof`_ ``_facility``.
+        zones (MutableSequence[google.cloud.compute_v1.types.InterconnectAttachmentGroupLogicalStructureRegionMetroFacilityZone]):
+
+    """
+
+    facility: str = proto.Field(
+        proto.STRING,
+        number=501116579,
+        optional=True,
+    )
+    zones: MutableSequence[
+        "InterconnectAttachmentGroupLogicalStructureRegionMetroFacilityZone"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=116085319,
+        message="InterconnectAttachmentGroupLogicalStructureRegionMetroFacilityZone",
+    )
+
+
+class InterconnectAttachmentGroupLogicalStructureRegionMetroFacilityZone(proto.Message):
+    r"""[Output Only] The zones that Attachments in this group are present
+    in, in the given facilities. This is inherited from their
+    Interconnects.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        attachments (MutableSequence[str]):
+            [Output Only] URLs of Attachments in the given zone, to the
+            given region, on Interconnects in the given facility and
+            metro. Every Attachment in the AG has such an entry.
+        zone (str):
+            [Output Only] The name of a zone, either "zone1" or "zone2".
+
+            This field is a member of `oneof`_ ``_zone``.
+    """
+
+    attachments: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=334744496,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+        optional=True,
+    )
+
+
+class InterconnectAttachmentGroupsGetOperationalStatusResponse(proto.Message):
+    r"""Response for the
+    InterconnectAttachmentGroupsGetOperationalStatusResponse.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        etag (str):
+
+            This field is a member of `oneof`_ ``_etag``.
+        result (google.cloud.compute_v1.types.InterconnectAttachmentGroupsOperationalStatus):
+
+            This field is a member of `oneof`_ ``_result``.
+    """
+
+    etag: str = proto.Field(
+        proto.STRING,
+        number=3123477,
+        optional=True,
+    )
+    result: "InterconnectAttachmentGroupsOperationalStatus" = proto.Field(
+        proto.MESSAGE,
+        number=139315229,
+        optional=True,
+        message="InterconnectAttachmentGroupsOperationalStatus",
+    )
+
+
+class InterconnectAttachmentGroupsListResponse(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        etag (str):
+
+            This field is a member of `oneof`_ ``_etag``.
+        id (str):
+            [Output Only] Unique identifier for the resource; defined by
+            the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        items (MutableSequence[google.cloud.compute_v1.types.InterconnectAttachmentGroup]):
+            A list of InterconnectAttachmentGroup
+            resources.
+        kind (str):
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            [Output Only] This token allows you to get the next page of
+            results for list requests. If the number of results is
+            larger than maxResults, use the nextPageToken as a value for
+            the query parameter pageToken in the next list request.
+            Subsequent list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        self_link (str):
+            [Output Only] Server-defined URL for this resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        unreachables (MutableSequence[str]):
+            [Output Only] Unreachable resources. end_interface:
+            MixerListResponseWithEtagBuilder
+        warning (google.cloud.compute_v1.types.Warning):
+            [Output Only] Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    etag: str = proto.Field(
+        proto.STRING,
+        number=3123477,
+        optional=True,
+    )
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    items: MutableSequence["InterconnectAttachmentGroup"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=100526016,
+        message="InterconnectAttachmentGroup",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    unreachables: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=243372063,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
+class InterconnectAttachmentGroupsOperationalStatus(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        attachment_statuses (MutableSequence[google.cloud.compute_v1.types.InterconnectAttachmentGroupsOperationalStatusAttachmentStatus]):
+
+        configured (google.cloud.compute_v1.types.InterconnectAttachmentGroupConfigured):
+
+            This field is a member of `oneof`_ ``_configured``.
+        group_status (str):
+            Summarizes the status of the group.
+            Check the GroupStatus enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_group_status``.
+        intent (google.cloud.compute_v1.types.InterconnectAttachmentGroupIntent):
+
+            This field is a member of `oneof`_ ``_intent``.
+        operational (google.cloud.compute_v1.types.InterconnectAttachmentGroupConfigured):
+            The operational state of the group, including
+            only active Attachments.
+
+            This field is a member of `oneof`_ ``_operational``.
+    """
+
+    class GroupStatus(proto.Enum):
+        r"""Summarizes the status of the group.
+
+        Values:
+            UNDEFINED_GROUP_STATUS (0):
+                A value indicating that the enum field is not
+                set.
+            DEGRADED (396890926):
+                No description available.
+            FULLY_DOWN (255514647):
+                No description available.
+            FULLY_UP (504176464):
+                No description available.
+            UNSPECIFIED (526786327):
+                No description available.
+        """
+        UNDEFINED_GROUP_STATUS = 0
+        DEGRADED = 396890926
+        FULLY_DOWN = 255514647
+        FULLY_UP = 504176464
+        UNSPECIFIED = 526786327
+
+    attachment_statuses: MutableSequence[
+        "InterconnectAttachmentGroupsOperationalStatusAttachmentStatus"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=491132860,
+        message="InterconnectAttachmentGroupsOperationalStatusAttachmentStatus",
+    )
+    configured: "InterconnectAttachmentGroupConfigured" = proto.Field(
+        proto.MESSAGE,
+        number=295631422,
+        optional=True,
+        message="InterconnectAttachmentGroupConfigured",
+    )
+    group_status: str = proto.Field(
+        proto.STRING,
+        number=338778546,
+        optional=True,
+    )
+    intent: "InterconnectAttachmentGroupIntent" = proto.Field(
+        proto.MESSAGE,
+        number=426849948,
+        optional=True,
+        message="InterconnectAttachmentGroupIntent",
+    )
+    operational: "InterconnectAttachmentGroupConfigured" = proto.Field(
+        proto.MESSAGE,
+        number=129704914,
+        optional=True,
+        message="InterconnectAttachmentGroupConfigured",
+    )
+
+
+class InterconnectAttachmentGroupsOperationalStatusAttachmentStatus(proto.Message):
+    r"""The status of one Attachment in the group. List order is
+    arbitrary.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        admin_enabled (bool):
+            Whether this Attachment is enabled. This
+            becomes false when the customer drains their
+            Attachment.
+
+            This field is a member of `oneof`_ ``_admin_enabled``.
+        attachment (str):
+            The URL of the Attachment being described.
+
+            This field is a member of `oneof`_ ``_attachment``.
+        is_active (str):
+            Whether this Attachment is participating in the redundant
+            configuration. This will be ACTIVE if and only if the status
+            below is CONNECTION_UP. Any INACTIVE Attachments are
+            excluded from the analysis that generates
+            operational.availabilitySLA. Check the IsActive enum for the
+            list of possible values.
+
+            This field is a member of `oneof`_ ``_is_active``.
+        status (str):
+            Whether this Attachment is active, and if so, whether BGP is
+            up. This is based on the statuses available in the Pantheon
+            UI here:
+            http://google3/java/com/google/cloud/boq/clientapi/gce/hybrid/api/interconnect_models.proto
+            Check the Status enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_status``.
+    """
+
+    class IsActive(proto.Enum):
+        r"""Whether this Attachment is participating in the redundant
+        configuration. This will be ACTIVE if and only if the status below
+        is CONNECTION_UP. Any INACTIVE Attachments are excluded from the
+        analysis that generates operational.availabilitySLA.
+
+        Values:
+            UNDEFINED_IS_ACTIVE (0):
+                A value indicating that the enum field is not
+                set.
+            ACTIVE (314733318):
+                No description available.
+            INACTIVE (270421099):
+                No description available.
+            UNSPECIFIED (526786327):
+                No description available.
+        """
+        UNDEFINED_IS_ACTIVE = 0
+        ACTIVE = 314733318
+        INACTIVE = 270421099
+        UNSPECIFIED = 526786327
+
+    class Status(proto.Enum):
+        r"""Whether this Attachment is active, and if so, whether BGP is up.
+        This is based on the statuses available in the Pantheon UI here:
+        http://google3/java/com/google/cloud/boq/clientapi/gce/hybrid/api/interconnect_models.proto
+
+        Values:
+            UNDEFINED_STATUS (0):
+                A value indicating that the enum field is not
+                set.
+            ATTACHMENT_STATUS_UNKNOWN (472477561):
+                No description available.
+            CONNECTION_DISABLED (432687805):
+                No description available.
+            CONNECTION_DOWN (267552099):
+                No description available.
+            CONNECTION_UP (455585692):
+                No description available.
+            DEFUNCT (115891759):
+                No description available.
+            IPSEC_CONFIGURATION_NEEDED_STATUS (455203582):
+                No description available.
+            IPSEC_READY_TO_RESUME_FLOW_STATUS (384830596):
+                No description available.
+            IPV4_DOWN_IPV6_UP (277490992):
+                No description available.
+            IPV4_UP_IPV6_DOWN (316051248):
+                No description available.
+            PARTNER_REQUEST_RECEIVED (513587304):
+                No description available.
+            PENDING_CUSTOMER (167494054):
+                No description available.
+            PENDING_PARTNER (387890656):
+                No description available.
+            PROVISIONED (355751956):
+                No description available.
+            ROUTER_CONFIGURATION_BROKEN (150505108):
+                No description available.
+            UNPROVISIONED (517333979):
+                No description available.
+        """
+        UNDEFINED_STATUS = 0
+        ATTACHMENT_STATUS_UNKNOWN = 472477561
+        CONNECTION_DISABLED = 432687805
+        CONNECTION_DOWN = 267552099
+        CONNECTION_UP = 455585692
+        DEFUNCT = 115891759
+        IPSEC_CONFIGURATION_NEEDED_STATUS = 455203582
+        IPSEC_READY_TO_RESUME_FLOW_STATUS = 384830596
+        IPV4_DOWN_IPV6_UP = 277490992
+        IPV4_UP_IPV6_DOWN = 316051248
+        PARTNER_REQUEST_RECEIVED = 513587304
+        PENDING_CUSTOMER = 167494054
+        PENDING_PARTNER = 387890656
+        PROVISIONED = 355751956
+        ROUTER_CONFIGURATION_BROKEN = 150505108
+        UNPROVISIONED = 517333979
+
+    admin_enabled: bool = proto.Field(
+        proto.BOOL,
+        number=445675089,
+        optional=True,
+    )
+    attachment: str = proto.Field(
+        proto.STRING,
+        number=183982371,
+        optional=True,
+    )
+    is_active: str = proto.Field(
+        proto.STRING,
+        number=114830267,
+        optional=True,
+    )
+    status: str = proto.Field(
+        proto.STRING,
+        number=181260274,
         optional=True,
     )
 
@@ -51545,6 +53346,1080 @@ class InterconnectDiagnosticsMacsecStatus(proto.Message):
     operational: bool = proto.Field(
         proto.BOOL,
         number=129704914,
+        optional=True,
+    )
+
+
+class InterconnectGroup(proto.Message):
+    r"""An interconnect group resource allows customers to create,
+    analyze, and expand their redundant connections.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        configured (google.cloud.compute_v1.types.InterconnectGroupConfigured):
+
+            This field is a member of `oneof`_ ``_configured``.
+        creation_timestamp (str):
+            [Output Only] Creation timestamp in RFC3339 text format.
+
+            This field is a member of `oneof`_ ``_creation_timestamp``.
+        description (str):
+            An optional description of this resource.
+            Provide this property when you create the
+            resource.
+
+            This field is a member of `oneof`_ ``_description``.
+        etag (str):
+            Opaque system-generated token that uniquely
+            identifies the configuration. If provided when
+            patching a configuration in update mode, the
+            provided token must match the current token or
+            the update is rejected. This provides a reliable
+            means of doing read-modify-write (optimistic
+            locking) as described by API 154.
+
+            This field is a member of `oneof`_ ``_etag``.
+        id (int):
+            [Output Only] The unique identifier for the resource type.
+            The server generates this identifier.
+
+            This field is a member of `oneof`_ ``_id``.
+        intent (google.cloud.compute_v1.types.InterconnectGroupIntent):
+
+            This field is a member of `oneof`_ ``_intent``.
+        interconnects (MutableMapping[str, google.cloud.compute_v1.types.InterconnectGroupInterconnect]):
+            Interconnects in the InterconnectGroup. Keys
+            are arbitrary user-specified strings. Users are
+            encouraged, but not required, to use their
+            preferred format for resource links as keys.
+            Note that there are add-members and
+            remove-members methods in gcloud. The size of
+            this map is limited by an "Interconnects per
+            group" quota.
+        kind (str):
+            [Output Only] Type of the resource. Always
+            compute#InterconnectGroup
+
+            This field is a member of `oneof`_ ``_kind``.
+        name (str):
+            Name of the resource. Provided by the client when the
+            resource is created. The name must be 1-63 characters long,
+            and comply with RFC1035. Specifically, the name must be 1-63
+            characters long and match the regular expression
+            ``[a-z]([-a-z0-9]*[a-z0-9])?`` which means the first
+            character must be a lowercase letter, and all following
+            characters must be a dash, lowercase letter, or digit,
+            except the last character, which cannot be a dash.
+
+            This field is a member of `oneof`_ ``_name``.
+        physical_structure (google.cloud.compute_v1.types.InterconnectGroupPhysicalStructure):
+
+            This field is a member of `oneof`_ ``_physical_structure``.
+        self_link (str):
+            [Output Only] Server-defined URL for the resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+    """
+
+    configured: "InterconnectGroupConfigured" = proto.Field(
+        proto.MESSAGE,
+        number=295631422,
+        optional=True,
+        message="InterconnectGroupConfigured",
+    )
+    creation_timestamp: str = proto.Field(
+        proto.STRING,
+        number=30525366,
+        optional=True,
+    )
+    description: str = proto.Field(
+        proto.STRING,
+        number=422937596,
+        optional=True,
+    )
+    etag: str = proto.Field(
+        proto.STRING,
+        number=3123477,
+        optional=True,
+    )
+    id: int = proto.Field(
+        proto.UINT64,
+        number=3355,
+        optional=True,
+    )
+    intent: "InterconnectGroupIntent" = proto.Field(
+        proto.MESSAGE,
+        number=426849948,
+        optional=True,
+        message="InterconnectGroupIntent",
+    )
+    interconnects: MutableMapping[
+        str, "InterconnectGroupInterconnect"
+    ] = proto.MapField(
+        proto.STRING,
+        proto.MESSAGE,
+        number=520187301,
+        message="InterconnectGroupInterconnect",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+    physical_structure: "InterconnectGroupPhysicalStructure" = proto.Field(
+        proto.MESSAGE,
+        number=195307531,
+        optional=True,
+        message="InterconnectGroupPhysicalStructure",
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+
+
+class InterconnectGroupConfigured(proto.Message):
+    r"""[Output Only] The status of the group as configured. This has the
+    same structure as the operational field reported by the
+    OperationalStatus method, but does not take into account the
+    operational status of each resource.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        topology_capability (google.cloud.compute_v1.types.InterconnectGroupConfiguredTopologyCapability):
+
+            This field is a member of `oneof`_ ``_topology_capability``.
+    """
+
+    topology_capability: "InterconnectGroupConfiguredTopologyCapability" = proto.Field(
+        proto.MESSAGE,
+        number=144190696,
+        optional=True,
+        message="InterconnectGroupConfiguredTopologyCapability",
+    )
+
+
+class InterconnectGroupConfiguredTopologyCapability(proto.Message):
+    r"""[Output Only] How reliable this topology is configured to be, and
+    why this group does or does not meet the requirements for the
+    intended capability.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        intended_capability_blockers (MutableSequence[google.cloud.compute_v1.types.InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers]):
+
+        supported_sla (str):
+            Check the SupportedSla enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_supported_sla``.
+    """
+
+    class SupportedSla(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_SUPPORTED_SLA (0):
+                A value indicating that the enum field is not
+                set.
+            NO_SLA (161460618):
+                No description available.
+            PRODUCTION_CRITICAL (470416485):
+                No description available.
+            PRODUCTION_NON_CRITICAL (117399223):
+                No description available.
+            UNSPECIFIED (526786327):
+                No description available.
+        """
+        UNDEFINED_SUPPORTED_SLA = 0
+        NO_SLA = 161460618
+        PRODUCTION_CRITICAL = 470416485
+        PRODUCTION_NON_CRITICAL = 117399223
+        UNSPECIFIED = 526786327
+
+    intended_capability_blockers: MutableSequence[
+        "InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=531644140,
+        message="InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers",
+    )
+    supported_sla: str = proto.Field(
+        proto.STRING,
+        number=59292183,
+        optional=True,
+    )
+
+
+class InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers(
+    proto.Message
+):
+    r"""[Output Only] Reasons why configuration.topologyCapability.sla
+    differs from intent.topologyCapability. This list is empty if and
+    only if those are the same.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        blocker_type (str):
+            Check the BlockerType enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_blocker_type``.
+        documentation_link (str):
+            [Output Only] The url of Google Cloud public documentation
+            explaining this requirement. This is set for every type of
+            requirement.
+
+            This field is a member of `oneof`_ ``_documentation_link``.
+        explanation (str):
+            [Output Only] A human-readable explanation of this
+            requirement and why it's not met. This is set for every type
+            of requirement.
+
+            This field is a member of `oneof`_ ``_explanation``.
+        facilities (MutableSequence[str]):
+            [Output Only] Facilities used to explain this blocker in
+            more detail. Like
+            physicalStructure.metros.facilities.facility, this is a
+            numeric string like "5467".
+        interconnects (MutableSequence[str]):
+            [Output Only] Interconnects used to explain this blocker in
+            more detail.
+        metros (MutableSequence[str]):
+            [Output Only] Metros used to explain this blocker in more
+            detail. These are three-letter lowercase strings like "iad".
+            A blocker like INCOMPATIBLE_METROS will specify the
+            problematic metros in this field.
+        zones (MutableSequence[str]):
+            [Output Only] Zones used to explain this blocker in more
+            detail. Zone names are "zone1" and/or "zone2".
+    """
+
+    class BlockerType(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_BLOCKER_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            INCOMPATIBLE_METROS (290410432):
+                No description available.
+            NOT_AVAILABLE (140722205):
+                No description available.
+            NO_INTERCONNECTS (523549575):
+                No description available.
+            NO_INTERCONNECTS_IN_METRO_AND_ZONE (440966492):
+                No description available.
+            OTHER (75532016):
+                No description available.
+            UNSPECIFIED (526786327):
+                No description available.
+        """
+        UNDEFINED_BLOCKER_TYPE = 0
+        INCOMPATIBLE_METROS = 290410432
+        NOT_AVAILABLE = 140722205
+        NO_INTERCONNECTS = 523549575
+        NO_INTERCONNECTS_IN_METRO_AND_ZONE = 440966492
+        OTHER = 75532016
+        UNSPECIFIED = 526786327
+
+    blocker_type: str = proto.Field(
+        proto.STRING,
+        number=381194847,
+        optional=True,
+    )
+    documentation_link: str = proto.Field(
+        proto.STRING,
+        number=93465183,
+        optional=True,
+    )
+    explanation: str = proto.Field(
+        proto.STRING,
+        number=504745497,
+        optional=True,
+    )
+    facilities: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=536683137,
+    )
+    interconnects: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=520187301,
+    )
+    metros: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=533067386,
+    )
+    zones: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=116085319,
+    )
+
+
+class InterconnectGroupIntent(proto.Message):
+    r"""The user's intent for this group. This is the only required
+    field besides the name that must be specified on group creation.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        topology_capability (str):
+            Check the TopologyCapability enum for the
+            list of possible values.
+
+            This field is a member of `oneof`_ ``_topology_capability``.
+    """
+
+    class TopologyCapability(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_TOPOLOGY_CAPABILITY (0):
+                A value indicating that the enum field is not
+                set.
+            NO_SLA (161460618):
+                No description available.
+            PRODUCTION_CRITICAL (470416485):
+                No description available.
+            PRODUCTION_NON_CRITICAL (117399223):
+                No description available.
+            UNSPECIFIED (526786327):
+                No description available.
+        """
+        UNDEFINED_TOPOLOGY_CAPABILITY = 0
+        NO_SLA = 161460618
+        PRODUCTION_CRITICAL = 470416485
+        PRODUCTION_NON_CRITICAL = 117399223
+        UNSPECIFIED = 526786327
+
+    topology_capability: str = proto.Field(
+        proto.STRING,
+        number=144190696,
+        optional=True,
+    )
+
+
+class InterconnectGroupInterconnect(proto.Message):
+    r"""An Interconnect in this InterconnectGroup.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        interconnect (str):
+            The URL of an Interconnect in this group. All
+            Interconnects in the group are unique.
+
+            This field is a member of `oneof`_ ``_interconnect``.
+    """
+
+    interconnect: str = proto.Field(
+        proto.STRING,
+        number=224601230,
+        optional=True,
+    )
+
+
+class InterconnectGroupPhysicalStructure(proto.Message):
+    r"""[Output Only] An analysis of the physical layout of Interconnects in
+    this group. Every Interconnect in the group is shown once in this
+    structure.
+
+    Attributes:
+        metros (MutableSequence[google.cloud.compute_v1.types.InterconnectGroupPhysicalStructureMetros]):
+
+    """
+
+    metros: MutableSequence[
+        "InterconnectGroupPhysicalStructureMetros"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=533067386,
+        message="InterconnectGroupPhysicalStructureMetros",
+    )
+
+
+class InterconnectGroupPhysicalStructureMetros(proto.Message):
+    r"""[Output Only] The metros Interconnects in this group are in.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        facilities (MutableSequence[google.cloud.compute_v1.types.InterconnectGroupPhysicalStructureMetrosFacilities]):
+
+        metro (str):
+            [Output Only] The name of the metro, as a three-letter
+            lowercase string like "iad". This is the first component of
+            the location of Interconnects underneath this.
+
+            This field is a member of `oneof`_ ``_metro``.
+    """
+
+    facilities: MutableSequence[
+        "InterconnectGroupPhysicalStructureMetrosFacilities"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=536683137,
+        message="InterconnectGroupPhysicalStructureMetrosFacilities",
+    )
+    metro: str = proto.Field(
+        proto.STRING,
+        number=103787801,
+        optional=True,
+    )
+
+
+class InterconnectGroupPhysicalStructureMetrosFacilities(proto.Message):
+    r"""[Output Only] The facilities Interconnects in this metro are present
+    in.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        facility (str):
+            [Output Only] The ID of this facility, as a numeric string
+            like "5467". This is the third component of the location of
+            Interconnects in this facility.
+
+            This field is a member of `oneof`_ ``_facility``.
+        zones (MutableSequence[google.cloud.compute_v1.types.InterconnectGroupPhysicalStructureMetrosFacilitiesZones]):
+
+    """
+
+    facility: str = proto.Field(
+        proto.STRING,
+        number=501116579,
+        optional=True,
+    )
+    zones: MutableSequence[
+        "InterconnectGroupPhysicalStructureMetrosFacilitiesZones"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=116085319,
+        message="InterconnectGroupPhysicalStructureMetrosFacilitiesZones",
+    )
+
+
+class InterconnectGroupPhysicalStructureMetrosFacilitiesZones(proto.Message):
+    r"""[Output Only] The zones that Interconnects in this facility are
+    present in.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        interconnects (MutableSequence[str]):
+            [Output Only] URLs of Interconnects in this redundancy group
+            in the given metro, facility, and zone.
+        zone (str):
+            [Output Only] The name of the zone, either "zone1" or
+            "zone2". This is the second component of the location of
+            Interconnects in this facility.
+
+            This field is a member of `oneof`_ ``_zone``.
+    """
+
+    interconnects: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=520187301,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+        optional=True,
+    )
+
+
+class InterconnectGroupsCreateMembers(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        intent_mismatch_behavior (str):
+            How to behave when
+            configured.topologyCapability.supportedSLA would
+            not equal intent.topologyCapability after this
+            call. Check the IntentMismatchBehavior enum for
+            the list of possible values.
+
+            This field is a member of `oneof`_ ``_intent_mismatch_behavior``.
+        interconnects (MutableSequence[google.cloud.compute_v1.types.InterconnectGroupsCreateMembersInterconnectInput]):
+
+        template_interconnect (google.cloud.compute_v1.types.InterconnectGroupsCreateMembersInterconnectInput):
+            Parameters for the Interconnects to create.
+
+            This field is a member of `oneof`_ ``_template_interconnect``.
+    """
+
+    class IntentMismatchBehavior(proto.Enum):
+        r"""How to behave when configured.topologyCapability.supportedSLA
+        would not equal intent.topologyCapability after this call.
+
+        Values:
+            UNDEFINED_INTENT_MISMATCH_BEHAVIOR (0):
+                A value indicating that the enum field is not
+                set.
+            CREATE (385389820):
+                No description available.
+            REJECT (266102687):
+                No description available.
+            UNSPECIFIED (526786327):
+                No description available.
+        """
+        UNDEFINED_INTENT_MISMATCH_BEHAVIOR = 0
+        CREATE = 385389820
+        REJECT = 266102687
+        UNSPECIFIED = 526786327
+
+    intent_mismatch_behavior: str = proto.Field(
+        proto.STRING,
+        number=164408000,
+        optional=True,
+    )
+    interconnects: MutableSequence[
+        "InterconnectGroupsCreateMembersInterconnectInput"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=520187301,
+        message="InterconnectGroupsCreateMembersInterconnectInput",
+    )
+    template_interconnect: "InterconnectGroupsCreateMembersInterconnectInput" = (
+        proto.Field(
+            proto.MESSAGE,
+            number=224745523,
+            optional=True,
+            message="InterconnectGroupsCreateMembersInterconnectInput",
+        )
+    )
+
+
+class InterconnectGroupsCreateMembersInterconnectInput(proto.Message):
+    r"""LINT.IfChange
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        admin_enabled (bool):
+            Administrative status of the interconnect.
+            When this is set to true, the Interconnect is
+            functional and can carry traffic. When set to
+            false, no packets can be carried over the
+            interconnect and no BGP routes are exchanged
+            over it. By default, the status is set to true.
+
+            This field is a member of `oneof`_ ``_admin_enabled``.
+        customer_name (str):
+            Customer name, to put in the Letter of
+            Authorization as the party authorized to request
+            a crossconnect.
+
+            This field is a member of `oneof`_ ``_customer_name``.
+        description (str):
+            An optional description of this resource.
+            Provide this property when you create the
+            resource.
+
+            This field is a member of `oneof`_ ``_description``.
+        facility (str):
+            A zone-free location to use for all
+            Interconnects created in this call, like
+            "iad-1234".
+
+            This field is a member of `oneof`_ ``_facility``.
+        interconnect_type (str):
+            Type of interconnect, which can take one of the following
+            values: - PARTNER: A partner-managed interconnection shared
+            between customers though a partner. - DEDICATED: A dedicated
+            physical interconnection with the customer. Note that a
+            value IT_PRIVATE has been deprecated in favor of DEDICATED.
+            Check the InterconnectType enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_interconnect_type``.
+        link_type (str):
+            Type of link requested, which can take one of the following
+            values: - LINK_TYPE_ETHERNET_10G_LR: A 10G Ethernet with LR
+            optics - LINK_TYPE_ETHERNET_100G_LR: A 100G Ethernet with LR
+            optics. - LINK_TYPE_ETHERNET_400G_LR4: A 400G Ethernet with
+            LR4 optics. Note that this field indicates the speed of each
+            of the links in the bundle, not the speed of the entire
+            bundle. Check the LinkType enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_link_type``.
+        name (str):
+            Name of the Interconnects to be created. This must be
+            specified on the template and/or on each individual
+            interconnect. The name, if not empty, must be 1-63
+            characters long, and comply with RFC1035. Specifically, any
+            nonempty name must be 1-63 characters long and match the
+            regular expression ``[a-z]([-a-z0-9]*[a-z0-9])?`` which
+            means the first character must be a lowercase letter, and
+            all following characters must be a dash, lowercase letter,
+            or digit, except the last character, which cannot be a dash.
+
+            This field is a member of `oneof`_ ``_name``.
+        noc_contact_email (str):
+            Email address to contact the customer NOC for
+            operations and maintenance notifications
+            regarding this Interconnect. If specified, this
+            will be used for notifications in addition to
+            all other forms described, such as Cloud
+            Monitoring logs alerting and Cloud
+            Notifications. This field is required for users
+            who sign up for Cloud Interconnect using
+            workforce identity federation.
+
+            This field is a member of `oneof`_ ``_noc_contact_email``.
+        remote_location (str):
+            Indicates that this is a Cross-Cloud
+            Interconnect. This field specifies the location
+            outside of Google's network that the
+            interconnect is connected to.
+
+            This field is a member of `oneof`_ ``_remote_location``.
+        requested_features (MutableSequence[str]):
+            Optional. List of features requested for this Interconnect
+            connection, which can take one of the following values: -
+            IF_MACSEC If specified then the connection is created on
+            MACsec capable hardware ports. If not specified, the default
+            value is false, which allocates non-MACsec capable ports
+            first if available. This parameter can be provided only with
+            Interconnect INSERT. It isn't valid for Interconnect PATCH.
+            Check the RequestedFeatures enum for the list of possible
+            values.
+        requested_link_count (int):
+            Target number of physical links in the link
+            bundle, as requested by the customer.
+
+            This field is a member of `oneof`_ ``_requested_link_count``.
+    """
+
+    class InterconnectType(proto.Enum):
+        r"""Type of interconnect, which can take one of the following values: -
+        PARTNER: A partner-managed interconnection shared between customers
+        though a partner. - DEDICATED: A dedicated physical interconnection
+        with the customer. Note that a value IT_PRIVATE has been deprecated
+        in favor of DEDICATED.
+
+        Values:
+            UNDEFINED_INTERCONNECT_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            DEDICATED (258411983):
+                A dedicated physical interconnection with the
+                customer.
+            IT_PRIVATE (335677007):
+                [Deprecated] A private, physical interconnection with the
+                customer.
+            PARTNER (461924520):
+                A partner-managed interconnection shared
+                between customers via partner.
+        """
+        UNDEFINED_INTERCONNECT_TYPE = 0
+        DEDICATED = 258411983
+        IT_PRIVATE = 335677007
+        PARTNER = 461924520
+
+    class LinkType(proto.Enum):
+        r"""Type of link requested, which can take one of the following values:
+        - LINK_TYPE_ETHERNET_10G_LR: A 10G Ethernet with LR optics -
+        LINK_TYPE_ETHERNET_100G_LR: A 100G Ethernet with LR optics. -
+        LINK_TYPE_ETHERNET_400G_LR4: A 400G Ethernet with LR4 optics. Note
+        that this field indicates the speed of each of the links in the
+        bundle, not the speed of the entire bundle.
+
+        Values:
+            UNDEFINED_LINK_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            LINK_TYPE_ETHERNET_100G_LR (337672551):
+                100G Ethernet, LR Optics.
+            LINK_TYPE_ETHERNET_10G_LR (236739749):
+                10G Ethernet, LR Optics. [(rate_bps) = 10000000000];
+            LINK_TYPE_ETHERNET_400G_LR4 (127023690):
+                400G Ethernet, LR4 Optics.
+        """
+        UNDEFINED_LINK_TYPE = 0
+        LINK_TYPE_ETHERNET_100G_LR = 337672551
+        LINK_TYPE_ETHERNET_10G_LR = 236739749
+        LINK_TYPE_ETHERNET_400G_LR4 = 127023690
+
+    class RequestedFeatures(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_REQUESTED_FEATURES (0):
+                A value indicating that the enum field is not
+                set.
+            IF_MACSEC (396279300):
+                Media Access Control security (MACsec)
+        """
+        UNDEFINED_REQUESTED_FEATURES = 0
+        IF_MACSEC = 396279300
+
+    admin_enabled: bool = proto.Field(
+        proto.BOOL,
+        number=445675089,
+        optional=True,
+    )
+    customer_name: str = proto.Field(
+        proto.STRING,
+        number=3665484,
+        optional=True,
+    )
+    description: str = proto.Field(
+        proto.STRING,
+        number=422937596,
+        optional=True,
+    )
+    facility: str = proto.Field(
+        proto.STRING,
+        number=501116579,
+        optional=True,
+    )
+    interconnect_type: str = proto.Field(
+        proto.STRING,
+        number=515165259,
+        optional=True,
+    )
+    link_type: str = proto.Field(
+        proto.STRING,
+        number=523207775,
+        optional=True,
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+    noc_contact_email: str = proto.Field(
+        proto.STRING,
+        number=14072832,
+        optional=True,
+    )
+    remote_location: str = proto.Field(
+        proto.STRING,
+        number=324388750,
+        optional=True,
+    )
+    requested_features: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=461240814,
+    )
+    requested_link_count: int = proto.Field(
+        proto.INT32,
+        number=45051387,
+        optional=True,
+    )
+
+
+class InterconnectGroupsCreateMembersRequest(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        request (google.cloud.compute_v1.types.InterconnectGroupsCreateMembers):
+
+            This field is a member of `oneof`_ ``_request``.
+    """
+
+    request: "InterconnectGroupsCreateMembers" = proto.Field(
+        proto.MESSAGE,
+        number=21951119,
+        optional=True,
+        message="InterconnectGroupsCreateMembers",
+    )
+
+
+class InterconnectGroupsGetOperationalStatusResponse(proto.Message):
+    r"""Response for the
+    InterconnectGroupsGetOperationalStatusResponse.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        etag (str):
+
+            This field is a member of `oneof`_ ``_etag``.
+        result (google.cloud.compute_v1.types.InterconnectGroupsOperationalStatus):
+
+            This field is a member of `oneof`_ ``_result``.
+    """
+
+    etag: str = proto.Field(
+        proto.STRING,
+        number=3123477,
+        optional=True,
+    )
+    result: "InterconnectGroupsOperationalStatus" = proto.Field(
+        proto.MESSAGE,
+        number=139315229,
+        optional=True,
+        message="InterconnectGroupsOperationalStatus",
+    )
+
+
+class InterconnectGroupsListResponse(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        etag (str):
+
+            This field is a member of `oneof`_ ``_etag``.
+        id (str):
+            [Output Only] Unique identifier for the resource; defined by
+            the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        items (MutableSequence[google.cloud.compute_v1.types.InterconnectGroup]):
+            A list of InterconnectGroup resources.
+        kind (str):
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            [Output Only] This token allows you to get the next page of
+            results for list requests. If the number of results is
+            larger than maxResults, use the nextPageToken as a value for
+            the query parameter pageToken in the next list request.
+            Subsequent list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        self_link (str):
+            [Output Only] Server-defined URL for this resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        unreachables (MutableSequence[str]):
+            [Output Only] Unreachable resources. end_interface:
+            MixerListResponseWithEtagBuilder
+        warning (google.cloud.compute_v1.types.Warning):
+            [Output Only] Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    etag: str = proto.Field(
+        proto.STRING,
+        number=3123477,
+        optional=True,
+    )
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    items: MutableSequence["InterconnectGroup"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=100526016,
+        message="InterconnectGroup",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    unreachables: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=243372063,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
+class InterconnectGroupsOperationalStatus(proto.Message):
+    r"""Request to get the status of the interconnect group with
+    extra detail.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        configured (google.cloud.compute_v1.types.InterconnectGroupConfigured):
+            The configuration analysis, as returned by
+            Get.
+
+            This field is a member of `oneof`_ ``_configured``.
+        group_status (str):
+            Summarizes the status of the group.
+            Check the GroupStatus enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_group_status``.
+        intent (google.cloud.compute_v1.types.InterconnectGroupIntent):
+            The intent of the resource, as returned by
+            Get.
+
+            This field is a member of `oneof`_ ``_intent``.
+        interconnect_statuses (MutableSequence[google.cloud.compute_v1.types.InterconnectGroupsOperationalStatusInterconnectStatus]):
+
+        operational (google.cloud.compute_v1.types.InterconnectGroupConfigured):
+            The operational state of the group, including
+            only active Interconnects.
+
+            This field is a member of `oneof`_ ``_operational``.
+    """
+
+    class GroupStatus(proto.Enum):
+        r"""Summarizes the status of the group.
+
+        Values:
+            UNDEFINED_GROUP_STATUS (0):
+                A value indicating that the enum field is not
+                set.
+            DEGRADED (396890926):
+                No description available.
+            FULLY_DOWN (255514647):
+                No description available.
+            FULLY_UP (504176464):
+                No description available.
+            GROUPS_STATUS_UNSPECIFIED (261932693):
+                No description available.
+        """
+        UNDEFINED_GROUP_STATUS = 0
+        DEGRADED = 396890926
+        FULLY_DOWN = 255514647
+        FULLY_UP = 504176464
+        GROUPS_STATUS_UNSPECIFIED = 261932693
+
+    configured: "InterconnectGroupConfigured" = proto.Field(
+        proto.MESSAGE,
+        number=295631422,
+        optional=True,
+        message="InterconnectGroupConfigured",
+    )
+    group_status: str = proto.Field(
+        proto.STRING,
+        number=338778546,
+        optional=True,
+    )
+    intent: "InterconnectGroupIntent" = proto.Field(
+        proto.MESSAGE,
+        number=426849948,
+        optional=True,
+        message="InterconnectGroupIntent",
+    )
+    interconnect_statuses: MutableSequence[
+        "InterconnectGroupsOperationalStatusInterconnectStatus"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=446756017,
+        message="InterconnectGroupsOperationalStatusInterconnectStatus",
+    )
+    operational: "InterconnectGroupConfigured" = proto.Field(
+        proto.MESSAGE,
+        number=129704914,
+        optional=True,
+        message="InterconnectGroupConfigured",
+    )
+
+
+class InterconnectGroupsOperationalStatusInterconnectStatus(proto.Message):
+    r"""The status of one Interconnect in the group. The order is
+    arbitrary.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        admin_enabled (bool):
+            Whether the Interconnect is enabled.
+
+            This field is a member of `oneof`_ ``_admin_enabled``.
+        diagnostics (google.cloud.compute_v1.types.InterconnectDiagnostics):
+            The diagnostics of the Interconnect, as
+            returned by the existing get-diagnostics method.
+
+            This field is a member of `oneof`_ ``_diagnostics``.
+        interconnect (str):
+            The URL of the Interconnect being described.
+
+            This field is a member of `oneof`_ ``_interconnect``.
+        is_active (str):
+            Whether this interconnect is participating in
+            the redundant configuration. Check the IsActive
+            enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_is_active``.
+    """
+
+    class IsActive(proto.Enum):
+        r"""Whether this interconnect is participating in the redundant
+        configuration.
+
+        Values:
+            UNDEFINED_IS_ACTIVE (0):
+                A value indicating that the enum field is not
+                set.
+            ACTIVE (314733318):
+                No description available.
+            INACTIVE (270421099):
+                No description available.
+            IS_ACTIVE_UNSPECIFIED (274948243):
+                No description available.
+        """
+        UNDEFINED_IS_ACTIVE = 0
+        ACTIVE = 314733318
+        INACTIVE = 270421099
+        IS_ACTIVE_UNSPECIFIED = 274948243
+
+    admin_enabled: bool = proto.Field(
+        proto.BOOL,
+        number=445675089,
+        optional=True,
+    )
+    diagnostics: "InterconnectDiagnostics" = proto.Field(
+        proto.MESSAGE,
+        number=333355436,
+        optional=True,
+        message="InterconnectDiagnostics",
+    )
+    interconnect: str = proto.Field(
+        proto.STRING,
+        number=224601230,
+        optional=True,
+    )
+    is_active: str = proto.Field(
+        proto.STRING,
+        number=114830267,
         optional=True,
     )
 
@@ -53122,6 +55997,15 @@ class License(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        allowed_replacement_licenses (MutableSequence[str]):
+            Specifies licenseCodes of licenses that can replace this
+            license. Note: such replacements are allowed even if
+            removable_from_disk is false.
+        appendable_to_disk (bool):
+            If true, this license can be appended to an
+            existing disk's set of licenses.
+
+            This field is a member of `oneof`_ ``_appendable_to_disk``.
         charges_use_fee (bool):
             [Output Only] Deprecated. This field no longer reflects
             whether a license charges a usage fee.
@@ -53142,6 +56026,11 @@ class License(proto.Message):
             identifier is defined by the server.
 
             This field is a member of `oneof`_ ``_id``.
+        incompatible_licenses (MutableSequence[str]):
+            Specifies licenseCodes of licenses that are
+            incompatible with this license. If a license is
+            incompatible with this license, it cannot be
+            attached to the same disk or image.
         kind (str):
             [Output Only] Type of resource. Always compute#license for
             licenses.
@@ -53152,11 +56041,40 @@ class License(proto.Message):
             images, snapshots, and disks.
 
             This field is a member of `oneof`_ ``_license_code``.
+        minimum_retention (google.cloud.compute_v1.types.Duration):
+            If set, this license will be unable to be removed or
+            replaced once attached to a disk until the minimum_retention
+            period has passed.
+
+            This field is a member of `oneof`_ ``_minimum_retention``.
+        multi_tenant_only (bool):
+            If true, this license can only be used on VMs
+            on multi tenant nodes.
+
+            This field is a member of `oneof`_ ``_multi_tenant_only``.
         name (str):
             Name of the resource. The name must be 1-63
             characters long and comply with RFC1035.
 
             This field is a member of `oneof`_ ``_name``.
+        os_license (bool):
+            If true, indicates this is an OS license.
+            Only one OS license can be attached to a disk or
+            image at a time.
+
+            This field is a member of `oneof`_ ``_os_license``.
+        removable_from_disk (bool):
+            If true, this license can be removed from a
+            disk's set of licenses, with no replacement
+            license needed.
+
+            This field is a member of `oneof`_ ``_removable_from_disk``.
+        required_coattached_licenses (MutableSequence[str]):
+            Specifies the set of permissible coattached
+            licenseCodes of licenses that satisfy the
+            coattachment requirement of this license. At
+            least one license from the set must be attached
+            to the same disk or image as this license.
         resource_requirements (google.cloud.compute_v1.types.LicenseResourceRequirements):
             [Input Only] Deprecated.
 
@@ -53165,6 +56083,16 @@ class License(proto.Message):
             [Output Only] Server-defined URL for the resource.
 
             This field is a member of `oneof`_ ``_self_link``.
+        self_link_with_id (str):
+            [Output Only] Server-defined URL for this resource with the
+            resource id.
+
+            This field is a member of `oneof`_ ``_self_link_with_id``.
+        sole_tenant_only (bool):
+            If true, this license can only be used on VMs
+            on sole tenant nodes.
+
+            This field is a member of `oneof`_ ``_sole_tenant_only``.
         transferable (bool):
             If false, licenses will not be copied from
             the source resource when creating an image from
@@ -53172,8 +56100,21 @@ class License(proto.Message):
             disk.
 
             This field is a member of `oneof`_ ``_transferable``.
+        update_timestamp (str):
+            [Output Only] Last update timestamp in RFC3339 text format.
+
+            This field is a member of `oneof`_ ``_update_timestamp``.
     """
 
+    allowed_replacement_licenses: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=195677718,
+    )
+    appendable_to_disk: bool = proto.Field(
+        proto.BOOL,
+        number=16959254,
+        optional=True,
+    )
     charges_use_fee: bool = proto.Field(
         proto.BOOL,
         number=372412622,
@@ -53194,6 +56135,10 @@ class License(proto.Message):
         number=3355,
         optional=True,
     )
+    incompatible_licenses: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=334239768,
+    )
     kind: str = proto.Field(
         proto.STRING,
         number=3292052,
@@ -53204,10 +56149,35 @@ class License(proto.Message):
         number=1467179,
         optional=True,
     )
+    minimum_retention: "Duration" = proto.Field(
+        proto.MESSAGE,
+        number=155398189,
+        optional=True,
+        message="Duration",
+    )
+    multi_tenant_only: bool = proto.Field(
+        proto.BOOL,
+        number=274395163,
+        optional=True,
+    )
     name: str = proto.Field(
         proto.STRING,
         number=3373707,
         optional=True,
+    )
+    os_license: bool = proto.Field(
+        proto.BOOL,
+        number=487986406,
+        optional=True,
+    )
+    removable_from_disk: bool = proto.Field(
+        proto.BOOL,
+        number=25854638,
+        optional=True,
+    )
+    required_coattached_licenses: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=129195265,
     )
     resource_requirements: "LicenseResourceRequirements" = proto.Field(
         proto.MESSAGE,
@@ -53220,9 +56190,24 @@ class License(proto.Message):
         number=456214797,
         optional=True,
     )
+    self_link_with_id: str = proto.Field(
+        proto.STRING,
+        number=44520962,
+        optional=True,
+    )
+    sole_tenant_only: bool = proto.Field(
+        proto.BOOL,
+        number=427525559,
+        optional=True,
+    )
     transferable: bool = proto.Field(
         proto.BOOL,
         number=4349893,
+        optional=True,
+    )
+    update_timestamp: str = proto.Field(
+        proto.STRING,
+        number=120894752,
         optional=True,
     )
 
@@ -57949,6 +60934,131 @@ class ListInstantSnapshotsRequest(proto.Message):
     )
 
 
+class ListInterconnectAttachmentGroupsRequest(proto.Message):
+    r"""A request message for InterconnectAttachmentGroups.List. See
+    the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request. If you want to use AIP-160, your
+            expression must specify the field name, an operator, and the
+            value that you want to use for filtering. The value must be
+            a string, a number, or a boolean. The operator must be
+            either ``=``, ``!=``, ``>``, ``<``, ``<=``, ``>=`` or ``:``.
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``. The ``:*``
+            comparison can be used to test whether a key has been
+            defined. For example, to find all objects with ``owner``
+            label use: ``labels.owner:*`` You can also filter nested
+            fields. For example, you could specify
+            ``scheduling.automaticRestart = false`` to include instances
+            only if they are not scheduled for automatic restarts. You
+            can use filtering on nested fields to filter based on
+            resource labels. To filter on multiple expressions, provide
+            each separate expression within parentheses. For example:
+            ``(scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake")``
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+            ``(cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true)``
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")`` The
+            literal value is interpreted as a regular expression using
+            Google RE2 library syntax. The literal value must match the
+            entire field. For example, to filter for instances that do
+            not end with name "instance", you would use
+            ``name ne .*instance``. You cannot combine constraints on
+            multiple fields using regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name. You can also sort results in descending order based on
+            the creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first. Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        project (str):
+            Project ID for this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false. For example, when
+            partial success behavior is enabled,
+            aggregatedList for a single zone scope either
+            returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+
+
 class ListInterconnectAttachmentsRequest(proto.Message):
     r"""A request message for InterconnectAttachments.List. See the
     method description for details.
@@ -58072,6 +61182,131 @@ class ListInterconnectAttachmentsRequest(proto.Message):
     region: str = proto.Field(
         proto.STRING,
         number=138946292,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+
+
+class ListInterconnectGroupsRequest(proto.Message):
+    r"""A request message for InterconnectGroups.List. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request. If you want to use AIP-160, your
+            expression must specify the field name, an operator, and the
+            value that you want to use for filtering. The value must be
+            a string, a number, or a boolean. The operator must be
+            either ``=``, ``!=``, ``>``, ``<``, ``<=``, ``>=`` or ``:``.
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``. The ``:*``
+            comparison can be used to test whether a key has been
+            defined. For example, to find all objects with ``owner``
+            label use: ``labels.owner:*`` You can also filter nested
+            fields. For example, you could specify
+            ``scheduling.automaticRestart = false`` to include instances
+            only if they are not scheduled for automatic restarts. You
+            can use filtering on nested fields to filter based on
+            resource labels. To filter on multiple expressions, provide
+            each separate expression within parentheses. For example:
+            ``(scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake")``
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+            ``(cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true)``
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")`` The
+            literal value is interpreted as a regular expression using
+            Google RE2 library syntax. The literal value must match the
+            entire field. For example, to filter for instances that do
+            not end with name "instance", you would use
+            ``name ne .*instance``. You cannot combine constraints on
+            multiple fields using regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name. You can also sort results in descending order based on
+            the creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first. Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        project (str):
+            Project ID for this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false. For example, when
+            partial success behavior is enabled,
+            aggregatedList for a single zone scope either
+            returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
     )
     return_partial_success: bool = proto.Field(
         proto.BOOL,
@@ -65102,6 +68337,146 @@ class ListReservationBlocksRequest(proto.Message):
     )
 
 
+class ListReservationSubBlocksRequest(proto.Message):
+    r"""A request message for ReservationSubBlocks.List. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request. If you want to use AIP-160, your
+            expression must specify the field name, an operator, and the
+            value that you want to use for filtering. The value must be
+            a string, a number, or a boolean. The operator must be
+            either ``=``, ``!=``, ``>``, ``<``, ``<=``, ``>=`` or ``:``.
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``. The ``:*``
+            comparison can be used to test whether a key has been
+            defined. For example, to find all objects with ``owner``
+            label use: ``labels.owner:*`` You can also filter nested
+            fields. For example, you could specify
+            ``scheduling.automaticRestart = false`` to include instances
+            only if they are not scheduled for automatic restarts. You
+            can use filtering on nested fields to filter based on
+            resource labels. To filter on multiple expressions, provide
+            each separate expression within parentheses. For example:
+            ``(scheduling.automaticRestart = true) (cpuPlatform = "Intel Skylake")``
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+            ``(cpuPlatform = "Intel Skylake") OR (cpuPlatform = "Intel Broadwell") AND (scheduling.automaticRestart = true)``
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")`` The
+            literal value is interpreted as a regular expression using
+            Google RE2 library syntax. The literal value must match the
+            entire field. For example, to filter for instances that do
+            not end with name "instance", you would use
+            ``name ne .*instance``. You cannot combine constraints on
+            multiple fields using regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name. You can also sort results in descending order based on
+            the creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first. Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        parent_name (str):
+            The name of the parent reservation and parent block. In the
+            format of
+            reservations/{reservation_name}/reservationBlocks/{reservation_block_name}
+        project (str):
+            Project ID for this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false. For example, when
+            partial success behavior is enabled,
+            aggregatedList for a single zone scope either
+            returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+        zone (str):
+            Name of the zone for this request. Zone name
+            should conform to RFC1035.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    parent_name: str = proto.Field(
+        proto.STRING,
+        number=478151936,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class ListReservationsRequest(proto.Message):
     r"""A request message for Reservations.List. See the method
     description for details.
@@ -69600,9 +72975,6 @@ class MachineType(proto.Message):
             [Output Only] Name of the resource.
 
             This field is a member of `oneof`_ ``_name``.
-        scratch_disks (MutableSequence[google.cloud.compute_v1.types.ScratchDisks]):
-            [Output Only] A list of extended scratch disks assigned to
-            the instance.
         self_link (str):
             [Output Only] Server-defined URL for the resource.
 
@@ -69704,11 +73076,6 @@ class MachineType(proto.Message):
         proto.STRING,
         number=3373707,
         optional=True,
-    )
-    scratch_disks: MutableSequence["ScratchDisks"] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=480778481,
-        message="ScratchDisks",
     )
     self_link: str = proto.Field(
         proto.STRING,
@@ -71042,6 +74409,11 @@ class Network(proto.Message):
             projects/{project_id}/global/networkProfiles/{network_profile_name}
 
             This field is a member of `oneof`_ ``_network_profile``.
+        params (google.cloud.compute_v1.types.NetworkParams):
+            Input only. [Input Only] Additional params passed with the
+            request, but not persisted as part of resource payload.
+
+            This field is a member of `oneof`_ ``_params``.
         peerings (MutableSequence[google.cloud.compute_v1.types.NetworkPeering]):
             [Output Only] A list of network peerings for the resource.
         routing_config (google.cloud.compute_v1.types.NetworkRoutingConfig):
@@ -71152,6 +74524,12 @@ class Network(proto.Message):
         proto.STRING,
         number=173112472,
         optional=True,
+    )
+    params: "NetworkParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="NetworkParams",
     )
     peerings: MutableSequence["NetworkPeering"] = proto.RepeatedField(
         proto.MESSAGE,
@@ -73355,6 +76733,30 @@ class NetworkList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class NetworkParams(proto.Message):
+    r"""Additional network parameters.
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Tag keys/values directly bound to this resource. Tag keys
+            and values have the same definition as resource manager
+            tags. The field is allowed for INSERT only. The keys/values
+            to set on the resource should be specified in either ID { :
+            } or Namespaced format { : }. For example the following are
+            valid inputs: \* {"tagKeys/333" : "tagValues/444",
+            "tagKeys/123" : "tagValues/456"} \* {"123/environment" :
+            "production", "345/abc" : "xyz"} Note: \* Invalid
+            combinations of ID & namespaced format is not supported. For
+            instance: {"123/environment" : "tagValues/444"} is invalid.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -79080,6 +82482,68 @@ class PatchInstanceSettingRequest(proto.Message):
     )
 
 
+class PatchInterconnectAttachmentGroupRequest(proto.Message):
+    r"""A request message for InterconnectAttachmentGroups.Patch. See
+    the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        interconnect_attachment_group (str):
+            Name of the InterconnectAttachmentGroup
+            resource to patch.
+        interconnect_attachment_group_resource (google.cloud.compute_v1.types.InterconnectAttachmentGroup):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests. Specify a
+            unique request ID so that if you must retry your request,
+            the server will know to ignore the request if it has already
+            been completed. For example, consider a situation where you
+            make an initial request and the request times out. If you
+            make the request again with the same request ID, the server
+            can check if original operation with the same request ID was
+            received, and if so, will ignore the second request. This
+            prevents clients from accidentally creating duplicate
+            commitments. The request ID must be a valid UUID with the
+            exception that zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000). end_interface:
+            MixerMutationRequestBuilder
+
+            This field is a member of `oneof`_ ``_request_id``.
+        update_mask (str):
+            The list of fields to update.
+
+            This field is a member of `oneof`_ ``_update_mask``.
+    """
+
+    interconnect_attachment_group: str = proto.Field(
+        proto.STRING,
+        number=75905012,
+    )
+    interconnect_attachment_group_resource: "InterconnectAttachmentGroup" = proto.Field(
+        proto.MESSAGE,
+        number=9990137,
+        message="InterconnectAttachmentGroup",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    update_mask: str = proto.Field(
+        proto.STRING,
+        number=500079778,
+        optional=True,
+    )
+
+
 class PatchInterconnectAttachmentRequest(proto.Message):
     r"""A request message for InterconnectAttachments.Patch. See the
     method description for details.
@@ -79136,6 +82600,68 @@ class PatchInterconnectAttachmentRequest(proto.Message):
     request_id: str = proto.Field(
         proto.STRING,
         number=37109963,
+        optional=True,
+    )
+
+
+class PatchInterconnectGroupRequest(proto.Message):
+    r"""A request message for InterconnectGroups.Patch. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        interconnect_group (str):
+            Name of the InterconnectGroup resource to
+            patch.
+        interconnect_group_resource (google.cloud.compute_v1.types.InterconnectGroup):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests. Specify a
+            unique request ID so that if you must retry your request,
+            the server will know to ignore the request if it has already
+            been completed. For example, consider a situation where you
+            make an initial request and the request times out. If you
+            make the request again with the same request ID, the server
+            can check if original operation with the same request ID was
+            received, and if so, will ignore the second request. This
+            prevents clients from accidentally creating duplicate
+            commitments. The request ID must be a valid UUID with the
+            exception that zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000). end_interface:
+            MixerMutationRequestBuilder
+
+            This field is a member of `oneof`_ ``_request_id``.
+        update_mask (str):
+            The list of fields to update.
+
+            This field is a member of `oneof`_ ``_update_mask``.
+    """
+
+    interconnect_group: str = proto.Field(
+        proto.STRING,
+        number=388651918,
+    )
+    interconnect_group_resource: "InterconnectGroup" = proto.Field(
+        proto.MESSAGE,
+        number=85571999,
+        message="InterconnectGroup",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    update_mask: str = proto.Field(
+        proto.STRING,
+        number=500079778,
         optional=True,
     )
 
@@ -83532,10 +87058,10 @@ class PublicDelegatedPrefix(proto.Message):
             public delegated prefix is being initialized and addresses
             cannot be created yet. - ``READY_TO_ANNOUNCE`` The public
             delegated prefix is a live migration prefix and is active. -
-            ``ANNOUNCED`` The public delegated prefix is active. -
-            ``DELETING`` The public delegated prefix is being
-            deprovsioned. Check the Status enum for the list of possible
-            values.
+            ``ANNOUNCED`` The public delegated prefix is announced and
+            ready to use. - ``DELETING`` The public delegated prefix is
+            being deprovsioned. Check the Status enum for the list of
+            possible values.
 
             This field is a member of `oneof`_ ``_status``.
     """
@@ -83592,15 +87118,16 @@ class PublicDelegatedPrefix(proto.Message):
         prefix is being initialized and addresses cannot be created yet. -
         ``READY_TO_ANNOUNCE`` The public delegated prefix is a live
         migration prefix and is active. - ``ANNOUNCED`` The public delegated
-        prefix is active. - ``DELETING`` The public delegated prefix is
-        being deprovsioned.
+        prefix is announced and ready to use. - ``DELETING`` The public
+        delegated prefix is being deprovsioned.
 
         Values:
             UNDEFINED_STATUS (0):
                 A value indicating that the enum field is not
                 set.
             ANNOUNCED (365103355):
-                The public delegated prefix is active.
+                The public delegated prefix is announced and
+                ready to use.
             ANNOUNCED_TO_GOOGLE (454875705):
                 The prefix is announced within Google
                 network.
@@ -87667,6 +91194,18 @@ class Reservation(proto.Message):
             [Output Only] Creation timestamp in RFC3339 text format.
 
             This field is a member of `oneof`_ ``_creation_timestamp``.
+        delete_after_duration (google.cloud.compute_v1.types.Duration):
+            Duration time relative to reservation
+            creation when Compute Engine will automatically
+            delete this resource.
+
+            This field is a member of `oneof`_ ``_delete_after_duration``.
+        delete_at_time (str):
+            Absolute time in future when the reservation
+            will be auto-deleted by Compute Engine.
+            Timestamp is represented in RFC3339 text format.
+
+            This field is a member of `oneof`_ ``_delete_at_time``.
         deployment_type (str):
             Specifies the deployment strategy for this
             reservation. Check the DeploymentType enum for
@@ -87679,6 +91218,12 @@ class Reservation(proto.Message):
             resource.
 
             This field is a member of `oneof`_ ``_description``.
+        enable_emergent_maintenance (bool):
+            Indicates whether Compute Engine allows
+            unplanned maintenance for your VMs; for example,
+            to fix hardware errors.
+
+            This field is a member of `oneof`_ ``_enable_emergent_maintenance``.
         id (int):
             [Output Only] The unique identifier for the resource. This
             identifier is defined by the server.
@@ -87830,6 +91375,17 @@ class Reservation(proto.Message):
         number=30525366,
         optional=True,
     )
+    delete_after_duration: "Duration" = proto.Field(
+        proto.MESSAGE,
+        number=323997099,
+        optional=True,
+        message="Duration",
+    )
+    delete_at_time: str = proto.Field(
+        proto.STRING,
+        number=83294405,
+        optional=True,
+    )
     deployment_type: str = proto.Field(
         proto.STRING,
         number=396722292,
@@ -87838,6 +91394,11 @@ class Reservation(proto.Message):
     description: str = proto.Field(
         proto.STRING,
         number=422937596,
+        optional=True,
+    )
+    enable_emergent_maintenance: bool = proto.Field(
+        proto.BOOL,
+        number=353759497,
         optional=True,
     )
     id: int = proto.Field(
@@ -88116,6 +91677,17 @@ class ReservationBlock(proto.Message):
             block.
 
             This field is a member of `oneof`_ ``_reservation_maintenance``.
+        reservation_sub_block_count (int):
+            [Output Only] The number of reservation subBlocks associated
+            with this reservation block.
+
+            This field is a member of `oneof`_ ``_reservation_sub_block_count``.
+        reservation_sub_block_in_use_count (int):
+            [Output Only] The number of in-use reservation subBlocks
+            associated with this reservation block. If at least one VM
+            is running on a subBlock, it is considered in-use.
+
+            This field is a member of `oneof`_ ``_reservation_sub_block_in_use_count``.
         self_link (str):
             [Output Only] Server-defined fully-qualified URL for this
             resource.
@@ -88202,6 +91774,16 @@ class ReservationBlock(proto.Message):
         number=340607776,
         optional=True,
         message="GroupMaintenanceInfo",
+    )
+    reservation_sub_block_count: int = proto.Field(
+        proto.INT32,
+        number=330782955,
+        optional=True,
+    )
+    reservation_sub_block_in_use_count: int = proto.Field(
+        proto.INT32,
+        number=186007137,
+        optional=True,
     )
     self_link: str = proto.Field(
         proto.STRING,
@@ -88399,6 +91981,287 @@ class ReservationList(proto.Message):
         proto.MESSAGE,
         number=100526016,
         message="Reservation",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
+class ReservationSubBlock(proto.Message):
+    r"""Represents a reservation subBlock resource.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        count (int):
+            [Output Only] The number of hosts that are allocated in this
+            reservation subBlock.
+
+            This field is a member of `oneof`_ ``_count``.
+        creation_timestamp (str):
+            [Output Only] Creation timestamp in RFC3339 text format.
+
+            This field is a member of `oneof`_ ``_creation_timestamp``.
+        id (int):
+            [Output Only] The unique identifier for the resource. This
+            identifier is defined by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        in_use_count (int):
+            [Output Only] The number of instances that are currently in
+            use on this reservation subBlock.
+
+            This field is a member of `oneof`_ ``_in_use_count``.
+        kind (str):
+            [Output Only] Type of the resource. Always
+            compute#reservationSubBlock for reservation subBlocks.
+
+            This field is a member of `oneof`_ ``_kind``.
+        name (str):
+            [Output Only] The name of this reservation subBlock
+            generated by Google Compute Engine. The name must be 1-63
+            characters long, and comply with RFC1035 @pattern
+            `a-z <?:[-a-z0-9]{0,61}[a-z0-9]>`__?
+
+            This field is a member of `oneof`_ ``_name``.
+        physical_topology (google.cloud.compute_v1.types.ReservationSubBlockPhysicalTopology):
+            [Output Only] The physical topology of the reservation
+            subBlock.
+
+            This field is a member of `oneof`_ ``_physical_topology``.
+        self_link (str):
+            [Output Only] Server-defined fully-qualified URL for this
+            resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        self_link_with_id (str):
+            [Output Only] Server-defined URL for this resource with the
+            resource id.
+
+            This field is a member of `oneof`_ ``_self_link_with_id``.
+        status (str):
+            [Output Only] Status of the reservation subBlock. Check the
+            Status enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_status``.
+        zone (str):
+            [Output Only] Zone in which the reservation subBlock
+            resides.
+
+            This field is a member of `oneof`_ ``_zone``.
+    """
+
+    class Status(proto.Enum):
+        r"""[Output Only] Status of the reservation subBlock.
+
+        Values:
+            UNDEFINED_STATUS (0):
+                A value indicating that the enum field is not
+                set.
+            CREATING (455564985):
+                Resources are being allocated for the
+                reservation subBlock.
+            DELETING (528602024):
+                Reservation subBlock is currently being
+                deleted.
+            INVALID (530283991):
+                No description available.
+            READY (77848963):
+                Reservation subBlock has allocated all its
+                resources.
+        """
+        UNDEFINED_STATUS = 0
+        CREATING = 455564985
+        DELETING = 528602024
+        INVALID = 530283991
+        READY = 77848963
+
+    count: int = proto.Field(
+        proto.INT32,
+        number=94851343,
+        optional=True,
+    )
+    creation_timestamp: str = proto.Field(
+        proto.STRING,
+        number=30525366,
+        optional=True,
+    )
+    id: int = proto.Field(
+        proto.UINT64,
+        number=3355,
+        optional=True,
+    )
+    in_use_count: int = proto.Field(
+        proto.INT32,
+        number=493458877,
+        optional=True,
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+    physical_topology: "ReservationSubBlockPhysicalTopology" = proto.Field(
+        proto.MESSAGE,
+        number=279778519,
+        optional=True,
+        message="ReservationSubBlockPhysicalTopology",
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    self_link_with_id: str = proto.Field(
+        proto.STRING,
+        number=44520962,
+        optional=True,
+    )
+    status: str = proto.Field(
+        proto.STRING,
+        number=181260274,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+        optional=True,
+    )
+
+
+class ReservationSubBlockPhysicalTopology(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        block (str):
+            The hash of the capacity block within the
+            cluster.
+
+            This field is a member of `oneof`_ ``_block``.
+        cluster (str):
+            The cluster name of the reservation subBlock.
+
+            This field is a member of `oneof`_ ``_cluster``.
+        sub_block (str):
+            The hash of the capacity sub-block within the
+            capacity block.
+
+            This field is a member of `oneof`_ ``_sub_block``.
+    """
+
+    block: str = proto.Field(
+        proto.STRING,
+        number=93832333,
+        optional=True,
+    )
+    cluster: str = proto.Field(
+        proto.STRING,
+        number=335221242,
+        optional=True,
+    )
+    sub_block: str = proto.Field(
+        proto.STRING,
+        number=478033358,
+        optional=True,
+    )
+
+
+class ReservationSubBlocksGetResponse(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        resource (google.cloud.compute_v1.types.ReservationSubBlock):
+
+            This field is a member of `oneof`_ ``_resource``.
+    """
+
+    resource: "ReservationSubBlock" = proto.Field(
+        proto.MESSAGE,
+        number=195806222,
+        optional=True,
+        message="ReservationSubBlock",
+    )
+
+
+class ReservationSubBlocksListResponse(proto.Message):
+    r"""A list of reservation subBlocks under a single reservation.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        id (str):
+            Unique identifier for the resource; defined
+            by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        items (MutableSequence[google.cloud.compute_v1.types.ReservationSubBlock]):
+            A list of reservation subBlock resources.
+        kind (str):
+            Type of the resource. Always
+            compute#reservationSubBlock for a list of
+            reservation subBlocks.
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            This token allows you to get the next page of
+            results for list requests. If the number of
+            results is larger than maxResults, use the
+            nextPageToken as a value for the query parameter
+            pageToken in the next list request. Subsequent
+            list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        self_link (str):
+            Server-defined URL for this resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        warning (google.cloud.compute_v1.types.Warning):
+            Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    items: MutableSequence["ReservationSubBlock"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=100526016,
+        message="ReservationSubBlock",
     )
     kind: str = proto.Field(
         proto.STRING,
@@ -89140,6 +93003,9 @@ class ResourcePolicy(proto.Message):
             the Status enum for the list of possible values.
 
             This field is a member of `oneof`_ ``_status``.
+        workload_policy (google.cloud.compute_v1.types.ResourcePolicyWorkloadPolicy):
+
+            This field is a member of `oneof`_ ``_workload_policy``.
     """
 
     class Status(proto.Enum):
@@ -89239,6 +93105,12 @@ class ResourcePolicy(proto.Message):
         proto.STRING,
         number=181260274,
         optional=True,
+    )
+    workload_policy: "ResourcePolicyWorkloadPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=114721530,
+        optional=True,
+        message="ResourcePolicyWorkloadPolicy",
     )
 
 
@@ -89399,6 +93271,11 @@ class ResourcePolicyGroupPlacementPolicy(proto.Message):
             possible values.
 
             This field is a member of `oneof`_ ``_collocation``.
+        gpu_topology (str):
+            Specifies the shape of the GPU slice, in
+            slice based GPU families eg. A4X.
+
+            This field is a member of `oneof`_ ``_gpu_topology``.
         vm_count (int):
             Number of VMs in this placement group. Google
             does not recommend that you use this field
@@ -89433,6 +93310,11 @@ class ResourcePolicyGroupPlacementPolicy(proto.Message):
     collocation: str = proto.Field(
         proto.STRING,
         number=511156533,
+        optional=True,
+    )
+    gpu_topology: str = proto.Field(
+        proto.STRING,
+        number=247948450,
         optional=True,
     )
     vm_count: int = proto.Field(
@@ -89997,6 +93879,81 @@ class ResourcePolicyWeeklyCycleDayOfWeek(proto.Message):
     )
 
 
+class ResourcePolicyWorkloadPolicy(proto.Message):
+    r"""Represents the workload policy.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        accelerator_topology (str):
+
+            This field is a member of `oneof`_ ``_accelerator_topology``.
+        max_topology_distance (str):
+            Check the MaxTopologyDistance enum for the
+            list of possible values.
+
+            This field is a member of `oneof`_ ``_max_topology_distance``.
+        type_ (str):
+            Check the Type enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_type``.
+    """
+
+    class MaxTopologyDistance(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_MAX_TOPOLOGY_DISTANCE (0):
+                A value indicating that the enum field is not
+                set.
+            BLOCK (63294573):
+                VMs must be provisioned in the same block.
+            CLUSTER (516333018):
+                VMs must be provisioned in the same cluster.
+            SUBBLOCK (316202573):
+                VMs must be provisioned in the same subblock.
+        """
+        UNDEFINED_MAX_TOPOLOGY_DISTANCE = 0
+        BLOCK = 63294573
+        CLUSTER = 516333018
+        SUBBLOCK = 316202573
+
+    class Type(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            HIGH_AVAILABILITY (409487576):
+                VMs will be provisioned in such a way which
+                provides high availability.
+            HIGH_THROUGHPUT (146499815):
+                VMs will be provisioned in such a way which
+                provides high throughput.
+        """
+        UNDEFINED_TYPE = 0
+        HIGH_AVAILABILITY = 409487576
+        HIGH_THROUGHPUT = 146499815
+
+    accelerator_topology: str = proto.Field(
+        proto.STRING,
+        number=389323203,
+        optional=True,
+    )
+    max_topology_distance: str = proto.Field(
+        proto.STRING,
+        number=7521706,
+        optional=True,
+    )
+    type_: str = proto.Field(
+        proto.STRING,
+        number=3575610,
+        optional=True,
+    )
+
+
 class ResourceStatus(proto.Message):
     r"""Contains output only fields. Use this sub-message for actual
     values set on Instance attributes as compared to the value
@@ -90452,6 +94409,11 @@ class Route(proto.Message):
             matching packets.
 
             This field is a member of `oneof`_ ``_next_hop_vpn_tunnel``.
+        params (google.cloud.compute_v1.types.RouteParams):
+            Input only. [Input Only] Additional params passed with the
+            request, but not persisted as part of resource payload.
+
+            This field is a member of `oneof`_ ``_params``.
         priority (int):
             The priority of this route. Priority is used to break ties
             in cases where there is more than one matching route of
@@ -90660,6 +94622,12 @@ class Route(proto.Message):
         number=519844501,
         optional=True,
     )
+    params: "RouteParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="RouteParams",
+    )
     priority: int = proto.Field(
         proto.UINT32,
         number=445151652,
@@ -90824,6 +94792,30 @@ class RouteList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class RouteParams(proto.Message):
+    r"""Additional route parameters.
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Tag keys/values directly bound to this resource. Tag keys
+            and values have the same definition as resource manager
+            tags. The field is allowed for INSERT only. The keys/values
+            to set on the resource should be specified in either ID { :
+            } or Namespaced format { : }. For example the following are
+            valid inputs: \* {"tagKeys/333" : "tagValues/444",
+            "tagKeys/123" : "tagValues/456"} \* {"123/environment" :
+            "production", "345/abc" : "xyz"} Note: \* Invalid
+            combinations of ID & namespaced format is not supported. For
+            instance: {"123/environment" : "tagValues/444"} is invalid.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -94485,25 +98477,6 @@ class SchedulingOnInstanceStopAction(proto.Message):
     discard_local_ssd: bool = proto.Field(
         proto.BOOL,
         number=319517903,
-        optional=True,
-    )
-
-
-class ScratchDisks(proto.Message):
-    r"""
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        disk_gb (int):
-            Size of the scratch disk, defined in GB.
-
-            This field is a member of `oneof`_ ``_disk_gb``.
-    """
-
-    disk_gb: int = proto.Field(
-        proto.INT32,
-        number=60990141,
         optional=True,
     )
 
@@ -98488,6 +102461,63 @@ class SetIamPolicyInstantSnapshotRequest(proto.Message):
         proto.MESSAGE,
         number=382082107,
         message="ZoneSetPolicyRequest",
+    )
+
+
+class SetIamPolicyInterconnectAttachmentGroupRequest(proto.Message):
+    r"""A request message for
+    InterconnectAttachmentGroups.SetIamPolicy. See the method
+    description for details.
+
+    Attributes:
+        global_set_policy_request_resource (google.cloud.compute_v1.types.GlobalSetPolicyRequest):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+    """
+
+    global_set_policy_request_resource: "GlobalSetPolicyRequest" = proto.Field(
+        proto.MESSAGE,
+        number=337048498,
+        message="GlobalSetPolicyRequest",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+
+
+class SetIamPolicyInterconnectGroupRequest(proto.Message):
+    r"""A request message for InterconnectGroups.SetIamPolicy. See
+    the method description for details.
+
+    Attributes:
+        global_set_policy_request_resource (google.cloud.compute_v1.types.GlobalSetPolicyRequest):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+    """
+
+    global_set_policy_request_resource: "GlobalSetPolicyRequest" = proto.Field(
+        proto.MESSAGE,
+        number=337048498,
+        message="GlobalSetPolicyRequest",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
     )
 
 
@@ -106698,6 +110728,11 @@ class Subnetwork(proto.Message):
             can be set only at resource creation time.
 
             This field is a member of `oneof`_ ``_network``.
+        params (google.cloud.compute_v1.types.SubnetworkParams):
+            Input only. [Input Only] Additional params passed with the
+            request, but not persisted as part of resource payload.
+
+            This field is a member of `oneof`_ ``_params``.
         private_ip_google_access (bool):
             Whether the VMs in this subnet can access
             Google services without assigned external IP
@@ -106774,6 +110809,14 @@ class Subnetwork(proto.Message):
             enum for the list of possible values.
 
             This field is a member of `oneof`_ ``_state``.
+        system_reserved_external_ipv6_ranges (MutableSequence[str]):
+            Output only. [Output Only] The array of external IPv6
+            network ranges reserved from the subnetwork's external IPv6
+            range for system use.
+        system_reserved_internal_ipv6_ranges (MutableSequence[str]):
+            Output only. [Output Only] The array of internal IPv6
+            network ranges reserved from the subnetwork's internal IPv6
+            range for system use.
     """
 
     class Ipv6AccessType(proto.Enum):
@@ -107051,6 +111094,12 @@ class Subnetwork(proto.Message):
         number=232872494,
         optional=True,
     )
+    params: "SubnetworkParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="SubnetworkParams",
+    )
     private_ip_google_access: bool = proto.Field(
         proto.BOOL,
         number=421491790,
@@ -107102,6 +111151,14 @@ class Subnetwork(proto.Message):
         proto.STRING,
         number=109757585,
         optional=True,
+    )
+    system_reserved_external_ipv6_ranges: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=65324129,
+    )
+    system_reserved_internal_ipv6_ranges: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=432294995,
     )
 
 
@@ -107402,6 +111459,30 @@ class SubnetworkLogConfig(proto.Message):
     )
 
 
+class SubnetworkParams(proto.Message):
+    r"""Additional subnetwork parameters.
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Tag keys/values directly bound to this resource. Tag keys
+            and values have the same definition as resource manager
+            tags. The field is allowed for INSERT only. The keys/values
+            to set on the resource should be specified in either ID { :
+            } or Namespaced format { : }. For example the following are
+            valid inputs: \* {"tagKeys/333" : "tagValues/444",
+            "tagKeys/123" : "tagValues/456"} \* {"123/environment" :
+            "production", "345/abc" : "xyz"} Note: \* Invalid
+            combinations of ID & namespaced format is not supported. For
+            instance: {"123/environment" : "tagValues/444"} is invalid.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
+    )
+
+
 class SubnetworkSecondaryRange(proto.Message):
     r"""Represents a secondary IP range of a subnetwork.
 
@@ -107494,6 +111575,37 @@ class SubnetworksScopedList(proto.Message):
         proto.MESSAGE,
         number=415853125,
         message="Subnetwork",
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
+class SubnetworksScopedWarning(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        scope_name (str):
+            Name of the scope containing this set of
+            Subnetworks.
+
+            This field is a member of `oneof`_ ``_scope_name``.
+        warning (google.cloud.compute_v1.types.Warning):
+            An informational warning about unreachable
+            scope
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    scope_name: str = proto.Field(
+        proto.STRING,
+        number=345557398,
+        optional=True,
     )
     warning: "Warning" = proto.Field(
         proto.MESSAGE,
@@ -111586,6 +115698,63 @@ class TestIamPermissionsInstantSnapshotRequest(proto.Message):
     )
 
 
+class TestIamPermissionsInterconnectAttachmentGroupRequest(proto.Message):
+    r"""A request message for
+    InterconnectAttachmentGroups.TestIamPermissions. See the method
+    description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1.types.TestPermissionsRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+
+
+class TestIamPermissionsInterconnectGroupRequest(proto.Message):
+    r"""A request message for InterconnectGroups.TestIamPermissions.
+    See the method description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1.types.TestPermissionsRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+
+
 class TestIamPermissionsLicenseCodeRequest(proto.Message):
     r"""A request message for LicenseCodes.TestIamPermissions. See
     the method description for details.
@@ -113016,6 +117185,70 @@ class UpdateInstanceRequest(proto.Message):
     zone: str = proto.Field(
         proto.STRING,
         number=3744684,
+    )
+
+
+class UpdateLicenseRequest(proto.Message):
+    r"""A request message for Licenses.Update. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        license_ (str):
+            The license name for this request.
+        license_resource (google.cloud.compute_v1.types.License):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed. For example, consider a situation
+            where you make an initial request and the
+            request times out. If you make the request again
+            with the same request ID, the server can check
+            if original operation with the same request ID
+            was received, and if so, will ignore the second
+            request. This prevents clients from accidentally
+            creating duplicate commitments. The request ID
+            must be a valid UUID with the exception that
+            zero UUID is not supported (
+            00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        update_mask (str):
+            update_mask indicates fields to be updated as part of this
+            request.
+
+            This field is a member of `oneof`_ ``_update_mask``.
+    """
+
+    license_: str = proto.Field(
+        proto.STRING,
+        number=166757441,
+    )
+    license_resource: "License" = proto.Field(
+        proto.MESSAGE,
+        number=437955148,
+        message="License",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    update_mask: str = proto.Field(
+        proto.STRING,
+        number=500079778,
+        optional=True,
     )
 
 
@@ -115124,10 +119357,15 @@ class UsableSubnetworksAggregatedList(proto.Message):
             still should be used to get the next page of results.
 
             This field is a member of `oneof`_ ``_next_page_token``.
+        scoped_warnings (MutableSequence[google.cloud.compute_v1.types.SubnetworksScopedWarning]):
+            [Output Only] Informational warning messages for failures
+            encountered from scopes.
         self_link (str):
             [Output Only] Server-defined URL for this resource.
 
             This field is a member of `oneof`_ ``_self_link``.
+        unreachables (MutableSequence[str]):
+            [Output Only] Unreachable resources.
         warning (google.cloud.compute_v1.types.Warning):
             [Output Only] Informational warning message.
 
@@ -115158,10 +119396,19 @@ class UsableSubnetworksAggregatedList(proto.Message):
         number=79797525,
         optional=True,
     )
+    scoped_warnings: MutableSequence["SubnetworksScopedWarning"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=215878438,
+        message="SubnetworksScopedWarning",
+    )
     self_link: str = proto.Field(
         proto.STRING,
         number=456214797,
         optional=True,
+    )
+    unreachables: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=243372063,
     )
     warning: "Warning" = proto.Field(
         proto.MESSAGE,
