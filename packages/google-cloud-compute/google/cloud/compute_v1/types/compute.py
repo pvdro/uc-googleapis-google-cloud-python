@@ -15228,7 +15228,7 @@ class BackendCustomMetric(proto.Message):
         name (str):
             Name of a custom utilization signal. The name must be 1-64
             characters long and match the regular expression
-            `a-z <[-_.a-z0-9]*[a-z0-9]>`__? which means the first
+            `a-z <[-_.a-z0-9]*[a-z0-9]>`__? which means that the first
             character must be a lowercase letter, and all following
             characters must be a dash, period, underscore, lowercase
             letter, or digit, except the last character, which cannot be
@@ -15547,23 +15547,29 @@ class BackendService(proto.Message):
             balancer. Maglev is not as stable as ring hash but has
             faster table lookup build times and host selection times.
             For more information about Maglev, see
-            https://ai.google/research/pubs/pub44824 This field is
-            applicable to either: - A regional backend service with the
-            service_protocol set to HTTP, HTTPS, HTTP2 or H2C, and
-            load_balancing_scheme set to INTERNAL_MANAGED. - A global
-            backend service with the load_balancing_scheme set to
-            INTERNAL_SELF_MANAGED, INTERNAL_MANAGED, or
-            EXTERNAL_MANAGED. If sessionAffinity is not configured—that
-            is, if session affinity remains at the default value of
-            NONE—then the default value for localityLbPolicy is
-            ROUND_ROBIN. If session affinity is set to a value other
-            than NONE, then the default value for localityLbPolicy is
-            MAGLEV. Only ROUND_ROBIN and RING_HASH are supported when
-            the backend service is referenced by a URL map that is bound
-            to target gRPC proxy that has validateForProxyless field set
-            to true. localityLbPolicy cannot be specified with haPolicy.
-            Check the LocalityLbPolicy enum for the list of possible
-            values.
+            https://ai.google/research/pubs/pub44824 -
+            WEIGHTED_ROUND_ROBIN: Per-endpoint Weighted Round Robin Load
+            Balancing using weights computed from Backend reported
+            Custom Metrics. If set, the Backend Service responses are
+            expected to contain non-standard HTTP response header field
+            Endpoint-Load-Metrics. The reported metrics to use for
+            computing the weights are specified via the customMetrics
+            field. This field is applicable to either: - A regional
+            backend service with the service_protocol set to HTTP,
+            HTTPS, HTTP2 or H2C, and load_balancing_scheme set to
+            INTERNAL_MANAGED. - A global backend service with the
+            load_balancing_scheme set to INTERNAL_SELF_MANAGED,
+            INTERNAL_MANAGED, or EXTERNAL_MANAGED. If sessionAffinity is
+            not configured—that is, if session affinity remains at the
+            default value of NONE—then the default value for
+            localityLbPolicy is ROUND_ROBIN. If session affinity is set
+            to a value other than NONE, then the default value for
+            localityLbPolicy is MAGLEV. Only ROUND_ROBIN and RING_HASH
+            are supported when the backend service is referenced by a
+            URL map that is bound to target gRPC proxy that has
+            validateForProxyless field set to true. localityLbPolicy
+            cannot be specified with haPolicy. Check the
+            LocalityLbPolicy enum for the list of possible values.
 
             This field is a member of `oneof`_ ``_locality_lb_policy``.
         log_config (google.cloud.compute_v1.types.BackendServiceLogConfig):
@@ -15924,11 +15930,16 @@ class BackendService(proto.Message):
         load balancer. Maglev is not as stable as ring hash but has faster
         table lookup build times and host selection times. For more
         information about Maglev, see
-        https://ai.google/research/pubs/pub44824 This field is applicable to
-        either: - A regional backend service with the service_protocol set
-        to HTTP, HTTPS, HTTP2 or H2C, and load_balancing_scheme set to
-        INTERNAL_MANAGED. - A global backend service with the
-        load_balancing_scheme set to INTERNAL_SELF_MANAGED,
+        https://ai.google/research/pubs/pub44824 - WEIGHTED_ROUND_ROBIN:
+        Per-endpoint Weighted Round Robin Load Balancing using weights
+        computed from Backend reported Custom Metrics. If set, the Backend
+        Service responses are expected to contain non-standard HTTP response
+        header field Endpoint-Load-Metrics. The reported metrics to use for
+        computing the weights are specified via the customMetrics field.
+        This field is applicable to either: - A regional backend service
+        with the service_protocol set to HTTP, HTTPS, HTTP2 or H2C, and
+        load_balancing_scheme set to INTERNAL_MANAGED. - A global backend
+        service with the load_balancing_scheme set to INTERNAL_SELF_MANAGED,
         INTERNAL_MANAGED, or EXTERNAL_MANAGED. If sessionAffinity is not
         configured—that is, if session affinity remains at the default value
         of NONE—then the default value for localityLbPolicy is ROUND_ROBIN.
@@ -15990,13 +16001,14 @@ class BackendService(proto.Message):
                 Otherwise, Load Balancing remains equal-weight. This option
                 is only supported in Network Load Balancing.
             WEIGHTED_ROUND_ROBIN (5584977):
-                Per-endpoint weighted round-robin Load Balancing using
-                weights computed from Backend reported Custom Metrics. If
-                set, the Backend Service responses are expected to contain
+                Per-endpoint weighted round-robin Load
+                Balancing using weights computed from Backend
+                reported Custom Metrics. If set, the Backend
+                Service responses are expected to contain
                 non-standard HTTP response header field
-                X-Endpoint-Load-Metrics. The reported metrics to use for
-                computing the weights are specified via the
-                backends[].customMetrics fields.
+                Endpoint-Load-Metrics. The reported metrics to
+                use for computing the weights are specified via
+                the customMetrics fields.
         """
         UNDEFINED_LOCALITY_LB_POLICY = 0
         INVALID_LB_POLICY = 323318707
@@ -16961,7 +16973,7 @@ class BackendServiceCustomMetric(proto.Message):
         name (str):
             Name of a custom utilization signal. The name must be 1-64
             characters long and match the regular expression
-            `a-z <[-_.a-z0-9]*[a-z0-9]>`__? which means the first
+            `a-z <[-_.a-z0-9]*[a-z0-9]>`__? which means that the first
             character must be a lowercase letter, and all following
             characters must be a dash, period, underscore, lowercase
             letter, or digit, except the last character, which cannot be
@@ -17721,13 +17733,14 @@ class BackendServiceLocalityLoadBalancingPolicyConfigPolicy(proto.Message):
                 Otherwise, Load Balancing remains equal-weight. This option
                 is only supported in Network Load Balancing.
             WEIGHTED_ROUND_ROBIN (5584977):
-                Per-endpoint weighted round-robin Load Balancing using
-                weights computed from Backend reported Custom Metrics. If
-                set, the Backend Service responses are expected to contain
+                Per-endpoint weighted round-robin Load
+                Balancing using weights computed from Backend
+                reported Custom Metrics. If set, the Backend
+                Service responses are expected to contain
                 non-standard HTTP response header field
-                X-Endpoint-Load-Metrics. The reported metrics to use for
-                computing the weights are specified via the
-                backends[].customMetrics fields.
+                Endpoint-Load-Metrics. The reported metrics to
+                use for computing the weights are specified via
+                the customMetrics fields.
         """
         UNDEFINED_NAME = 0
         INVALID_LB_POLICY = 323318707
@@ -32319,10 +32332,11 @@ class GetGlobalOrganizationOperationRequest(proto.Message):
 
     Attributes:
         operation (str):
-            Name of the Operations resource to return, or
-            its unique numeric identifier.
+            Name of the Operations resource to return.
+            Parent is derived from this field.
         parent_id (str):
-            Parent ID for this request.
+            Parent ID for this request. Not used. Parent is derived from
+            resource_id.
 
             This field is a member of `oneof`_ ``_parent_id``.
     """
@@ -71916,6 +71930,13 @@ class ListUsableSubnetworksRequest(proto.Message):
             resources, with an error code.
 
             This field is a member of `oneof`_ ``_return_partial_success``.
+        service_project (str):
+            The project id or project number in which the subnetwork is
+            intended to be used. Only applied for Shared VPC. See
+            `Shared VPC
+            documentation <https://cloud.google.com/vpc/docs/shared-vpc/>`__
+
+            This field is a member of `oneof`_ ``_service_project``.
     """
 
     filter: str = proto.Field(
@@ -71945,6 +71966,11 @@ class ListUsableSubnetworksRequest(proto.Message):
     return_partial_success: bool = proto.Field(
         proto.BOOL,
         number=517198390,
+        optional=True,
+    )
+    service_project: str = proto.Field(
+        proto.STRING,
+        number=530592655,
         optional=True,
     )
 
@@ -101095,15 +101121,20 @@ class SecurityPolicyRuleRedirectOptions(proto.Message):
 
             This field is a member of `oneof`_ ``_target``.
         type_ (str):
-            Type of the redirect action.
-            Check the Type enum for the list of possible
+            Type of the redirect action. Possible values are: -
+            GOOGLE_RECAPTCHA: redirect to reCAPTCHA for manual challenge
+            assessment. - EXTERNAL_302: redirect to a different URL via
+            a 302 response. Check the Type enum for the list of possible
             values.
 
             This field is a member of `oneof`_ ``_type``.
     """
 
     class Type(proto.Enum):
-        r"""Type of the redirect action.
+        r"""Type of the redirect action. Possible values are: -
+        GOOGLE_RECAPTCHA: redirect to reCAPTCHA for manual challenge
+        assessment. - EXTERNAL_302: redirect to a different URL via a 302
+        response.
 
         Values:
             UNDEFINED_TYPE (0):
@@ -101489,7 +101520,8 @@ class ServiceAttachment(proto.Message):
             manage connections at either the project or
             network level. Therefore, both the accept and
             reject lists for a given service attachment must
-            contain either only projects or only networks.
+            contain either only projects or only networks or
+            only endpoints.
         consumer_reject_lists (MutableSequence[str]):
             Specifies a list of projects or networks that
             are not allowed to connect to this service
@@ -101548,6 +101580,8 @@ class ServiceAttachment(proto.Message):
             compute#serviceAttachment for service attachments.
 
             This field is a member of `oneof`_ ``_kind``.
+        metadata (MutableMapping[str, str]):
+            Metadata of the service attachment.
         name (str):
             Name of the resource. Provided by the client when the
             resource is created. The name must be 1-63 characters long,
@@ -101701,6 +101735,11 @@ class ServiceAttachment(proto.Message):
         proto.STRING,
         number=3292052,
         optional=True,
+    )
+    metadata: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=86866735,
     )
     name: str = proto.Field(
         proto.STRING,
@@ -101933,7 +101972,8 @@ class ServiceAttachmentConsumerProjectLimit(proto.Message):
 
     Attributes:
         connection_limit (int):
-            The value of the limit to set.
+            The value of the limit to set. For endpoint_url, the limit
+            should be no more than 1.
 
             This field is a member of `oneof`_ ``_connection_limit``.
         network_url (str):
@@ -110087,7 +110127,7 @@ class StoragePool(proto.Message):
 
             This field is a member of `oneof`_ ``_performance_provisioning_type``.
         pool_provisioned_capacity_gb (int):
-            Size, in GiB, of the storage pool. For more
+            Size of the storage pool in GiB. For more
             information about the size limits, see
             https://cloud.google.com/compute/docs/disks/storage-pools.
 
@@ -110099,8 +110139,8 @@ class StoragePool(proto.Message):
 
             This field is a member of `oneof`_ ``_pool_provisioned_iops``.
         pool_provisioned_throughput (int):
-            Provisioned throughput of the storage pool.
-            Only relevant if the storage pool type is
+            Provisioned throughput of the storage pool in
+            MiB/s. Only relevant if the storage pool type is
             hyperdisk-balanced or hyperdisk-throughput.
 
             This field is a member of `oneof`_ ``_pool_provisioned_throughput``.
@@ -110721,8 +110761,7 @@ class StoragePoolResourceStatus(proto.Message):
 
             This field is a member of `oneof`_ ``_last_resize_timestamp``.
         max_total_provisioned_disk_capacity_gb (int):
-            [Output Only] Maximum allowed aggregate disk size in
-            gigabytes.
+            [Output Only] Maximum allowed aggregate disk size in GiB.
 
             This field is a member of `oneof`_ ``_max_total_provisioned_disk_capacity_gb``.
         pool_used_capacity_bytes (int):
@@ -110741,7 +110780,7 @@ class StoragePoolResourceStatus(proto.Message):
             This field is a member of `oneof`_ ``_pool_used_iops``.
         pool_used_throughput (int):
             [Output Only] Sum of all the disks' provisioned throughput
-            in MB/s.
+            in MiB/s.
 
             This field is a member of `oneof`_ ``_pool_used_throughput``.
         pool_user_written_bytes (int):
@@ -110750,9 +110789,9 @@ class StoragePoolResourceStatus(proto.Message):
 
             This field is a member of `oneof`_ ``_pool_user_written_bytes``.
         total_provisioned_disk_capacity_gb (int):
-            [Output Only] Sum of all the capacity provisioned in disks
-            in this storage pool. A disk's provisioned capacity is the
-            same as its total capacity.
+            [Output Only] Sum of all the disks' provisioned capacity (in
+            GiB) in this storage pool. A disk's provisioned capacity is
+            the same as its total capacity.
 
             This field is a member of `oneof`_ ``_total_provisioned_disk_capacity_gb``.
         total_provisioned_disk_iops (int):
@@ -110761,7 +110800,7 @@ class StoragePoolResourceStatus(proto.Message):
             This field is a member of `oneof`_ ``_total_provisioned_disk_iops``.
         total_provisioned_disk_throughput (int):
             [Output Only] Sum of all the disks' provisioned throughput
-            in MB/s, minus some amount that is allowed per disk that is
+            in MiB/s, minus some amount that is allowed per disk that is
             not counted towards pool's throughput capacity.
 
             This field is a member of `oneof`_ ``_total_provisioned_disk_throughput``.
@@ -117162,6 +117201,11 @@ class UpcomingMaintenance(proto.Message):
             MAINTENANCE_REASON_UNKNOWN (50570235):
                 Unknown maintenance reason. Do not use this
                 value.
+            PLANNED_NETWORK_UPDATE (135494677):
+                Maintenance due to planned network update.
+            PLANNED_UPDATE (161733572):
+                Maintenance due to planned update to the
+                instance.
         """
         UNDEFINED_MAINTENANCE_REASONS = 0
         FAILURE_DISK = 8573778
@@ -117175,6 +117219,8 @@ class UpcomingMaintenance(proto.Message):
         FAILURE_NVLINK = 484426295
         INFRASTRUCTURE_RELOCATION = 359845636
         MAINTENANCE_REASON_UNKNOWN = 50570235
+        PLANNED_NETWORK_UPDATE = 135494677
+        PLANNED_UPDATE = 161733572
 
     class MaintenanceStatus(proto.Enum):
         r"""
@@ -117203,6 +117249,9 @@ class UpcomingMaintenance(proto.Message):
             UNDEFINED_TYPE (0):
                 A value indicating that the enum field is not
                 set.
+            MULTIPLE (362714640):
+                Multiple maintenance types in one window.
+                This is only intended to be used for groups.
             SCHEDULED (478400653):
                 Scheduled maintenance (e.g. maintenance after
                 uptime guarantee is complete).
@@ -117213,6 +117262,7 @@ class UpcomingMaintenance(proto.Message):
                 maintenance during uptime guarantee).
         """
         UNDEFINED_TYPE = 0
+        MULTIPLE = 362714640
         SCHEDULED = 478400653
         UNKNOWN_TYPE = 490705455
         UNSCHEDULED = 450077204
