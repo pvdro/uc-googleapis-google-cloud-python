@@ -29905,7 +29905,7 @@ class FirewallPolicy(proto.Message):
         rules (MutableSequence[google.cloud.compute_v1.types.FirewallPolicyRule]):
             A list of rules that belong to this policy. There must
             always be a default rule (rule with priority 2147483647 and
-            match "*"). If no rules are provided when creating a
+            match "\*"). If no rules are provided when creating a
             firewall policy, a default rule with action "allow" will be
             added.
         self_link (str):
@@ -30975,7 +30975,7 @@ class ForwardingRule(proto.Message):
             portRanges. For internal forwarding rules within the same
             VPC network, two or more forwarding rules cannot use the
             same [IPAddress, IPProtocol] pair, and cannot have
-            overlapping portRanges. @pattern: \\d+(?:-\d+)?
+            overlapping portRanges. @pattern: \\d+(?:-\\d+)?
 
             This field is a member of `oneof`_ ``_port_range``.
         ports (MutableSequence[str]):
@@ -30996,7 +30996,7 @@ class ForwardingRule(proto.Message):
             forwarding rules within the same VPC network, two or more
             forwarding rules cannot use the same [IPAddress, IPProtocol]
             pair if they share at least one port number. @pattern:
-            \\d+(?:-\d+)?
+            \\d+(?:-\\d+)?
         psc_connection_id (int):
             [Output Only] The PSC connection id of the PSC forwarding
             rule.
@@ -38831,7 +38831,7 @@ class HostRule(proto.Message):
         hosts (MutableSequence[str]):
             The list of host patterns to match. They must be valid
             hostnames with optional port numbers in the format
-            host:port. \* matches any string of ([a-z0-9-.]*). In that
+            host:port. \* matches any string of ([a-z0-9-.]\*). In that
             case, \* must be the first character, and if followed by
             anything, the immediate following character must be either -
             or .. \* based matching is not supported when the URL map is
@@ -55680,7 +55680,7 @@ class InterconnectOutageNotification(proto.Message):
             window. - PARTIAL_OUTAGE: Some circuits comprising the
             Interconnect as a whole should remain up, but with reduced
             bandwidth. Note that the versions of this enum prefixed with
-            `IT_` have been deprecated in favor of the unprefixed
+            "IT\_" have been deprecated in favor of the unprefixed
             values. Check the IssueType enum for the list of possible
             values.
 
@@ -55711,7 +55711,7 @@ class InterconnectOutageNotification(proto.Message):
             outage associated with this notification was cancelled
             before the outage was due to start. - COMPLETED: The outage
             associated with this notification is complete. Note that the
-            versions of this enum prefixed with `NS_` have been
+            versions of this enum prefixed with "NS\_" have been
             deprecated in favor of the unprefixed values. Check the
             State enum for the list of possible values.
 
@@ -55724,7 +55724,7 @@ class InterconnectOutageNotification(proto.Message):
         of service for some or all of the specified window. -
         PARTIAL_OUTAGE: Some circuits comprising the Interconnect as a whole
         should remain up, but with reduced bandwidth. Note that the versions
-        of this enum prefixed with `IT_` have been deprecated in favor of
+        of this enum prefixed with "IT\_" have been deprecated in favor of
         the unprefixed values.
 
         Values:
@@ -55780,7 +55780,7 @@ class InterconnectOutageNotification(proto.Message):
         end_time for scheduling. - CANCELLED: The outage associated with
         this notification was cancelled before the outage was due to start.
         - COMPLETED: The outage associated with this notification is
-        complete. Note that the versions of this enum prefixed with `NS_`
+        complete. Note that the versions of this enum prefixed with "NS\_"
         have been deprecated in favor of the unprefixed values.
 
         Values:
@@ -56503,8 +56503,8 @@ class Items(proto.Message):
     Attributes:
         key (str):
             Key for the metadata entry. Keys must conform to the
-            following regexp: [a-zA-Z0-9-_]+, and be less than 128 bytes
-            in length. This is reflected as part of a URL in the
+            following regexp: [a-zA-Z0-9-\_]+, and be less than 128
+            bytes in length. This is reflected as part of a URL in the
             metadata server. Additionally, to avoid ambiguity, keys must
             not conflict with any other metadata keys for the project.
 
@@ -100962,11 +100962,11 @@ class SecurityPolicyRule(proto.Message):
             specified match field. If no match values are specified for
             a match field, then any field value is considered to match
             it, and it's not required to be present. For strings
-            specifying '*' is also equivalent to match all. For a packet
-            to match a rule, all specified match fields must match the
-            corresponding field values derived from the packet. Example:
-            networkMatch: srcIpRanges: - "192.0.2.0/24" -
-            "198.51.100.0/24" userDefinedFields: - name:
+            specifying '\*' is also equivalent to match all. For a
+            packet to match a rule, all specified match fields must
+            match the corresponding field values derived from the
+            packet. Example: networkMatch: srcIpRanges: - "192.0.2.0/24"
+            - "198.51.100.0/24" userDefinedFields: - name:
             "ipv4_fragment_offset" values: - "1-0x1fff" The above match
             condition matches packets with a source IP in 192.0.2.0/24
             or 198.51.100.0/24 and a user-defined field named
@@ -120580,11 +120580,11 @@ class UrlRewrite(proto.Message):
             path_template_match field - You can omit variables from the
             rewritten URL - The \* and \*\* operators cannot be matched
             unless they have a corresponding variable name - e.g.
-            {format=*} or {var=**}. For example, a path_template_match
-            of /static/{format=**} could be rewritten as
-            /static/content/{format} to prefix /content to the URL.
-            Variables can also be re-ordered in a rewrite, so that
-            /{country}/{format}/{suffix=**} can be rewritten as
+            {format=\*} or {var=\ **}. For example, a
+            path_template_match of /static/{format=**} could be
+            rewritten as /static/content/{format} to prefix /content to
+            the URL. Variables can also be re-ordered in a rewrite, so
+            that /{country}/{format}/{suffix=*\*} can be rewritten as
             /content/{format}/{country}/{suffix}. At least one non-empty
             routeRules[].matchRules[].path_template_match is required.
             Only one of path_prefix_rewrite or path_template_rewrite may
