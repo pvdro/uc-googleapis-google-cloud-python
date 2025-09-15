@@ -1134,6 +1134,7 @@ __protobuf__ = proto.module(
         "NetworkProfile",
         "NetworkProfileLocation",
         "NetworkProfileNetworkFeatures",
+        "NetworkProfileProfileType",
         "NetworkProfilesListResponse",
         "NetworkRoutingConfig",
         "NetworksAddPeeringRequest",
@@ -12168,6 +12169,24 @@ class AllocationAggregateReservation(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        host_count (int):
+            Count of reserved hosts of specified VM
+            family. The host has fixed number of
+            accelerators based on the accelerator/vm-family
+            selected.
+
+            This field is a member of `oneof`_ ``_host_count``.
+        in_use_host_count (int):
+            Number of hosts currently in use. If there is
+            one or more Instances running on the host, it is
+            considered in use.
+
+            This field is a member of `oneof`_ ``_in_use_host_count``.
+        in_use_instance_count (int):
+            Number of instances currently in use in this
+            reservation.
+
+            This field is a member of `oneof`_ ``_in_use_instance_count``.
         in_use_resources (MutableSequence[google.cloud.compute_v1beta.types.AllocationAggregateReservationReservedResourceInfo]):
             [Output only] List of resources currently in use.
         reserved_resources (MutableSequence[google.cloud.compute_v1beta.types.AllocationAggregateReservationReservedResourceInfo]):
@@ -12242,6 +12261,21 @@ class AllocationAggregateReservation(proto.Message):
         SERVING = 17781740
         UNSPECIFIED = 526786327
 
+    host_count: int = proto.Field(
+        proto.INT32,
+        number=297782200,
+        optional=True,
+    )
+    in_use_host_count: int = proto.Field(
+        proto.INT32,
+        number=364069834,
+        optional=True,
+    )
+    in_use_instance_count: int = proto.Field(
+        proto.INT32,
+        number=319874039,
+        optional=True,
+    )
     in_use_resources: MutableSequence[
         "AllocationAggregateReservationReservedResourceInfo"
     ] = proto.RepeatedField(
@@ -15904,9 +15938,9 @@ class BackendBucketCdnPolicy(proto.Message):
             apply the following default TTLs to these status codes: HTTP
             300 (Multiple Choice), 301, 308 (Permanent Redirects): 10m
             HTTP 404 (Not Found), 410 (Gone), 451 (Unavailable For Legal
-            Reasons): 120s HTTP 405 (Method Not Found), 421 (Misdirected
-            Request), 501 (Not Implemented): 60s. These defaults can be
-            overridden in negative_caching_policy.
+            Reasons): 120s HTTP 405 (Method Not Found), 501 (Not
+            Implemented): 60s. These defaults can be overridden in
+            negative_caching_policy.
 
             This field is a member of `oneof`_ ``_negative_caching``.
         negative_caching_policy (MutableSequence[google.cloud.compute_v1beta.types.BackendBucketCdnPolicyNegativeCachingPolicy]):
@@ -17768,9 +17802,9 @@ class BackendServiceCdnPolicy(proto.Message):
             apply the following default TTLs to these status codes: HTTP
             300 (Multiple Choice), 301, 308 (Permanent Redirects): 10m
             HTTP 404 (Not Found), 410 (Gone), 451 (Unavailable For Legal
-            Reasons): 120s HTTP 405 (Method Not Found), 421 (Misdirected
-            Request), 501 (Not Implemented): 60s. These defaults can be
-            overridden in negative_caching_policy.
+            Reasons): 120s HTTP 405 (Method Not Found), 501 (Not
+            Implemented): 60s. These defaults can be overridden in
+            negative_caching_policy.
 
             This field is a member of `oneof`_ ``_negative_caching``.
         negative_caching_policy (MutableSequence[google.cloud.compute_v1beta.types.BackendServiceCdnPolicyNegativeCachingPolicy]):
@@ -20004,6 +20038,11 @@ class BgpRouteAsPath(proto.Message):
         asns (MutableSequence[int]):
             [Output only] ASNs in the path segment. When type is
             SEQUENCE, these are ordered.
+        asns32 (MutableSequence[int]):
+            [Output only] ASNs in the path segment. This field is for
+            better support of 32 bit ASNs as the other asns field
+            suffers from overflow when the ASN is larger. When type is
+            SEQUENCE, these are ordered.
         type_ (str):
             [Output only] Type of AS-PATH segment (SEQUENCE or SET)
             Check the Type enum for the list of possible values.
@@ -20030,6 +20069,10 @@ class BgpRouteAsPath(proto.Message):
     asns: MutableSequence[int] = proto.RepeatedField(
         proto.INT32,
         number=3003767,
+    )
+    asns32: MutableSequence[int] = proto.RepeatedField(
+        proto.UINT32,
+        number=202267158,
     )
     type_: str = proto.Field(
         proto.STRING,
@@ -32373,6 +32416,13 @@ class FirewallPolicy(proto.Message):
             is not applicable to network firewall policies.
 
             This field is a member of `oneof`_ ``_parent``.
+        policy_source (str):
+            [Output Only] Source of this Firewall Policy. USER_DEFINED
+            if created by a Cloud user, or SYSTEM if created by managed
+            services like GKE. Check the PolicySource enum for the list
+            of possible values.
+
+            This field is a member of `oneof`_ ``_policy_source``.
         policy_type (str):
             The type of the firewall policy. This field can be either
             VPC_POLICY or RDMA_ROCE_POLICY. Note: if not specified then
@@ -32424,6 +32474,24 @@ class FirewallPolicy(proto.Message):
 
             This field is a member of `oneof`_ ``_short_name``.
     """
+
+    class PolicySource(proto.Enum):
+        r"""[Output Only] Source of this Firewall Policy. USER_DEFINED if
+        created by a Cloud user, or SYSTEM if created by managed services
+        like GKE.
+
+        Values:
+            UNDEFINED_POLICY_SOURCE (0):
+                A value indicating that the enum field is not
+                set.
+            SYSTEM (313484847):
+                No description available.
+            USER_DEFINED (491485557):
+                No description available.
+        """
+        UNDEFINED_POLICY_SOURCE = 0
+        SYSTEM = 313484847
+        USER_DEFINED = 491485557
 
     class PolicyType(proto.Enum):
         r"""The type of the firewall policy. This field can be either VPC_POLICY
@@ -32491,6 +32559,11 @@ class FirewallPolicy(proto.Message):
     parent: str = proto.Field(
         proto.STRING,
         number=78317738,
+        optional=True,
+    )
+    policy_source: str = proto.Field(
+        proto.STRING,
+        number=232383432,
         optional=True,
     )
     policy_type: str = proto.Field(
@@ -32751,6 +32824,19 @@ class FirewallPolicyRule(proto.Message):
             specified for other actions.
 
             This field is a member of `oneof`_ ``_security_profile_group``.
+        target_forwarding_rules (MutableSequence[str]):
+            A list of forwarding rules to which this rule
+            applies. This field allows you to control which
+            load balancers get this rule. For example, the
+            following are valid values: -
+            https://www.googleapis.com/compute/v1/projects/project
+            /global/forwardingRules/forwardingRule -
+            https://www.googleapis.com/compute/v1/projects/project/regions/region
+            /forwardingRules/forwardingRule -
+            projects/project/global/
+            forwardingRules/forwardingRule -
+            projects/project/regions/region/forwardingRules/
+            forwardingRule
         target_resources (MutableSequence[str]):
             A list of network resource URLs to which this
             rule applies. This field allows you to control
@@ -32772,6 +32858,12 @@ class FirewallPolicyRule(proto.Message):
             A list of service accounts indicating the
             sets of instances that are applied with this
             rule.
+        target_type (str):
+            Target types of the firewall policy rule.
+            Default value is INSTANCES. Check the TargetType
+            enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_target_type``.
         tls_inspect (bool):
             Boolean flag indicating if the traffic should be TLS
             decrypted. Can be set only if action =
@@ -32796,6 +32888,23 @@ class FirewallPolicyRule(proto.Message):
         UNDEFINED_DIRECTION = 0
         EGRESS = 432880501
         INGRESS = 516931221
+
+    class TargetType(proto.Enum):
+        r"""Target types of the firewall policy rule. Default value is
+        INSTANCES.
+
+        Values:
+            UNDEFINED_TARGET_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            INSTANCES (131337822):
+                No description available.
+            INTERNAL_MANAGED_LB (309241080):
+                No description available.
+        """
+        UNDEFINED_TARGET_TYPE = 0
+        INSTANCES = 131337822
+        INTERNAL_MANAGED_LB = 309241080
 
     action: str = proto.Field(
         proto.STRING,
@@ -32853,6 +32962,10 @@ class FirewallPolicyRule(proto.Message):
         number=207411626,
         optional=True,
     )
+    target_forwarding_rules: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=495923747,
+    )
     target_resources: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=528230647,
@@ -32867,6 +32980,11 @@ class FirewallPolicyRule(proto.Message):
     target_service_accounts: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=457639710,
+    )
+    target_type: str = proto.Field(
+        proto.STRING,
+        number=62925096,
+        optional=True,
     )
     tls_inspect: bool = proto.Field(
         proto.BOOL,
@@ -34471,6 +34589,12 @@ class FutureReservation(proto.Message):
             list of possible values.
 
             This field is a member of `oneof`_ ``_planning_status``.
+        protection_tier (str):
+            Protection tier for the workload.
+            Check the ProtectionTier enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_protection_tier``.
         reservation_mode (str):
             The reservation mode which determines
             reservation-termination behavior and expected
@@ -34576,6 +34700,36 @@ class FutureReservation(proto.Message):
         DRAFT = 65307009
         PLANNING_STATUS_UNSPECIFIED = 252728940
         SUBMITTED = 450918619
+
+    class ProtectionTier(proto.Enum):
+        r"""Protection tier for the workload.
+
+        Values:
+            UNDEFINED_PROTECTION_TIER (0):
+                A value indicating that the enum field is not
+                set.
+            CAPACITY_OPTIMIZED (17430466):
+                CAPACITY_OPTIMIZED capacity leverages redundancies (e.g.
+                power, cooling) at the data center during normal operating
+                conditions. In the event of infrastructure failures at data
+                center (e.g. power and/or cooling failures), this workload
+                may be disrupted. As a consequence, it has a weaker
+                availability SLO than STANDARD.
+            PROTECTION_TIER_UNSPECIFIED (262261984):
+                Unspecified protection tier.
+            STANDARD (484642493):
+                STANDARD protection for workload that should
+                be protected by redundancies (e.g. power,
+                cooling) at the data center level. In the event
+                of infrastructure failures at data center (e.g.
+                power and/or cooling failures), this workload is
+                expected to continue as normal using the
+                redundancies.
+        """
+        UNDEFINED_PROTECTION_TIER = 0
+        CAPACITY_OPTIMIZED = 17430466
+        PROTECTION_TIER_UNSPECIFIED = 262261984
+        STANDARD = 484642493
 
     class ReservationMode(proto.Enum):
         r"""The reservation mode which determines reservation-termination
@@ -34695,6 +34849,11 @@ class FutureReservation(proto.Message):
     planning_status: str = proto.Field(
         proto.STRING,
         number=19714836,
+        optional=True,
+    )
+    protection_tier: str = proto.Field(
+        proto.STRING,
+        number=503959432,
         optional=True,
     )
     reservation_mode: str = proto.Field(
@@ -40903,6 +41062,9 @@ class GetServiceAttachmentRequest(proto.Message):
     r"""A request message for ServiceAttachments.Get. See the method
     description for details.
 
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
     Attributes:
         project (str):
             Project ID for this request.
@@ -40911,6 +41073,11 @@ class GetServiceAttachmentRequest(proto.Message):
         service_attachment (str):
             Name of the ServiceAttachment resource to
             return.
+        show_nat_ips (bool):
+            Indicates whether NAT IPs should be included
+            in the response.
+
+            This field is a member of `oneof`_ ``_show_nat_ips``.
     """
 
     project: str = proto.Field(
@@ -40924,6 +41091,11 @@ class GetServiceAttachmentRequest(proto.Message):
     service_attachment: str = proto.Field(
         proto.STRING,
         number=338957549,
+    )
+    show_nat_ips: bool = proto.Field(
+        proto.BOOL,
+        number=485502156,
+        optional=True,
     )
 
 
@@ -50770,6 +50942,10 @@ class Instance(proto.Message):
                 The instance is halted and we are performing
                 tear down tasks like network deprogramming,
                 releasing quota, IP, tearing down disks etc.
+            PENDING (35394935):
+                For Flex Start provisioning instance is
+                waiting for available capacity from Dynamic
+                Workload Scheduler (DWS).
             PENDING_STOP (362509770):
                 The instance is gracefully shutting down.
             PROVISIONING (290896621):
@@ -50797,6 +50973,7 @@ class Instance(proto.Message):
         """
         UNDEFINED_STATUS = 0
         DEPROVISIONING = 428935662
+        PENDING = 35394935
         PENDING_STOP = 362509770
         PROVISIONING = 290896621
         REPAIRING = 413483285
@@ -55072,7 +55249,14 @@ class InstanceMoveRequest(proto.Message):
 class InstanceParams(proto.Message):
     r"""Additional instance params.
 
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
     Attributes:
+        request_valid_for_duration (google.cloud.compute_v1beta.types.Duration):
+            Relative deadline for waiting for capacity.
+            Relevant only for Instances.Insert API.
+
+            This field is a member of `oneof`_ ``_request_valid_for_duration``.
         resource_manager_tags (MutableMapping[str, str]):
             Resource manager tags to be bound to the instance. Tag keys
             and values have the same definition as resource manager
@@ -55081,6 +55265,12 @@ class InstanceParams(proto.Message):
             ignored (both PUT & PATCH) when empty.
     """
 
+    request_valid_for_duration: "Duration" = proto.Field(
+        proto.MESSAGE,
+        number=116247389,
+        optional=True,
+        message="Duration",
+    )
     resource_manager_tags: MutableMapping[str, str] = proto.MapField(
         proto.STRING,
         proto.STRING,
@@ -55950,6 +56140,10 @@ class InstanceWithNamedPorts(proto.Message):
                 The instance is halted and we are performing
                 tear down tasks like network deprogramming,
                 releasing quota, IP, tearing down disks etc.
+            PENDING (35394935):
+                For Flex Start provisioning instance is
+                waiting for available capacity from Dynamic
+                Workload Scheduler (DWS).
             PENDING_STOP (362509770):
                 The instance is gracefully shutting down.
             PROVISIONING (290896621):
@@ -55977,6 +56171,7 @@ class InstanceWithNamedPorts(proto.Message):
         """
         UNDEFINED_STATUS = 0
         DEPROVISIONING = 428935662
+        PENDING = 35394935
         PENDING_STOP = 362509770
         PROVISIONING = 290896621
         REPAIRING = 413483285
@@ -59612,11 +59807,9 @@ class InterconnectAttachmentGroupsOperationalStatusAttachmentStatus(proto.Messag
 
             This field is a member of `oneof`_ ``_is_active``.
         status (str):
-            Whether this Attachment is active, and if so, whether BGP is
-            up. This is based on the statuses available in the Pantheon
-            UI here:
-            http://google3/java/com/google/cloud/boq/clientapi/gce/hybrid/api/interconnect_models.proto
-            Check the Status enum for the list of possible values.
+            Whether this Attachment is active, and if so,
+            whether BGP is up. Check the Status enum for the
+            list of possible values.
 
             This field is a member of `oneof`_ ``_status``.
     """
@@ -59644,9 +59837,8 @@ class InterconnectAttachmentGroupsOperationalStatusAttachmentStatus(proto.Messag
         UNSPECIFIED = 526786327
 
     class Status(proto.Enum):
-        r"""Whether this Attachment is active, and if so, whether BGP is up.
-        This is based on the statuses available in the Pantheon UI here:
-        http://google3/java/com/google/cloud/boq/clientapi/gce/hybrid/api/interconnect_models.proto
+        r"""Whether this Attachment is active, and if so, whether BGP is
+        up.
 
         Values:
             UNDEFINED_STATUS (0):
@@ -62469,6 +62661,13 @@ class InterconnectRemoteLocation(proto.Message):
             requestedLinkCount cannot exceed max_lag_size_10_gbps.
 
             This field is a member of `oneof`_ ``_max_lag_size10_gbps``.
+        max_lag_size400_gbps (int):
+            [Output Only] The maximum number of 400 Gbps ports supported
+            in a link aggregation group (LAG). When linkType is 400
+            Gbps, requestedLinkCount cannot exceed
+            max_lag_size_400_gbps.
+
+            This field is a member of `oneof`_ ``_max_lag_size400_gbps``.
         name (str):
             [Output Only] Name of the resource.
 
@@ -62644,6 +62843,11 @@ class InterconnectRemoteLocation(proto.Message):
     max_lag_size10_gbps: int = proto.Field(
         proto.INT32,
         number=294007573,
+        optional=True,
+    )
+    max_lag_size400_gbps: int = proto.Field(
+        proto.INT32,
+        number=104941138,
         optional=True,
     )
     name: str = proto.Field(
@@ -82073,6 +82277,10 @@ class ManagedInstance(proto.Message):
                 The instance is halted and we are performing
                 tear down tasks like network deprogramming,
                 releasing quota, IP, tearing down disks etc.
+            PENDING (35394935):
+                For Flex Start provisioning instance is
+                waiting for available capacity from Dynamic
+                Workload Scheduler (DWS).
             PENDING_STOP (362509770):
                 The instance is gracefully shutting down.
             PROVISIONING (290896621):
@@ -82099,6 +82307,7 @@ class ManagedInstance(proto.Message):
         """
         UNDEFINED_INSTANCE_STATUS = 0
         DEPROVISIONING = 428935662
+        PENDING = 35394935
         PENDING_STOP = 362509770
         PROVISIONING = 290896621
         REPAIRING = 413483285
@@ -86704,6 +86913,10 @@ class NetworkProfile(proto.Message):
             [Output Only] Name of the resource.
 
             This field is a member of `oneof`_ ``_name``.
+        profile_type (google.cloud.compute_v1beta.types.NetworkProfileProfileType):
+            [Output Only] Type of the network profile.
+
+            This field is a member of `oneof`_ ``_profile_type``.
         self_link (str):
             [Output Only] Server-defined URL for the resource.
 
@@ -86754,6 +86967,12 @@ class NetworkProfile(proto.Message):
         proto.STRING,
         number=3373707,
         optional=True,
+    )
+    profile_type: "NetworkProfileProfileType" = proto.Field(
+        proto.MESSAGE,
+        number=150167568,
+        optional=True,
+        message="NetworkProfileProfileType",
     )
     self_link: str = proto.Field(
         proto.STRING,
@@ -87650,6 +87869,120 @@ class NetworkProfileNetworkFeatures(proto.Message):
     unicast: str = proto.Field(
         proto.STRING,
         number=249841711,
+        optional=True,
+    )
+
+
+class NetworkProfileProfileType(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        network_type (str):
+            Check the NetworkType enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_network_type``.
+        rdma_subtype (str):
+            Check the RdmaSubtype enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_rdma_subtype``.
+        ull_subtype (str):
+            Check the UllSubtype enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_ull_subtype``.
+        vpc_subtype (str):
+            Check the VpcSubtype enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_vpc_subtype``.
+    """
+
+    class NetworkType(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_NETWORK_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            RDMA (2510662):
+                RDMA network.
+            ULL (84117):
+                ULL network.
+            VPC (85193):
+                VPC network.
+        """
+        UNDEFINED_NETWORK_TYPE = 0
+        RDMA = 2510662
+        ULL = 84117
+        VPC = 85193
+
+    class RdmaSubtype(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_RDMA_SUBTYPE (0):
+                A value indicating that the enum field is not
+                set.
+            FALCON (455787729):
+                RDMA over Falcon.
+            ROCE (2520927):
+                RDMA over Converged Ethernet (RoCE).
+        """
+        UNDEFINED_RDMA_SUBTYPE = 0
+        FALCON = 455787729
+        ROCE = 2520927
+
+    class UllSubtype(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_ULL_SUBTYPE (0):
+                A value indicating that the enum field is not
+                set.
+            OPERATOR (282073252):
+                Exchange operator.
+            PARTICIPANT (236028691):
+                Exchange participant.
+        """
+        UNDEFINED_ULL_SUBTYPE = 0
+        OPERATOR = 282073252
+        PARTICIPANT = 236028691
+
+    class VpcSubtype(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_VPC_SUBTYPE (0):
+                A value indicating that the enum field is not
+                set.
+            REGIONAL (92288543):
+                Regionally bound VPC network.
+        """
+        UNDEFINED_VPC_SUBTYPE = 0
+        REGIONAL = 92288543
+
+    network_type: str = proto.Field(
+        proto.STRING,
+        number=517413547,
+        optional=True,
+    )
+    rdma_subtype: str = proto.Field(
+        proto.STRING,
+        number=82019713,
+        optional=True,
+    )
+    ull_subtype: str = proto.Field(
+        proto.STRING,
+        number=94311408,
+        optional=True,
+    )
+    vpc_subtype: str = proto.Field(
+        proto.STRING,
+        number=356623396,
         optional=True,
     )
 
@@ -103186,6 +103519,12 @@ class ReservationBlock(proto.Message):
             use on this reservation block.
 
             This field is a member of `oneof`_ ``_in_use_count``.
+        in_use_host_count (int):
+            Number of hosts currently in use. If there is
+            one or more Instances running on the host, it is
+            considered in use.
+
+            This field is a member of `oneof`_ ``_in_use_host_count``.
         kind (str):
             [Output Only] Type of the resource. Always
             compute#reservationBlock for reservation blocks.
@@ -103288,6 +103627,11 @@ class ReservationBlock(proto.Message):
     in_use_count: int = proto.Field(
         proto.INT32,
         number=493458877,
+        optional=True,
+    )
+    in_use_host_count: int = proto.Field(
+        proto.INT32,
+        number=364069834,
         optional=True,
     )
     kind: str = proto.Field(
@@ -103710,6 +104054,12 @@ class ReservationSubBlock(proto.Message):
             use on this reservation subBlock.
 
             This field is a member of `oneof`_ ``_in_use_count``.
+        in_use_host_count (int):
+            Number of hosts currently in use. If there is
+            one or more Instances running on the host, it is
+            considered in use.
+
+            This field is a member of `oneof`_ ``_in_use_host_count``.
         kind (str):
             [Output Only] Type of the resource. Always
             compute#reservationSubBlock for reservation subBlocks.
@@ -103803,6 +104153,11 @@ class ReservationSubBlock(proto.Message):
     in_use_count: int = proto.Field(
         proto.INT32,
         number=493458877,
+        optional=True,
+    )
+    in_use_host_count: int = proto.Field(
+        proto.INT32,
+        number=364069834,
         optional=True,
     )
     kind: str = proto.Field(
@@ -109051,17 +109406,16 @@ class RouterParams(proto.Message):
 
     Attributes:
         resource_manager_tags (MutableMapping[str, str]):
-            Tag keys/values directly bound to this resource. Tag keys
-            and values have the same definition as resource manager
-            tags. The field is allowed for INSERT only. The keys/values
-            to set on the resource should be specified in either ID { :
-            } or Namespaced format { : }. For example the following are
-            valid inputs: \* {"tagKeys/333" : "tagValues/444",
-            "tagKeys/123" : "tagValues/456"} \* {"123/environment" :
-            "production", "345/abc" : "xyz"} Note: \* Invalid
-            combinations of ID & namespaced format is not supported. For
-            instance: {"123/environment" : "tagValues/444"} is invalid.
-            \* Inconsistent format is not supported. For instance:
+            Tag keys/values directly bound to this resource. The field
+            is allowed for INSERT only. The keys/values to set on the
+            resource should be specified in either ID { : } or
+            Namespaced format { : }. For example the following are valid
+            inputs: \* {"tagKeys/333" : "tagValues/444", "tagKeys/123" :
+            "tagValues/456"} \* {"123/environment" : "production",
+            "345/abc" : "xyz"} Note: \* Invalid combinations of ID &
+            namespaced format is not supported. For instance:
+            {"123/environment" : "tagValues/444"} is invalid. \*
+            Inconsistent format is not supported. For instance:
             {"tagKeys/333" : "tagValues/444", "123/env" : "prod"} is
             invalid.
     """
@@ -112362,12 +112716,12 @@ class SecurityPolicyRuleMatcher(proto.Message):
             User defined CEVAL expression. A CEVAL expression is used to
             specify match criteria such as origin.ip, source.region_code
             and contents in the request header. Expressions containing
-            ``evaluateThreatIntelligence`` require Cloud Armor Managed
-            Protection Plus tier and are not supported in Edge Policies
-            nor in Regional Policies. Expressions containing
-            ``evaluatePreconfiguredExpr('sourceiplist-*')`` require
-            Cloud Armor Managed Protection Plus tier and are only
-            supported in Global Security Policies.
+            ``evaluateThreatIntelligence`` require a Cloud Armor
+            Enterprise subscription and are not supported in Edge
+            Policies nor in Regional Policies. Expressions containing
+            ``evaluatePreconfiguredExpr('sourceiplist-*')`` require a
+            Cloud Armor Enterprise subscription and are only supported
+            in Global Security Policies.
 
             This field is a member of `oneof`_ ``_expr``.
         expr_options (google.cloud.compute_v1beta.types.SecurityPolicyRuleMatcherExprOptions):
@@ -114019,6 +114373,9 @@ class ServiceAttachmentConnectedEndpoint(proto.Message):
             The url of a connected endpoint.
 
             This field is a member of `oneof`_ ``_endpoint``.
+        nat_ips (MutableSequence[str]):
+            NAT IPs of the connected PSC endpoint and
+            those of other endpoints propagated from it.
         propagated_connection_count (int):
             The number of consumer Network Connectivity
             Center spokes that the connected Private Service
@@ -114083,6 +114440,10 @@ class ServiceAttachmentConnectedEndpoint(proto.Message):
         proto.STRING,
         number=130489749,
         optional=True,
+    )
+    nat_ips: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=117635086,
     )
     propagated_connection_count: int = proto.Field(
         proto.UINT32,
@@ -131722,6 +132083,12 @@ class UpcomingMaintenance(proto.Message):
                 Maintenance due to disk errors.
             FAILURE_GPU (467876919):
                 Maintenance due to GPU errors.
+            FAILURE_GPU_MULTIPLE_FAULTY_HOSTS_CUSTOMER_REPORTED (223284959):
+                Maintenance due to customer reported multiple
+                faulty hosts via R&R Subblock API.
+            FAILURE_GPU_NVLINK_SWITCH_CUSTOMER_REPORTED (88487838):
+                Maintenance due to customer reported NVLink
+                switch failure via R&R Subblock API.
             FAILURE_GPU_TEMPERATURE (24926540):
                 Maintenance due to high GPU temperature.
             FAILURE_GPU_XID (51956587):
@@ -131752,6 +132119,8 @@ class UpcomingMaintenance(proto.Message):
         UNDEFINED_MAINTENANCE_REASONS = 0
         FAILURE_DISK = 8573778
         FAILURE_GPU = 467876919
+        FAILURE_GPU_MULTIPLE_FAULTY_HOSTS_CUSTOMER_REPORTED = 223284959
+        FAILURE_GPU_NVLINK_SWITCH_CUSTOMER_REPORTED = 88487838
         FAILURE_GPU_TEMPERATURE = 24926540
         FAILURE_GPU_XID = 51956587
         FAILURE_INFRA = 270541467
@@ -137849,6 +138218,20 @@ class WireProperties(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        bandwidth_allocation (str):
+            The configuration of the bandwidth allocation, one of the
+            following: - ALLOCATE_PER_WIRE: configures a separate
+            unmetered bandwidth allocation (and associated charges) for
+            each wire in the group. - SHARED_WITH_WIRE_GROUP: this is
+            the default behavior, which configures one unmetered
+            bandwidth allocation for the wire group. The unmetered
+            bandwidth is divided equally across each wire in the group,
+            but dynamic throttling reallocates unused unmetered
+            bandwidth from unused or underused wires to other wires in
+            the group. Check the BandwidthAllocation enum for the list
+            of possible values.
+
+            This field is a member of `oneof`_ ``_bandwidth_allocation``.
         bandwidth_unmetered (int):
             The unmetered bandwidth in Gigabits per second, using
             decimal units. ``10`` is 10 Gbps, ``100`` is 100 Gbps.
@@ -137863,6 +138246,37 @@ class WireProperties(proto.Message):
 
             This field is a member of `oneof`_ ``_fault_response``.
     """
+
+    class BandwidthAllocation(proto.Enum):
+        r"""The configuration of the bandwidth allocation, one of the following:
+        - ALLOCATE_PER_WIRE: configures a separate unmetered bandwidth
+        allocation (and associated charges) for each wire in the group. -
+        SHARED_WITH_WIRE_GROUP: this is the default behavior, which
+        configures one unmetered bandwidth allocation for the wire group.
+        The unmetered bandwidth is divided equally across each wire in the
+        group, but dynamic throttling reallocates unused unmetered bandwidth
+        from unused or underused wires to other wires in the group.
+
+        Values:
+            UNDEFINED_BANDWIDTH_ALLOCATION (0):
+                A value indicating that the enum field is not
+                set.
+            ALLOCATE_PER_WIRE (358730057):
+                Configures a separate unmetered bandwidth
+                allocation (and associated charges) for each
+                wire in the group.
+            SHARED_WITH_WIRE_GROUP (286454628):
+                This is the default behavior. Configures one
+                unmetered bandwidth allocation for the wire
+                group. The unmetered bandwidth is divided
+                equally across each wire in the group, but
+                dynamic throttling reallocates unused unmetered
+                bandwidth from unused or underused wires to
+                other wires in the group.
+        """
+        UNDEFINED_BANDWIDTH_ALLOCATION = 0
+        ALLOCATE_PER_WIRE = 358730057
+        SHARED_WITH_WIRE_GROUP = 286454628
 
     class FaultResponse(proto.Enum):
         r"""Response when a fault is detected in a pseudowire: - NONE: default.
@@ -137885,6 +138299,11 @@ class WireProperties(proto.Message):
         DISABLE_PORT = 287086488
         NONE = 2402104
 
+    bandwidth_allocation: str = proto.Field(
+        proto.STRING,
+        number=90651950,
+        optional=True,
+    )
     bandwidth_unmetered: int = proto.Field(
         proto.INT64,
         number=272650017,
