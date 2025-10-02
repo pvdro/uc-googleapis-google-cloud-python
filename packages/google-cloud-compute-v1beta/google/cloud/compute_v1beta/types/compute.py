@@ -61821,6 +61821,11 @@ class InterconnectLocation(proto.Message):
             [Output Only] Server-defined URL for the resource.
 
             This field is a member of `oneof`_ ``_self_link``.
+        single_region_production_critical_peer_locations (MutableSequence[str]):
+            [Output Only] URLs of the other locations that can pair up
+            with this location to support Single-Region 99.99% SLA. E.g.
+            iad-zone1-1 and iad-zone2-5467 are Single-Region 99.99% peer
+            locations of each other.
         status (str):
             [Output Only] The status of this InterconnectLocation, which
             can take one of the following values: - CLOSED: The
@@ -62022,6 +62027,12 @@ class InterconnectLocation(proto.Message):
         proto.STRING,
         number=456214797,
         optional=True,
+    )
+    single_region_production_critical_peer_locations: MutableSequence[
+        str
+    ] = proto.RepeatedField(
+        proto.STRING,
+        number=439537103,
     )
     status: str = proto.Field(
         proto.STRING,
@@ -93386,6 +93397,11 @@ class PatchOrganizationSecurityPolicyRequest(proto.Message):
             Name of the security policy to update.
         security_policy_resource (google.cloud.compute_v1beta.types.SecurityPolicy):
             The body resource for this request
+        update_mask (str):
+            Indicates fields to be cleared as part of
+            this request.
+
+            This field is a member of `oneof`_ ``_update_mask``.
     """
 
     request_id: str = proto.Field(
@@ -93401,6 +93417,11 @@ class PatchOrganizationSecurityPolicyRequest(proto.Message):
         proto.MESSAGE,
         number=216159612,
         message="SecurityPolicy",
+    )
+    update_mask: str = proto.Field(
+        proto.STRING,
+        number=500079778,
+        optional=True,
     )
 
 
@@ -94968,6 +94989,11 @@ class PatchRuleOrganizationSecurityPolicyRequest(proto.Message):
             Name of the security policy to update.
         security_policy_rule_resource (google.cloud.compute_v1beta.types.SecurityPolicyRule):
             The body resource for this request
+        update_mask (str):
+            Indicates fields to be cleared as part of
+            this request.
+
+            This field is a member of `oneof`_ ``_update_mask``.
     """
 
     priority: int = proto.Field(
@@ -94988,6 +95014,11 @@ class PatchRuleOrganizationSecurityPolicyRequest(proto.Message):
         proto.MESSAGE,
         number=402693443,
         message="SecurityPolicyRule",
+    )
+    update_mask: str = proto.Field(
+        proto.STRING,
+        number=500079778,
+        optional=True,
     )
 
 
