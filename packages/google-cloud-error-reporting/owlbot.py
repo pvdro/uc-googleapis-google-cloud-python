@@ -38,12 +38,12 @@ for library in s.get_staging_dirs(default_version):
     s.move(
         [library],
         excludes=[
-            "**/gapic_version.py",
             "docs/index.rst",
             "google/cloud/errorreporting/",
             "setup.py",
             "testing/constraints-3.7.txt",
             "testing/constraints-3.8.txt",
+            "noxfile.py",
         ],
     )
 s.remove_staging_dirs()
@@ -56,14 +56,14 @@ templated_files = gcp.CommonTemplates().py_library(
     cov_level=100,
     microgenerator=True,
     versions=gcp.common.detect_versions(path="./google", default_first=True),
-    default_python_version="3.14"
 )
 s.move(
     templated_files,
     excludes=[
         ".coveragerc",
-        ".github/release-please.yml",
-        ".github/auto-label.yaml",
+        ".github/**",
+        ".kokoro/**",
+        "docs/conf.py",
         "docs/index.rst",
         "testing/constraints-3.7.txt",
     ],
@@ -74,20 +74,3 @@ python.py_samples(skip_readmes=True)
 # run format session for all directories which have a noxfile
 for noxfile in Path(".").glob("**/noxfile.py"):
     s.shell.run(["nox", "-s", "blacken"], cwd=noxfile.parent, hide_output=False)
-
-# --------------------------------------------------------------------------
-# Modify test configs
-# --------------------------------------------------------------------------
-
-# add shared environment variables to test configs
-tracked_subdirs = ["continuous", "presubmit", "samples"]
-for subdir in tracked_subdirs:
-    for path, subdirs, files in os.walk(f".kokoro/{subdir}"):
-        for name in files:
-            if name == "common.cfg":
-                file_path = os.path.join(path, name)
-                s.move(
-                    ".kokoro/common_env_vars.cfg",
-                    file_path,
-                    merge=lambda src, dst, _,: f"{dst}\n{src}",
-                )
