@@ -3220,12 +3220,10 @@ class AddInstanceTargetPoolRequest(proto.Message):
         proto.STRING,
         number=62796298,
     )
-    target_pools_add_instance_request_resource: "TargetPoolsAddInstanceRequest" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=428796404,
-            message="TargetPoolsAddInstanceRequest",
-        )
+    target_pools_add_instance_request_resource: "TargetPoolsAddInstanceRequest" = proto.Field(
+        proto.MESSAGE,
+        number=428796404,
+        message="TargetPoolsAddInstanceRequest",
     )
 
 
@@ -3636,12 +3634,10 @@ class AddResourcePoliciesDiskRequest(proto.Message):
         proto.STRING,
         number=3083677,
     )
-    disks_add_resource_policies_request_resource: "DisksAddResourcePoliciesRequest" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=496483363,
-            message="DisksAddResourcePoliciesRequest",
-        )
+    disks_add_resource_policies_request_resource: "DisksAddResourcePoliciesRequest" = proto.Field(
+        proto.MESSAGE,
+        number=496483363,
+        message="DisksAddResourcePoliciesRequest",
     )
     project: str = proto.Field(
         proto.STRING,
@@ -12766,16 +12762,12 @@ class AllocationAggregateReservation(proto.Message):
         number=319874039,
         optional=True,
     )
-    in_use_resources: MutableSequence[
-        "AllocationAggregateReservationReservedResourceInfo"
-    ] = proto.RepeatedField(
+    in_use_resources: MutableSequence["AllocationAggregateReservationReservedResourceInfo"] = proto.RepeatedField(
         proto.MESSAGE,
         number=409009107,
         message="AllocationAggregateReservationReservedResourceInfo",
     )
-    reserved_resources: MutableSequence[
-        "AllocationAggregateReservationReservedResourceInfo"
-    ] = proto.RepeatedField(
+    reserved_resources: MutableSequence["AllocationAggregateReservationReservedResourceInfo"] = proto.RepeatedField(
         proto.MESSAGE,
         number=213217742,
         message="AllocationAggregateReservationReservedResourceInfo",
@@ -12805,13 +12797,11 @@ class AllocationAggregateReservationReservedResourceInfo(proto.Message):
             This field is a member of `oneof`_ ``_accelerator``.
     """
 
-    accelerator: "AllocationAggregateReservationReservedResourceInfoAccelerator" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=424338027,
-            optional=True,
-            message="AllocationAggregateReservationReservedResourceInfoAccelerator",
-        )
+    accelerator: "AllocationAggregateReservationReservedResourceInfoAccelerator" = proto.Field(
+        proto.MESSAGE,
+        number=424338027,
+        optional=True,
+        message="AllocationAggregateReservationReservedResourceInfoAccelerator",
     )
 
 
@@ -12927,13 +12917,11 @@ class AllocationResourceStatus(proto.Message):
         optional=True,
         message="GroupMaintenanceInfo",
     )
-    specific_sku_allocation: "AllocationResourceStatusSpecificSKUAllocation" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=196231151,
-            optional=True,
-            message="AllocationResourceStatusSpecificSKUAllocation",
-        )
+    specific_sku_allocation: "AllocationResourceStatusSpecificSKUAllocation" = proto.Field(
+        proto.MESSAGE,
+        number=196231151,
+        optional=True,
+        message="AllocationResourceStatusSpecificSKUAllocation",
     )
 
 
@@ -13026,9 +13014,7 @@ class AllocationResourceStatusSpecificSKUAllocation(proto.Message):
     )
 
 
-class AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk(
-    proto.Message
-):
+class AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk(proto.Message):
     r"""
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
@@ -13165,9 +13151,7 @@ class AllocationSpecificSKUAllocationReservedInstanceProperties(proto.Message):
         number=463595119,
         message="AcceleratorConfig",
     )
-    local_ssds: MutableSequence[
-        "AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk"
-    ] = proto.RepeatedField(
+    local_ssds: MutableSequence["AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk"] = proto.RepeatedField(
         proto.MESSAGE,
         number=229951299,
         message="AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk",
@@ -13255,13 +13239,11 @@ class AllocationSpecificSKUReservation(proto.Message):
         number=493458877,
         optional=True,
     )
-    instance_properties: "AllocationSpecificSKUAllocationReservedInstanceProperties" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=215355165,
-            optional=True,
-            message="AllocationSpecificSKUAllocationReservedInstanceProperties",
-        )
+    instance_properties: "AllocationSpecificSKUAllocationReservedInstanceProperties" = proto.Field(
+        proto.MESSAGE,
+        number=215355165,
+        optional=True,
+        message="AllocationSpecificSKUAllocationReservedInstanceProperties",
     )
     source_instance_template: str = proto.Field(
         proto.STRING,
@@ -14781,9 +14763,7 @@ class Autoscaler(proto.Message):
         number=138946292,
         optional=True,
     )
-    scaling_schedule_status: MutableMapping[
-        str, "ScalingScheduleStatus"
-    ] = proto.MapField(
+    scaling_schedule_status: MutableMapping[str, "ScalingScheduleStatus"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=465950178,
@@ -15330,20 +15310,16 @@ class AutoscalingPolicy(proto.Message):
         optional=True,
         message="AutoscalingPolicyCpuUtilization",
     )
-    custom_metric_utilizations: MutableSequence[
-        "AutoscalingPolicyCustomMetricUtilization"
-    ] = proto.RepeatedField(
+    custom_metric_utilizations: MutableSequence["AutoscalingPolicyCustomMetricUtilization"] = proto.RepeatedField(
         proto.MESSAGE,
         number=131972850,
         message="AutoscalingPolicyCustomMetricUtilization",
     )
-    load_balancing_utilization: "AutoscalingPolicyLoadBalancingUtilization" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=429746403,
-            optional=True,
-            message="AutoscalingPolicyLoadBalancingUtilization",
-        )
+    load_balancing_utilization: "AutoscalingPolicyLoadBalancingUtilization" = proto.Field(
+        proto.MESSAGE,
+        number=429746403,
+        optional=True,
+        message="AutoscalingPolicyLoadBalancingUtilization",
     )
     max_num_replicas: int = proto.Field(
         proto.INT32,
@@ -15372,9 +15348,7 @@ class AutoscalingPolicy(proto.Message):
         optional=True,
         message="AutoscalingPolicyScaleInControl",
     )
-    scaling_schedules: MutableMapping[
-        str, "AutoscalingPolicyScalingSchedule"
-    ] = proto.MapField(
+    scaling_schedules: MutableMapping[str, "AutoscalingPolicyScalingSchedule"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=355416580,
@@ -16533,9 +16507,7 @@ class BackendBucketCdnPolicy(proto.Message):
         INVALID_CACHE_MODE = 381295560
         USE_ORIGIN_HEADERS = 55380261
 
-    bypass_cache_on_request_headers: MutableSequence[
-        "BackendBucketCdnPolicyBypassCacheOnRequestHeader"
-    ] = proto.RepeatedField(
+    bypass_cache_on_request_headers: MutableSequence["BackendBucketCdnPolicyBypassCacheOnRequestHeader"] = proto.RepeatedField(
         proto.MESSAGE,
         number=486203082,
         message="BackendBucketCdnPolicyBypassCacheOnRequestHeader",
@@ -16571,9 +16543,7 @@ class BackendBucketCdnPolicy(proto.Message):
         number=336110005,
         optional=True,
     )
-    negative_caching_policy: MutableSequence[
-        "BackendBucketCdnPolicyNegativeCachingPolicy"
-    ] = proto.RepeatedField(
+    negative_caching_policy: MutableSequence["BackendBucketCdnPolicyNegativeCachingPolicy"] = proto.RepeatedField(
         proto.MESSAGE,
         number=155359996,
         message="BackendBucketCdnPolicyNegativeCachingPolicy",
@@ -17977,9 +17947,7 @@ class BackendService(proto.Message):
         number=363890244,
         optional=True,
     )
-    locality_lb_policies: MutableSequence[
-        "BackendServiceLocalityLoadBalancingPolicyConfig"
-    ] = proto.RepeatedField(
+    locality_lb_policies: MutableSequence["BackendServiceLocalityLoadBalancingPolicyConfig"] = proto.RepeatedField(
         proto.MESSAGE,
         number=140982557,
         message="BackendServiceLocalityLoadBalancingPolicyConfig",
@@ -18397,9 +18365,7 @@ class BackendServiceCdnPolicy(proto.Message):
         INVALID_CACHE_MODE = 381295560
         USE_ORIGIN_HEADERS = 55380261
 
-    bypass_cache_on_request_headers: MutableSequence[
-        "BackendServiceCdnPolicyBypassCacheOnRequestHeader"
-    ] = proto.RepeatedField(
+    bypass_cache_on_request_headers: MutableSequence["BackendServiceCdnPolicyBypassCacheOnRequestHeader"] = proto.RepeatedField(
         proto.MESSAGE,
         number=486203082,
         message="BackendServiceCdnPolicyBypassCacheOnRequestHeader",
@@ -18435,9 +18401,7 @@ class BackendServiceCdnPolicy(proto.Message):
         number=336110005,
         optional=True,
     )
-    negative_caching_policy: MutableSequence[
-        "BackendServiceCdnPolicyNegativeCachingPolicy"
-    ] = proto.RepeatedField(
+    negative_caching_policy: MutableSequence["BackendServiceCdnPolicyNegativeCachingPolicy"] = proto.RepeatedField(
         proto.MESSAGE,
         number=155359996,
         message="BackendServiceCdnPolicyNegativeCachingPolicy",
@@ -19360,13 +19324,11 @@ class BackendServiceLocalityLoadBalancingPolicyConfig(proto.Message):
             This field is a member of `oneof`_ ``_policy``.
     """
 
-    custom_policy: "BackendServiceLocalityLoadBalancingPolicyConfigCustomPolicy" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=4818368,
-            optional=True,
-            message="BackendServiceLocalityLoadBalancingPolicyConfigCustomPolicy",
-        )
+    custom_policy: "BackendServiceLocalityLoadBalancingPolicyConfigCustomPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=4818368,
+        optional=True,
+        message="BackendServiceLocalityLoadBalancingPolicyConfigCustomPolicy",
     )
     policy: "BackendServiceLocalityLoadBalancingPolicyConfigPolicy" = proto.Field(
         proto.MESSAGE,
@@ -19628,13 +19590,11 @@ class BackendServiceNetworkPassThroughLbTrafficPolicy(proto.Message):
             This field is a member of `oneof`_ ``_zonal_affinity``.
     """
 
-    zonal_affinity: "BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=536266051,
-            optional=True,
-            message="BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity",
-        )
+    zonal_affinity: "BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity" = proto.Field(
+        proto.MESSAGE,
+        number=536266051,
+        optional=True,
+        message="BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity",
     )
 
 
@@ -19815,9 +19775,7 @@ class BackendServiceTlsSettings(proto.Message):
         number=114030,
         optional=True,
     )
-    subject_alt_names: MutableSequence[
-        "BackendServiceTlsSettingsSubjectAltName"
-    ] = proto.RepeatedField(
+    subject_alt_names: MutableSequence["BackendServiceTlsSettingsSubjectAltName"] = proto.RepeatedField(
         proto.MESSAGE,
         number=330029535,
         message="BackendServiceTlsSettingsSubjectAltName",
@@ -20955,9 +20913,7 @@ class BulkInsertInstanceResource(proto.Message):
         number=413815260,
         optional=True,
     )
-    per_instance_properties: MutableMapping[
-        str, "BulkInsertInstanceResourcePerInstanceProperties"
-    ] = proto.MapField(
+    per_instance_properties: MutableMapping[str, "BulkInsertInstanceResourcePerInstanceProperties"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=108502267,
@@ -21489,9 +21445,7 @@ class CalendarModeAdviceResponse(proto.Message):
             their obtainability and minimize cost.
     """
 
-    recommendations: MutableSequence[
-        "CalendarModeRecommendation"
-    ] = proto.RepeatedField(
+    recommendations: MutableSequence["CalendarModeRecommendation"] = proto.RepeatedField(
         proto.MESSAGE,
         number=324515802,
         message="CalendarModeRecommendation",
@@ -21539,9 +21493,7 @@ class CalendarModeRecommendation(proto.Message):
             correspond to keys specified in the request.
     """
 
-    recommendations_per_spec: MutableMapping[
-        str, "FutureResourcesRecommendation"
-    ] = proto.MapField(
+    recommendations_per_spec: MutableMapping[str, "FutureResourcesRecommendation"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=61331554,
@@ -23511,9 +23463,7 @@ class CustomErrorResponsePolicy(proto.Message):
             This field is a member of `oneof`_ ``_error_service``.
     """
 
-    error_response_rules: MutableSequence[
-        "CustomErrorResponsePolicyCustomErrorResponseRule"
-    ] = proto.RepeatedField(
+    error_response_rules: MutableSequence["CustomErrorResponsePolicyCustomErrorResponseRule"] = proto.RepeatedField(
         proto.MESSAGE,
         number=14620304,
         message="CustomErrorResponsePolicyCustomErrorResponseRule",
@@ -25964,12 +25914,10 @@ class DeleteNodesNodeGroupRequest(proto.Message):
         proto.STRING,
         number=469958146,
     )
-    node_groups_delete_nodes_request_resource: "NodeGroupsDeleteNodesRequest" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=183298962,
-            message="NodeGroupsDeleteNodesRequest",
-        )
+    node_groups_delete_nodes_request_resource: "NodeGroupsDeleteNodesRequest" = proto.Field(
+        proto.MESSAGE,
+        number=183298962,
+        message="NodeGroupsDeleteNodesRequest",
     )
     project: str = proto.Field(
         proto.STRING,
@@ -30020,9 +29968,7 @@ class Disk(proto.Message):
         optional=True,
         message="DiskAsyncReplication",
     )
-    async_secondary_disks: MutableMapping[
-        str, "DiskAsyncReplicationList"
-    ] = proto.MapField(
+    async_secondary_disks: MutableMapping[str, "DiskAsyncReplicationList"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=322925608,
@@ -30740,9 +30686,7 @@ class DiskResourceStatus(proto.Message):
         optional=True,
         message="DiskResourceStatusAsyncReplicationStatus",
     )
-    async_secondary_disks: MutableMapping[
-        str, "DiskResourceStatusAsyncReplicationStatus"
-    ] = proto.MapField(
+    async_secondary_disks: MutableMapping[str, "DiskResourceStatusAsyncReplicationStatus"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=322925608,
@@ -30854,9 +30798,7 @@ class DiskSettingsAccessLocation(proto.Message):
         POLICY_UNSPECIFIED = 197974922
         SPECIFIC_REGIONS = 454128082
 
-    locations: MutableMapping[
-        str, "DiskSettingsAccessLocationAccessLocationPreference"
-    ] = proto.MapField(
+    locations: MutableMapping[str, "DiskSettingsAccessLocationAccessLocationPreference"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=413423454,
@@ -33567,9 +33509,7 @@ class FirewallPolicyRule(proto.Message):
         proto.STRING,
         number=528230647,
     )
-    target_secure_tags: MutableSequence[
-        "FirewallPolicyRuleSecureTag"
-    ] = proto.RepeatedField(
+    target_secure_tags: MutableSequence["FirewallPolicyRuleSecureTag"] = proto.RepeatedField(
         proto.MESSAGE,
         number=468132403,
         message="FirewallPolicyRuleSecureTag",
@@ -33764,9 +33704,7 @@ class FirewallPolicyRuleMatcher(proto.Message):
         proto.STRING,
         number=119896492,
     )
-    layer4_configs: MutableSequence[
-        "FirewallPolicyRuleMatcherLayer4Config"
-    ] = proto.RepeatedField(
+    layer4_configs: MutableSequence["FirewallPolicyRuleMatcherLayer4Config"] = proto.RepeatedField(
         proto.MESSAGE,
         number=373534261,
         message="FirewallPolicyRuleMatcherLayer4Config",
@@ -33801,9 +33739,7 @@ class FirewallPolicyRuleMatcher(proto.Message):
         proto.STRING,
         number=99086742,
     )
-    src_secure_tags: MutableSequence[
-        "FirewallPolicyRuleSecureTag"
-    ] = proto.RepeatedField(
+    src_secure_tags: MutableSequence["FirewallPolicyRuleSecureTag"] = proto.RepeatedField(
         proto.MESSAGE,
         number=508791302,
         message="FirewallPolicyRuleSecureTag",
@@ -34802,9 +34738,7 @@ class ForwardingRule(proto.Message):
         number=44520962,
         optional=True,
     )
-    service_directory_registrations: MutableSequence[
-        "ForwardingRuleServiceDirectoryRegistration"
-    ] = proto.RepeatedField(
+    service_directory_registrations: MutableSequence["ForwardingRuleServiceDirectoryRegistration"] = proto.RepeatedField(
         proto.MESSAGE,
         number=223549694,
         message="ForwardingRuleServiceDirectoryRegistration",
@@ -35628,13 +35562,11 @@ class FutureReservationSpecificSKUProperties(proto.Message):
             This field is a member of `oneof`_ ``_total_count``.
     """
 
-    instance_properties: "AllocationSpecificSKUAllocationReservedInstanceProperties" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=215355165,
-            optional=True,
-            message="AllocationSpecificSKUAllocationReservedInstanceProperties",
-        )
+    instance_properties: "AllocationSpecificSKUAllocationReservedInstanceProperties" = proto.Field(
+        proto.MESSAGE,
+        number=215355165,
+        optional=True,
+        message="AllocationSpecificSKUAllocationReservedInstanceProperties",
     )
     source_instance_template: str = proto.Field(
         proto.STRING,
@@ -35803,13 +35735,11 @@ class FutureReservationStatus(proto.Message):
         proto.STRING,
         number=140217006,
     )
-    existing_matching_usage_info: "FutureReservationStatusExistingMatchingUsageInfo" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=509920602,
-            optional=True,
-            message="FutureReservationStatusExistingMatchingUsageInfo",
-        )
+    existing_matching_usage_info: "FutureReservationStatusExistingMatchingUsageInfo" = proto.Field(
+        proto.MESSAGE,
+        number=509920602,
+        optional=True,
+        message="FutureReservationStatusExistingMatchingUsageInfo",
     )
     fulfilled_count: int = proto.Field(
         proto.INT64,
@@ -35832,13 +35762,11 @@ class FutureReservationStatus(proto.Message):
         number=224718945,
         optional=True,
     )
-    specific_sku_properties: "FutureReservationStatusSpecificSKUProperties" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=108887106,
-            optional=True,
-            message="FutureReservationStatusSpecificSKUProperties",
-        )
+    specific_sku_properties: "FutureReservationStatusSpecificSKUProperties" = proto.Field(
+        proto.MESSAGE,
+        number=108887106,
+        optional=True,
+        message="FutureReservationStatusSpecificSKUProperties",
     )
 
 
@@ -35983,13 +35911,11 @@ class FutureReservationStatusLastKnownGoodState(proto.Message):
         number=422937596,
         optional=True,
     )
-    existing_matching_usage_info: "FutureReservationStatusExistingMatchingUsageInfo" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=509920602,
-            optional=True,
-            message="FutureReservationStatusExistingMatchingUsageInfo",
-        )
+    existing_matching_usage_info: "FutureReservationStatusExistingMatchingUsageInfo" = proto.Field(
+        proto.MESSAGE,
+        number=509920602,
+        optional=True,
+        message="FutureReservationStatusExistingMatchingUsageInfo",
     )
     future_reservation_specs: "FutureReservationStatusLastKnownGoodStateFutureReservationSpecs" = proto.Field(
         proto.MESSAGE,
@@ -36390,9 +36316,7 @@ class FutureResourcesRecommendation(proto.Message):
         number=290430901,
         optional=True,
     )
-    other_locations: MutableMapping[
-        str, "FutureResourcesRecommendationOtherLocation"
-    ] = proto.MapField(
+    other_locations: MutableMapping[str, "FutureResourcesRecommendationOtherLocation"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=179322095,
@@ -36722,9 +36646,7 @@ class FutureResourcesSpecLocationPolicy(proto.Message):
             ALLOWed.
     """
 
-    locations: MutableMapping[
-        str, "FutureResourcesSpecLocationPolicyLocation"
-    ] = proto.MapField(
+    locations: MutableMapping[str, "FutureResourcesSpecLocationPolicyLocation"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=413423454,
@@ -36803,9 +36725,7 @@ class FutureResourcesSpecSpecificSKUResources(proto.Message):
         number=77317349,
         optional=True,
     )
-    local_ssd_partitions: MutableSequence[
-        "FutureResourcesSpecLocalSsdPartition"
-    ] = proto.RepeatedField(
+    local_ssd_partitions: MutableSequence["FutureResourcesSpecLocalSsdPartition"] = proto.RepeatedField(
         proto.MESSAGE,
         number=470688568,
         message="FutureResourcesSpecLocalSsdPartition",
@@ -46063,9 +45983,7 @@ class HttpRouteAction(proto.Message):
         optional=True,
         message="UrlRewrite",
     )
-    weighted_backend_services: MutableSequence[
-        "WeightedBackendService"
-    ] = proto.RepeatedField(
+    weighted_backend_services: MutableSequence["WeightedBackendService"] = proto.RepeatedField(
         proto.MESSAGE,
         number=337028049,
         message="WeightedBackendService",
@@ -46390,9 +46308,7 @@ class HttpRouteRuleMatch(proto.Message):
         number=257898968,
         optional=True,
     )
-    query_parameter_matches: MutableSequence[
-        "HttpQueryParameterMatch"
-    ] = proto.RepeatedField(
+    query_parameter_matches: MutableSequence["HttpQueryParameterMatch"] = proto.RepeatedField(
         proto.MESSAGE,
         number=286231270,
         message="HttpQueryParameterMatch",
@@ -53253,9 +53169,7 @@ class InstanceGroupManager(proto.Message):
         optional=True,
         message="InstanceGroupManagerAllInstancesConfig",
     )
-    auto_healing_policies: MutableSequence[
-        "InstanceGroupManagerAutoHealingPolicy"
-    ] = proto.RepeatedField(
+    auto_healing_policies: MutableSequence["InstanceGroupManagerAutoHealingPolicy"] = proto.RepeatedField(
         proto.MESSAGE,
         number=456799109,
         message="InstanceGroupManagerAutoHealingPolicy",
@@ -53302,26 +53216,22 @@ class InstanceGroupManager(proto.Message):
         number=3355,
         optional=True,
     )
-    instance_flexibility_policy: "InstanceGroupManagerInstanceFlexibilityPolicy" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=26937090,
-            optional=True,
-            message="InstanceGroupManagerInstanceFlexibilityPolicy",
-        )
+    instance_flexibility_policy: "InstanceGroupManagerInstanceFlexibilityPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=26937090,
+        optional=True,
+        message="InstanceGroupManagerInstanceFlexibilityPolicy",
     )
     instance_group: str = proto.Field(
         proto.STRING,
         number=81095253,
         optional=True,
     )
-    instance_lifecycle_policy: "InstanceGroupManagerInstanceLifecyclePolicy" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=447961617,
-            optional=True,
-            message="InstanceGroupManagerInstanceLifecyclePolicy",
-        )
+    instance_lifecycle_policy: "InstanceGroupManagerInstanceLifecyclePolicy" = proto.Field(
+        proto.MESSAGE,
+        number=447961617,
+        optional=True,
+        message="InstanceGroupManagerInstanceLifecyclePolicy",
     )
     instance_template: str = proto.Field(
         proto.STRING,
@@ -53785,9 +53695,7 @@ class InstanceGroupManagerInstanceFlexibilityPolicy(proto.Message):
             This field is a member of `oneof`_ ``_provisioning_model_mix``.
     """
 
-    instance_selections: MutableMapping[
-        str, "InstanceGroupManagerInstanceFlexibilityPolicyInstanceSelection"
-    ] = proto.MapField(
+    instance_selections: MutableMapping[str, "InstanceGroupManagerInstanceFlexibilityPolicyInstanceSelection"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=22954577,
@@ -54642,13 +54550,11 @@ class InstanceGroupManagerStatus(proto.Message):
         number=517258967,
         optional=True,
     )
-    bulk_instance_operation: "InstanceGroupManagerStatusBulkInstanceOperation" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=501667466,
-            optional=True,
-            message="InstanceGroupManagerStatusBulkInstanceOperation",
-        )
+    bulk_instance_operation: "InstanceGroupManagerStatusBulkInstanceOperation" = proto.Field(
+        proto.MESSAGE,
+        number=501667466,
+        optional=True,
+        message="InstanceGroupManagerStatusBulkInstanceOperation",
     )
     is_stable: bool = proto.Field(
         proto.BOOL,
@@ -54807,13 +54713,11 @@ class InstanceGroupManagerStatusStateful(proto.Message):
         number=46302913,
         optional=True,
     )
-    per_instance_configs: "InstanceGroupManagerStatusStatefulPerInstanceConfigs" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=526265001,
-            optional=True,
-            message="InstanceGroupManagerStatusStatefulPerInstanceConfigs",
-        )
+    per_instance_configs: "InstanceGroupManagerStatusStatefulPerInstanceConfigs" = proto.Field(
+        proto.MESSAGE,
+        number=526265001,
+        optional=True,
+        message="InstanceGroupManagerStatusStatefulPerInstanceConfigs",
     )
 
 
@@ -55674,9 +55578,7 @@ class InstanceGroupManagersScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    instance_group_managers: MutableSequence[
-        "InstanceGroupManager"
-    ] = proto.RepeatedField(
+    instance_group_managers: MutableSequence["InstanceGroupManager"] = proto.RepeatedField(
         proto.MESSAGE,
         number=214072592,
         message="InstanceGroupManager",
@@ -55697,9 +55599,7 @@ class InstanceGroupManagersSetAutoHealingRequest(proto.Message):
 
     """
 
-    auto_healing_policies: MutableSequence[
-        "InstanceGroupManagerAutoHealingPolicy"
-    ] = proto.RepeatedField(
+    auto_healing_policies: MutableSequence["InstanceGroupManagerAutoHealingPolicy"] = proto.RepeatedField(
         proto.MESSAGE,
         number=456799109,
         message="InstanceGroupManagerAutoHealingPolicy",
@@ -56256,13 +56156,11 @@ class InstanceManagedByIgmError(proto.Message):
         optional=True,
         message="InstanceManagedByIgmErrorManagedInstanceError",
     )
-    instance_action_details: "InstanceManagedByIgmErrorInstanceActionDetails" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=292224547,
-            optional=True,
-            message="InstanceManagedByIgmErrorInstanceActionDetails",
-        )
+    instance_action_details: "InstanceManagedByIgmErrorInstanceActionDetails" = proto.Field(
+        proto.MESSAGE,
+        number=292224547,
+        optional=True,
+        message="InstanceManagedByIgmErrorInstanceActionDetails",
     )
     timestamp: str = proto.Field(
         proto.STRING,
@@ -57444,9 +57342,7 @@ class InstancesBulkInsertOperationMetadata(proto.Message):
             name is key). Example key: zones/us-central1-a
     """
 
-    per_location_status: MutableMapping[
-        str, "BulkInsertOperationStatus"
-    ] = proto.MapField(
+    per_location_status: MutableMapping[str, "BulkInsertOperationStatus"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=167851162,
@@ -57467,9 +57363,7 @@ class InstancesGetEffectiveFirewallsResponse(proto.Message):
             policies.
     """
 
-    firewall_policys: MutableSequence[
-        "InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy"
-    ] = proto.RepeatedField(
+    firewall_policys: MutableSequence["InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy"] = proto.RepeatedField(
         proto.MESSAGE,
         number=410985794,
         message="InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy",
@@ -57479,9 +57373,7 @@ class InstancesGetEffectiveFirewallsResponse(proto.Message):
         number=272245619,
         message="Firewall",
     )
-    organization_firewalls: MutableSequence[
-        "InstancesGetEffectiveFirewallsResponseOrganizationFirewallPolicy"
-    ] = proto.RepeatedField(
+    organization_firewalls: MutableSequence["InstancesGetEffectiveFirewallsResponseOrganizationFirewallPolicy"] = proto.RepeatedField(
         proto.MESSAGE,
         number=466315111,
         message="InstancesGetEffectiveFirewallsResponseOrganizationFirewallPolicy",
@@ -57684,9 +57576,7 @@ class InstancesReportHostAsFaultyRequest(proto.Message):
         number=95871619,
         optional=True,
     )
-    fault_reasons: MutableSequence[
-        "InstancesReportHostAsFaultyRequestFaultReason"
-    ] = proto.RepeatedField(
+    fault_reasons: MutableSequence["InstancesReportHostAsFaultyRequestFaultReason"] = proto.RepeatedField(
         proto.MESSAGE,
         number=168056210,
         message="InstancesReportHostAsFaultyRequestFaultReason",
@@ -58930,13 +58820,11 @@ class Interconnect(proto.Message):
         number=445675089,
         optional=True,
     )
-    application_aware_interconnect: "InterconnectApplicationAwareInterconnect" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=429095966,
-            optional=True,
-            message="InterconnectApplicationAwareInterconnect",
-        )
+    application_aware_interconnect: "InterconnectApplicationAwareInterconnect" = proto.Field(
+        proto.MESSAGE,
+        number=429095966,
+        optional=True,
+        message="InterconnectApplicationAwareInterconnect",
     )
     available_features: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -58962,9 +58850,7 @@ class Interconnect(proto.Message):
         number=422937596,
         optional=True,
     )
-    expected_outages: MutableSequence[
-        "InterconnectOutageNotification"
-    ] = proto.RepeatedField(
+    expected_outages: MutableSequence["InterconnectOutageNotification"] = proto.RepeatedField(
         proto.MESSAGE,
         number=264484123,
         message="InterconnectOutageNotification",
@@ -59135,9 +59021,7 @@ class InterconnectApplicationAwareInterconnect(proto.Message):
         number=262813286,
         optional=True,
     )
-    shape_average_percentages: MutableSequence[
-        "InterconnectApplicationAwareInterconnectBandwidthPercentage"
-    ] = proto.RepeatedField(
+    shape_average_percentages: MutableSequence["InterconnectApplicationAwareInterconnectBandwidthPercentage"] = proto.RepeatedField(
         proto.MESSAGE,
         number=259857497,
         message="InterconnectApplicationAwareInterconnectBandwidthPercentage",
@@ -59228,9 +59112,7 @@ class InterconnectApplicationAwareInterconnectBandwidthPercentagePolicy(proto.Me
             Percent.
     """
 
-    bandwidth_percentages: MutableSequence[
-        "InterconnectApplicationAwareInterconnectBandwidthPercentage"
-    ] = proto.RepeatedField(
+    bandwidth_percentages: MutableSequence["InterconnectApplicationAwareInterconnectBandwidthPercentage"] = proto.RepeatedField(
         proto.MESSAGE,
         number=233373323,
         message="InterconnectApplicationAwareInterconnectBandwidthPercentage",
@@ -59935,13 +59817,11 @@ class InterconnectAttachment(proto.Message):
         number=521282701,
         optional=True,
     )
-    configuration_constraints: "InterconnectAttachmentConfigurationConstraints" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=179681389,
-            optional=True,
-            message="InterconnectAttachmentConfigurationConstraints",
-        )
+    configuration_constraints: "InterconnectAttachmentConfigurationConstraints" = proto.Field(
+        proto.MESSAGE,
+        number=179681389,
+        optional=True,
+        message="InterconnectAttachmentConfigurationConstraints",
     )
     creation_timestamp: str = proto.Field(
         proto.STRING,
@@ -60255,9 +60135,7 @@ class InterconnectAttachmentConfigurationConstraints(proto.Message):
         number=373093386,
         optional=True,
     )
-    bgp_peer_asn_ranges: MutableSequence[
-        "InterconnectAttachmentConfigurationConstraintsBgpPeerASNRange"
-    ] = proto.RepeatedField(
+    bgp_peer_asn_ranges: MutableSequence["InterconnectAttachmentConfigurationConstraintsBgpPeerASNRange"] = proto.RepeatedField(
         proto.MESSAGE,
         number=475946370,
         message="InterconnectAttachmentConfigurationConstraintsBgpPeerASNRange",
@@ -60370,9 +60248,7 @@ class InterconnectAttachmentGroup(proto.Message):
             This field is a member of `oneof`_ ``_self_link``.
     """
 
-    attachments: MutableMapping[
-        str, "InterconnectAttachmentGroupAttachment"
-    ] = proto.MapField(
+    attachments: MutableMapping[str, "InterconnectAttachmentGroupAttachment"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=334744496,
@@ -60470,13 +60346,11 @@ class InterconnectAttachmentGroupConfigured(proto.Message):
             This field is a member of `oneof`_ ``_availability_sla``.
     """
 
-    availability_sla: "InterconnectAttachmentGroupConfiguredAvailabilitySLA" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=472702020,
-            optional=True,
-            message="InterconnectAttachmentGroupConfiguredAvailabilitySLA",
-        )
+    availability_sla: "InterconnectAttachmentGroupConfiguredAvailabilitySLA" = proto.Field(
+        proto.MESSAGE,
+        number=472702020,
+        optional=True,
+        message="InterconnectAttachmentGroupConfiguredAvailabilitySLA",
     )
 
 
@@ -60524,18 +60398,14 @@ class InterconnectAttachmentGroupConfiguredAvailabilitySLA(proto.Message):
         number=144173712,
         optional=True,
     )
-    intended_sla_blockers: MutableSequence[
-        "InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers"
-    ] = proto.RepeatedField(
+    intended_sla_blockers: MutableSequence["InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers"] = proto.RepeatedField(
         proto.MESSAGE,
         number=448370308,
         message="InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers",
     )
 
 
-class InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers(
-    proto.Message
-):
+class InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers(proto.Message):
     r"""[Output Only] Reasons why configuration.availabilitySLA.sla differs
     from intent.availabilitySLA. This list is empty if and only if those
     are the same.
@@ -60701,9 +60571,7 @@ class InterconnectAttachmentGroupLogicalStructure(proto.Message):
 
     """
 
-    regions: MutableSequence[
-        "InterconnectAttachmentGroupLogicalStructureRegion"
-    ] = proto.RepeatedField(
+    regions: MutableSequence["InterconnectAttachmentGroupLogicalStructureRegion"] = proto.RepeatedField(
         proto.MESSAGE,
         number=12367871,
         message="InterconnectAttachmentGroupLogicalStructureRegion",
@@ -60724,9 +60592,7 @@ class InterconnectAttachmentGroupLogicalStructureRegion(proto.Message):
             This field is a member of `oneof`_ ``_region``.
     """
 
-    metros: MutableSequence[
-        "InterconnectAttachmentGroupLogicalStructureRegionMetro"
-    ] = proto.RepeatedField(
+    metros: MutableSequence["InterconnectAttachmentGroupLogicalStructureRegionMetro"] = proto.RepeatedField(
         proto.MESSAGE,
         number=533067386,
         message="InterconnectAttachmentGroupLogicalStructureRegionMetro",
@@ -60756,9 +60622,7 @@ class InterconnectAttachmentGroupLogicalStructureRegionMetro(proto.Message):
             This field is a member of `oneof`_ ``_metro``.
     """
 
-    facilities: MutableSequence[
-        "InterconnectAttachmentGroupLogicalStructureRegionMetroFacility"
-    ] = proto.RepeatedField(
+    facilities: MutableSequence["InterconnectAttachmentGroupLogicalStructureRegionMetroFacility"] = proto.RepeatedField(
         proto.MESSAGE,
         number=536683137,
         message="InterconnectAttachmentGroupLogicalStructureRegionMetroFacility",
@@ -60791,9 +60655,7 @@ class InterconnectAttachmentGroupLogicalStructureRegionMetroFacility(proto.Messa
         number=501116579,
         optional=True,
     )
-    zones: MutableSequence[
-        "InterconnectAttachmentGroupLogicalStructureRegionMetroFacilityZone"
-    ] = proto.RepeatedField(
+    zones: MutableSequence["InterconnectAttachmentGroupLogicalStructureRegionMetroFacilityZone"] = proto.RepeatedField(
         proto.MESSAGE,
         number=116085319,
         message="InterconnectAttachmentGroupLogicalStructureRegionMetroFacilityZone",
@@ -60996,9 +60858,7 @@ class InterconnectAttachmentGroupsOperationalStatus(proto.Message):
         FULLY_UP = 504176464
         UNSPECIFIED = 526786327
 
-    attachment_statuses: MutableSequence[
-        "InterconnectAttachmentGroupsOperationalStatusAttachmentStatus"
-    ] = proto.RepeatedField(
+    attachment_statuses: MutableSequence["InterconnectAttachmentGroupsOperationalStatusAttachmentStatus"] = proto.RepeatedField(
         proto.MESSAGE,
         number=491132860,
         message="InterconnectAttachmentGroupsOperationalStatusAttachmentStatus",
@@ -61330,9 +61190,7 @@ class InterconnectAttachmentsScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    interconnect_attachments: MutableSequence[
-        "InterconnectAttachment"
-    ] = proto.RepeatedField(
+    interconnect_attachments: MutableSequence["InterconnectAttachment"] = proto.RepeatedField(
         proto.MESSAGE,
         number=425388415,
         message="InterconnectAttachment",
@@ -61467,9 +61325,7 @@ class InterconnectDiagnostics(proto.Message):
         BUNDLE_OPERATIONAL_STATUS_DOWN = 453842693
         BUNDLE_OPERATIONAL_STATUS_UP = 161366462
 
-    arp_caches: MutableSequence[
-        "InterconnectDiagnosticsARPEntry"
-    ] = proto.RepeatedField(
+    arp_caches: MutableSequence["InterconnectDiagnosticsARPEntry"] = proto.RepeatedField(
         proto.MESSAGE,
         number=414591761,
         message="InterconnectDiagnosticsARPEntry",
@@ -61737,9 +61593,7 @@ class InterconnectDiagnosticsLinkStatus(proto.Message):
         LINK_OPERATIONAL_STATUS_DOWN = 281653885
         LINK_OPERATIONAL_STATUS_UP = 305879862
 
-    arp_caches: MutableSequence[
-        "InterconnectDiagnosticsARPEntry"
-    ] = proto.RepeatedField(
+    arp_caches: MutableSequence["InterconnectDiagnosticsARPEntry"] = proto.RepeatedField(
         proto.MESSAGE,
         number=414591761,
         message="InterconnectDiagnosticsARPEntry",
@@ -61921,9 +61775,7 @@ class InterconnectGroup(proto.Message):
         optional=True,
         message="InterconnectGroupIntent",
     )
-    interconnects: MutableMapping[
-        str, "InterconnectGroupInterconnect"
-    ] = proto.MapField(
+    interconnects: MutableMapping[str, "InterconnectGroupInterconnect"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=520187301,
@@ -62015,9 +61867,7 @@ class InterconnectGroupConfiguredTopologyCapability(proto.Message):
         PRODUCTION_NON_CRITICAL = 117399223
         UNSPECIFIED = 526786327
 
-    intended_capability_blockers: MutableSequence[
-        "InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers"
-    ] = proto.RepeatedField(
+    intended_capability_blockers: MutableSequence["InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers"] = proto.RepeatedField(
         proto.MESSAGE,
         number=531644140,
         message="InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers",
@@ -62029,9 +61879,7 @@ class InterconnectGroupConfiguredTopologyCapability(proto.Message):
     )
 
 
-class InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers(
-    proto.Message
-):
+class InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers(proto.Message):
     r"""[Output Only] Reasons why configuration.topologyCapability.sla
     differs from intent.topologyCapability. This list is empty if and
     only if those are the same.
@@ -62210,9 +62058,7 @@ class InterconnectGroupPhysicalStructure(proto.Message):
 
     """
 
-    metros: MutableSequence[
-        "InterconnectGroupPhysicalStructureMetros"
-    ] = proto.RepeatedField(
+    metros: MutableSequence["InterconnectGroupPhysicalStructureMetros"] = proto.RepeatedField(
         proto.MESSAGE,
         number=533067386,
         message="InterconnectGroupPhysicalStructureMetros",
@@ -62235,9 +62081,7 @@ class InterconnectGroupPhysicalStructureMetros(proto.Message):
             This field is a member of `oneof`_ ``_metro``.
     """
 
-    facilities: MutableSequence[
-        "InterconnectGroupPhysicalStructureMetrosFacilities"
-    ] = proto.RepeatedField(
+    facilities: MutableSequence["InterconnectGroupPhysicalStructureMetrosFacilities"] = proto.RepeatedField(
         proto.MESSAGE,
         number=536683137,
         message="InterconnectGroupPhysicalStructureMetrosFacilities",
@@ -62272,9 +62116,7 @@ class InterconnectGroupPhysicalStructureMetrosFacilities(proto.Message):
         number=501116579,
         optional=True,
     )
-    zones: MutableSequence[
-        "InterconnectGroupPhysicalStructureMetrosFacilitiesZones"
-    ] = proto.RepeatedField(
+    zones: MutableSequence["InterconnectGroupPhysicalStructureMetrosFacilitiesZones"] = proto.RepeatedField(
         proto.MESSAGE,
         number=116085319,
         message="InterconnectGroupPhysicalStructureMetrosFacilitiesZones",
@@ -62358,20 +62200,16 @@ class InterconnectGroupsCreateMembers(proto.Message):
         number=164408000,
         optional=True,
     )
-    interconnects: MutableSequence[
-        "InterconnectGroupsCreateMembersInterconnectInput"
-    ] = proto.RepeatedField(
+    interconnects: MutableSequence["InterconnectGroupsCreateMembersInterconnectInput"] = proto.RepeatedField(
         proto.MESSAGE,
         number=520187301,
         message="InterconnectGroupsCreateMembersInterconnectInput",
     )
-    template_interconnect: "InterconnectGroupsCreateMembersInterconnectInput" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=224745523,
-            optional=True,
-            message="InterconnectGroupsCreateMembersInterconnectInput",
-        )
+    template_interconnect: "InterconnectGroupsCreateMembersInterconnectInput" = proto.Field(
+        proto.MESSAGE,
+        number=224745523,
+        optional=True,
+        message="InterconnectGroupsCreateMembersInterconnectInput",
     )
 
 
@@ -62806,9 +62644,7 @@ class InterconnectGroupsOperationalStatus(proto.Message):
         optional=True,
         message="InterconnectGroupIntent",
     )
-    interconnect_statuses: MutableSequence[
-        "InterconnectGroupsOperationalStatusInterconnectStatus"
-    ] = proto.RepeatedField(
+    interconnect_statuses: MutableSequence["InterconnectGroupsOperationalStatusInterconnectStatus"] = proto.RepeatedField(
         proto.MESSAGE,
         number=446756017,
         message="InterconnectGroupsOperationalStatusInterconnectStatus",
@@ -63223,9 +63059,7 @@ class InterconnectLocation(proto.Message):
         number=30525366,
         optional=True,
     )
-    cross_site_interconnect_infos: MutableSequence[
-        "InterconnectLocationCrossSiteInterconnectInfo"
-    ] = proto.RepeatedField(
+    cross_site_interconnect_infos: MutableSequence["InterconnectLocationCrossSiteInterconnectInfo"] = proto.RepeatedField(
         proto.MESSAGE,
         number=248573837,
         message="InterconnectLocationCrossSiteInterconnectInfo",
@@ -63265,9 +63099,7 @@ class InterconnectLocation(proto.Message):
         number=536567094,
         optional=True,
     )
-    region_infos: MutableSequence[
-        "InterconnectLocationRegionInfo"
-    ] = proto.RepeatedField(
+    region_infos: MutableSequence["InterconnectLocationRegionInfo"] = proto.RepeatedField(
         proto.MESSAGE,
         number=312194170,
         message="InterconnectLocationRegionInfo",
@@ -63277,9 +63109,7 @@ class InterconnectLocation(proto.Message):
         number=456214797,
         optional=True,
     )
-    single_region_production_critical_peer_locations: MutableSequence[
-        str
-    ] = proto.RepeatedField(
+    single_region_production_critical_peer_locations: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=439537103,
     )
@@ -63504,9 +63334,7 @@ class InterconnectMacsec(proto.Message):
         number=532597451,
         optional=True,
     )
-    pre_shared_keys: MutableSequence[
-        "InterconnectMacsecPreSharedKey"
-    ] = proto.RepeatedField(
+    pre_shared_keys: MutableSequence["InterconnectMacsecPreSharedKey"] = proto.RepeatedField(
         proto.MESSAGE,
         number=420308466,
         message="InterconnectMacsecPreSharedKey",
@@ -63529,9 +63357,7 @@ class InterconnectMacsecConfig(proto.Message):
             link.
     """
 
-    pre_shared_keys: MutableSequence[
-        "InterconnectMacsecConfigPreSharedKey"
-    ] = proto.RepeatedField(
+    pre_shared_keys: MutableSequence["InterconnectMacsecConfigPreSharedKey"] = proto.RepeatedField(
         proto.MESSAGE,
         number=420308466,
         message="InterconnectMacsecConfigPreSharedKey",
@@ -64120,9 +63946,7 @@ class InterconnectRemoteLocation(proto.Message):
         number=536567094,
         optional=True,
     )
-    permitted_connections: MutableSequence[
-        "InterconnectRemoteLocationPermittedConnections"
-    ] = proto.RepeatedField(
+    permitted_connections: MutableSequence["InterconnectRemoteLocationPermittedConnections"] = proto.RepeatedField(
         proto.MESSAGE,
         number=442063278,
         message="InterconnectRemoteLocationPermittedConnections",
@@ -64250,13 +64074,11 @@ class InterconnectRemoteLocationConstraints(proto.Message):
         number=478214506,
         optional=True,
     )
-    subnet_length_range: "InterconnectRemoteLocationConstraintsSubnetLengthRange" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=184473670,
-            optional=True,
-            message="InterconnectRemoteLocationConstraintsSubnetLengthRange",
-        )
+    subnet_length_range: "InterconnectRemoteLocationConstraintsSubnetLengthRange" = proto.Field(
+        proto.MESSAGE,
+        number=184473670,
+        optional=True,
+        message="InterconnectRemoteLocationConstraintsSubnetLengthRange",
     )
 
 
@@ -82373,12 +82195,10 @@ class ListXpnHostsProjectsRequest(proto.Message):
         proto.STRING,
         number=227560217,
     )
-    projects_list_xpn_hosts_request_resource: "ProjectsListXpnHostsRequest" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=238266391,
-            message="ProjectsListXpnHostsRequest",
-        )
+    projects_list_xpn_hosts_request_resource: "ProjectsListXpnHostsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=238266391,
+        message="ProjectsListXpnHostsRequest",
     )
     return_partial_success: bool = proto.Field(
         proto.BOOL,
@@ -83100,9 +82920,7 @@ class MachineImage(proto.Message):
         number=456214797,
         optional=True,
     )
-    source_disk_encryption_keys: MutableSequence[
-        "SourceDiskEncryptionKey"
-    ] = proto.RepeatedField(
+    source_disk_encryption_keys: MutableSequence["SourceDiskEncryptionKey"] = proto.RepeatedField(
         proto.MESSAGE,
         number=370408498,
         message="SourceDiskEncryptionKey",
@@ -83885,9 +83703,7 @@ class ManagedInstance(proto.Message):
         number=18257045,
         optional=True,
     )
-    instance_health: MutableSequence[
-        "ManagedInstanceInstanceHealth"
-    ] = proto.RepeatedField(
+    instance_health: MutableSequence["ManagedInstanceInstanceHealth"] = proto.RepeatedField(
         proto.MESSAGE,
         number=382667078,
         message="ManagedInstanceInstanceHealth",
@@ -84790,9 +84606,7 @@ class MultiMigStatus(proto.Message):
             supported.
     """
 
-    applied_accelerator_topologies: MutableSequence[
-        "MultiMigStatusAcceleratorTopology"
-    ] = proto.RepeatedField(
+    applied_accelerator_topologies: MutableSequence["MultiMigStatusAcceleratorTopology"] = proto.RepeatedField(
         proto.MESSAGE,
         number=481392547,
         message="MultiMigStatusAcceleratorTopology",
@@ -85041,9 +84855,7 @@ class NatIpInfo(proto.Message):
             This field is a member of `oneof`_ ``_nat_name``.
     """
 
-    nat_ip_info_mappings: MutableSequence[
-        "NatIpInfoNatIpInfoMapping"
-    ] = proto.RepeatedField(
+    nat_ip_info_mappings: MutableSequence["NatIpInfoNatIpInfoMapping"] = proto.RepeatedField(
         proto.MESSAGE,
         number=241401884,
         message="NatIpInfoNatIpInfoMapping",
@@ -85520,9 +85332,7 @@ class NetworkAttachment(proto.Message):
         ACCEPT_MANUAL = 373061341
         INVALID = 530283991
 
-    connection_endpoints: MutableSequence[
-        "NetworkAttachmentConnectedEndpoint"
-    ] = proto.RepeatedField(
+    connection_endpoints: MutableSequence["NetworkAttachmentConnectedEndpoint"] = proto.RepeatedField(
         proto.MESSAGE,
         number=326078813,
         message="NetworkAttachmentConnectedEndpoint",
@@ -86072,9 +85882,7 @@ class NetworkEdgeSecurityServiceAggregatedList(proto.Message):
         number=3355,
         optional=True,
     )
-    items: MutableMapping[
-        str, "NetworkEdgeSecurityServicesScopedList"
-    ] = proto.MapField(
+    items: MutableMapping[str, "NetworkEdgeSecurityServicesScopedList"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=100526016,
@@ -86123,9 +85931,7 @@ class NetworkEdgeSecurityServicesScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    network_edge_security_services: MutableSequence[
-        "NetworkEdgeSecurityService"
-    ] = proto.RepeatedField(
+    network_edge_security_services: MutableSequence["NetworkEdgeSecurityService"] = proto.RepeatedField(
         proto.MESSAGE,
         number=35530156,
         message="NetworkEdgeSecurityService",
@@ -87154,9 +86960,7 @@ class NetworkEndpointGroupsListEndpointsRequest(proto.Message):
         SHOW = 2544381
         SKIP = 2547071
 
-    endpoint_filters: MutableSequence[
-        "NetworkEndpointGroupsListEndpointsRequestNetworkEndpointFilter"
-    ] = proto.RepeatedField(
+    endpoint_filters: MutableSequence["NetworkEndpointGroupsListEndpointsRequestNetworkEndpointFilter"] = proto.RepeatedField(
         proto.MESSAGE,
         number=382665553,
         message="NetworkEndpointGroupsListEndpointsRequestNetworkEndpointFilter",
@@ -87271,9 +87075,7 @@ class NetworkEndpointGroupsScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    network_endpoint_groups: MutableSequence[
-        "NetworkEndpointGroup"
-    ] = proto.RepeatedField(
+    network_endpoint_groups: MutableSequence["NetworkEndpointGroup"] = proto.RepeatedField(
         proto.MESSAGE,
         number=29346733,
         message="NetworkEndpointGroup",
@@ -88175,13 +87977,11 @@ class NetworkPeeringConnectionStatus(proto.Message):
         optional=True,
         message="NetworkPeeringConnectionStatusConsensusState",
     )
-    traffic_configuration: "NetworkPeeringConnectionStatusTrafficConfiguration" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=133016116,
-            optional=True,
-            message="NetworkPeeringConnectionStatusTrafficConfiguration",
-        )
+    traffic_configuration: "NetworkPeeringConnectionStatusTrafficConfiguration" = proto.Field(
+        proto.MESSAGE,
+        number=133016116,
+        optional=True,
+        message="NetworkPeeringConnectionStatusTrafficConfiguration",
     )
     update_strategy: str = proto.Field(
         proto.STRING,
@@ -88535,9 +88335,7 @@ class NetworkPolicy(proto.Message):
         number=44520962,
         optional=True,
     )
-    traffic_classification_rules: MutableSequence[
-        "NetworkPolicyTrafficClassificationRule"
-    ] = proto.RepeatedField(
+    traffic_classification_rules: MutableSequence["NetworkPolicyTrafficClassificationRule"] = proto.RepeatedField(
         proto.MESSAGE,
         number=291759200,
         message="NetworkPolicyTrafficClassificationRule",
@@ -88844,9 +88642,7 @@ class NetworkPolicyTrafficClassificationRule(proto.Message):
         number=388342037,
         optional=True,
     )
-    target_secure_tags: MutableSequence[
-        "NetworkPolicyTrafficClassificationRuleSecureTag"
-    ] = proto.RepeatedField(
+    target_secure_tags: MutableSequence["NetworkPolicyTrafficClassificationRuleSecureTag"] = proto.RepeatedField(
         proto.MESSAGE,
         number=468132403,
         message="NetworkPolicyTrafficClassificationRuleSecureTag",
@@ -88982,9 +88778,7 @@ class NetworkPolicyTrafficClassificationRuleMatcher(proto.Message):
         proto.STRING,
         number=337357713,
     )
-    layer4_configs: MutableSequence[
-        "NetworkPolicyTrafficClassificationRuleMatcherLayer4Config"
-    ] = proto.RepeatedField(
+    layer4_configs: MutableSequence["NetworkPolicyTrafficClassificationRuleMatcherLayer4Config"] = proto.RepeatedField(
         proto.MESSAGE,
         number=373534261,
         message="NetworkPolicyTrafficClassificationRuleMatcherLayer4Config",
@@ -90524,9 +90318,7 @@ class NetworksGetEffectiveFirewallsResponse(proto.Message):
             policies.
     """
 
-    firewall_policys: MutableSequence[
-        "NetworksGetEffectiveFirewallsResponseEffectiveFirewallPolicy"
-    ] = proto.RepeatedField(
+    firewall_policys: MutableSequence["NetworksGetEffectiveFirewallsResponseEffectiveFirewallPolicy"] = proto.RepeatedField(
         proto.MESSAGE,
         number=410985794,
         message="NetworksGetEffectiveFirewallsResponseEffectiveFirewallPolicy",
@@ -90536,9 +90328,7 @@ class NetworksGetEffectiveFirewallsResponse(proto.Message):
         number=272245619,
         message="Firewall",
     )
-    organization_firewalls: MutableSequence[
-        "NetworksGetEffectiveFirewallsResponseOrganizationFirewallPolicy"
-    ] = proto.RepeatedField(
+    organization_firewalls: MutableSequence["NetworksGetEffectiveFirewallsResponseOrganizationFirewallPolicy"] = proto.RepeatedField(
         proto.MESSAGE,
         number=466315111,
         message="NetworksGetEffectiveFirewallsResponseOrganizationFirewallPolicy",
@@ -91406,9 +91196,7 @@ class NodeGroupNode(proto.Message):
         number=95594102,
         message="LocalDisk",
     )
-    instance_consumption_data: MutableSequence[
-        "InstanceConsumptionData"
-    ] = proto.RepeatedField(
+    instance_consumption_data: MutableSequence["InstanceConsumptionData"] = proto.RepeatedField(
         proto.MESSAGE,
         number=84715576,
         message="InstanceConsumptionData",
@@ -92898,13 +92686,11 @@ class Operation(proto.Message):
         number=433722515,
         optional=True,
     )
-    instances_bulk_insert_operation_metadata: "InstancesBulkInsertOperationMetadata" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=89146177,
-            optional=True,
-            message="InstancesBulkInsertOperationMetadata",
-        )
+    instances_bulk_insert_operation_metadata: "InstancesBulkInsertOperationMetadata" = proto.Field(
+        proto.MESSAGE,
+        number=89146177,
+        optional=True,
+        message="InstancesBulkInsertOperationMetadata",
     )
     kind: str = proto.Field(
         proto.STRING,
@@ -93970,16 +93756,12 @@ class PacketMirroringMirroredResourceInfo(proto.Message):
             will be mirrored.
     """
 
-    instances: MutableSequence[
-        "PacketMirroringMirroredResourceInfoInstanceInfo"
-    ] = proto.RepeatedField(
+    instances: MutableSequence["PacketMirroringMirroredResourceInfoInstanceInfo"] = proto.RepeatedField(
         proto.MESSAGE,
         number=29097598,
         message="PacketMirroringMirroredResourceInfoInstanceInfo",
     )
-    subnetworks: MutableSequence[
-        "PacketMirroringMirroredResourceInfoSubnetInfo"
-    ] = proto.RepeatedField(
+    subnetworks: MutableSequence["PacketMirroringMirroredResourceInfoSubnetInfo"] = proto.RepeatedField(
         proto.MESSAGE,
         number=415853125,
         message="PacketMirroringMirroredResourceInfoSubnetInfo",
@@ -99084,17 +98866,13 @@ class PreservedState(proto.Message):
         number=95594102,
         message="PreservedStatePreservedDisk",
     )
-    external_i_ps: MutableMapping[
-        str, "PreservedStatePreservedNetworkIp"
-    ] = proto.MapField(
+    external_i_ps: MutableMapping[str, "PreservedStatePreservedNetworkIp"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=532687245,
         message="PreservedStatePreservedNetworkIp",
     )
-    internal_i_ps: MutableMapping[
-        str, "PreservedStatePreservedNetworkIp"
-    ] = proto.MapField(
+    internal_i_ps: MutableMapping[str, "PreservedStatePreservedNetworkIp"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=215731675,
@@ -100477,9 +100255,7 @@ class PublicAdvertisedPrefix(proto.Message):
         number=524264785,
         optional=True,
     )
-    public_delegated_prefixs: MutableSequence[
-        "PublicAdvertisedPrefixPublicDelegatedPrefix"
-    ] = proto.RepeatedField(
+    public_delegated_prefixs: MutableSequence["PublicAdvertisedPrefixPublicDelegatedPrefix"] = proto.RepeatedField(
         proto.MESSAGE,
         number=425811723,
         message="PublicAdvertisedPrefixPublicDelegatedPrefix",
@@ -100914,9 +100690,7 @@ class PublicDelegatedPrefix(proto.Message):
         number=15233991,
         optional=True,
     )
-    public_delegated_sub_prefixs: MutableSequence[
-        "PublicDelegatedPrefixPublicDelegatedSubPrefix"
-    ] = proto.RepeatedField(
+    public_delegated_sub_prefixs: MutableSequence["PublicDelegatedPrefixPublicDelegatedSubPrefix"] = proto.RepeatedField(
         proto.MESSAGE,
         number=188940044,
         message="PublicDelegatedPrefixPublicDelegatedSubPrefix",
@@ -101264,9 +101038,7 @@ class PublicDelegatedPrefixesScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    public_delegated_prefixes: MutableSequence[
-        "PublicDelegatedPrefix"
-    ] = proto.RepeatedField(
+    public_delegated_prefixes: MutableSequence["PublicDelegatedPrefix"] = proto.RepeatedField(
         proto.MESSAGE,
         number=315261206,
         message="PublicDelegatedPrefix",
@@ -103437,9 +103209,7 @@ class RegionInstanceGroupManagersSetAutoHealingRequest(proto.Message):
 
     """
 
-    auto_healing_policies: MutableSequence[
-        "InstanceGroupManagerAutoHealingPolicy"
-    ] = proto.RepeatedField(
+    auto_healing_policies: MutableSequence["InstanceGroupManagerAutoHealingPolicy"] = proto.RepeatedField(
         proto.MESSAGE,
         number=456799109,
         message="InstanceGroupManagerAutoHealingPolicy",
@@ -103851,9 +103621,7 @@ class RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponse(proto.Message):
             Effective firewalls on the network.
     """
 
-    firewall_policys: MutableSequence[
-        "RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewallPolicy"
-    ] = proto.RepeatedField(
+    firewall_policys: MutableSequence["RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewallPolicy"] = proto.RepeatedField(
         proto.MESSAGE,
         number=410985794,
         message="RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewallPolicy",
@@ -103865,9 +103633,7 @@ class RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponse(proto.Message):
     )
 
 
-class RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewallPolicy(
-    proto.Message
-):
+class RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Message):
     r"""
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
@@ -104694,12 +104460,10 @@ class RemovePeeringNetworkRequest(proto.Message):
         proto.STRING,
         number=232872494,
     )
-    networks_remove_peering_request_resource: "NetworksRemovePeeringRequest" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=421162494,
-            message="NetworksRemovePeeringRequest",
-        )
+    networks_remove_peering_request_resource: "NetworksRemovePeeringRequest" = proto.Field(
+        proto.MESSAGE,
+        number=421162494,
+        message="NetworksRemovePeeringRequest",
     )
     project: str = proto.Field(
         proto.STRING,
@@ -106421,9 +106185,7 @@ class ReservationBlockPhysicalTopology(proto.Message):
         number=335221242,
         optional=True,
     )
-    instances: MutableSequence[
-        "ReservationBlockPhysicalTopologyInstance"
-    ] = proto.RepeatedField(
+    instances: MutableSequence["ReservationBlockPhysicalTopologyInstance"] = proto.RepeatedField(
         proto.MESSAGE,
         number=29097598,
         message="ReservationBlockPhysicalTopologyInstance",
@@ -107131,9 +106893,7 @@ class ReservationSubBlocksReportFaultyRequest(proto.Message):
         number=25912456,
         optional=True,
     )
-    fault_reasons: MutableSequence[
-        "ReservationSubBlocksReportFaultyRequestFaultReason"
-    ] = proto.RepeatedField(
+    fault_reasons: MutableSequence["ReservationSubBlocksReportFaultyRequestFaultReason"] = proto.RepeatedField(
         proto.MESSAGE,
         number=168056210,
         message="ReservationSubBlocksReportFaultyRequestFaultReason",
@@ -108079,13 +107839,11 @@ class ResourcePolicy(proto.Message):
         number=422937596,
         optional=True,
     )
-    disk_consistency_group_policy: "ResourcePolicyDiskConsistencyGroupPolicy" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=473727515,
-            optional=True,
-            message="ResourcePolicyDiskConsistencyGroupPolicy",
-        )
+    disk_consistency_group_policy: "ResourcePolicyDiskConsistencyGroupPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=473727515,
+        optional=True,
+        message="ResourcePolicyDiskConsistencyGroupPolicy",
     )
     group_placement_policy: "ResourcePolicyGroupPlacementPolicy" = proto.Field(
         proto.MESSAGE,
@@ -108682,13 +108440,11 @@ class ResourcePolicySnapshotSchedulePolicy(proto.Message):
             This field is a member of `oneof`_ ``_snapshot_properties``.
     """
 
-    retention_policy: "ResourcePolicySnapshotSchedulePolicyRetentionPolicy" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=68625779,
-            optional=True,
-            message="ResourcePolicySnapshotSchedulePolicyRetentionPolicy",
-        )
+    retention_policy: "ResourcePolicySnapshotSchedulePolicyRetentionPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=68625779,
+        optional=True,
+        message="ResourcePolicySnapshotSchedulePolicyRetentionPolicy",
     )
     schedule: "ResourcePolicySnapshotSchedulePolicySchedule" = proto.Field(
         proto.MESSAGE,
@@ -108696,13 +108452,11 @@ class ResourcePolicySnapshotSchedulePolicy(proto.Message):
         optional=True,
         message="ResourcePolicySnapshotSchedulePolicySchedule",
     )
-    snapshot_properties: "ResourcePolicySnapshotSchedulePolicySnapshotProperties" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=185371278,
-            optional=True,
-            message="ResourcePolicySnapshotSchedulePolicySnapshotProperties",
-        )
+    snapshot_properties: "ResourcePolicySnapshotSchedulePolicySnapshotProperties" = proto.Field(
+        proto.MESSAGE,
+        number=185371278,
+        optional=True,
+        message="ResourcePolicySnapshotSchedulePolicySnapshotProperties",
     )
 
 
@@ -108862,9 +108616,7 @@ class ResourcePolicyWeeklyCycle(proto.Message):
             of the week.
     """
 
-    day_of_weeks: MutableSequence[
-        "ResourcePolicyWeeklyCycleDayOfWeek"
-    ] = proto.RepeatedField(
+    day_of_weeks: MutableSequence["ResourcePolicyWeeklyCycleDayOfWeek"] = proto.RepeatedField(
         proto.MESSAGE,
         number=257871834,
         message="ResourcePolicyWeeklyCycleDayOfWeek",
@@ -109073,13 +108825,11 @@ class ResourceStatus(proto.Message):
             This field is a member of `oneof`_ ``_upcoming_maintenance``.
     """
 
-    effective_instance_metadata: "ResourceStatusEffectiveInstanceMetadata" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=55052033,
-            optional=True,
-            message="ResourceStatusEffectiveInstanceMetadata",
-        )
+    effective_instance_metadata: "ResourceStatusEffectiveInstanceMetadata" = proto.Field(
+        proto.MESSAGE,
+        number=55052033,
+        optional=True,
+        message="ResourceStatusEffectiveInstanceMetadata",
     )
     physical_host: str = proto.Field(
         proto.STRING,
@@ -110414,9 +110164,7 @@ class Router(proto.Message):
         number=3292052,
         optional=True,
     )
-    md5_authentication_keys: MutableSequence[
-        "RouterMd5AuthenticationKey"
-    ] = proto.RepeatedField(
+    md5_authentication_keys: MutableSequence["RouterMd5AuthenticationKey"] = proto.RepeatedField(
         proto.MESSAGE,
         number=71063322,
         message="RouterMd5AuthenticationKey",
@@ -110671,9 +110419,7 @@ class RouterBgp(proto.Message):
         proto.STRING,
         number=21065526,
     )
-    advertised_ip_ranges: MutableSequence[
-        "RouterAdvertisedIpRange"
-    ] = proto.RepeatedField(
+    advertised_ip_ranges: MutableSequence["RouterAdvertisedIpRange"] = proto.RepeatedField(
         proto.MESSAGE,
         number=35449932,
         message="RouterAdvertisedIpRange",
@@ -110951,9 +110697,7 @@ class RouterBgpPeer(proto.Message):
         proto.STRING,
         number=21065526,
     )
-    advertised_ip_ranges: MutableSequence[
-        "RouterAdvertisedIpRange"
-    ] = proto.RepeatedField(
+    advertised_ip_ranges: MutableSequence["RouterAdvertisedIpRange"] = proto.RepeatedField(
         proto.MESSAGE,
         number=35449932,
         message="RouterAdvertisedIpRange",
@@ -110969,9 +110713,7 @@ class RouterBgpPeer(proto.Message):
         optional=True,
         message="RouterBgpPeerBfd",
     )
-    custom_learned_ip_ranges: MutableSequence[
-        "RouterBgpPeerCustomLearnedIpRange"
-    ] = proto.RepeatedField(
+    custom_learned_ip_ranges: MutableSequence["RouterBgpPeerCustomLearnedIpRange"] = proto.RepeatedField(
         proto.MESSAGE,
         number=481363012,
         message="RouterBgpPeerCustomLearnedIpRange",
@@ -111863,9 +111605,7 @@ class RouterNat(proto.Message):
         number=3373707,
         optional=True,
     )
-    nat64_subnetworks: MutableSequence[
-        "RouterNatSubnetworkToNat64"
-    ] = proto.RepeatedField(
+    nat64_subnetworks: MutableSequence["RouterNatSubnetworkToNat64"] = proto.RepeatedField(
         proto.MESSAGE,
         number=63585701,
         message="RouterNatSubnetworkToNat64",
@@ -112594,9 +112334,7 @@ class RouterStatusNatStatus(proto.Message):
         number=512367468,
         optional=True,
     )
-    rule_status: MutableSequence[
-        "RouterStatusNatStatusNatRuleStatus"
-    ] = proto.RepeatedField(
+    rule_status: MutableSequence["RouterStatusNatStatusNatRuleStatus"] = proto.RepeatedField(
         proto.MESSAGE,
         number=140223125,
         message="RouterStatusNatStatusNatRuleStatus",
@@ -114514,9 +114252,7 @@ class SecurityPolicy(proto.Message):
         number=3575610,
         optional=True,
     )
-    user_defined_fields: MutableSequence[
-        "SecurityPolicyUserDefinedField"
-    ] = proto.RepeatedField(
+    user_defined_fields: MutableSequence["SecurityPolicyUserDefinedField"] = proto.RepeatedField(
         proto.MESSAGE,
         number=28312739,
         message="SecurityPolicyUserDefinedField",
@@ -114541,13 +114277,11 @@ class SecurityPolicyAdaptiveProtectionConfig(proto.Message):
             This field is a member of `oneof`_ ``_layer7_ddos_defense_config``.
     """
 
-    auto_deploy_config: "SecurityPolicyAdaptiveProtectionConfigAutoDeployConfig" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=294330122,
-            optional=True,
-            message="SecurityPolicyAdaptiveProtectionConfigAutoDeployConfig",
-        )
+    auto_deploy_config: "SecurityPolicyAdaptiveProtectionConfigAutoDeployConfig" = proto.Field(
+        proto.MESSAGE,
+        number=294330122,
+        optional=True,
+        message="SecurityPolicyAdaptiveProtectionConfigAutoDeployConfig",
     )
     layer7_ddos_defense_config: "SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfig" = proto.Field(
         proto.MESSAGE,
@@ -114656,18 +114390,14 @@ class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfig(proto.Messag
         number=453258293,
         optional=True,
     )
-    threshold_configs: MutableSequence[
-        "SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfig"
-    ] = proto.RepeatedField(
+    threshold_configs: MutableSequence["SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfig"] = proto.RepeatedField(
         proto.MESSAGE,
         number=60347805,
         message="SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfig",
     )
 
 
-class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfig(
-    proto.Message
-):
+class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfig(proto.Message):
     r"""
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
@@ -114755,9 +114485,7 @@ class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConf
     )
 
 
-class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigTrafficGranularityConfig(
-    proto.Message
-):
+class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConfigTrafficGranularityConfig(proto.Message):
     r"""Configurations to specifc granular traffic units processed by
     Adaptive Protection.
 
@@ -114889,13 +114617,11 @@ class SecurityPolicyAdvancedOptionsConfig(proto.Message):
         NORMAL = 161067239
         VERBOSE = 532219234
 
-    json_custom_config: "SecurityPolicyAdvancedOptionsConfigJsonCustomConfig" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=111570105,
-            optional=True,
-            message="SecurityPolicyAdvancedOptionsConfigJsonCustomConfig",
-        )
+    json_custom_config: "SecurityPolicyAdvancedOptionsConfigJsonCustomConfig" = proto.Field(
+        proto.MESSAGE,
+        number=111570105,
+        optional=True,
+        message="SecurityPolicyAdvancedOptionsConfigJsonCustomConfig",
     )
     json_parsing: str = proto.Field(
         proto.STRING,
@@ -115434,9 +115160,7 @@ class SecurityPolicyRuleHttpHeaderAction(proto.Message):
             overwrite if they're already present.
     """
 
-    request_headers_to_adds: MutableSequence[
-        "SecurityPolicyRuleHttpHeaderActionHttpHeaderOption"
-    ] = proto.RepeatedField(
+    request_headers_to_adds: MutableSequence["SecurityPolicyRuleHttpHeaderActionHttpHeaderOption"] = proto.RepeatedField(
         proto.MESSAGE,
         number=87987661,
         message="SecurityPolicyRuleHttpHeaderActionHttpHeaderOption",
@@ -115580,9 +115304,7 @@ class SecurityPolicyRuleMatcherConfig(proto.Message):
         proto.STRING,
         number=337357713,
     )
-    layer4_configs: MutableSequence[
-        "SecurityPolicyRuleMatcherConfigLayer4Config"
-    ] = proto.RepeatedField(
+    layer4_configs: MutableSequence["SecurityPolicyRuleMatcherConfigLayer4Config"] = proto.RepeatedField(
         proto.MESSAGE,
         number=373534261,
         message="SecurityPolicyRuleMatcherConfigLayer4Config",
@@ -115643,13 +115365,11 @@ class SecurityPolicyRuleMatcherExprOptions(proto.Message):
             This field is a member of `oneof`_ ``_recaptcha_options``.
     """
 
-    recaptcha_options: "SecurityPolicyRuleMatcherExprOptionsRecaptchaOptions" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=389151558,
-            optional=True,
-            message="SecurityPolicyRuleMatcherExprOptionsRecaptchaOptions",
-        )
+    recaptcha_options: "SecurityPolicyRuleMatcherExprOptionsRecaptchaOptions" = proto.Field(
+        proto.MESSAGE,
+        number=389151558,
+        optional=True,
+        message="SecurityPolicyRuleMatcherExprOptionsRecaptchaOptions",
     )
 
 
@@ -115747,9 +115467,7 @@ class SecurityPolicyRuleNetworkMatcher(proto.Message):
         proto.STRING,
         number=99086742,
     )
-    user_defined_fields: MutableSequence[
-        "SecurityPolicyRuleNetworkMatcherUserDefinedFieldMatch"
-    ] = proto.RepeatedField(
+    user_defined_fields: MutableSequence["SecurityPolicyRuleNetworkMatcherUserDefinedFieldMatch"] = proto.RepeatedField(
         proto.MESSAGE,
         number=28312739,
         message="SecurityPolicyRuleNetworkMatcherUserDefinedFieldMatch",
@@ -115794,9 +115512,7 @@ class SecurityPolicyRulePreconfiguredWafConfig(proto.Message):
             preconfigured WAF evaluation.
     """
 
-    exclusions: MutableSequence[
-        "SecurityPolicyRulePreconfiguredWafConfigExclusion"
-    ] = proto.RepeatedField(
+    exclusions: MutableSequence["SecurityPolicyRulePreconfiguredWafConfigExclusion"] = proto.RepeatedField(
         proto.MESSAGE,
         number=208665701,
         message="SecurityPolicyRulePreconfiguredWafConfigExclusion",
@@ -115841,30 +115557,22 @@ class SecurityPolicyRulePreconfiguredWafConfigExclusion(proto.Message):
             This field is a member of `oneof`_ ``_target_rule_set``.
     """
 
-    request_cookies_to_exclude: MutableSequence[
-        "SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams"
-    ] = proto.RepeatedField(
+    request_cookies_to_exclude: MutableSequence["SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams"] = proto.RepeatedField(
         proto.MESSAGE,
         number=156757878,
         message="SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams",
     )
-    request_headers_to_exclude: MutableSequence[
-        "SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams"
-    ] = proto.RepeatedField(
+    request_headers_to_exclude: MutableSequence["SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams"] = proto.RepeatedField(
         proto.MESSAGE,
         number=63230495,
         message="SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams",
     )
-    request_query_params_to_exclude: MutableSequence[
-        "SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams"
-    ] = proto.RepeatedField(
+    request_query_params_to_exclude: MutableSequence["SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams"] = proto.RepeatedField(
         proto.MESSAGE,
         number=340692744,
         message="SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams",
     )
-    request_uris_to_exclude: MutableSequence[
-        "SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams"
-    ] = proto.RepeatedField(
+    request_uris_to_exclude: MutableSequence["SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams"] = proto.RepeatedField(
         proto.MESSAGE,
         number=90690846,
         message="SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams",
@@ -116146,9 +115854,7 @@ class SecurityPolicyRuleRateLimitOptions(proto.Message):
         number=416648956,
         optional=True,
     )
-    enforce_on_key_configs: MutableSequence[
-        "SecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig"
-    ] = proto.RepeatedField(
+    enforce_on_key_configs: MutableSequence["SecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig"] = proto.RepeatedField(
         proto.MESSAGE,
         number=33906478,
         message="SecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig",
@@ -116937,9 +116643,7 @@ class ServiceAttachment(proto.Message):
         ACCEPT_MANUAL = 373061341
         CONNECTION_PREFERENCE_UNSPECIFIED = 34590772
 
-    connected_endpoints: MutableSequence[
-        "ServiceAttachmentConnectedEndpoint"
-    ] = proto.RepeatedField(
+    connected_endpoints: MutableSequence["ServiceAttachmentConnectedEndpoint"] = proto.RepeatedField(
         proto.MESSAGE,
         number=72223688,
         message="ServiceAttachmentConnectedEndpoint",
@@ -116949,9 +116653,7 @@ class ServiceAttachment(proto.Message):
         number=285818076,
         optional=True,
     )
-    consumer_accept_lists: MutableSequence[
-        "ServiceAttachmentConsumerProjectLimit"
-    ] = proto.RepeatedField(
+    consumer_accept_lists: MutableSequence["ServiceAttachmentConsumerProjectLimit"] = proto.RepeatedField(
         proto.MESSAGE,
         number=402725703,
         message="ServiceAttachmentConsumerProjectLimit",
@@ -117939,9 +117641,7 @@ class SetCommonInstanceMetadataOperationMetadata(proto.Message):
         number=297240295,
         optional=True,
     )
-    per_location_operations: MutableMapping[
-        str, "SetCommonInstanceMetadataOperationMetadataPerLocationOperationInfo"
-    ] = proto.MapField(
+    per_location_operations: MutableMapping[str, "SetCommonInstanceMetadataOperationMetadataPerLocationOperationInfo"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=408987796,
@@ -120428,12 +120128,10 @@ class SetMachineTypeInstanceRequest(proto.Message):
         proto.STRING,
         number=18257045,
     )
-    instances_set_machine_type_request_resource: "InstancesSetMachineTypeRequest" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=254157709,
-            message="InstancesSetMachineTypeRequest",
-        )
+    instances_set_machine_type_request_resource: "InstancesSetMachineTypeRequest" = proto.Field(
+        proto.MESSAGE,
+        number=254157709,
+        message="InstancesSetMachineTypeRequest",
     )
     project: str = proto.Field(
         proto.STRING,
@@ -121563,12 +121261,10 @@ class SetShieldedInstanceIntegrityPolicyInstanceRequest(proto.Message):
         number=37109963,
         optional=True,
     )
-    shielded_instance_integrity_policy_resource: "ShieldedInstanceIntegrityPolicy" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=409169462,
-            message="ShieldedInstanceIntegrityPolicy",
-        )
+    shielded_instance_integrity_policy_resource: "ShieldedInstanceIntegrityPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=409169462,
+        message="ShieldedInstanceIntegrityPolicy",
     )
     zone: str = proto.Field(
         proto.STRING,
@@ -123814,9 +123510,7 @@ class SnapshotSettingsAccessLocation(proto.Message):
         POLICY_UNSPECIFIED = 197974922
         SPECIFIC_REGIONS = 454128082
 
-    locations: MutableMapping[
-        str, "SnapshotSettingsAccessLocationAccessLocationPreference"
-    ] = proto.MapField(
+    locations: MutableMapping[str, "SnapshotSettingsAccessLocationAccessLocationPreference"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=413423454,
@@ -123896,9 +123590,7 @@ class SnapshotSettingsStorageLocationSettings(proto.Message):
         SPECIFIC_LOCATIONS = 280093809
         STORAGE_LOCATION_POLICY_UNSPECIFIED = 250644592
 
-    locations: MutableMapping[
-        str, "SnapshotSettingsStorageLocationSettingsStorageLocationPreference"
-    ] = proto.MapField(
+    locations: MutableMapping[str, "SnapshotSettingsStorageLocationSettingsStorageLocationPreference"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=413423454,
@@ -125579,25 +125271,19 @@ class StatefulPolicyPreservedState(proto.Message):
             network interface name.
     """
 
-    disks: MutableMapping[
-        str, "StatefulPolicyPreservedStateDiskDevice"
-    ] = proto.MapField(
+    disks: MutableMapping[str, "StatefulPolicyPreservedStateDiskDevice"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=95594102,
         message="StatefulPolicyPreservedStateDiskDevice",
     )
-    external_i_ps: MutableMapping[
-        str, "StatefulPolicyPreservedStateNetworkIp"
-    ] = proto.MapField(
+    external_i_ps: MutableMapping[str, "StatefulPolicyPreservedStateNetworkIp"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=532687245,
         message="StatefulPolicyPreservedStateNetworkIp",
     )
-    internal_i_ps: MutableMapping[
-        str, "StatefulPolicyPreservedStateNetworkIp"
-    ] = proto.MapField(
+    internal_i_ps: MutableMapping[str, "StatefulPolicyPreservedStateNetworkIp"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=215731675,
@@ -127963,9 +127649,7 @@ class Subnetwork(proto.Message):
         number=3506294,
         optional=True,
     )
-    secondary_ip_ranges: MutableSequence[
-        "SubnetworkSecondaryRange"
-    ] = proto.RepeatedField(
+    secondary_ip_ranges: MutableSequence["SubnetworkSecondaryRange"] = proto.RepeatedField(
         proto.MESSAGE,
         number=136658915,
         message="SubnetworkSecondaryRange",
@@ -128401,25 +128085,19 @@ class SubnetworkUtilizationDetails(proto.Message):
         optional=True,
         message="SubnetworkUtilizationDetailsIPV6Utilization",
     )
-    external_ipv6_lb_utilization: "SubnetworkUtilizationDetailsIPV6Utilization" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=136563645,
-            optional=True,
-            message="SubnetworkUtilizationDetailsIPV6Utilization",
-        )
+    external_ipv6_lb_utilization: "SubnetworkUtilizationDetailsIPV6Utilization" = proto.Field(
+        proto.MESSAGE,
+        number=136563645,
+        optional=True,
+        message="SubnetworkUtilizationDetailsIPV6Utilization",
     )
-    internal_ipv6_utilization: "SubnetworkUtilizationDetailsIPV6Utilization" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=69707020,
-            optional=True,
-            message="SubnetworkUtilizationDetailsIPV6Utilization",
-        )
+    internal_ipv6_utilization: "SubnetworkUtilizationDetailsIPV6Utilization" = proto.Field(
+        proto.MESSAGE,
+        number=69707020,
+        optional=True,
+        message="SubnetworkUtilizationDetailsIPV6Utilization",
     )
-    ipv4_utilizations: MutableSequence[
-        "SubnetworkUtilizationDetailsIPV4Utilization"
-    ] = proto.RepeatedField(
+    ipv4_utilizations: MutableSequence["SubnetworkUtilizationDetailsIPV4Utilization"] = proto.RepeatedField(
         proto.MESSAGE,
         number=206180011,
         message="SubnetworkUtilizationDetailsIPV4Utilization",
@@ -135965,12 +135643,10 @@ class UpdatePeeringNetworkRequest(proto.Message):
         proto.STRING,
         number=232872494,
     )
-    networks_update_peering_request_resource: "NetworksUpdatePeeringRequest" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=224433497,
-            message="NetworksUpdatePeeringRequest",
-        )
+    networks_update_peering_request_resource: "NetworksUpdatePeeringRequest" = proto.Field(
+        proto.MESSAGE,
+        number=224433497,
+        message="NetworksUpdatePeeringRequest",
     )
     project: str = proto.Field(
         proto.STRING,
@@ -138118,9 +137794,7 @@ class UsableSubnetwork(proto.Message):
         number=3506294,
         optional=True,
     )
-    secondary_ip_ranges: MutableSequence[
-        "UsableSubnetworkSecondaryRange"
-    ] = proto.RepeatedField(
+    secondary_ip_ranges: MutableSequence["UsableSubnetworkSecondaryRange"] = proto.RepeatedField(
         proto.MESSAGE,
         number=136658915,
         message="UsableSubnetworkSecondaryRange",
@@ -138328,12 +138002,10 @@ class ValidateRegionUrlMapRequest(proto.Message):
         proto.STRING,
         number=138946292,
     )
-    region_url_maps_validate_request_resource: "RegionUrlMapsValidateRequest" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=56632858,
-            message="RegionUrlMapsValidateRequest",
-        )
+    region_url_maps_validate_request_resource: "RegionUrlMapsValidateRequest" = proto.Field(
+        proto.MESSAGE,
+        number=56632858,
+        message="RegionUrlMapsValidateRequest",
     )
     url_map: str = proto.Field(
         proto.STRING,
@@ -138392,9 +138064,7 @@ class VmEndpointNatMappings(proto.Message):
         number=227947509,
         optional=True,
     )
-    interface_nat_mappings: MutableSequence[
-        "VmEndpointNatMappingsInterfaceNatMappings"
-    ] = proto.RepeatedField(
+    interface_nat_mappings: MutableSequence["VmEndpointNatMappingsInterfaceNatMappings"] = proto.RepeatedField(
         proto.MESSAGE,
         number=256196617,
         message="VmEndpointNatMappingsInterfaceNatMappings",
@@ -138464,9 +138134,7 @@ class VmEndpointNatMappingsInterfaceNatMappings(proto.Message):
         number=299904384,
         optional=True,
     )
-    rule_mappings: MutableSequence[
-        "VmEndpointNatMappingsInterfaceNatMappingsNatRuleMappings"
-    ] = proto.RepeatedField(
+    rule_mappings: MutableSequence["VmEndpointNatMappingsInterfaceNatMappingsNatRuleMappings"] = proto.RepeatedField(
         proto.MESSAGE,
         number=486192968,
         message="VmEndpointNatMappingsInterfaceNatMappingsNatRuleMappings",
@@ -138818,9 +138486,7 @@ class VpnGateway(proto.Message):
         number=425908881,
         optional=True,
     )
-    vpn_interfaces: MutableSequence[
-        "VpnGatewayVpnGatewayInterface"
-    ] = proto.RepeatedField(
+    vpn_interfaces: MutableSequence["VpnGatewayVpnGatewayInterface"] = proto.RepeatedField(
         proto.MESSAGE,
         number=91842181,
         message="VpnGatewayVpnGatewayInterface",
@@ -138990,9 +138656,7 @@ class VpnGatewayStatus(proto.Message):
             List of VPN connection for this VpnGateway.
     """
 
-    vpn_connections: MutableSequence[
-        "VpnGatewayStatusVpnConnection"
-    ] = proto.RepeatedField(
+    vpn_connections: MutableSequence["VpnGatewayStatusVpnConnection"] = proto.RepeatedField(
         proto.MESSAGE,
         number=439334538,
         message="VpnGatewayStatusVpnConnection",
@@ -140773,9 +140437,7 @@ class WireGroupEndpoint(proto.Message):
             object.
     """
 
-    interconnects: MutableMapping[
-        str, "WireGroupEndpointInterconnect"
-    ] = proto.MapField(
+    interconnects: MutableMapping[str, "WireGroupEndpointInterconnect"] = proto.MapField(
         proto.STRING,
         proto.MESSAGE,
         number=520187301,
