@@ -175,6 +175,8 @@ __protobuf__ = proto.module(
         "BackendServiceLocalityLoadBalancingPolicyConfigCustomPolicy",
         "BackendServiceLocalityLoadBalancingPolicyConfigPolicy",
         "BackendServiceLogConfig",
+        "BackendServiceNetworkPassThroughLbTrafficPolicy",
+        "BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity",
         "BackendServiceParams",
         "BackendServiceReference",
         "BackendServiceTlsSettings",
@@ -893,6 +895,7 @@ __protobuf__ = proto.module(
         "License",
         "LicenseCode",
         "LicenseCodeLicenseAlias",
+        "LicenseParams",
         "LicenseResourceCommitment",
         "LicenseResourceRequirements",
         "LicensesListResponse",
@@ -1089,6 +1092,7 @@ __protobuf__ = proto.module(
         "NetworkProfile",
         "NetworkProfileLocation",
         "NetworkProfileNetworkFeatures",
+        "NetworkProfileNetworkFeaturesPredefinedSubnetworkRange",
         "NetworkProfileProfileType",
         "NetworkProfilesListResponse",
         "NetworkRoutingConfig",
@@ -1599,6 +1603,7 @@ __protobuf__ = proto.module(
         "StoragePoolExapoolProvisionedCapacityGb",
         "StoragePoolList",
         "StoragePoolListDisks",
+        "StoragePoolParams",
         "StoragePoolResourceStatus",
         "StoragePoolType",
         "StoragePoolTypeAggregatedList",
@@ -1670,6 +1675,7 @@ __protobuf__ = proto.module(
         "TargetVpnGatewaysScopedList",
         "TestFailure",
         "TestIamPermissionsAddressRequest",
+        "TestIamPermissionsAutoscalerRequest",
         "TestIamPermissionsBackendBucketRequest",
         "TestIamPermissionsBackendServiceRequest",
         "TestIamPermissionsDiskRequest",
@@ -1677,6 +1683,7 @@ __protobuf__ = proto.module(
         "TestIamPermissionsFirewallPolicyRequest",
         "TestIamPermissionsFirewallRequest",
         "TestIamPermissionsGlobalAddressRequest",
+        "TestIamPermissionsHealthCheckRequest",
         "TestIamPermissionsImageRequest",
         "TestIamPermissionsInstanceGroupRequest",
         "TestIamPermissionsInstanceRequest",
@@ -1693,21 +1700,28 @@ __protobuf__ = proto.module(
         "TestIamPermissionsNodeGroupRequest",
         "TestIamPermissionsNodeTemplateRequest",
         "TestIamPermissionsPacketMirroringRequest",
+        "TestIamPermissionsRegionAutoscalerRequest",
         "TestIamPermissionsRegionBackendServiceRequest",
         "TestIamPermissionsRegionDiskRequest",
+        "TestIamPermissionsRegionHealthCheckRequest",
         "TestIamPermissionsRegionInstanceGroupRequest",
         "TestIamPermissionsRegionInstantSnapshotRequest",
         "TestIamPermissionsRegionNetworkFirewallPolicyRequest",
+        "TestIamPermissionsRegionNotificationEndpointRequest",
         "TestIamPermissionsReservationBlockRequest",
         "TestIamPermissionsReservationRequest",
         "TestIamPermissionsReservationSubBlockRequest",
         "TestIamPermissionsResourcePolicyRequest",
+        "TestIamPermissionsRouteRequest",
         "TestIamPermissionsServiceAttachmentRequest",
         "TestIamPermissionsSnapshotRequest",
         "TestIamPermissionsStoragePoolRequest",
         "TestIamPermissionsSubnetworkRequest",
         "TestIamPermissionsTargetInstanceRequest",
         "TestIamPermissionsTargetPoolRequest",
+        "TestIamPermissionsTargetSslProxyRequest",
+        "TestIamPermissionsTargetTcpProxyRequest",
+        "TestIamPermissionsUrlMapRequest",
         "TestIamPermissionsVpnGatewayRequest",
         "TestPermissionsRequest",
         "TestPermissionsResponse",
@@ -18266,6 +18280,14 @@ class BackendService(proto.Message):
             haPolicy fastIpMove is enabled.
 
             This field is a member of `oneof`_ ``_network``.
+        network_pass_through_lb_traffic_policy (google.cloud.compute_v1.types.BackendServiceNetworkPassThroughLbTrafficPolicy):
+            Configures traffic steering properties of
+            internal passthrough Network Load Balancers.
+
+            networkPassThroughLbTrafficPolicy cannot be
+            specified with haPolicy.
+
+            This field is a member of `oneof`_ ``_network_pass_through_lb_traffic_policy``.
         outlier_detection (google.cloud.compute_v1.types.OutlierDetection):
             Settings controlling the ejection of unhealthy backend
             endpoints from the load balancing pool of each individual
@@ -19042,6 +19064,12 @@ class BackendService(proto.Message):
         proto.STRING,
         number=232872494,
         optional=True,
+    )
+    network_pass_through_lb_traffic_policy: "BackendServiceNetworkPassThroughLbTrafficPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=230323750,
+        optional=True,
+        message="BackendServiceNetworkPassThroughLbTrafficPolicy",
     )
     outlier_detection: "OutlierDetection" = proto.Field(
         proto.MESSAGE,
@@ -20682,6 +20710,123 @@ class BackendServiceLogConfig(proto.Message):
     sample_rate: float = proto.Field(
         proto.FLOAT,
         number=153193045,
+        optional=True,
+    )
+
+
+class BackendServiceNetworkPassThroughLbTrafficPolicy(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        zonal_affinity (google.cloud.compute_v1.types.BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity):
+            When configured, new connections are load
+            balanced across healthy backend endpoints in the
+            local zone.
+
+            This field is a member of `oneof`_ ``_zonal_affinity``.
+    """
+
+    zonal_affinity: "BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity" = (
+        proto.Field(
+            proto.MESSAGE,
+            number=536266051,
+            optional=True,
+            message="BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity",
+        )
+    )
+
+
+class BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        spillover (str):
+            This field indicates whether zonal affinity is enabled or
+            not. The possible values are:
+
+            ::
+
+               - ZONAL_AFFINITY_DISABLED: Default Value. Zonal Affinity
+               is disabled. The load balancer distributes new connections to all
+               healthy backend endpoints across all zones.
+               - ZONAL_AFFINITY_STAY_WITHIN_ZONE: Zonal Affinity is
+               enabled. The load balancer distributes new connections to all healthy
+               backend endpoints in the local zone only. If there are no healthy
+               backend endpoints in the local zone, the load balancer distributes
+               new connections to all backend endpoints in the local zone.
+               - ZONAL_AFFINITY_SPILL_CROSS_ZONE: Zonal Affinity is
+               enabled. The load balancer distributes new connections to all healthy
+               backend endpoints in the local zone only. If there aren't enough
+               healthy backend endpoints in the local zone, the load balancer
+               distributes new connections to all healthy backend endpoints across all
+               zones.
+
+            Check the Spillover enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_spillover``.
+        spillover_ratio (float):
+            The value of the field must be in [0, 1]. When the ratio of
+            the count of healthy backend endpoints in a zone to the
+            count of backend endpoints in that same zone is equal to or
+            above this threshold, the load balancer distributes new
+            connections to all healthy endpoints in the local zone only.
+            When the ratio of the count of healthy backend endpoints in
+            a zone to the count of backend endpoints in that same zone
+            is below this threshold, the load balancer distributes all
+            new connections to all healthy endpoints across all zones.
+
+            This field is a member of `oneof`_ ``_spillover_ratio``.
+    """
+
+    class Spillover(proto.Enum):
+        r"""This field indicates whether zonal affinity is enabled or not. The
+        possible values are:
+
+        ::
+
+           - ZONAL_AFFINITY_DISABLED: Default Value. Zonal Affinity
+           is disabled. The load balancer distributes new connections to all
+           healthy backend endpoints across all zones.
+           - ZONAL_AFFINITY_STAY_WITHIN_ZONE: Zonal Affinity is
+           enabled. The load balancer distributes new connections to all healthy
+           backend endpoints in the local zone only. If there are no healthy
+           backend endpoints in the local zone, the load balancer distributes
+           new connections to all backend endpoints in the local zone.
+           - ZONAL_AFFINITY_SPILL_CROSS_ZONE: Zonal Affinity is
+           enabled. The load balancer distributes new connections to all healthy
+           backend endpoints in the local zone only. If there aren't enough
+           healthy backend endpoints in the local zone, the load balancer
+           distributes new connections to all healthy backend endpoints across all
+           zones.
+
+        Values:
+            UNDEFINED_SPILLOVER (0):
+                A value indicating that the enum field is not
+                set.
+            ZONAL_AFFINITY_DISABLED (230207960):
+                No description available.
+            ZONAL_AFFINITY_SPILL_CROSS_ZONE (251048410):
+                No description available.
+            ZONAL_AFFINITY_STAY_WITHIN_ZONE (12177782):
+                No description available.
+        """
+        UNDEFINED_SPILLOVER = 0
+        ZONAL_AFFINITY_DISABLED = 230207960
+        ZONAL_AFFINITY_SPILL_CROSS_ZONE = 251048410
+        ZONAL_AFFINITY_STAY_WITHIN_ZONE = 12177782
+
+    spillover: str = proto.Field(
+        proto.STRING,
+        number=505501440,
+        optional=True,
+    )
+    spillover_ratio: float = proto.Field(
+        proto.FLOAT,
+        number=135580172,
         optional=True,
     )
 
@@ -23295,12 +23440,30 @@ class Commitment(proto.Message):
                 No description available.
             MEMORY_OPTIMIZED_M4_6TB (210543650):
                 No description available.
+            MEMORY_OPTIMIZED_X4_1440_24T (206669823):
+                CUD bucket for X4 machine with 1440 vCPUs and
+                24TB of memory.
             MEMORY_OPTIMIZED_X4_16TB (183089120):
                 No description available.
+            MEMORY_OPTIMIZED_X4_1920_32T (291963529):
+                CUD bucket for X4 machine with 1920 vCPUs and
+                32TB of memory.
             MEMORY_OPTIMIZED_X4_24TB (183116989):
                 No description available.
             MEMORY_OPTIMIZED_X4_32TB (183144858):
                 No description available.
+            MEMORY_OPTIMIZED_X4_480_6T (478547742):
+                CUD bucket for X4 machine with 480 vCPUs and
+                6TB of memory.
+            MEMORY_OPTIMIZED_X4_480_8T (478547804):
+                CUD bucket for X4 machine with 480 vCPUs and
+                8TB of memory.
+            MEMORY_OPTIMIZED_X4_960_12T (424752410):
+                CUD bucket for X4 machine with 960 vCPUs and
+                12TB of memory.
+            MEMORY_OPTIMIZED_X4_960_16T (424752534):
+                CUD bucket for X4 machine with 960 vCPUs and
+                16TB of memory.
             STORAGE_OPTIMIZED_Z3 (316796085):
                 No description available.
             TYPE_UNSPECIFIED (437714322):
@@ -23337,9 +23500,15 @@ class Commitment(proto.Message):
         MEMORY_OPTIMIZED_M3 = 276301372
         MEMORY_OPTIMIZED_M4 = 276301373
         MEMORY_OPTIMIZED_M4_6TB = 210543650
+        MEMORY_OPTIMIZED_X4_1440_24T = 206669823
         MEMORY_OPTIMIZED_X4_16TB = 183089120
+        MEMORY_OPTIMIZED_X4_1920_32T = 291963529
         MEMORY_OPTIMIZED_X4_24TB = 183116989
         MEMORY_OPTIMIZED_X4_32TB = 183144858
+        MEMORY_OPTIMIZED_X4_480_6T = 478547742
+        MEMORY_OPTIMIZED_X4_480_8T = 478547804
+        MEMORY_OPTIMIZED_X4_960_12T = 424752410
+        MEMORY_OPTIMIZED_X4_960_16T = 424752534
         STORAGE_OPTIMIZED_Z3 = 316796085
         TYPE_UNSPECIFIED = 437714322
 
@@ -34637,6 +34806,20 @@ class FirewallPolicyRuleMatcher(proto.Message):
             CIDR IP address range.
             Maximum number of destination CIDR IP ranges
             allowed is 5000.
+        dest_network_context (str):
+            Network context of the traffic destination. Allowed values
+            are:
+
+            ::
+
+                 - UNSPECIFIED
+                 - INTERNET
+                 - NON_INTERNET
+
+            Check the DestNetworkContext enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_dest_network_context``.
         dest_network_type (str):
             Network type of the traffic destination. Allowed values are:
 
@@ -34676,6 +34859,21 @@ class FirewallPolicyRuleMatcher(proto.Message):
             CIDR IP address range.
             Maximum number of source CIDR IP ranges allowed
             is 5000.
+        src_network_context (str):
+            Network context of the traffic source. Allowed values are:
+
+            ::
+
+                 - UNSPECIFIED
+                 - INTERNET
+                 - INTRA_VPC
+                 - NON_INTERNET
+                 - VPC_NETWORKS
+
+            Check the SrcNetworkContext enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_src_network_context``.
         src_network_type (str):
             Network type of the traffic source. Allowed values are:
 
@@ -34714,6 +34912,26 @@ class FirewallPolicyRuleMatcher(proto.Message):
             traffic source.
     """
 
+    class DestNetworkContext(proto.Enum):
+        r"""Network context of the traffic destination. Allowed values are:
+
+        ::
+
+             - UNSPECIFIED
+             - INTERNET
+             - NON_INTERNET
+
+        Additional supported values which may be not listed in the enum
+        directly due to technical reasons: INTERNET INTRA_VPC NON_INTERNET
+        UNSPECIFIED VPC_NETWORKS
+
+        Values:
+            UNDEFINED_DEST_NETWORK_CONTEXT (0):
+                A value indicating that the enum field is not
+                set.
+        """
+        UNDEFINED_DEST_NETWORK_CONTEXT = 0
+
     class DestNetworkType(proto.Enum):
         r"""Network type of the traffic destination. Allowed values are:
 
@@ -34733,6 +34951,28 @@ class FirewallPolicyRuleMatcher(proto.Message):
                 set.
         """
         UNDEFINED_DEST_NETWORK_TYPE = 0
+
+    class SrcNetworkContext(proto.Enum):
+        r"""Network context of the traffic source. Allowed values are:
+
+        ::
+
+             - UNSPECIFIED
+             - INTERNET
+             - INTRA_VPC
+             - NON_INTERNET
+             - VPC_NETWORKS
+
+        Additional supported values which may be not listed in the enum
+        directly due to technical reasons: INTERNET INTRA_VPC NON_INTERNET
+        UNSPECIFIED VPC_NETWORKS
+
+        Values:
+            UNDEFINED_SRC_NETWORK_CONTEXT (0):
+                A value indicating that the enum field is not
+                set.
+        """
+        UNDEFINED_SRC_NETWORK_CONTEXT = 0
 
     class SrcNetworkType(proto.Enum):
         r"""Network type of the traffic source. Allowed values are:
@@ -34768,6 +35008,11 @@ class FirewallPolicyRuleMatcher(proto.Message):
         proto.STRING,
         number=337357713,
     )
+    dest_network_context: str = proto.Field(
+        proto.STRING,
+        number=76347649,
+        optional=True,
+    )
     dest_network_type: str = proto.Field(
         proto.STRING,
         number=409853224,
@@ -34799,6 +35044,11 @@ class FirewallPolicyRuleMatcher(proto.Message):
     src_ip_ranges: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=432128083,
+    )
+    src_network_context: str = proto.Field(
+        proto.STRING,
+        number=147649603,
+        optional=True,
     )
     src_network_type: str = proto.Field(
         proto.STRING,
@@ -65296,6 +65546,12 @@ class License(proto.Message):
             image at a time.
 
             This field is a member of `oneof`_ ``_os_license``.
+        params (google.cloud.compute_v1.types.LicenseParams):
+            Input only. Additional params passed with the
+            request, but not persisted as part of resource
+            payload.
+
+            This field is a member of `oneof`_ ``_params``.
         removable_from_disk (bool):
             If true, this license can be removed from a
             disk's set of licenses, with no replacement
@@ -65404,6 +65660,12 @@ class License(proto.Message):
         proto.BOOL,
         number=487986406,
         optional=True,
+    )
+    params: "LicenseParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="LicenseParams",
     )
     removable_from_disk: bool = proto.Field(
         proto.BOOL,
@@ -65605,6 +65867,28 @@ class LicenseCodeLicenseAlias(proto.Message):
         proto.STRING,
         number=456214797,
         optional=True,
+    )
+
+
+class LicenseParams(proto.Message):
+    r"""Additional license params.
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Input only. Resource manager tags to be bound to the
+            license. Tag keys and values have the same definition as
+            resource manager tags. Keys and values can be either in
+            numeric format, such as ``tagKeys/{tag_key_id}`` and
+            ``tagValues/456`` or in namespaced format such as
+            ``{org_id|project_id}/{tag_key_short_name}`` and
+            ``{tag_value_short_name}``. The field is ignored (both PUT &
+            PATCH) when empty.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -91890,6 +92174,12 @@ class NetworkProfileNetworkFeatures(proto.Message):
             supported. If empty, all address purposes are
             supported. Check the AddressPurposes enum for
             the list of possible values.
+        allow_address_creation (str):
+            Specifies whether address creation is
+            allowed. Check the AllowAddressCreation enum for
+            the list of possible values.
+
+            This field is a member of `oneof`_ ``_allow_address_creation``.
         allow_alias_ip_ranges (str):
             Specifies whether alias IP ranges (and
             secondary address ranges) are allowed.
@@ -91936,6 +92226,13 @@ class NetworkProfileNetworkFeatures(proto.Message):
             possible values.
 
             This field is a member of `oneof`_ ``_allow_external_ip_access``.
+        allow_firewall_policy (str):
+            Specifies whether firewall policy can be
+            attached to the network. Check the
+            AllowFirewallPolicy enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_allow_firewall_policy``.
         allow_interconnect (str):
             Specifies whether Cloud Interconnect creation
             is allowed. Check the AllowInterconnect enum for
@@ -91961,6 +92258,13 @@ class NetworkProfileNetworkFeatures(proto.Message):
             possible values.
 
             This field is a member of `oneof`_ ``_allow_multi_nic_in_same_network``.
+        allow_multi_nic_in_same_subnetwork (str):
+            Specifies whether multi-nic in the same
+            subnetwork is allowed. Check the
+            AllowMultiNicInSameSubnetwork enum for the list
+            of possible values.
+
+            This field is a member of `oneof`_ ``_allow_multi_nic_in_same_subnetwork``.
         allow_multicast (str):
             Specifies whether multicast is allowed.
             Check the AllowMulticast enum for the list of
@@ -92016,6 +92320,19 @@ class NetworkProfileNetworkFeatures(proto.Message):
             of possible values.
 
             This field is a member of `oneof`_ ``_allow_sub_interfaces``.
+        allow_subnetwork_creation (str):
+            Specifies whether subnetwork creation is
+            allowed. Check the AllowSubnetworkCreation enum
+            for the list of possible values.
+
+            This field is a member of `oneof`_ ``_allow_subnetwork_creation``.
+        allow_vpc_firewall_rules (str):
+            Specifies whether VPC firewall rules can be
+            created under the network. Check the
+            AllowVpcFirewallRules enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_allow_vpc_firewall_rules``.
         allow_vpc_peering (str):
             Specifies whether VPC peering is allowed.
             Check the AllowVpcPeering enum for the list of
@@ -92028,6 +92345,9 @@ class NetworkProfileNetworkFeatures(proto.Message):
             values.
 
             This field is a member of `oneof`_ ``_allow_vpn``.
+        firewall_policy_types (MutableSequence[str]):
+            Check the FirewallPolicyTypes enum for the
+            list of possible values.
         interface_types (MutableSequence[str]):
             If set, limits the interface types that the
             network supports. If empty, all interface types
@@ -92039,6 +92359,13 @@ class NetworkProfileNetworkFeatures(proto.Message):
             of possible values.
 
             This field is a member of `oneof`_ ``_multicast``.
+        predefined_network_internal_ipv6_range (str):
+            Specifies a predefined internal IPv6 range
+            for the network.
+
+            This field is a member of `oneof`_ ``_predefined_network_internal_ipv6_range``.
+        predefined_subnetwork_ranges (MutableSequence[google.cloud.compute_v1.types.NetworkProfileNetworkFeaturesPredefinedSubnetworkRange]):
+            Predefined subnetwork ranges for the network.
         subnet_purposes (MutableSequence[str]):
             Specifies which subnetwork purposes are
             supported. Check the SubnetPurposes enum for the
@@ -92113,6 +92440,22 @@ class NetworkProfileNetworkFeatures(proto.Message):
         SERVERLESS = 270492508
         SHARED_LOADBALANCER_VIP = 294447572
         VPC_PEERING = 400800170
+
+    class AllowAddressCreation(proto.Enum):
+        r"""Specifies whether address creation is allowed.
+
+        Values:
+            UNDEFINED_ALLOW_ADDRESS_CREATION (0):
+                A value indicating that the enum field is not
+                set.
+            ADDRESS_CREATION_ALLOWED (181903667):
+                No description available.
+            ADDRESS_CREATION_BLOCKED (534937975):
+                No description available.
+        """
+        UNDEFINED_ALLOW_ADDRESS_CREATION = 0
+        ADDRESS_CREATION_ALLOWED = 181903667
+        ADDRESS_CREATION_BLOCKED = 534937975
 
     class AllowAliasIpRanges(proto.Enum):
         r"""Specifies whether alias IP ranges (and secondary address
@@ -92229,6 +92572,23 @@ class NetworkProfileNetworkFeatures(proto.Message):
         EXTERNAL_IP_ACCESS_ALLOWED = 109530193
         EXTERNAL_IP_ACCESS_BLOCKED = 462564501
 
+    class AllowFirewallPolicy(proto.Enum):
+        r"""Specifies whether firewall policy can be attached to the
+        network.
+
+        Values:
+            UNDEFINED_ALLOW_FIREWALL_POLICY (0):
+                A value indicating that the enum field is not
+                set.
+            FIREWALL_POLICY_ALLOWED (388488346):
+                No description available.
+            FIREWALL_POLICY_BLOCKED (204651742):
+                No description available.
+        """
+        UNDEFINED_ALLOW_FIREWALL_POLICY = 0
+        FIREWALL_POLICY_ALLOWED = 388488346
+        FIREWALL_POLICY_BLOCKED = 204651742
+
     class AllowInterconnect(proto.Enum):
         r"""Specifies whether Cloud Interconnect creation is allowed.
 
@@ -92292,6 +92652,23 @@ class NetworkProfileNetworkFeatures(proto.Message):
         UNDEFINED_ALLOW_MULTI_NIC_IN_SAME_NETWORK = 0
         MULTI_NIC_IN_SAME_NETWORK_ALLOWED = 457555419
         MULTI_NIC_IN_SAME_NETWORK_BLOCKED = 273718815
+
+    class AllowMultiNicInSameSubnetwork(proto.Enum):
+        r"""Specifies whether multi-nic in the same subnetwork is
+        allowed.
+
+        Values:
+            UNDEFINED_ALLOW_MULTI_NIC_IN_SAME_SUBNETWORK (0):
+                A value indicating that the enum field is not
+                set.
+            MULTI_NIC_IN_SAME_SUBNETWORK_ALLOWED (288044595):
+                No description available.
+            MULTI_NIC_IN_SAME_SUBNETWORK_BLOCKED (104207991):
+                No description available.
+        """
+        UNDEFINED_ALLOW_MULTI_NIC_IN_SAME_SUBNETWORK = 0
+        MULTI_NIC_IN_SAME_SUBNETWORK_ALLOWED = 288044595
+        MULTI_NIC_IN_SAME_SUBNETWORK_BLOCKED = 104207991
 
     class AllowMulticast(proto.Enum):
         r"""Specifies whether multicast is allowed.
@@ -92437,6 +92814,39 @@ class NetworkProfileNetworkFeatures(proto.Message):
         SUBINTERFACES_ALLOWED = 158685891
         SUBINTERFACES_BLOCKED = 511720199
 
+    class AllowSubnetworkCreation(proto.Enum):
+        r"""Specifies whether subnetwork creation is allowed.
+
+        Values:
+            UNDEFINED_ALLOW_SUBNETWORK_CREATION (0):
+                A value indicating that the enum field is not
+                set.
+            SUBNETWORK_CREATION_ALLOWED (158580825):
+                No description available.
+            SUBNETWORK_CREATION_BLOCKED (511615133):
+                No description available.
+        """
+        UNDEFINED_ALLOW_SUBNETWORK_CREATION = 0
+        SUBNETWORK_CREATION_ALLOWED = 158580825
+        SUBNETWORK_CREATION_BLOCKED = 511615133
+
+    class AllowVpcFirewallRules(proto.Enum):
+        r"""Specifies whether VPC firewall rules can be created under the
+        network.
+
+        Values:
+            UNDEFINED_ALLOW_VPC_FIREWALL_RULES (0):
+                A value indicating that the enum field is not
+                set.
+            VPC_FIREWALL_RULES_ALLOWED (489586007):
+                No description available.
+            VPC_FIREWALL_RULES_BLOCKED (305749403):
+                No description available.
+        """
+        UNDEFINED_ALLOW_VPC_FIREWALL_RULES = 0
+        VPC_FIREWALL_RULES_ALLOWED = 489586007
+        VPC_FIREWALL_RULES_BLOCKED = 305749403
+
     class AllowVpcPeering(proto.Enum):
         r"""Specifies whether VPC peering is allowed.
 
@@ -92468,6 +92878,22 @@ class NetworkProfileNetworkFeatures(proto.Message):
         UNDEFINED_ALLOW_VPN = 0
         VPN_ALLOWED = 162163997
         VPN_BLOCKED = 515198305
+
+    class FirewallPolicyTypes(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_FIREWALL_POLICY_TYPES (0):
+                A value indicating that the enum field is not
+                set.
+            RDMA_ROCE_POLICY (148757145):
+                No description available.
+            VPC_POLICY (74319208):
+                No description available.
+        """
+        UNDEFINED_FIREWALL_POLICY_TYPES = 0
+        RDMA_ROCE_POLICY = 148757145
+        VPC_POLICY = 74319208
 
     class InterfaceTypes(proto.Enum):
         r"""
@@ -92631,6 +93057,11 @@ class NetworkProfileNetworkFeatures(proto.Message):
         proto.STRING,
         number=433024768,
     )
+    allow_address_creation: str = proto.Field(
+        proto.STRING,
+        number=450941184,
+        optional=True,
+    )
     allow_alias_ip_ranges: str = proto.Field(
         proto.STRING,
         number=457984201,
@@ -92666,6 +93097,11 @@ class NetworkProfileNetworkFeatures(proto.Message):
         number=131538110,
         optional=True,
     )
+    allow_firewall_policy: str = proto.Field(
+        proto.STRING,
+        number=254200923,
+        optional=True,
+    )
     allow_interconnect: str = proto.Field(
         proto.STRING,
         number=280512964,
@@ -92684,6 +93120,11 @@ class NetworkProfileNetworkFeatures(proto.Message):
     allow_multi_nic_in_same_network: str = proto.Field(
         proto.STRING,
         number=88251004,
+        optional=True,
+    )
+    allow_multi_nic_in_same_subnetwork: str = proto.Field(
+        proto.STRING,
+        number=278087904,
         optional=True,
     )
     allow_multicast: str = proto.Field(
@@ -92731,6 +93172,16 @@ class NetworkProfileNetworkFeatures(proto.Message):
         number=247208303,
         optional=True,
     )
+    allow_subnetwork_creation: str = proto.Field(
+        proto.STRING,
+        number=459328026,
+        optional=True,
+    )
+    allow_vpc_firewall_rules: str = proto.Field(
+        proto.STRING,
+        number=509076420,
+        optional=True,
+    )
     allow_vpc_peering: str = proto.Field(
         proto.STRING,
         number=115402228,
@@ -92741,6 +93192,10 @@ class NetworkProfileNetworkFeatures(proto.Message):
         number=372363006,
         optional=True,
     )
+    firewall_policy_types: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=390742027,
+    )
     interface_types: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=157981171,
@@ -92749,6 +93204,18 @@ class NetworkProfileNetworkFeatures(proto.Message):
         proto.STRING,
         number=404098040,
         optional=True,
+    )
+    predefined_network_internal_ipv6_range: str = proto.Field(
+        proto.STRING,
+        number=527810909,
+        optional=True,
+    )
+    predefined_subnetwork_ranges: MutableSequence[
+        "NetworkProfileNetworkFeaturesPredefinedSubnetworkRange"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=408740430,
+        message="NetworkProfileNetworkFeaturesPredefinedSubnetworkRange",
     )
     subnet_purposes: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -92769,6 +93236,35 @@ class NetworkProfileNetworkFeatures(proto.Message):
     unicast: str = proto.Field(
         proto.STRING,
         number=249841711,
+        optional=True,
+    )
+
+
+class NetworkProfileNetworkFeaturesPredefinedSubnetworkRange(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        ipv6_range (str):
+            The IPv6 range of the predefined subnetwork.
+
+            This field is a member of `oneof`_ ``_ipv6_range``.
+        name_prefix (str):
+            The naming prefix of the predefined
+            subnetwork.
+
+            This field is a member of `oneof`_ ``_name_prefix``.
+    """
+
+    ipv6_range: str = proto.Field(
+        proto.STRING,
+        number=50053349,
+        optional=True,
+    )
+    name_prefix: str = proto.Field(
+        proto.STRING,
+        number=236409542,
         optional=True,
     )
 
@@ -92831,10 +93327,14 @@ class NetworkProfileProfileType(proto.Message):
                 RDMA over Falcon.
             ROCE (2520927):
                 RDMA over Converged Ethernet (RoCE).
+            ROCE_METAL (421218823):
+                RDMA over Converged Ethernet (RoCE) for Bare
+                Metal.
         """
         UNDEFINED_RDMA_SUBTYPE = 0
         FALCON = 455787729
         ROCE = 2520927
+        ROCE_METAL = 421218823
 
     class UllSubtype(proto.Enum):
         r"""
@@ -108469,6 +108969,12 @@ class ReservationBlock(proto.Message):
             currently in use on this reservation block.
 
             This field is a member of `oneof`_ ``_in_use_count``.
+        in_use_host_count (int):
+            Output only. Number of hosts currently in
+            use. If there is one or more Instances running
+            on the host, it is considered in use.
+
+            This field is a member of `oneof`_ ``_in_use_host_count``.
         kind (str):
             Output only. [Output Only] Type of the resource.
             Alwayscompute#reservationBlock for reservation blocks.
@@ -108573,6 +109079,11 @@ class ReservationBlock(proto.Message):
     in_use_count: int = proto.Field(
         proto.INT32,
         number=493458877,
+        optional=True,
+    )
+    in_use_host_count: int = proto.Field(
+        proto.INT32,
+        number=364069834,
         optional=True,
     )
     kind: str = proto.Field(
@@ -109002,6 +109513,12 @@ class ReservationSubBlock(proto.Message):
             currently in use on this reservation subBlock.
 
             This field is a member of `oneof`_ ``_in_use_count``.
+        in_use_host_count (int):
+            Output only. Number of hosts currently in
+            use. If there is one or more Instances running
+            on the host, it is considered in use.
+
+            This field is a member of `oneof`_ ``_in_use_host_count``.
         kind (str):
             Output only. [Output Only] Type of the resource.
             Alwayscompute#reservationSubBlock for reservation subBlocks.
@@ -109102,6 +109619,11 @@ class ReservationSubBlock(proto.Message):
     in_use_count: int = proto.Field(
         proto.INT32,
         number=493458877,
+        optional=True,
+    )
+    in_use_host_count: int = proto.Field(
+        proto.INT32,
+        number=364069834,
         optional=True,
     )
     kind: str = proto.Field(
@@ -125755,6 +126277,12 @@ class SourceInstanceProperties(proto.Message):
         network_interfaces (MutableSequence[google.cloud.compute_v1.types.NetworkInterface]):
             An array of network access configurations for
             this interface.
+        post_key_revocation_action_type (str):
+            PostKeyRevocationActionType of the instance.
+            Check the PostKeyRevocationActionType enum for
+            the list of possible values.
+
+            This field is a member of `oneof`_ ``_post_key_revocation_action_type``.
         scheduling (google.cloud.compute_v1.types.Scheduling):
             Specifies the scheduling options for the
             instances that are created from this machine
@@ -125799,6 +126327,26 @@ class SourceInstanceProperties(proto.Message):
         KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED = 467110106
         NONE = 2402104
         STOP = 2555906
+
+    class PostKeyRevocationActionType(proto.Enum):
+        r"""PostKeyRevocationActionType of the instance.
+
+        Values:
+            UNDEFINED_POST_KEY_REVOCATION_ACTION_TYPE (0):
+                A value indicating that the enum field is not
+                set.
+            NOOP (2402146):
+                Indicates user chose no operation.
+            POST_KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED (228738393):
+                Default value. This value is unused.
+            SHUTDOWN (76412502):
+                Indicates user chose to opt for VM shutdown
+                on key revocation.
+        """
+        UNDEFINED_POST_KEY_REVOCATION_ACTION_TYPE = 0
+        NOOP = 2402146
+        POST_KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED = 228738393
+        SHUTDOWN = 76412502
 
     can_ip_forward: bool = proto.Field(
         proto.BOOL,
@@ -125855,6 +126403,11 @@ class SourceInstanceProperties(proto.Message):
         proto.MESSAGE,
         number=52735243,
         message="NetworkInterface",
+    )
+    post_key_revocation_action_type: str = proto.Field(
+        proto.STRING,
+        number=292972897,
+        optional=True,
     )
     scheduling: "Scheduling" = proto.Field(
         proto.MESSAGE,
@@ -127938,6 +128491,12 @@ class StoragePool(proto.Message):
             except the last character, which cannot be a dash.
 
             This field is a member of `oneof`_ ``_name``.
+        params (google.cloud.compute_v1.types.StoragePoolParams):
+            Input only. Additional params passed with the
+            request, but not persisted as part of resource
+            payload.
+
+            This field is a member of `oneof`_ ``_params``.
         performance_provisioning_type (str):
             Provisioning type of the performance-related
             parameters of the pool, such as throughput and
@@ -128121,6 +128680,12 @@ class StoragePool(proto.Message):
         proto.STRING,
         number=3373707,
         optional=True,
+    )
+    params: "StoragePoolParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="StoragePoolParams",
     )
     performance_provisioning_type: str = proto.Field(
         proto.STRING,
@@ -128628,6 +129193,28 @@ class StoragePoolListDisks(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class StoragePoolParams(proto.Message):
+    r"""Additional storage pool params.
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Input only. Resource manager tags to be bound to the storage
+            pool. Tag keys and values have the same definition as
+            resource manager tags. Keys and values can be either in
+            numeric format, such as ``tagKeys/{tag_key_id}`` and
+            ``tagValues/456`` or in namespaced format such as
+            ``{org_id|project_id}/{tag_key_short_name}`` and
+            ``{tag_value_short_name}``. The field is ignored (both PUT &
+            PATCH) when empty.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -134383,6 +134970,40 @@ class TestIamPermissionsAddressRequest(proto.Message):
     )
 
 
+class TestIamPermissionsAutoscalerRequest(proto.Message):
+    r"""A request message for Autoscalers.TestIamPermissions. See the
+    method description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1.types.TestPermissionsRequest):
+            The body resource for this request
+        zone (str):
+            The name of the zone for this request.
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class TestIamPermissionsBackendBucketRequest(proto.Message):
     r"""A request message for BackendBuckets.TestIamPermissions. See
     the method description for details.
@@ -134553,6 +135174,34 @@ class TestIamPermissionsFirewallRequest(proto.Message):
 
 class TestIamPermissionsGlobalAddressRequest(proto.Message):
     r"""A request message for GlobalAddresses.TestIamPermissions. See
+    the method description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1.types.TestPermissionsRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+
+
+class TestIamPermissionsHealthCheckRequest(proto.Message):
+    r"""A request message for HealthChecks.TestIamPermissions. See
     the method description for details.
 
     Attributes:
@@ -135078,6 +135727,40 @@ class TestIamPermissionsPacketMirroringRequest(proto.Message):
     )
 
 
+class TestIamPermissionsRegionAutoscalerRequest(proto.Message):
+    r"""A request message for RegionAutoscalers.TestIamPermissions.
+    See the method description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        region (str):
+            The name of the region for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1.types.TestPermissionsRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+
+
 class TestIamPermissionsRegionBackendServiceRequest(proto.Message):
     r"""A request message for
     RegionBackendServices.TestIamPermissions. See the method
@@ -135116,6 +135799,40 @@ class TestIamPermissionsRegionBackendServiceRequest(proto.Message):
 class TestIamPermissionsRegionDiskRequest(proto.Message):
     r"""A request message for RegionDisks.TestIamPermissions. See the
     method description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        region (str):
+            The name of the region for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1.types.TestPermissionsRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+
+
+class TestIamPermissionsRegionHealthCheckRequest(proto.Message):
+    r"""A request message for RegionHealthChecks.TestIamPermissions.
+    See the method description for details.
 
     Attributes:
         project (str):
@@ -135220,6 +135937,41 @@ class TestIamPermissionsRegionInstantSnapshotRequest(proto.Message):
 class TestIamPermissionsRegionNetworkFirewallPolicyRequest(proto.Message):
     r"""A request message for
     RegionNetworkFirewallPolicies.TestIamPermissions. See the method
+    description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        region (str):
+            The name of the region for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1.types.TestPermissionsRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+
+
+class TestIamPermissionsRegionNotificationEndpointRequest(proto.Message):
+    r"""A request message for
+    RegionNotificationEndpoints.TestIamPermissions. See the method
     description for details.
 
     Attributes:
@@ -135391,6 +136143,34 @@ class TestIamPermissionsResourcePolicyRequest(proto.Message):
     region: str = proto.Field(
         proto.STRING,
         number=138946292,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+
+
+class TestIamPermissionsRouteRequest(proto.Message):
+    r"""A request message for Routes.TestIamPermissions. See the
+    method description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1.types.TestPermissionsRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
     )
     resource: str = proto.Field(
         proto.STRING,
@@ -135589,6 +136369,90 @@ class TestIamPermissionsTargetPoolRequest(proto.Message):
     region: str = proto.Field(
         proto.STRING,
         number=138946292,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+
+
+class TestIamPermissionsTargetSslProxyRequest(proto.Message):
+    r"""A request message for TargetSslProxies.TestIamPermissions.
+    See the method description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1.types.TestPermissionsRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+
+
+class TestIamPermissionsTargetTcpProxyRequest(proto.Message):
+    r"""A request message for TargetTcpProxies.TestIamPermissions.
+    See the method description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1.types.TestPermissionsRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+
+
+class TestIamPermissionsUrlMapRequest(proto.Message):
+    r"""A request message for UrlMaps.TestIamPermissions. See the
+    method description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1.types.TestPermissionsRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
     )
     resource: str = proto.Field(
         proto.STRING,
