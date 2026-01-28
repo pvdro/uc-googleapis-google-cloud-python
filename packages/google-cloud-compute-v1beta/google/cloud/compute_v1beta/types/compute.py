@@ -596,6 +596,7 @@ __protobuf__ = proto.module(
         "GetRegionInstanceGroupRequest",
         "GetRegionInstanceTemplateRequest",
         "GetRegionInstantSnapshotRequest",
+        "GetRegionMultiMigMemberRequest",
         "GetRegionMultiMigRequest",
         "GetRegionNetworkEndpointGroupRequest",
         "GetRegionNetworkFirewallPolicyRequest",
@@ -1001,6 +1002,7 @@ __protobuf__ = proto.module(
         "License",
         "LicenseCode",
         "LicenseCodeLicenseAlias",
+        "LicenseParams",
         "LicenseResourceCommitment",
         "LicenseResourceRequirements",
         "LicensesListResponse",
@@ -1092,6 +1094,7 @@ __protobuf__ = proto.module(
         "ListRegionInstanceGroupsRequest",
         "ListRegionInstanceTemplatesRequest",
         "ListRegionInstantSnapshotsRequest",
+        "ListRegionMultiMigMembersRequest",
         "ListRegionMultiMigsRequest",
         "ListRegionNetworkEndpointGroupsRequest",
         "ListRegionNetworkFirewallPoliciesRequest",
@@ -1175,6 +1178,9 @@ __protobuf__ = proto.module(
         "MoveInstanceProjectRequest",
         "MoveOrganizationSecurityPolicyRequest",
         "MultiMig",
+        "MultiMigMember",
+        "MultiMigMemberList",
+        "MultiMigMemberStatus",
         "MultiMigResourcePolicies",
         "MultiMigStatus",
         "MultiMigStatusAcceleratorTopology",
@@ -1232,6 +1238,7 @@ __protobuf__ = proto.module(
         "NetworkProfile",
         "NetworkProfileLocation",
         "NetworkProfileNetworkFeatures",
+        "NetworkProfileNetworkFeaturesPredefinedSubnetworkRange",
         "NetworkProfileProfileType",
         "NetworkProfilesListResponse",
         "NetworkRoutingConfig",
@@ -1805,6 +1812,7 @@ __protobuf__ = proto.module(
         "StoragePoolExapoolProvisionedCapacityGb",
         "StoragePoolList",
         "StoragePoolListDisks",
+        "StoragePoolParams",
         "StoragePoolResourceStatus",
         "StoragePoolType",
         "StoragePoolTypeAggregatedList",
@@ -26092,12 +26100,30 @@ class Commitment(proto.Message):
                 No description available.
             MEMORY_OPTIMIZED_M4_6TB (210543650):
                 No description available.
+            MEMORY_OPTIMIZED_X4_1440_24T (206669823):
+                CUD bucket for X4 machine with 1440 vCPUs and
+                24TB of memory.
             MEMORY_OPTIMIZED_X4_16TB (183089120):
                 No description available.
+            MEMORY_OPTIMIZED_X4_1920_32T (291963529):
+                CUD bucket for X4 machine with 1920 vCPUs and
+                32TB of memory.
             MEMORY_OPTIMIZED_X4_24TB (183116989):
                 No description available.
             MEMORY_OPTIMIZED_X4_32TB (183144858):
                 No description available.
+            MEMORY_OPTIMIZED_X4_480_6T (478547742):
+                CUD bucket for X4 machine with 480 vCPUs and
+                6TB of memory.
+            MEMORY_OPTIMIZED_X4_480_8T (478547804):
+                CUD bucket for X4 machine with 480 vCPUs and
+                8TB of memory.
+            MEMORY_OPTIMIZED_X4_960_12T (424752410):
+                CUD bucket for X4 machine with 960 vCPUs and
+                12TB of memory.
+            MEMORY_OPTIMIZED_X4_960_16T (424752534):
+                CUD bucket for X4 machine with 960 vCPUs and
+                16TB of memory.
             STORAGE_OPTIMIZED_Z3 (316796085):
                 No description available.
             TYPE_UNSPECIFIED (437714322):
@@ -26134,9 +26160,15 @@ class Commitment(proto.Message):
         MEMORY_OPTIMIZED_M3 = 276301372
         MEMORY_OPTIMIZED_M4 = 276301373
         MEMORY_OPTIMIZED_M4_6TB = 210543650
+        MEMORY_OPTIMIZED_X4_1440_24T = 206669823
         MEMORY_OPTIMIZED_X4_16TB = 183089120
+        MEMORY_OPTIMIZED_X4_1920_32T = 291963529
         MEMORY_OPTIMIZED_X4_24TB = 183116989
         MEMORY_OPTIMIZED_X4_32TB = 183144858
+        MEMORY_OPTIMIZED_X4_480_6T = 478547742
+        MEMORY_OPTIMIZED_X4_480_8T = 478547804
+        MEMORY_OPTIMIZED_X4_960_12T = 424752410
+        MEMORY_OPTIMIZED_X4_960_16T = 424752534
         STORAGE_OPTIMIZED_Z3 = 316796085
         TYPE_UNSPECIFIED = 437714322
 
@@ -46484,6 +46516,44 @@ class GetRegionInstantSnapshotRequest(proto.Message):
     instant_snapshot: str = proto.Field(
         proto.STRING,
         number=391638626,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+
+
+class GetRegionMultiMigMemberRequest(proto.Message):
+    r"""A request message for RegionMultiMigMembers.Get. See the
+    method description for details.
+
+    Attributes:
+        multi_mig (str):
+            The name of the multi-MIG.
+            Name should conform to RFC1035 or be a resource
+            ID.
+        multi_mig_member (str):
+            The name of the multi-MIG member.
+            Name should conform to RFC1035 or be a resource
+            ID.
+        project (str):
+            Project ID for this request.
+        region (str):
+            Name of the region for this request. Region
+            name should conform to RFC1035.
+    """
+
+    multi_mig: str = proto.Field(
+        proto.STRING,
+        number=403990085,
+    )
+    multi_mig_member: str = proto.Field(
+        proto.STRING,
+        number=36731348,
     )
     project: str = proto.Field(
         proto.STRING,
@@ -73576,6 +73646,12 @@ class License(proto.Message):
             image at a time.
 
             This field is a member of `oneof`_ ``_os_license``.
+        params (google.cloud.compute_v1beta.types.LicenseParams):
+            Input only. Additional params passed with the
+            request, but not persisted as part of resource
+            payload.
+
+            This field is a member of `oneof`_ ``_params``.
         removable_from_disk (bool):
             If true, this license can be removed from a
             disk's set of licenses, with no replacement
@@ -73684,6 +73760,12 @@ class License(proto.Message):
         proto.BOOL,
         number=487986406,
         optional=True,
+    )
+    params: "LicenseParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="LicenseParams",
     )
     removable_from_disk: bool = proto.Field(
         proto.BOOL,
@@ -73885,6 +73967,28 @@ class LicenseCodeLicenseAlias(proto.Message):
         proto.STRING,
         number=456214797,
         optional=True,
+    )
+
+
+class LicenseParams(proto.Message):
+    r"""Additional license params.
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Input only. Resource manager tags to be bound to the
+            license. Tag keys and values have the same definition as
+            resource manager tags. Keys and values can be either in
+            numeric format, such as ``tagKeys/{tag_key_id}`` and
+            ``tagValues/456`` or in namespaced format such as
+            ``{org_id|project_id}/{tag_key_short_name}`` and
+            ``{tag_value_short_name}``. The field is ignored (both PUT &
+            PATCH) when empty.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -88338,6 +88442,178 @@ class ListRegionInstantSnapshotsRequest(proto.Message):
     )
 
 
+class ListRegionMultiMigMembersRequest(proto.Message):
+    r"""A request message for RegionMultiMigMembers.List. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request.
+
+            If you want to use AIP-160, your expression must specify the
+            field name, an operator, and the value that you want to use
+            for filtering. The value must be a string, a number, or a
+            boolean. The operator must be either ``=``, ``!=``, ``>``,
+            ``<``, ``<=``, ``>=`` or ``:``.
+
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``.
+
+            The ``:*`` comparison can be used to test whether a key has
+            been defined. For example, to find all objects with
+            ``owner`` label use:
+
+            ::
+
+               labels.owner:*
+
+            You can also filter nested fields. For example, you could
+            specify ``scheduling.automaticRestart = false`` to include
+            instances only if they are not scheduled for automatic
+            restarts. You can use filtering on nested fields to filter
+            based onresource labels.
+
+            To filter on multiple expressions, provide each separate
+            expression within parentheses. For example:
+
+            ::
+
+               (scheduling.automaticRestart = true)
+               (cpuPlatform = "Intel Skylake")
+
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+
+            ::
+
+               (cpuPlatform = "Intel Skylake") OR
+               (cpuPlatform = "Intel Broadwell") AND
+               (scheduling.automaticRestart = true)
+
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")``
+
+            The literal value is interpreted as a regular expression
+            using GoogleRE2 library syntax. The literal value must match
+            the entire field.
+
+            For example, to filter for instances that do not end with
+            name "instance", you would use ``name ne .*instance``.
+
+            You cannot combine constraints on multiple fields using
+            regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        multi_mig (str):
+            The name of the multi-MIG.
+            Name should conform to RFC1035 or be a resource
+            ID.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name.
+
+            You can also sort results in descending order based on the
+            creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first.
+
+            Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        project (str):
+            Project ID for this request.
+        region (str):
+            Name of the region for this request. Region
+            name should conform to RFC1035.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false.
+
+            For example, when partial success behavior is
+            enabled, aggregatedList for a single zone scope
+            either returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    multi_mig: str = proto.Field(
+        proto.STRING,
+        number=403990085,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+
+
 class ListRegionMultiMigsRequest(proto.Message):
     r"""A request message for RegionMultiMigs.List. See the method
     description for details.
@@ -99339,6 +99615,184 @@ class MultiMig(proto.Message):
     )
 
 
+class MultiMigMember(proto.Message):
+    r"""Represents a Multi-MIG member resource.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        creation_timestamp (str):
+            Output only. [Output Only] Creation timestamp of this
+            multi-MIG member inRFC3339 text format.
+
+            This field is a member of `oneof`_ ``_creation_timestamp``.
+        id (int):
+            Output only. [Output only] The unique identifier for this
+            resource type. The server generates this identifier.
+
+            This field is a member of `oneof`_ ``_id``.
+        kind (str):
+            Output only. Type of the resource.
+            Alwayscompute#multiMigMember for a list of
+            multi-MIG members.
+
+            This field is a member of `oneof`_ ``_kind``.
+        name (str):
+            Output only. [Output Only] Server-defined name for the
+            multi-MIG member.
+
+            This field is a member of `oneof`_ ``_name``.
+        region (str):
+            Output only. [Output Only] The URL of the region where the
+            multi-MIG resides.
+
+            This field is a member of `oneof`_ ``_region``.
+        self_link (str):
+            Output only. [Output Only] Server-defined fully-qualified
+            URL for this resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        status (google.cloud.compute_v1beta.types.MultiMigMemberStatus):
+            Output only. [Output Only] The status of this multi-MIG
+            member
+
+            This field is a member of `oneof`_ ``_status``.
+    """
+
+    creation_timestamp: str = proto.Field(
+        proto.STRING,
+        number=30525366,
+        optional=True,
+    )
+    id: int = proto.Field(
+        proto.UINT64,
+        number=3355,
+        optional=True,
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    status: "MultiMigMemberStatus" = proto.Field(
+        proto.MESSAGE,
+        number=181260274,
+        optional=True,
+        message="MultiMigMemberStatus",
+    )
+
+
+class MultiMigMemberList(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        id (str):
+            Unique identifier for the resource; defined
+            by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        items (MutableSequence[google.cloud.compute_v1beta.types.MultiMigMember]):
+            A list of multi-MIG member resources.
+        kind (str):
+            Output only. Type of the resource.
+            Alwayscompute#multiMigMember for a list of
+            multi-MIG members.
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            This token allows you to get the next page of
+            results for list requests. If the number of
+            results is larger thanmaxResults, use the
+            nextPageToken as a value for the query parameter
+            pageToken in the next list request. Subsequent
+            list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        self_link (str):
+            Output only. [Output only] Server-defined URL for this
+            resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        warning (google.cloud.compute_v1beta.types.Warning):
+            Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    items: MutableSequence["MultiMigMember"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=100526016,
+        message="MultiMigMember",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
+class MultiMigMemberStatus(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        instance_group_manager (str):
+            [Output Only] URL of member instance group manager
+
+            This field is a member of `oneof`_ ``_instance_group_manager``.
+    """
+
+    instance_group_manager: str = proto.Field(
+        proto.STRING,
+        number=249363395,
+        optional=True,
+    )
+
+
 class MultiMigResourcePolicies(proto.Message):
     r"""Resource policies message for a multi-MIG. Specifies the
     workload policy configuration of the multi-MIG.
@@ -99374,11 +99828,18 @@ class MultiMigResourcePolicies(proto.Message):
 class MultiMigStatus(proto.Message):
     r"""
 
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
     Attributes:
         applied_accelerator_topologies (MutableSequence[google.cloud.compute_v1beta.types.MultiMigStatusAcceleratorTopology]):
             Output only. [Output Only] The accelerator topology applied
             to this multi-MIG. Currently only one accelerator topology
             is supported.
+        members_count (int):
+            Output only. [Output Only] The number of instance group
+            manager members in this multi-MIG.
+
+            This field is a member of `oneof`_ ``_members_count``.
     """
 
     applied_accelerator_topologies: MutableSequence[
@@ -99387,6 +99848,11 @@ class MultiMigStatus(proto.Message):
         proto.MESSAGE,
         number=481392547,
         message="MultiMigStatusAcceleratorTopology",
+    )
+    members_count: int = proto.Field(
+        proto.INT32,
+        number=215189097,
+        optional=True,
     )
 
 
@@ -102151,6 +102617,11 @@ class NetworkInterface(proto.Message):
             Alwayscompute#networkInterface for network interfaces.
 
             This field is a member of `oneof`_ ``_kind``.
+        mac_address (str):
+            Output only. [Output Only] MAC address assigned to this
+            network interface.
+
+            This field is a member of `oneof`_ ``_mac_address``.
         name (str):
             [Output Only] The name of the network interface, which is
             generated by the server. For a VM, the network interface
@@ -102395,6 +102866,11 @@ class NetworkInterface(proto.Message):
     kind: str = proto.Field(
         proto.STRING,
         number=3292052,
+        optional=True,
+    )
+    mac_address: str = proto.Field(
+        proto.STRING,
+        number=332540164,
         optional=True,
     )
     name: str = proto.Field(
@@ -103985,6 +104461,12 @@ class NetworkProfileNetworkFeatures(proto.Message):
             supported. If empty, all address purposes are
             supported. Check the AddressPurposes enum for
             the list of possible values.
+        allow_address_creation (str):
+            Specifies whether address creation is
+            allowed. Check the AllowAddressCreation enum for
+            the list of possible values.
+
+            This field is a member of `oneof`_ ``_allow_address_creation``.
         allow_alias_ip_ranges (str):
             Specifies whether alias IP ranges (and
             secondary address ranges) are allowed.
@@ -104063,6 +104545,13 @@ class NetworkProfileNetworkFeatures(proto.Message):
             possible values.
 
             This field is a member of `oneof`_ ``_allow_multi_nic_in_same_network``.
+        allow_multi_nic_in_same_subnetwork (str):
+            Specifies whether multi-nic in the same
+            subnetwork is allowed. Check the
+            AllowMultiNicInSameSubnetwork enum for the list
+            of possible values.
+
+            This field is a member of `oneof`_ ``_allow_multi_nic_in_same_subnetwork``.
         allow_multicast (str):
             Specifies whether multicast is allowed.
             Check the AllowMulticast enum for the list of
@@ -104118,6 +104607,19 @@ class NetworkProfileNetworkFeatures(proto.Message):
             of possible values.
 
             This field is a member of `oneof`_ ``_allow_sub_interfaces``.
+        allow_subnetwork_creation (str):
+            Specifies whether subnetwork creation is
+            allowed. Check the AllowSubnetworkCreation enum
+            for the list of possible values.
+
+            This field is a member of `oneof`_ ``_allow_subnetwork_creation``.
+        allow_vpc_firewall_rules (str):
+            Specifies whether VPC firewall rules can be
+            created under the network. Check the
+            AllowVpcFirewallRules enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_allow_vpc_firewall_rules``.
         allow_vpc_peering (str):
             Specifies whether VPC peering is allowed.
             Check the AllowVpcPeering enum for the list of
@@ -104144,6 +104646,13 @@ class NetworkProfileNetworkFeatures(proto.Message):
             of possible values.
 
             This field is a member of `oneof`_ ``_multicast``.
+        predefined_network_internal_ipv6_range (str):
+            Specifies a predefined internal IPv6 range
+            for the network.
+
+            This field is a member of `oneof`_ ``_predefined_network_internal_ipv6_range``.
+        predefined_subnetwork_ranges (MutableSequence[google.cloud.compute_v1beta.types.NetworkProfileNetworkFeaturesPredefinedSubnetworkRange]):
+            Predefined subnetwork ranges for the network.
         subnet_purposes (MutableSequence[str]):
             Specifies which subnetwork purposes are
             supported. Check the SubnetPurposes enum for the
@@ -104218,6 +104727,22 @@ class NetworkProfileNetworkFeatures(proto.Message):
         SERVERLESS = 270492508
         SHARED_LOADBALANCER_VIP = 294447572
         VPC_PEERING = 400800170
+
+    class AllowAddressCreation(proto.Enum):
+        r"""Specifies whether address creation is allowed.
+
+        Values:
+            UNDEFINED_ALLOW_ADDRESS_CREATION (0):
+                A value indicating that the enum field is not
+                set.
+            ADDRESS_CREATION_ALLOWED (181903667):
+                No description available.
+            ADDRESS_CREATION_BLOCKED (534937975):
+                No description available.
+        """
+        UNDEFINED_ALLOW_ADDRESS_CREATION = 0
+        ADDRESS_CREATION_ALLOWED = 181903667
+        ADDRESS_CREATION_BLOCKED = 534937975
 
     class AllowAliasIpRanges(proto.Enum):
         r"""Specifies whether alias IP ranges (and secondary address
@@ -104415,6 +104940,23 @@ class NetworkProfileNetworkFeatures(proto.Message):
         MULTI_NIC_IN_SAME_NETWORK_ALLOWED = 457555419
         MULTI_NIC_IN_SAME_NETWORK_BLOCKED = 273718815
 
+    class AllowMultiNicInSameSubnetwork(proto.Enum):
+        r"""Specifies whether multi-nic in the same subnetwork is
+        allowed.
+
+        Values:
+            UNDEFINED_ALLOW_MULTI_NIC_IN_SAME_SUBNETWORK (0):
+                A value indicating that the enum field is not
+                set.
+            MULTI_NIC_IN_SAME_SUBNETWORK_ALLOWED (288044595):
+                No description available.
+            MULTI_NIC_IN_SAME_SUBNETWORK_BLOCKED (104207991):
+                No description available.
+        """
+        UNDEFINED_ALLOW_MULTI_NIC_IN_SAME_SUBNETWORK = 0
+        MULTI_NIC_IN_SAME_SUBNETWORK_ALLOWED = 288044595
+        MULTI_NIC_IN_SAME_SUBNETWORK_BLOCKED = 104207991
+
     class AllowMulticast(proto.Enum):
         r"""Specifies whether multicast is allowed.
 
@@ -104558,6 +105100,39 @@ class NetworkProfileNetworkFeatures(proto.Message):
         UNDEFINED_ALLOW_SUB_INTERFACES = 0
         SUBINTERFACES_ALLOWED = 158685891
         SUBINTERFACES_BLOCKED = 511720199
+
+    class AllowSubnetworkCreation(proto.Enum):
+        r"""Specifies whether subnetwork creation is allowed.
+
+        Values:
+            UNDEFINED_ALLOW_SUBNETWORK_CREATION (0):
+                A value indicating that the enum field is not
+                set.
+            SUBNETWORK_CREATION_ALLOWED (158580825):
+                No description available.
+            SUBNETWORK_CREATION_BLOCKED (511615133):
+                No description available.
+        """
+        UNDEFINED_ALLOW_SUBNETWORK_CREATION = 0
+        SUBNETWORK_CREATION_ALLOWED = 158580825
+        SUBNETWORK_CREATION_BLOCKED = 511615133
+
+    class AllowVpcFirewallRules(proto.Enum):
+        r"""Specifies whether VPC firewall rules can be created under the
+        network.
+
+        Values:
+            UNDEFINED_ALLOW_VPC_FIREWALL_RULES (0):
+                A value indicating that the enum field is not
+                set.
+            VPC_FIREWALL_RULES_ALLOWED (489586007):
+                No description available.
+            VPC_FIREWALL_RULES_BLOCKED (305749403):
+                No description available.
+        """
+        UNDEFINED_ALLOW_VPC_FIREWALL_RULES = 0
+        VPC_FIREWALL_RULES_ALLOWED = 489586007
+        VPC_FIREWALL_RULES_BLOCKED = 305749403
 
     class AllowVpcPeering(proto.Enum):
         r"""Specifies whether VPC peering is allowed.
@@ -104769,6 +105344,11 @@ class NetworkProfileNetworkFeatures(proto.Message):
         proto.STRING,
         number=433024768,
     )
+    allow_address_creation: str = proto.Field(
+        proto.STRING,
+        number=450941184,
+        optional=True,
+    )
     allow_alias_ip_ranges: str = proto.Field(
         proto.STRING,
         number=457984201,
@@ -104829,6 +105409,11 @@ class NetworkProfileNetworkFeatures(proto.Message):
         number=88251004,
         optional=True,
     )
+    allow_multi_nic_in_same_subnetwork: str = proto.Field(
+        proto.STRING,
+        number=278087904,
+        optional=True,
+    )
     allow_multicast: str = proto.Field(
         proto.STRING,
         number=11002498,
@@ -104874,6 +105459,16 @@ class NetworkProfileNetworkFeatures(proto.Message):
         number=247208303,
         optional=True,
     )
+    allow_subnetwork_creation: str = proto.Field(
+        proto.STRING,
+        number=459328026,
+        optional=True,
+    )
+    allow_vpc_firewall_rules: str = proto.Field(
+        proto.STRING,
+        number=509076420,
+        optional=True,
+    )
     allow_vpc_peering: str = proto.Field(
         proto.STRING,
         number=115402228,
@@ -104897,6 +105492,18 @@ class NetworkProfileNetworkFeatures(proto.Message):
         number=404098040,
         optional=True,
     )
+    predefined_network_internal_ipv6_range: str = proto.Field(
+        proto.STRING,
+        number=527810909,
+        optional=True,
+    )
+    predefined_subnetwork_ranges: MutableSequence[
+        "NetworkProfileNetworkFeaturesPredefinedSubnetworkRange"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=408740430,
+        message="NetworkProfileNetworkFeaturesPredefinedSubnetworkRange",
+    )
     subnet_purposes: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=301338039,
@@ -104916,6 +105523,35 @@ class NetworkProfileNetworkFeatures(proto.Message):
     unicast: str = proto.Field(
         proto.STRING,
         number=249841711,
+        optional=True,
+    )
+
+
+class NetworkProfileNetworkFeaturesPredefinedSubnetworkRange(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        ipv6_range (str):
+            The IPv6 range of the predefined subnetwork.
+
+            This field is a member of `oneof`_ ``_ipv6_range``.
+        name_prefix (str):
+            The naming prefix of the predefined
+            subnetwork.
+
+            This field is a member of `oneof`_ ``_name_prefix``.
+    """
+
+    ipv6_range: str = proto.Field(
+        proto.STRING,
+        number=50053349,
+        optional=True,
+    )
+    name_prefix: str = proto.Field(
+        proto.STRING,
+        number=236409542,
         optional=True,
     )
 
@@ -104978,10 +105614,14 @@ class NetworkProfileProfileType(proto.Message):
                 RDMA over Falcon.
             ROCE (2520927):
                 RDMA over Converged Ethernet (RoCE).
+            ROCE_METAL (421218823):
+                RDMA over Converged Ethernet (RoCE) for Bare
+                Metal.
         """
         UNDEFINED_RDMA_SUBTYPE = 0
         FALCON = 455787729
         ROCE = 2520927
+        ROCE_METAL = 421218823
 
     class UllSubtype(proto.Enum):
         r"""
@@ -144389,6 +145029,12 @@ class StoragePool(proto.Message):
             except the last character, which cannot be a dash.
 
             This field is a member of `oneof`_ ``_name``.
+        params (google.cloud.compute_v1beta.types.StoragePoolParams):
+            Input only. Additional params passed with the
+            request, but not persisted as part of resource
+            payload.
+
+            This field is a member of `oneof`_ ``_params``.
         performance_provisioning_type (str):
             Provisioning type of the performance-related
             parameters of the pool, such as throughput and
@@ -144572,6 +145218,12 @@ class StoragePool(proto.Message):
         proto.STRING,
         number=3373707,
         optional=True,
+    )
+    params: "StoragePoolParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="StoragePoolParams",
     )
     performance_provisioning_type: str = proto.Field(
         proto.STRING,
@@ -145079,6 +145731,28 @@ class StoragePoolListDisks(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class StoragePoolParams(proto.Message):
+    r"""Additional storage pool params.
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Input only. Resource manager tags to be bound to the storage
+            pool. Tag keys and values have the same definition as
+            resource manager tags. Keys and values can be either in
+            numeric format, such as ``tagKeys/{tag_key_id}`` and
+            ``tagValues/456`` or in namespaced format such as
+            ``{org_id|project_id}/{tag_key_short_name}`` and
+            ``{tag_value_short_name}``. The field is ignored (both PUT &
+            PATCH) when empty.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -158807,6 +159481,14 @@ class VpnTunnel(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        capacity_tier (str):
+            Capacity tier of the VPN tunnel. This is used
+            for IPsec over Interconnect tunnels to indicate
+            different bandwidth limits. Check the
+            CapacityTier enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_capacity_tier``.
         cipher_suite (google.cloud.compute_v1beta.types.VpnTunnelCipherSuite):
             User specified list of ciphers to use for the
             phase 1 and phase 2 of the IKE protocol.
@@ -159011,6 +159693,25 @@ class VpnTunnel(proto.Message):
             This field is a member of `oneof`_ ``_vpn_gateway_interface``.
     """
 
+    class CapacityTier(proto.Enum):
+        r"""Capacity tier of the VPN tunnel. This is used for IPsec over
+        Interconnect tunnels to indicate different bandwidth limits.
+
+        Values:
+            UNDEFINED_CAPACITY_TIER (0):
+                A value indicating that the enum field is not
+                set.
+            DEFAULT (115302945):
+                DEFAULT: A VPN tunnel which can support up to
+                3 Gbps.
+            HIGH (2217378):
+                HIGH: A VPN tunnel which can support up to 6
+                Gbps.
+        """
+        UNDEFINED_CAPACITY_TIER = 0
+        DEFAULT = 115302945
+        HIGH = 2217378
+
     class Status(proto.Enum):
         r"""[Output Only] The status of the VPN tunnel, which can be one of the
         following:
@@ -159103,6 +159804,11 @@ class VpnTunnel(proto.Message):
         STOPPED = 444276141
         WAITING_FOR_FULL_CONFIG = 41640522
 
+    capacity_tier: str = proto.Field(
+        proto.STRING,
+        number=418241095,
+        optional=True,
+    )
     cipher_suite: "VpnTunnelCipherSuite" = proto.Field(
         proto.MESSAGE,
         number=443788228,
