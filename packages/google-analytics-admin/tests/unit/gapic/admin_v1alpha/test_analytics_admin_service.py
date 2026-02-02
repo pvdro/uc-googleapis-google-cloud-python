@@ -22,17 +22,17 @@ try:
 except ImportError:  # pragma: NO COVER
     import mock
 
-from collections.abc import AsyncIterable, Iterable
 import json
 import math
+from collections.abc import AsyncIterable, Iterable
 
+import grpc
+import pytest
 from google.api_core import api_core_version
 from google.protobuf import json_format
-import grpc
 from grpc.experimental import aio
 from proto.marshal.rules import wrappers
 from proto.marshal.rules.dates import DurationRule, TimestampRule
-import pytest
 from requests import PreparedRequest, Request, Response
 from requests.sessions import Session
 
@@ -43,19 +43,24 @@ try:
 except ImportError:  # pragma: NO COVER
     HAS_GOOGLE_AUTH_AIO = False
 
-from google.api_core import gapic_v1, grpc_helpers, grpc_helpers_async, path_template
-from google.api_core import client_options
+import google.auth
+import google.protobuf.duration_pb2 as duration_pb2  # type: ignore
+import google.protobuf.field_mask_pb2 as field_mask_pb2  # type: ignore
+import google.protobuf.timestamp_pb2 as timestamp_pb2  # type: ignore
+import google.protobuf.wrappers_pb2 as wrappers_pb2  # type: ignore
+import google.type.date_pb2 as date_pb2  # type: ignore
+from google.api_core import (
+    client_options,
+    gapic_v1,
+    grpc_helpers,
+    grpc_helpers_async,
+    path_template,
+)
 from google.api_core import exceptions as core_exceptions
 from google.api_core import retry as retries
-import google.auth
 from google.auth import credentials as ga_credentials
 from google.auth.exceptions import MutualTLSChannelError
 from google.oauth2 import service_account
-from google.protobuf import duration_pb2  # type: ignore
-from google.protobuf import field_mask_pb2  # type: ignore
-from google.protobuf import timestamp_pb2  # type: ignore
-from google.protobuf import wrappers_pb2  # type: ignore
-from google.type import date_pb2  # type: ignore
 
 from google.analytics.admin_v1alpha.services.analytics_admin_service import (
     AnalyticsAdminServiceAsyncClient,
@@ -63,6 +68,17 @@ from google.analytics.admin_v1alpha.services.analytics_admin_service import (
     pagers,
     transports,
 )
+from google.analytics.admin_v1alpha.types import (
+    access_report,
+    analytics_admin,
+    audience,
+    channel_group,
+    event_create_and_edit,
+    expanded_data_set,
+    resources,
+    subproperty_event_filter,
+)
+from google.analytics.admin_v1alpha.types import audience as gaa_audience
 from google.analytics.admin_v1alpha.types import channel_group as gaa_channel_group
 from google.analytics.admin_v1alpha.types import (
     expanded_data_set as gaa_expanded_data_set,
@@ -70,14 +86,6 @@ from google.analytics.admin_v1alpha.types import (
 from google.analytics.admin_v1alpha.types import (
     subproperty_event_filter as gaa_subproperty_event_filter,
 )
-from google.analytics.admin_v1alpha.types import access_report, analytics_admin
-from google.analytics.admin_v1alpha.types import audience
-from google.analytics.admin_v1alpha.types import audience as gaa_audience
-from google.analytics.admin_v1alpha.types import channel_group
-from google.analytics.admin_v1alpha.types import event_create_and_edit
-from google.analytics.admin_v1alpha.types import expanded_data_set
-from google.analytics.admin_v1alpha.types import resources
-from google.analytics.admin_v1alpha.types import subproperty_event_filter
 
 CRED_INFO_JSON = {
     "credential_source": "/path/to/file",
@@ -1013,10 +1021,9 @@ def test_analytics_admin_service_client_get_mtls_endpoint_and_cert_source(client
                             client_cert_source=mock_client_cert_source,
                             api_endpoint=mock_api_endpoint,
                         )
-                        (
-                            api_endpoint,
-                            cert_source,
-                        ) = client_class.get_mtls_endpoint_and_cert_source(options)
+                        api_endpoint, cert_source = (
+                            client_class.get_mtls_endpoint_and_cert_source(options)
+                        )
                         assert api_endpoint == mock_api_endpoint
                         assert cert_source is expected_cert_source
 
@@ -1061,10 +1068,9 @@ def test_analytics_admin_service_client_get_mtls_endpoint_and_cert_source(client
                             client_cert_source=mock_client_cert_source,
                             api_endpoint=mock_api_endpoint,
                         )
-                        (
-                            api_endpoint,
-                            cert_source,
-                        ) = client_class.get_mtls_endpoint_and_cert_source(options)
+                        api_endpoint, cert_source = (
+                            client_class.get_mtls_endpoint_and_cert_source(options)
+                        )
                         assert api_endpoint == mock_api_endpoint
                         assert cert_source is expected_cert_source
 
@@ -1100,10 +1106,9 @@ def test_analytics_admin_service_client_get_mtls_endpoint_and_cert_source(client
                 "google.auth.transport.mtls.default_client_cert_source",
                 return_value=mock_client_cert_source,
             ):
-                (
-                    api_endpoint,
-                    cert_source,
-                ) = client_class.get_mtls_endpoint_and_cert_source()
+                api_endpoint, cert_source = (
+                    client_class.get_mtls_endpoint_and_cert_source()
+                )
                 assert api_endpoint == client_class.DEFAULT_MTLS_ENDPOINT
                 assert cert_source == mock_client_cert_source
 
@@ -1359,13 +1364,13 @@ def test_analytics_admin_service_client_create_channel_credentials_file(
         )
 
     # test that the credentials from file are saved and used as the credentials.
-    with mock.patch.object(
-        google.auth, "load_credentials_from_file", autospec=True
-    ) as load_creds, mock.patch.object(
-        google.auth, "default", autospec=True
-    ) as adc, mock.patch.object(
-        grpc_helpers, "create_channel"
-    ) as create_channel:
+    with (
+        mock.patch.object(
+            google.auth, "load_credentials_from_file", autospec=True
+        ) as load_creds,
+        mock.patch.object(google.auth, "default", autospec=True) as adc,
+        mock.patch.object(grpc_helpers, "create_channel") as create_channel,
+    ):
         creds = ga_credentials.AnonymousCredentials()
         file_creds = ga_credentials.AnonymousCredentials()
         load_creds.return_value = (file_creds, None)
@@ -3034,9 +3039,9 @@ def test_list_account_summaries_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_account_summaries
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_account_summaries] = (
+            mock_rpc
+        )
         request = {}
         client.list_account_summaries(request)
 
@@ -5146,9 +5151,9 @@ def test_create_firebase_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_firebase_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_firebase_link] = (
+            mock_rpc
+        )
         request = {}
         client.create_firebase_link(request)
 
@@ -5497,9 +5502,9 @@ def test_delete_firebase_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_firebase_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_firebase_link] = (
+            mock_rpc
+        )
         request = {}
         client.delete_firebase_link(request)
 
@@ -5832,9 +5837,9 @@ def test_list_firebase_links_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_firebase_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_firebase_links] = (
+            mock_rpc
+        )
         request = {}
         client.list_firebase_links(request)
 
@@ -6378,9 +6383,9 @@ def test_get_global_site_tag_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_global_site_tag
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_global_site_tag] = (
+            mock_rpc
+        )
         request = {}
         client.get_global_site_tag(request)
 
@@ -6729,9 +6734,9 @@ def test_create_google_ads_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_google_ads_link] = (
+            mock_rpc
+        )
         request = {}
         client.create_google_ads_link(request)
 
@@ -7090,9 +7095,9 @@ def test_update_google_ads_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_google_ads_link] = (
+            mock_rpc
+        )
         request = {}
         client.update_google_ads_link(request)
 
@@ -7446,9 +7451,9 @@ def test_delete_google_ads_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_google_ads_link] = (
+            mock_rpc
+        )
         request = {}
         client.delete_google_ads_link(request)
 
@@ -7782,9 +7787,9 @@ def test_list_google_ads_links_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_google_ads_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_google_ads_links] = (
+            mock_rpc
+        )
         request = {}
         client.list_google_ads_links(request)
 
@@ -14834,9 +14839,9 @@ def test_get_conversion_event_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_conversion_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_conversion_event] = (
+            mock_rpc
+        )
         request = {}
         client.get_conversion_event(request)
 
@@ -15521,9 +15526,9 @@ def test_list_conversion_events_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_conversion_events
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_conversion_events] = (
+            mock_rpc
+        )
         request = {}
         client.list_conversion_events(request)
 
@@ -16067,9 +16072,9 @@ def test_create_key_event_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_key_event] = (
+            mock_rpc
+        )
         request = {}
         client.create_key_event(request)
 
@@ -16410,9 +16415,9 @@ def test_update_key_event_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_key_event] = (
+            mock_rpc
+        )
         request = {}
         client.update_key_event(request)
 
@@ -17081,9 +17086,9 @@ def test_delete_key_event_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_key_event] = (
+            mock_rpc
+        )
         request = {}
         client.delete_key_event(request)
 
@@ -22861,9 +22866,9 @@ def test_list_custom_dimensions_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_custom_dimensions
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_custom_dimensions] = (
+            mock_rpc
+        )
         request = {}
         client.list_custom_dimensions(request)
 
@@ -23746,9 +23751,9 @@ def test_get_custom_dimension_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_custom_dimension
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_custom_dimension] = (
+            mock_rpc
+        )
         request = {}
         client.get_custom_dimension(request)
 
@@ -24114,9 +24119,9 @@ def test_create_custom_metric_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_custom_metric] = (
+            mock_rpc
+        )
         request = {}
         client.create_custom_metric(request)
 
@@ -24494,9 +24499,9 @@ def test_update_custom_metric_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_custom_metric] = (
+            mock_rpc
+        )
         request = {}
         client.update_custom_metric(request)
 
@@ -24864,9 +24869,9 @@ def test_list_custom_metrics_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_custom_metrics
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_custom_metrics] = (
+            mock_rpc
+        )
         request = {}
         client.list_custom_metrics(request)
 
@@ -25406,9 +25411,9 @@ def test_archive_custom_metric_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.archive_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.archive_custom_metric] = (
+            mock_rpc
+        )
         request = {}
         client.archive_custom_metric(request)
 
@@ -25753,9 +25758,9 @@ def test_get_custom_metric_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_custom_metric] = (
+            mock_rpc
+        )
         request = {}
         client.get_custom_metric(request)
 
@@ -26854,9 +26859,9 @@ def test_create_data_stream_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_data_stream] = (
+            mock_rpc
+        )
         request = {}
         client.create_data_stream(request)
 
@@ -27231,9 +27236,9 @@ def test_delete_data_stream_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_data_stream] = (
+            mock_rpc
+        )
         request = {}
         client.delete_data_stream(request)
 
@@ -27564,9 +27569,9 @@ def test_update_data_stream_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_data_stream] = (
+            mock_rpc
+        )
         request = {}
         client.update_data_stream(request)
 
@@ -27944,9 +27949,9 @@ def test_list_data_streams_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_data_streams
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_data_streams] = (
+            mock_rpc
+        )
         request = {}
         client.list_data_streams(request)
 
@@ -30387,9 +30392,9 @@ def test_archive_audience_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.archive_audience
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.archive_audience] = (
+            mock_rpc
+        )
         request = {}
         client.archive_audience(request)
 
@@ -30634,9 +30639,9 @@ def test_get_search_ads360_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_search_ads360_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_search_ads360_link] = (
+            mock_rpc
+        )
         request = {}
         client.get_search_ads360_link(request)
 
@@ -33350,9 +33355,9 @@ def test_run_access_report_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.run_access_report
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.run_access_report] = (
+            mock_rpc
+        )
         request = {}
         client.run_access_report(request)
 
@@ -33609,9 +33614,9 @@ def test_create_access_binding_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_access_binding] = (
+            mock_rpc
+        )
         request = {}
         client.create_access_binding(request)
 
@@ -33966,9 +33971,9 @@ def test_get_access_binding_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_access_binding] = (
+            mock_rpc
+        )
         request = {}
         client.get_access_binding(request)
 
@@ -34310,9 +34315,9 @@ def test_update_access_binding_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_access_binding] = (
+            mock_rpc
+        )
         request = {}
         client.update_access_binding(request)
 
@@ -34652,9 +34657,9 @@ def test_delete_access_binding_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_access_binding] = (
+            mock_rpc
+        )
         request = {}
         client.delete_access_binding(request)
 
@@ -34987,9 +34992,9 @@ def test_list_access_bindings_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_access_bindings
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_access_bindings] = (
+            mock_rpc
+        )
         request = {}
         client.list_access_bindings(request)
 
@@ -36540,9 +36545,9 @@ def test_get_expanded_data_set_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_expanded_data_set
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_expanded_data_set] = (
+            mock_rpc
+        )
         request = {}
         client.get_expanded_data_set(request)
 
@@ -38508,9 +38513,9 @@ def test_get_channel_group_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_channel_group] = (
+            mock_rpc
+        )
         request = {}
         client.get_channel_group(request)
 
@@ -38859,9 +38864,9 @@ def test_list_channel_groups_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_channel_groups
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_channel_groups] = (
+            mock_rpc
+        )
         request = {}
         client.list_channel_groups(request)
 
@@ -39411,9 +39416,9 @@ def test_create_channel_group_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_channel_group] = (
+            mock_rpc
+        )
         request = {}
         client.create_channel_group(request)
 
@@ -39775,9 +39780,9 @@ def test_update_channel_group_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_channel_group] = (
+            mock_rpc
+        )
         request = {}
         client.update_channel_group(request)
 
@@ -40132,9 +40137,9 @@ def test_delete_channel_group_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_channel_group] = (
+            mock_rpc
+        )
         request = {}
         client.delete_channel_group(request)
 
@@ -40482,9 +40487,9 @@ def test_create_big_query_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_big_query_link] = (
+            mock_rpc
+        )
         request = {}
         client.create_big_query_link(request)
 
@@ -40866,9 +40871,9 @@ def test_get_big_query_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_big_query_link] = (
+            mock_rpc
+        )
         request = {}
         client.get_big_query_link(request)
 
@@ -41225,9 +41230,9 @@ def test_list_big_query_links_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_big_query_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_big_query_links] = (
+            mock_rpc
+        )
         request = {}
         client.list_big_query_links(request)
 
@@ -41767,9 +41772,9 @@ def test_delete_big_query_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_big_query_link] = (
+            mock_rpc
+        )
         request = {}
         client.delete_big_query_link(request)
 
@@ -42113,9 +42118,9 @@ def test_update_big_query_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_big_query_link] = (
+            mock_rpc
+        )
         request = {}
         client.update_big_query_link(request)
 
@@ -43261,9 +43266,9 @@ def test_get_ad_sense_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_ad_sense_link] = (
+            mock_rpc
+        )
         request = {}
         client.get_ad_sense_link(request)
 
@@ -43606,9 +43611,9 @@ def test_create_ad_sense_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_ad_sense_link] = (
+            mock_rpc
+        )
         request = {}
         client.create_ad_sense_link(request)
 
@@ -43957,9 +43962,9 @@ def test_delete_ad_sense_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_ad_sense_link] = (
+            mock_rpc
+        )
         request = {}
         client.delete_ad_sense_link(request)
 
@@ -44292,9 +44297,9 @@ def test_list_ad_sense_links_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_ad_sense_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_ad_sense_links] = (
+            mock_rpc
+        )
         request = {}
         client.list_ad_sense_links(request)
 
@@ -44841,9 +44846,9 @@ def test_get_event_create_rule_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_event_create_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_event_create_rule] = (
+            mock_rpc
+        )
         request = {}
         client.get_event_create_rule(request)
 
@@ -46791,9 +46796,9 @@ def test_get_event_edit_rule_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_event_edit_rule] = (
+            mock_rpc
+        )
         request = {}
         client.get_event_edit_rule(request)
 
@@ -47140,9 +47145,9 @@ def test_list_event_edit_rules_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_event_edit_rules
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_event_edit_rules] = (
+            mock_rpc
+        )
         request = {}
         client.list_event_edit_rules(request)
 
@@ -47691,9 +47696,9 @@ def test_create_event_edit_rule_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_event_edit_rule] = (
+            mock_rpc
+        )
         request = {}
         client.create_event_edit_rule(request)
 
@@ -48048,9 +48053,9 @@ def test_update_event_edit_rule_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_event_edit_rule] = (
+            mock_rpc
+        )
         request = {}
         client.update_event_edit_rule(request)
 
@@ -48402,9 +48407,9 @@ def test_delete_event_edit_rule_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_event_edit_rule] = (
+            mock_rpc
+        )
         request = {}
         client.delete_event_edit_rule(request)
 
@@ -49717,9 +49722,9 @@ def test_get_calculated_metric_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_calculated_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_calculated_metric] = (
+            mock_rpc
+        )
         request = {}
         client.get_calculated_metric(request)
 
@@ -51735,9 +51740,9 @@ def test_create_rollup_property_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_rollup_property
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_rollup_property] = (
+            mock_rpc
+        )
         request = {}
         client.create_rollup_property(request)
 
@@ -53509,9 +53514,9 @@ def test_provision_subproperty_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.provision_subproperty
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.provision_subproperty] = (
+            mock_rpc
+        )
         request = {}
         client.provision_subproperty(request)
 
@@ -57668,9 +57673,9 @@ def test_submit_user_deletion_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.submit_user_deletion
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.submit_user_deletion] = (
+            mock_rpc
+        )
         request = {}
         client.submit_user_deletion(request)
 
@@ -60233,9 +60238,9 @@ def test_list_account_summaries_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_account_summaries
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_account_summaries] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_account_summaries(request)
@@ -61255,9 +61260,9 @@ def test_create_firebase_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_firebase_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_firebase_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_firebase_link(request)
@@ -61447,9 +61452,9 @@ def test_delete_firebase_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_firebase_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_firebase_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_firebase_link(request)
@@ -61623,9 +61628,9 @@ def test_list_firebase_links_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_firebase_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_firebase_links] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_firebase_links(request)
@@ -61882,9 +61887,9 @@ def test_get_global_site_tag_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_global_site_tag
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_global_site_tag] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_global_site_tag(request)
@@ -62067,9 +62072,9 @@ def test_create_google_ads_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_google_ads_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_google_ads_link(request)
@@ -62260,9 +62265,9 @@ def test_update_google_ads_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_google_ads_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_google_ads_link(request)
@@ -62445,9 +62450,9 @@ def test_delete_google_ads_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_google_ads_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_google_ads_link(request)
@@ -62622,9 +62627,9 @@ def test_list_google_ads_links_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_google_ads_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_google_ads_links] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_google_ads_links(request)
@@ -66294,9 +66299,9 @@ def test_get_conversion_event_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_conversion_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_conversion_event] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_conversion_event(request)
@@ -66655,9 +66660,9 @@ def test_list_conversion_events_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_conversion_events
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_conversion_events] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_conversion_events(request)
@@ -66913,9 +66918,9 @@ def test_create_key_event_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_key_event] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_key_event(request)
@@ -67103,9 +67108,9 @@ def test_update_key_event_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_key_event] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_key_event(request)
@@ -67468,9 +67473,9 @@ def test_delete_key_event_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_key_event] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_key_event(request)
@@ -70497,9 +70502,9 @@ def test_list_custom_dimensions_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_custom_dimensions
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_custom_dimensions] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_custom_dimensions(request)
@@ -70936,9 +70941,9 @@ def test_get_custom_dimension_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_custom_dimension
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_custom_dimension] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_custom_dimension(request)
@@ -71118,9 +71123,9 @@ def test_create_custom_metric_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_custom_metric] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_custom_metric(request)
@@ -71310,9 +71315,9 @@ def test_update_custom_metric_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_custom_metric] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_custom_metric(request)
@@ -71494,9 +71499,9 @@ def test_list_custom_metrics_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_custom_metrics
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_custom_metrics] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_custom_metrics(request)
@@ -71754,9 +71759,9 @@ def test_archive_custom_metric_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.archive_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.archive_custom_metric] = (
+            mock_rpc
+        )
 
         request = {}
         client.archive_custom_metric(request)
@@ -71930,9 +71935,9 @@ def test_get_custom_metric_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_custom_metric] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_custom_metric(request)
@@ -72491,9 +72496,9 @@ def test_create_data_stream_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_data_stream] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_data_stream(request)
@@ -72691,9 +72696,9 @@ def test_delete_data_stream_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_data_stream] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_data_stream(request)
@@ -72867,9 +72872,9 @@ def test_update_data_stream_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_data_stream] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_data_stream(request)
@@ -73057,9 +73062,9 @@ def test_list_data_streams_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_data_streams
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_data_streams] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_data_streams(request)
@@ -74297,9 +74302,9 @@ def test_archive_audience_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.archive_audience
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.archive_audience] = (
+            mock_rpc
+        )
 
         request = {}
         client.archive_audience(request)
@@ -74420,9 +74425,9 @@ def test_get_search_ads360_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_search_ads360_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_search_ads360_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_search_ads360_link(request)
@@ -75798,9 +75803,9 @@ def test_run_access_report_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.run_access_report
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.run_access_report] = (
+            mock_rpc
+        )
 
         request = {}
         client.run_access_report(request)
@@ -75839,9 +75844,9 @@ def test_create_access_binding_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_access_binding] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_access_binding(request)
@@ -76031,9 +76036,9 @@ def test_get_access_binding_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_access_binding] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_access_binding(request)
@@ -76213,9 +76218,9 @@ def test_update_access_binding_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_access_binding] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_access_binding(request)
@@ -76394,9 +76399,9 @@ def test_delete_access_binding_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_access_binding] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_access_binding(request)
@@ -76570,9 +76575,9 @@ def test_list_access_bindings_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_access_bindings
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_access_bindings] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_access_bindings(request)
@@ -77383,9 +77388,9 @@ def test_get_expanded_data_set_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_expanded_data_set
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_expanded_data_set] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_expanded_data_set(request)
@@ -78389,9 +78394,9 @@ def test_get_channel_group_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_channel_group] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_channel_group(request)
@@ -78570,9 +78575,9 @@ def test_list_channel_groups_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_channel_groups
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_channel_groups] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_channel_groups(request)
@@ -78829,9 +78834,9 @@ def test_create_channel_group_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_channel_group] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_channel_group(request)
@@ -79021,9 +79026,9 @@ def test_update_channel_group_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_channel_group] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_channel_group(request)
@@ -79213,9 +79218,9 @@ def test_delete_channel_group_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_channel_group] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_channel_group(request)
@@ -79390,9 +79395,9 @@ def test_create_big_query_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_big_query_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_big_query_link(request)
@@ -79582,9 +79587,9 @@ def test_get_big_query_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_big_query_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_big_query_link(request)
@@ -79763,9 +79768,9 @@ def test_list_big_query_links_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_big_query_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_big_query_links] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_big_query_links(request)
@@ -80023,9 +80028,9 @@ def test_delete_big_query_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_big_query_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_big_query_link(request)
@@ -80200,9 +80205,9 @@ def test_update_big_query_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_big_query_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_big_query_link(request)
@@ -80782,9 +80787,9 @@ def test_get_ad_sense_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_ad_sense_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_ad_sense_link(request)
@@ -80963,9 +80968,9 @@ def test_create_ad_sense_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_ad_sense_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_ad_sense_link(request)
@@ -81155,9 +81160,9 @@ def test_delete_ad_sense_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_ad_sense_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_ad_sense_link(request)
@@ -81331,9 +81336,9 @@ def test_list_ad_sense_links_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_ad_sense_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_ad_sense_links] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_ad_sense_links(request)
@@ -81591,9 +81596,9 @@ def test_get_event_create_rule_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_event_create_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_event_create_rule] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_event_create_rule(request)
@@ -82607,9 +82612,9 @@ def test_get_event_edit_rule_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_event_edit_rule] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_event_edit_rule(request)
@@ -82792,9 +82797,9 @@ def test_list_event_edit_rules_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_event_edit_rules
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_event_edit_rules] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_event_edit_rules(request)
@@ -83053,9 +83058,9 @@ def test_create_event_edit_rule_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_event_edit_rule] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_event_edit_rule(request)
@@ -83247,9 +83252,9 @@ def test_update_event_edit_rule_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_event_edit_rule] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_event_edit_rule(request)
@@ -83442,9 +83447,9 @@ def test_delete_event_edit_rule_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_event_edit_rule] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_event_edit_rule(request)
@@ -84139,9 +84144,9 @@ def test_get_calculated_metric_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_calculated_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_calculated_metric] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_calculated_metric(request)
@@ -85172,9 +85177,9 @@ def test_create_rollup_property_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_rollup_property
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_rollup_property] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_rollup_property(request)
@@ -86138,9 +86143,9 @@ def test_provision_subproperty_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.provision_subproperty
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.provision_subproperty] = (
+            mock_rpc
+        )
 
         request = {}
         client.provision_subproperty(request)
@@ -88337,9 +88342,9 @@ def test_submit_user_deletion_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.submit_user_deletion
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.submit_user_deletion] = (
+            mock_rpc
+        )
 
         request = {}
         client.submit_user_deletion(request)
@@ -97623,8 +97628,9 @@ def test_get_account_rest_bad_request(request_type=analytics_admin.GetAccountReq
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -97695,18 +97701,20 @@ def test_get_account_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_account"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_account_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_account"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_account"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_account_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_account"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -97759,8 +97767,9 @@ def test_list_accounts_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -97823,18 +97832,20 @@ def test_list_accounts_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_accounts"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_accounts_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_accounts"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_list_accounts"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_accounts_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_accounts"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -97892,8 +97903,9 @@ def test_delete_account_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -97950,13 +97962,13 @@ def test_delete_account_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_account"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_account"
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteAccountRequest.pb(
             analytics_admin.DeleteAccountRequest()
@@ -98001,8 +98013,9 @@ def test_update_account_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -98149,18 +98162,20 @@ def test_update_account_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_account"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_account_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_account"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_update_account"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_account_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_update_account"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -98213,8 +98228,9 @@ def test_provision_account_ticket_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -98277,18 +98293,22 @@ def test_provision_account_ticket_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_provision_account_ticket"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_provision_account_ticket_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_provision_account_ticket"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_provision_account_ticket",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_provision_account_ticket_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_provision_account_ticket",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -98346,8 +98366,9 @@ def test_list_account_summaries_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -98410,18 +98431,22 @@ def test_list_account_summaries_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_account_summaries"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_account_summaries_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_account_summaries"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_account_summaries",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_account_summaries_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_account_summaries",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -98477,8 +98502,9 @@ def test_get_property_rest_bad_request(request_type=analytics_admin.GetPropertyR
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -98557,18 +98583,20 @@ def test_get_property_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_property"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_property_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_property"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_property"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_property_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_property"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -98621,8 +98649,9 @@ def test_list_properties_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -98685,18 +98714,20 @@ def test_list_properties_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_properties"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_properties_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_properties"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_list_properties"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_properties_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_properties"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -98754,8 +98785,9 @@ def test_create_property_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -98916,18 +98948,20 @@ def test_create_property_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_property"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_property_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_property"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_create_property"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_property_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_create_property"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -98980,8 +99014,9 @@ def test_delete_property_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -99060,18 +99095,20 @@ def test_delete_property_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_delete_property"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_delete_property_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_property"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_delete_property"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_delete_property_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_property"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -99124,8 +99161,9 @@ def test_update_property_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -99286,18 +99324,20 @@ def test_update_property_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_property"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_property_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_property"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_update_property"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_property_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_update_property"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -99350,8 +99390,9 @@ def test_create_firebase_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -99488,18 +99529,20 @@ def test_create_firebase_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_firebase_link"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_firebase_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_firebase_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_create_firebase_link"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_firebase_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_create_firebase_link"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -99552,8 +99595,9 @@ def test_delete_firebase_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -99610,13 +99654,13 @@ def test_delete_firebase_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_firebase_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_firebase_link"
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteFirebaseLinkRequest.pb(
             analytics_admin.DeleteFirebaseLinkRequest()
@@ -99661,8 +99705,9 @@ def test_list_firebase_links_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -99725,18 +99770,20 @@ def test_list_firebase_links_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_firebase_links"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_firebase_links_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_firebase_links"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_list_firebase_links"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_firebase_links_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_firebase_links"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -99794,8 +99841,9 @@ def test_get_global_site_tag_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -99860,18 +99908,20 @@ def test_get_global_site_tag_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_global_site_tag"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_global_site_tag_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_global_site_tag"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_global_site_tag"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_global_site_tag_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_global_site_tag"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -99924,8 +99974,9 @@ def test_create_google_ads_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -100072,18 +100123,22 @@ def test_create_google_ads_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_google_ads_link"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_google_ads_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_google_ads_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_google_ads_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_google_ads_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_google_ads_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -100138,8 +100193,9 @@ def test_update_google_ads_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -100288,18 +100344,22 @@ def test_update_google_ads_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_google_ads_link"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_google_ads_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_google_ads_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_google_ads_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_google_ads_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_google_ads_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -100352,8 +100412,9 @@ def test_delete_google_ads_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -100410,13 +100471,14 @@ def test_delete_google_ads_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_google_ads_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_google_ads_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteGoogleAdsLinkRequest.pb(
             analytics_admin.DeleteGoogleAdsLinkRequest()
@@ -100461,8 +100523,9 @@ def test_list_google_ads_links_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -100525,18 +100588,21 @@ def test_list_google_ads_links_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_google_ads_links"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_google_ads_links_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_google_ads_links"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_google_ads_links",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_google_ads_links_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_google_ads_links"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -100594,8 +100660,9 @@ def test_get_data_sharing_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -100668,19 +100735,22 @@ def test_get_data_sharing_settings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_data_sharing_settings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_data_sharing_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_data_sharing_settings"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_data_sharing_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_data_sharing_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_data_sharing_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -100737,8 +100807,9 @@ def test_get_measurement_protocol_secret_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -100807,20 +100878,22 @@ def test_get_measurement_protocol_secret_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_measurement_protocol_secret",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_measurement_protocol_secret_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_measurement_protocol_secret",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_measurement_protocol_secret",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_measurement_protocol_secret_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_measurement_protocol_secret",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -100878,8 +100951,9 @@ def test_list_measurement_protocol_secrets_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -100944,20 +101018,22 @@ def test_list_measurement_protocol_secrets_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_measurement_protocol_secrets",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_measurement_protocol_secrets_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_list_measurement_protocol_secrets",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_measurement_protocol_secrets",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_measurement_protocol_secrets_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_measurement_protocol_secrets",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -101015,8 +101091,9 @@ def test_create_measurement_protocol_secret_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -101161,20 +101238,22 @@ def test_create_measurement_protocol_secret_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_measurement_protocol_secret",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_measurement_protocol_secret_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_create_measurement_protocol_secret",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_measurement_protocol_secret",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_measurement_protocol_secret_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_measurement_protocol_secret",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -101234,8 +101313,9 @@ def test_delete_measurement_protocol_secret_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -101294,14 +101374,14 @@ def test_delete_measurement_protocol_secret_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_delete_measurement_protocol_secret",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_measurement_protocol_secret",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteMeasurementProtocolSecretRequest.pb(
             analytics_admin.DeleteMeasurementProtocolSecretRequest()
@@ -101350,8 +101430,9 @@ def test_update_measurement_protocol_secret_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -101500,20 +101581,22 @@ def test_update_measurement_protocol_secret_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_measurement_protocol_secret",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_measurement_protocol_secret_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_update_measurement_protocol_secret",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_measurement_protocol_secret",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_measurement_protocol_secret_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_measurement_protocol_secret",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -101571,8 +101654,9 @@ def test_acknowledge_user_data_collection_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -101634,20 +101718,22 @@ def test_acknowledge_user_data_collection_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_acknowledge_user_data_collection",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_acknowledge_user_data_collection_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_acknowledge_user_data_collection",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_acknowledge_user_data_collection",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_acknowledge_user_data_collection_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_acknowledge_user_data_collection",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -101707,8 +101793,9 @@ def test_get_sk_ad_network_conversion_value_schema_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -101775,20 +101862,22 @@ def test_get_sk_ad_network_conversion_value_schema_rest_interceptors(null_interc
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_sk_ad_network_conversion_value_schema",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_sk_ad_network_conversion_value_schema_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_sk_ad_network_conversion_value_schema",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_sk_ad_network_conversion_value_schema",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_sk_ad_network_conversion_value_schema_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_sk_ad_network_conversion_value_schema",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -101846,8 +101935,9 @@ def test_create_sk_ad_network_conversion_value_schema_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -102017,20 +102107,22 @@ def test_create_sk_ad_network_conversion_value_schema_rest_interceptors(
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_sk_ad_network_conversion_value_schema",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_sk_ad_network_conversion_value_schema_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_create_sk_ad_network_conversion_value_schema",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_sk_ad_network_conversion_value_schema",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_sk_ad_network_conversion_value_schema_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_sk_ad_network_conversion_value_schema",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -102090,8 +102182,9 @@ def test_delete_sk_ad_network_conversion_value_schema_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -102152,14 +102245,14 @@ def test_delete_sk_ad_network_conversion_value_schema_rest_interceptors(
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_delete_sk_ad_network_conversion_value_schema",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_sk_ad_network_conversion_value_schema",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteSKAdNetworkConversionValueSchemaRequest.pb(
             analytics_admin.DeleteSKAdNetworkConversionValueSchemaRequest()
@@ -102208,8 +102301,9 @@ def test_update_sk_ad_network_conversion_value_schema_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -102383,20 +102477,22 @@ def test_update_sk_ad_network_conversion_value_schema_rest_interceptors(
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_sk_ad_network_conversion_value_schema",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_sk_ad_network_conversion_value_schema_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_update_sk_ad_network_conversion_value_schema",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_sk_ad_network_conversion_value_schema",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_sk_ad_network_conversion_value_schema_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_sk_ad_network_conversion_value_schema",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -102454,8 +102550,9 @@ def test_list_sk_ad_network_conversion_value_schemas_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -102522,20 +102619,22 @@ def test_list_sk_ad_network_conversion_value_schemas_rest_interceptors(
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_sk_ad_network_conversion_value_schemas",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_sk_ad_network_conversion_value_schemas_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_list_sk_ad_network_conversion_value_schemas",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_sk_ad_network_conversion_value_schemas",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_sk_ad_network_conversion_value_schemas_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_sk_ad_network_conversion_value_schemas",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -102597,8 +102696,9 @@ def test_search_change_history_events_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -102663,20 +102763,22 @@ def test_search_change_history_events_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_search_change_history_events",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_search_change_history_events_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_search_change_history_events",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_search_change_history_events",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_search_change_history_events_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_search_change_history_events",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -102734,8 +102836,9 @@ def test_get_google_signals_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -102805,20 +102908,22 @@ def test_get_google_signals_settings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_google_signals_settings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_google_signals_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_google_signals_settings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_google_signals_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_google_signals_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_google_signals_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -102875,8 +102980,9 @@ def test_update_google_signals_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -103024,20 +103130,22 @@ def test_update_google_signals_settings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_google_signals_settings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_google_signals_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_update_google_signals_settings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_google_signals_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_google_signals_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_google_signals_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -103092,8 +103200,9 @@ def test_create_conversion_event_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -103248,18 +103357,22 @@ def test_create_conversion_event_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_conversion_event"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_conversion_event_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_conversion_event"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_conversion_event",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_conversion_event_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_conversion_event",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -103314,8 +103427,9 @@ def test_update_conversion_event_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -103472,18 +103586,22 @@ def test_update_conversion_event_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_conversion_event"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_conversion_event_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_conversion_event"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_conversion_event",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_conversion_event_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_conversion_event",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -103536,8 +103654,9 @@ def test_get_conversion_event_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -103611,18 +103730,20 @@ def test_get_conversion_event_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_conversion_event"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_conversion_event_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_conversion_event"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_conversion_event"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_conversion_event_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_conversion_event"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -103675,8 +103796,9 @@ def test_delete_conversion_event_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -103733,13 +103855,14 @@ def test_delete_conversion_event_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_conversion_event"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_conversion_event",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteConversionEventRequest.pb(
             analytics_admin.DeleteConversionEventRequest()
@@ -103784,8 +103907,9 @@ def test_list_conversion_events_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -103848,18 +103972,22 @@ def test_list_conversion_events_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_conversion_events"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_conversion_events_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_conversion_events"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_conversion_events",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_conversion_events_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_conversion_events",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -103917,8 +104045,9 @@ def test_create_key_event_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -104068,18 +104197,20 @@ def test_create_key_event_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_key_event"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_key_event_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_key_event"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_create_key_event"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_key_event_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_create_key_event"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -104132,8 +104263,9 @@ def test_update_key_event_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -104283,18 +104415,20 @@ def test_update_key_event_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_key_event"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_key_event_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_key_event"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_update_key_event"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_key_event_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_update_key_event"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -104347,8 +104481,9 @@ def test_get_key_event_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -104419,18 +104554,20 @@ def test_get_key_event_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_key_event"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_key_event_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_key_event"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_key_event"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_key_event_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_key_event"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -104483,8 +104620,9 @@ def test_delete_key_event_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -104541,13 +104679,13 @@ def test_delete_key_event_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_key_event"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_key_event"
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteKeyEventRequest.pb(
             analytics_admin.DeleteKeyEventRequest()
@@ -104592,8 +104730,9 @@ def test_list_key_events_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -104656,18 +104795,20 @@ def test_list_key_events_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_key_events"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_key_events_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_key_events"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_list_key_events"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_key_events_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_key_events"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -104725,8 +104866,9 @@ def test_get_display_video360_advertiser_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -104793,20 +104935,22 @@ def test_get_display_video360_advertiser_link_rest_interceptors(null_interceptor
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_display_video360_advertiser_link",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_display_video360_advertiser_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_display_video360_advertiser_link",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_display_video360_advertiser_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_display_video360_advertiser_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_display_video360_advertiser_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -104864,8 +105008,9 @@ def test_list_display_video360_advertiser_links_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -104930,20 +105075,22 @@ def test_list_display_video360_advertiser_links_rest_interceptors(null_intercept
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_display_video360_advertiser_links",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_display_video360_advertiser_links_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_list_display_video360_advertiser_links",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_display_video360_advertiser_links",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_display_video360_advertiser_links_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_display_video360_advertiser_links",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -105003,8 +105150,9 @@ def test_create_display_video360_advertiser_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -105154,20 +105302,22 @@ def test_create_display_video360_advertiser_link_rest_interceptors(null_intercep
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_display_video360_advertiser_link",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_display_video360_advertiser_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_create_display_video360_advertiser_link",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_display_video360_advertiser_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_display_video360_advertiser_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_display_video360_advertiser_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -105225,8 +105375,9 @@ def test_delete_display_video360_advertiser_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -105283,14 +105434,14 @@ def test_delete_display_video360_advertiser_link_rest_interceptors(null_intercep
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_delete_display_video360_advertiser_link",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_display_video360_advertiser_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteDisplayVideo360AdvertiserLinkRequest.pb(
             analytics_admin.DeleteDisplayVideo360AdvertiserLinkRequest()
@@ -105339,8 +105490,9 @@ def test_update_display_video360_advertiser_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -105494,20 +105646,22 @@ def test_update_display_video360_advertiser_link_rest_interceptors(null_intercep
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_display_video360_advertiser_link",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_display_video360_advertiser_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_update_display_video360_advertiser_link",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_display_video360_advertiser_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_display_video360_advertiser_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_display_video360_advertiser_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -105567,8 +105721,9 @@ def test_get_display_video360_advertiser_link_proposal_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -105641,20 +105796,22 @@ def test_get_display_video360_advertiser_link_proposal_rest_interceptors(
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_display_video360_advertiser_link_proposal",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_display_video360_advertiser_link_proposal_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_display_video360_advertiser_link_proposal",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_display_video360_advertiser_link_proposal",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_display_video360_advertiser_link_proposal_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_display_video360_advertiser_link_proposal",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -105712,8 +105869,9 @@ def test_list_display_video360_advertiser_link_proposals_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -105786,20 +105944,22 @@ def test_list_display_video360_advertiser_link_proposals_rest_interceptors(
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_display_video360_advertiser_link_proposals",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_display_video360_advertiser_link_proposals_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_list_display_video360_advertiser_link_proposals",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_display_video360_advertiser_link_proposals",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_display_video360_advertiser_link_proposals_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_display_video360_advertiser_link_proposals",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -105863,8 +106023,9 @@ def test_create_display_video360_advertiser_link_proposal_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -106035,20 +106196,22 @@ def test_create_display_video360_advertiser_link_proposal_rest_interceptors(
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_display_video360_advertiser_link_proposal",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_display_video360_advertiser_link_proposal_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_create_display_video360_advertiser_link_proposal",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_display_video360_advertiser_link_proposal",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_display_video360_advertiser_link_proposal_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_display_video360_advertiser_link_proposal",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -106110,8 +106273,9 @@ def test_delete_display_video360_advertiser_link_proposal_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -106174,14 +106338,14 @@ def test_delete_display_video360_advertiser_link_proposal_rest_interceptors(
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_delete_display_video360_advertiser_link_proposal",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_display_video360_advertiser_link_proposal",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = (
             analytics_admin.DeleteDisplayVideo360AdvertiserLinkProposalRequest.pb(
@@ -106230,8 +106394,9 @@ def test_approve_display_video360_advertiser_link_proposal_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -106305,20 +106470,22 @@ def test_approve_display_video360_advertiser_link_proposal_rest_interceptors(
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_approve_display_video360_advertiser_link_proposal",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_approve_display_video360_advertiser_link_proposal_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_approve_display_video360_advertiser_link_proposal",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_approve_display_video360_advertiser_link_proposal",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_approve_display_video360_advertiser_link_proposal_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_approve_display_video360_advertiser_link_proposal",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -106382,8 +106549,9 @@ def test_cancel_display_video360_advertiser_link_proposal_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -106458,20 +106626,22 @@ def test_cancel_display_video360_advertiser_link_proposal_rest_interceptors(
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_cancel_display_video360_advertiser_link_proposal",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_cancel_display_video360_advertiser_link_proposal_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_cancel_display_video360_advertiser_link_proposal",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_cancel_display_video360_advertiser_link_proposal",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_cancel_display_video360_advertiser_link_proposal_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_cancel_display_video360_advertiser_link_proposal",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -106531,8 +106701,9 @@ def test_create_custom_dimension_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -106682,18 +106853,22 @@ def test_create_custom_dimension_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_custom_dimension"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_custom_dimension_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_custom_dimension"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_custom_dimension",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_custom_dimension_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_custom_dimension",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -106748,8 +106923,9 @@ def test_update_custom_dimension_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -106901,18 +107077,22 @@ def test_update_custom_dimension_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_custom_dimension"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_custom_dimension_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_custom_dimension"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_custom_dimension",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_custom_dimension_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_custom_dimension",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -106965,8 +107145,9 @@ def test_list_custom_dimensions_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -107029,18 +107210,22 @@ def test_list_custom_dimensions_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_custom_dimensions"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_custom_dimensions_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_custom_dimensions"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_custom_dimensions",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_custom_dimensions_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_custom_dimensions",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -107098,8 +107283,9 @@ def test_archive_custom_dimension_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -107156,13 +107342,14 @@ def test_archive_custom_dimension_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_archive_custom_dimension"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_archive_custom_dimension",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.ArchiveCustomDimensionRequest.pb(
             analytics_admin.ArchiveCustomDimensionRequest()
@@ -107207,8 +107394,9 @@ def test_get_custom_dimension_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -107281,18 +107469,20 @@ def test_get_custom_dimension_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_custom_dimension"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_custom_dimension_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_custom_dimension"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_custom_dimension"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_custom_dimension_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_custom_dimension"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -107345,8 +107535,9 @@ def test_create_custom_metric_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -107501,18 +107692,20 @@ def test_create_custom_metric_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_custom_metric"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_custom_metric_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_custom_metric"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_create_custom_metric"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_custom_metric_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_create_custom_metric"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -107567,8 +107760,9 @@ def test_update_custom_metric_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -107725,18 +107919,20 @@ def test_update_custom_metric_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_custom_metric"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_custom_metric_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_custom_metric"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_update_custom_metric"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_custom_metric_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_update_custom_metric"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -107789,8 +107985,9 @@ def test_list_custom_metrics_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -107853,18 +108050,20 @@ def test_list_custom_metrics_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_custom_metrics"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_custom_metrics_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_custom_metrics"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_list_custom_metrics"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_custom_metrics_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_custom_metrics"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -107922,8 +108121,9 @@ def test_archive_custom_metric_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -107980,13 +108180,13 @@ def test_archive_custom_metric_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_archive_custom_metric"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_archive_custom_metric"
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.ArchiveCustomMetricRequest.pb(
             analytics_admin.ArchiveCustomMetricRequest()
@@ -108031,8 +108231,9 @@ def test_get_custom_metric_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -108111,18 +108312,20 @@ def test_get_custom_metric_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_custom_metric"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_custom_metric_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_custom_metric"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_custom_metric"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_custom_metric_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_custom_metric"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -108175,8 +108378,9 @@ def test_get_data_retention_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -108251,20 +108455,22 @@ def test_get_data_retention_settings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_data_retention_settings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_data_retention_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_data_retention_settings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_data_retention_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_data_retention_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_data_retention_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -108321,8 +108527,9 @@ def test_update_data_retention_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -108476,20 +108683,22 @@ def test_update_data_retention_settings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_data_retention_settings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_data_retention_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_update_data_retention_settings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_data_retention_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_data_retention_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_data_retention_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -108544,8 +108753,9 @@ def test_create_data_stream_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -108699,18 +108909,20 @@ def test_create_data_stream_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_data_stream"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_data_stream_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_data_stream"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_create_data_stream"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_data_stream_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_create_data_stream"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -108763,8 +108975,9 @@ def test_delete_data_stream_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -108821,13 +109034,13 @@ def test_delete_data_stream_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_data_stream"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_data_stream"
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteDataStreamRequest.pb(
             analytics_admin.DeleteDataStreamRequest()
@@ -108872,8 +109085,9 @@ def test_update_data_stream_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -109027,18 +109241,20 @@ def test_update_data_stream_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_data_stream"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_data_stream_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_data_stream"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_update_data_stream"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_data_stream_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_update_data_stream"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -109091,8 +109307,9 @@ def test_list_data_streams_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -109155,18 +109372,20 @@ def test_list_data_streams_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_data_streams"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_data_streams_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_data_streams"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_list_data_streams"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_data_streams_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_data_streams"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -109224,8 +109443,9 @@ def test_get_data_stream_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -109292,18 +109512,20 @@ def test_get_data_stream_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_data_stream"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_data_stream_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_data_stream"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_data_stream"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_data_stream_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_data_stream"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -109354,8 +109576,9 @@ def test_get_audience_rest_bad_request(request_type=analytics_admin.GetAudienceR
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -109431,18 +109654,20 @@ def test_get_audience_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_audience"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_audience_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_audience"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_audience"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_audience_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_audience"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -109495,8 +109720,9 @@ def test_list_audiences_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -109559,18 +109785,20 @@ def test_list_audiences_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_audiences"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_audiences_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_audiences"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_list_audiences"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_audiences_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_audiences"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -109628,8 +109856,9 @@ def test_create_audience_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -109833,18 +110062,20 @@ def test_create_audience_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_audience"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_audience_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_audience"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_create_audience"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_audience_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_create_audience"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -109897,8 +110128,9 @@ def test_update_audience_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -110102,18 +110334,20 @@ def test_update_audience_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_audience"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_audience_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_audience"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_update_audience"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_audience_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_update_audience"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -110166,8 +110400,9 @@ def test_archive_audience_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -110224,13 +110459,13 @@ def test_archive_audience_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_archive_audience"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_archive_audience"
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.ArchiveAudienceRequest.pb(
             analytics_admin.ArchiveAudienceRequest()
@@ -110275,8 +110510,9 @@ def test_get_search_ads360_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -110343,18 +110579,22 @@ def test_get_search_ads360_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_search_ads360_link"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_search_ads360_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_search_ads360_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_search_ads360_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_search_ads360_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_search_ads360_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -110407,8 +110647,9 @@ def test_list_search_ads360_links_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -110471,18 +110712,22 @@ def test_list_search_ads360_links_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_search_ads360_links"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_search_ads360_links_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_search_ads360_links"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_search_ads360_links",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_search_ads360_links_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_search_ads360_links",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -110540,8 +110785,9 @@ def test_create_search_ads360_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -110686,19 +110932,22 @@ def test_create_search_ads360_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_search_ads360_link",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_search_ads360_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_search_ads360_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_search_ads360_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_search_ads360_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_search_ads360_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -110751,8 +111000,9 @@ def test_delete_search_ads360_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -110809,13 +111059,14 @@ def test_delete_search_ads360_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_search_ads360_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_search_ads360_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteSearchAds360LinkRequest.pb(
             analytics_admin.DeleteSearchAds360LinkRequest()
@@ -110862,8 +111113,9 @@ def test_update_search_ads360_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -111010,19 +111262,22 @@ def test_update_search_ads360_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_search_ads360_link",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_search_ads360_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_search_ads360_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_search_ads360_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_search_ads360_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_search_ads360_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -111075,8 +111330,9 @@ def test_get_attribution_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -111159,18 +111415,22 @@ def test_get_attribution_settings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_attribution_settings"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_attribution_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_attribution_settings"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_attribution_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_attribution_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_attribution_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -111227,8 +111487,9 @@ def test_update_attribution_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -111391,20 +111652,22 @@ def test_update_attribution_settings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_attribution_settings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_attribution_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_update_attribution_settings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_attribution_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_attribution_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_attribution_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -111459,8 +111722,9 @@ def test_run_access_report_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -111523,18 +111787,20 @@ def test_run_access_report_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_run_access_report"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_run_access_report_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_run_access_report"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_run_access_report"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_run_access_report_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_run_access_report"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -111592,8 +111858,9 @@ def test_create_access_binding_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -111733,18 +112000,21 @@ def test_create_access_binding_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_access_binding"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_access_binding_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_access_binding"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_access_binding",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_access_binding_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_create_access_binding"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -111797,8 +112067,9 @@ def test_get_access_binding_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -111864,18 +112135,20 @@ def test_get_access_binding_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_access_binding"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_access_binding_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_access_binding"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_access_binding"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_access_binding_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_access_binding"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -111930,8 +112203,9 @@ def test_update_access_binding_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -112073,18 +112347,21 @@ def test_update_access_binding_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_access_binding"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_access_binding_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_access_binding"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_access_binding",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_access_binding_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_update_access_binding"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -112137,8 +112414,9 @@ def test_delete_access_binding_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -112195,13 +112473,13 @@ def test_delete_access_binding_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_access_binding"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_access_binding"
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteAccessBindingRequest.pb(
             analytics_admin.DeleteAccessBindingRequest()
@@ -112246,8 +112524,9 @@ def test_list_access_bindings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -112310,18 +112589,20 @@ def test_list_access_bindings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_access_bindings"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_access_bindings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_access_bindings"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_list_access_bindings"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_access_bindings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_access_bindings"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -112379,8 +112660,9 @@ def test_batch_create_access_bindings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -112442,20 +112724,22 @@ def test_batch_create_access_bindings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_batch_create_access_bindings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_batch_create_access_bindings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_batch_create_access_bindings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_batch_create_access_bindings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_batch_create_access_bindings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_batch_create_access_bindings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -112513,8 +112797,9 @@ def test_batch_get_access_bindings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -112574,19 +112859,22 @@ def test_batch_get_access_bindings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_batch_get_access_bindings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_batch_get_access_bindings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_batch_get_access_bindings"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_batch_get_access_bindings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_batch_get_access_bindings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_batch_get_access_bindings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -112644,8 +112932,9 @@ def test_batch_update_access_bindings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -112707,20 +112996,22 @@ def test_batch_update_access_bindings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_batch_update_access_bindings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_batch_update_access_bindings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_batch_update_access_bindings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_batch_update_access_bindings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_batch_update_access_bindings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_batch_update_access_bindings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -112778,8 +113069,9 @@ def test_batch_delete_access_bindings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -112836,14 +113128,14 @@ def test_batch_delete_access_bindings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_batch_delete_access_bindings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_batch_delete_access_bindings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.BatchDeleteAccessBindingsRequest.pb(
             analytics_admin.BatchDeleteAccessBindingsRequest()
@@ -112888,8 +113180,9 @@ def test_get_expanded_data_set_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -112960,18 +113253,21 @@ def test_get_expanded_data_set_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_expanded_data_set"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_expanded_data_set_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_expanded_data_set"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_expanded_data_set",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_expanded_data_set_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_expanded_data_set"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -113026,8 +113322,9 @@ def test_list_expanded_data_sets_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -113090,18 +113387,22 @@ def test_list_expanded_data_sets_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_expanded_data_sets"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_expanded_data_sets_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_expanded_data_sets"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_expanded_data_sets",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_expanded_data_sets_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_expanded_data_sets",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -113159,8 +113460,9 @@ def test_create_expanded_data_set_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -113324,18 +113626,22 @@ def test_create_expanded_data_set_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_expanded_data_set"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_expanded_data_set_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_expanded_data_set"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_expanded_data_set",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_expanded_data_set_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_expanded_data_set",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -113395,8 +113701,9 @@ def test_update_expanded_data_set_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -113562,18 +113869,22 @@ def test_update_expanded_data_set_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_expanded_data_set"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_expanded_data_set_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_expanded_data_set"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_expanded_data_set",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_expanded_data_set_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_expanded_data_set",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -113631,8 +113942,9 @@ def test_delete_expanded_data_set_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -113689,13 +114001,14 @@ def test_delete_expanded_data_set_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_expanded_data_set"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_expanded_data_set",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteExpandedDataSetRequest.pb(
             analytics_admin.DeleteExpandedDataSetRequest()
@@ -113740,8 +114053,9 @@ def test_get_channel_group_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -113812,18 +114126,20 @@ def test_get_channel_group_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_channel_group"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_channel_group_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_channel_group"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_channel_group"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_channel_group_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_channel_group"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -113876,8 +114192,9 @@ def test_list_channel_groups_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -113940,18 +114257,20 @@ def test_list_channel_groups_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_channel_groups"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_channel_groups_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_channel_groups"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_list_channel_groups"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_channel_groups_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_channel_groups"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -114009,8 +114328,9 @@ def test_create_channel_group_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -114172,18 +114492,20 @@ def test_create_channel_group_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_channel_group"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_channel_group_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_channel_group"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_create_channel_group"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_channel_group_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_create_channel_group"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -114240,8 +114562,9 @@ def test_update_channel_group_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -114405,18 +114728,20 @@ def test_update_channel_group_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_channel_group"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_channel_group_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_channel_group"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_update_channel_group"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_channel_group_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_update_channel_group"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -114471,8 +114796,9 @@ def test_delete_channel_group_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -114529,13 +114855,13 @@ def test_delete_channel_group_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_channel_group"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_channel_group"
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteChannelGroupRequest.pb(
             analytics_admin.DeleteChannelGroupRequest()
@@ -114580,8 +114906,9 @@ def test_create_big_query_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -114739,18 +115066,21 @@ def test_create_big_query_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_big_query_link"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_big_query_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_big_query_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_big_query_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_big_query_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_create_big_query_link"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -114803,8 +115133,9 @@ def test_get_big_query_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -114883,18 +115214,20 @@ def test_get_big_query_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_big_query_link"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_big_query_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_big_query_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_big_query_link"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_big_query_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_big_query_link"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -114947,8 +115280,9 @@ def test_list_big_query_links_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -115011,18 +115345,20 @@ def test_list_big_query_links_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_big_query_links"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_big_query_links_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_big_query_links"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_list_big_query_links"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_big_query_links_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_big_query_links"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -115080,8 +115416,9 @@ def test_delete_big_query_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -115138,13 +115475,13 @@ def test_delete_big_query_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_big_query_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_big_query_link"
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteBigQueryLinkRequest.pb(
             analytics_admin.DeleteBigQueryLinkRequest()
@@ -115191,8 +115528,9 @@ def test_update_big_query_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -115352,18 +115690,21 @@ def test_update_big_query_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_big_query_link"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_big_query_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_big_query_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_big_query_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_big_query_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_update_big_query_link"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -115418,8 +115759,9 @@ def test_get_enhanced_measurement_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -115504,20 +115846,22 @@ def test_get_enhanced_measurement_settings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_enhanced_measurement_settings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_enhanced_measurement_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_enhanced_measurement_settings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_enhanced_measurement_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_enhanced_measurement_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_enhanced_measurement_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -115579,8 +115923,9 @@ def test_update_enhanced_measurement_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -115755,20 +116100,22 @@ def test_update_enhanced_measurement_settings_rest_interceptors(null_interceptor
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_enhanced_measurement_settings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_enhanced_measurement_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_update_enhanced_measurement_settings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_enhanced_measurement_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_enhanced_measurement_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_enhanced_measurement_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -115826,8 +116173,9 @@ def test_get_ad_sense_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -115892,18 +116240,20 @@ def test_get_ad_sense_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_ad_sense_link"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_ad_sense_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_ad_sense_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_ad_sense_link"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_ad_sense_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_ad_sense_link"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -115956,8 +116306,9 @@ def test_create_ad_sense_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -116093,18 +116444,20 @@ def test_create_ad_sense_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_ad_sense_link"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_ad_sense_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_ad_sense_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_create_ad_sense_link"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_ad_sense_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_create_ad_sense_link"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -116157,8 +116510,9 @@ def test_delete_ad_sense_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -116215,13 +116569,13 @@ def test_delete_ad_sense_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_ad_sense_link"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_ad_sense_link"
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteAdSenseLinkRequest.pb(
             analytics_admin.DeleteAdSenseLinkRequest()
@@ -116266,8 +116620,9 @@ def test_list_ad_sense_links_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -116330,18 +116685,20 @@ def test_list_ad_sense_links_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_ad_sense_links"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_ad_sense_links_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_ad_sense_links"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_list_ad_sense_links"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_ad_sense_links_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_ad_sense_links"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -116401,8 +116758,9 @@ def test_get_event_create_rule_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -116471,18 +116829,21 @@ def test_get_event_create_rule_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_event_create_rule"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_event_create_rule_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_event_create_rule"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_event_create_rule",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_event_create_rule_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_event_create_rule"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -116540,8 +116901,9 @@ def test_list_event_create_rules_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -116604,18 +116966,22 @@ def test_list_event_create_rules_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_event_create_rules"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_event_create_rules_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_event_create_rules"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_event_create_rules",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_event_create_rules_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_event_create_rules",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -116673,8 +117039,9 @@ def test_create_event_create_rule_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -116826,18 +117193,22 @@ def test_create_event_create_rule_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_event_create_rule"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_event_create_rule_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_event_create_rule"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_event_create_rule",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_event_create_rule_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_event_create_rule",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -116899,8 +117270,9 @@ def test_update_event_create_rule_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -117056,18 +117428,22 @@ def test_update_event_create_rule_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_event_create_rule"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_event_create_rule_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_event_create_rule"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_event_create_rule",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_event_create_rule_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_event_create_rule",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -117127,8 +117503,9 @@ def test_delete_event_create_rule_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -117187,13 +117564,14 @@ def test_delete_event_create_rule_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_event_create_rule"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_event_create_rule",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteEventCreateRuleRequest.pb(
             analytics_admin.DeleteEventCreateRuleRequest()
@@ -117240,8 +117618,9 @@ def test_get_event_edit_rule_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -117310,18 +117689,20 @@ def test_get_event_edit_rule_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_event_edit_rule"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_event_edit_rule_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_event_edit_rule"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_get_event_edit_rule"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_event_edit_rule_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_event_edit_rule"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -117379,8 +117760,9 @@ def test_list_event_edit_rules_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -117443,18 +117825,21 @@ def test_list_event_edit_rules_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_event_edit_rules"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_event_edit_rules_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_event_edit_rules"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_event_edit_rules",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_event_edit_rules_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_list_event_edit_rules"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -117512,8 +117897,9 @@ def test_create_event_edit_rule_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -117665,18 +118051,22 @@ def test_create_event_edit_rule_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_event_edit_rule"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_event_edit_rule_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_event_edit_rule"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_event_edit_rule",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_event_edit_rule_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_event_edit_rule",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -117738,8 +118128,9 @@ def test_update_event_edit_rule_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -117895,18 +118286,22 @@ def test_update_event_edit_rule_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_event_edit_rule"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_event_edit_rule_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_event_edit_rule"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_event_edit_rule",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_event_edit_rule_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_event_edit_rule",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -117966,8 +118361,9 @@ def test_delete_event_edit_rule_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -118026,13 +118422,14 @@ def test_delete_event_edit_rule_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_event_edit_rule"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_event_edit_rule",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteEventEditRuleRequest.pb(
             analytics_admin.DeleteEventEditRuleRequest()
@@ -118077,8 +118474,9 @@ def test_reorder_event_edit_rules_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -118135,13 +118533,14 @@ def test_reorder_event_edit_rules_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_reorder_event_edit_rules"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_reorder_event_edit_rules",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.ReorderEventEditRulesRequest.pb(
             analytics_admin.ReorderEventEditRulesRequest()
@@ -118190,8 +118589,9 @@ def test_update_data_redaction_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -118344,20 +118744,22 @@ def test_update_data_redaction_settings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_data_redaction_settings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_data_redaction_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_update_data_redaction_settings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_data_redaction_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_data_redaction_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_data_redaction_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -118414,8 +118816,9 @@ def test_get_data_redaction_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -118486,20 +118889,22 @@ def test_get_data_redaction_settings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_data_redaction_settings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_data_redaction_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_data_redaction_settings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_data_redaction_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_data_redaction_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_data_redaction_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -118554,8 +118959,9 @@ def test_get_calculated_metric_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -118636,18 +119042,21 @@ def test_get_calculated_metric_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_get_calculated_metric"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_calculated_metric_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_get_calculated_metric"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_calculated_metric",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_calculated_metric_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_get_calculated_metric"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -118700,8 +119109,9 @@ def test_create_calculated_metric_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -118861,18 +119271,22 @@ def test_create_calculated_metric_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_calculated_metric"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_calculated_metric_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_calculated_metric"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_calculated_metric",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_calculated_metric_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_calculated_metric",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -118925,8 +119339,9 @@ def test_list_calculated_metrics_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -118989,18 +119404,22 @@ def test_list_calculated_metrics_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_list_calculated_metrics"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_calculated_metrics_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_list_calculated_metrics"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_calculated_metrics",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_calculated_metrics_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_calculated_metrics",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -119060,8 +119479,9 @@ def test_update_calculated_metric_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -119223,18 +119643,22 @@ def test_update_calculated_metric_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_update_calculated_metric"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_calculated_metric_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_update_calculated_metric"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_calculated_metric",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_calculated_metric_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_calculated_metric",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -119287,8 +119711,9 @@ def test_delete_calculated_metric_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -119345,13 +119770,14 @@ def test_delete_calculated_metric_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_delete_calculated_metric"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_calculated_metric",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteCalculatedMetricRequest.pb(
             analytics_admin.DeleteCalculatedMetricRequest()
@@ -119396,8 +119822,9 @@ def test_create_rollup_property_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -119457,18 +119884,22 @@ def test_create_rollup_property_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_create_rollup_property"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_rollup_property_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_create_rollup_property"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_rollup_property",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_rollup_property_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_rollup_property",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -119526,8 +119957,9 @@ def test_get_rollup_property_source_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -119592,20 +120024,22 @@ def test_get_rollup_property_source_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_rollup_property_source_link",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_rollup_property_source_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_rollup_property_source_link",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_rollup_property_source_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_rollup_property_source_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_rollup_property_source_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -119660,8 +120094,9 @@ def test_list_rollup_property_source_links_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -119726,20 +120161,22 @@ def test_list_rollup_property_source_links_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_rollup_property_source_links",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_rollup_property_source_links_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_list_rollup_property_source_links",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_rollup_property_source_links",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_rollup_property_source_links_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_rollup_property_source_links",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -119797,8 +120234,9 @@ def test_create_rollup_property_source_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -119940,20 +120378,22 @@ def test_create_rollup_property_source_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_rollup_property_source_link",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_rollup_property_source_link_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_create_rollup_property_source_link",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_rollup_property_source_link",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_rollup_property_source_link_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_rollup_property_source_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -120008,8 +120448,9 @@ def test_delete_rollup_property_source_link_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -120066,14 +120507,14 @@ def test_delete_rollup_property_source_link_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_delete_rollup_property_source_link",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_rollup_property_source_link",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteRollupPropertySourceLinkRequest.pb(
             analytics_admin.DeleteRollupPropertySourceLinkRequest()
@@ -120118,8 +120559,9 @@ def test_provision_subproperty_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -120179,18 +120621,21 @@ def test_provision_subproperty_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_provision_subproperty"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_provision_subproperty_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_provision_subproperty"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_provision_subproperty",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_provision_subproperty_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_provision_subproperty"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -120248,8 +120693,9 @@ def test_create_subproperty_event_filter_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -120409,20 +120855,22 @@ def test_create_subproperty_event_filter_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_subproperty_event_filter",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_subproperty_event_filter_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_create_subproperty_event_filter",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_subproperty_event_filter",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_subproperty_event_filter_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_subproperty_event_filter",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -120480,8 +120928,9 @@ def test_get_subproperty_event_filter_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -120546,20 +120995,22 @@ def test_get_subproperty_event_filter_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_subproperty_event_filter",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_subproperty_event_filter_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_subproperty_event_filter",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_subproperty_event_filter",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_subproperty_event_filter_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_subproperty_event_filter",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -120617,8 +121068,9 @@ def test_list_subproperty_event_filters_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -120683,20 +121135,22 @@ def test_list_subproperty_event_filters_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_subproperty_event_filters",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_subproperty_event_filters_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_list_subproperty_event_filters",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_subproperty_event_filters",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_subproperty_event_filters_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_subproperty_event_filters",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -120758,8 +121212,9 @@ def test_update_subproperty_event_filter_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -120923,20 +121378,22 @@ def test_update_subproperty_event_filter_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_subproperty_event_filter",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_subproperty_event_filter_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_update_subproperty_event_filter",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_subproperty_event_filter",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_subproperty_event_filter_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_subproperty_event_filter",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -120994,8 +121451,9 @@ def test_delete_subproperty_event_filter_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -121052,14 +121510,14 @@ def test_delete_subproperty_event_filter_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_delete_subproperty_event_filter",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_subproperty_event_filter",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteSubpropertyEventFilterRequest.pb(
             analytics_admin.DeleteSubpropertyEventFilterRequest()
@@ -121104,8 +121562,9 @@ def test_create_reporting_data_annotation_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -121258,20 +121717,22 @@ def test_create_reporting_data_annotation_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_reporting_data_annotation",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_create_reporting_data_annotation_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_create_reporting_data_annotation",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_reporting_data_annotation",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_create_reporting_data_annotation_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_create_reporting_data_annotation",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -121326,8 +121787,9 @@ def test_get_reporting_data_annotation_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -121398,20 +121860,22 @@ def test_get_reporting_data_annotation_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_reporting_data_annotation",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_reporting_data_annotation_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_reporting_data_annotation",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_reporting_data_annotation",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_reporting_data_annotation_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_reporting_data_annotation",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -121466,8 +121930,9 @@ def test_list_reporting_data_annotations_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -121532,20 +121997,22 @@ def test_list_reporting_data_annotations_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_reporting_data_annotations",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_reporting_data_annotations_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_list_reporting_data_annotations",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_reporting_data_annotations",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_reporting_data_annotations_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_reporting_data_annotations",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -121607,8 +122074,9 @@ def test_update_reporting_data_annotation_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -121765,20 +122233,22 @@ def test_update_reporting_data_annotation_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_reporting_data_annotation",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_reporting_data_annotation_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_update_reporting_data_annotation",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_reporting_data_annotation",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_reporting_data_annotation_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_reporting_data_annotation",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -121833,8 +122303,9 @@ def test_delete_reporting_data_annotation_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -121891,14 +122362,14 @@ def test_delete_reporting_data_annotation_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_delete_reporting_data_annotation",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_delete_reporting_data_annotation",
+        ) as pre,
+    ):
         pre.assert_not_called()
         pb_message = analytics_admin.DeleteReportingDataAnnotationRequest.pb(
             analytics_admin.DeleteReportingDataAnnotationRequest()
@@ -121943,8 +122414,9 @@ def test_submit_user_deletion_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -122004,18 +122476,20 @@ def test_submit_user_deletion_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "post_submit_user_deletion"
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_submit_user_deletion_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor, "pre_submit_user_deletion"
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "post_submit_user_deletion"
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_submit_user_deletion_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor, "pre_submit_user_deletion"
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -122073,8 +122547,9 @@ def test_list_subproperty_sync_configs_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -122139,20 +122614,22 @@ def test_list_subproperty_sync_configs_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_subproperty_sync_configs",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_list_subproperty_sync_configs_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_list_subproperty_sync_configs",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_subproperty_sync_configs",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_list_subproperty_sync_configs_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_list_subproperty_sync_configs",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -122214,8 +122691,9 @@ def test_update_subproperty_sync_config_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -122365,20 +122843,22 @@ def test_update_subproperty_sync_config_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_subproperty_sync_config",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_update_subproperty_sync_config_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_update_subproperty_sync_config",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_subproperty_sync_config",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_update_subproperty_sync_config_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_update_subproperty_sync_config",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -122433,8 +122913,9 @@ def test_get_subproperty_sync_config_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -122504,20 +122985,22 @@ def test_get_subproperty_sync_config_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_subproperty_sync_config",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_subproperty_sync_config_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_subproperty_sync_config",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_subproperty_sync_config",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_subproperty_sync_config_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_subproperty_sync_config",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -122572,8 +123055,9 @@ def test_get_reporting_identity_settings_rest_bad_request(
     request = request_type(**request_init)
 
     # Mock the http request call within the method and fake a BadRequest error.
-    with mock.patch.object(Session, "request") as req, pytest.raises(
-        core_exceptions.BadRequest
+    with (
+        mock.patch.object(Session, "request") as req,
+        pytest.raises(core_exceptions.BadRequest),
     ):
         # Wrap the value into a proper Response obj
         response_value = mock.Mock()
@@ -122641,20 +123125,22 @@ def test_get_reporting_identity_settings_rest_interceptors(null_interceptor):
     )
     client = AnalyticsAdminServiceClient(transport=transport)
 
-    with mock.patch.object(
-        type(client.transport._session), "request"
-    ) as req, mock.patch.object(
-        path_template, "transcode"
-    ) as transcode, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_reporting_identity_settings",
-    ) as post, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "post_get_reporting_identity_settings_with_metadata",
-    ) as post_with_metadata, mock.patch.object(
-        transports.AnalyticsAdminServiceRestInterceptor,
-        "pre_get_reporting_identity_settings",
-    ) as pre:
+    with (
+        mock.patch.object(type(client.transport._session), "request") as req,
+        mock.patch.object(path_template, "transcode") as transcode,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_reporting_identity_settings",
+        ) as post,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "post_get_reporting_identity_settings_with_metadata",
+        ) as post_with_metadata,
+        mock.patch.object(
+            transports.AnalyticsAdminServiceRestInterceptor,
+            "pre_get_reporting_identity_settings",
+        ) as pre,
+    ):
         pre.assert_not_called()
         post.assert_not_called()
         post_with_metadata.assert_not_called()
@@ -126277,11 +126763,14 @@ def test_analytics_admin_service_base_transport():
 
 def test_analytics_admin_service_base_transport_with_credentials_file():
     # Instantiate the base transport with a credentials file
-    with mock.patch.object(
-        google.auth, "load_credentials_from_file", autospec=True
-    ) as load_creds, mock.patch(
-        "google.analytics.admin_v1alpha.services.analytics_admin_service.transports.AnalyticsAdminServiceTransport._prep_wrapped_messages"
-    ) as Transport:
+    with (
+        mock.patch.object(
+            google.auth, "load_credentials_from_file", autospec=True
+        ) as load_creds,
+        mock.patch(
+            "google.analytics.admin_v1alpha.services.analytics_admin_service.transports.AnalyticsAdminServiceTransport._prep_wrapped_messages"
+        ) as Transport,
+    ):
         Transport.return_value = None
         load_creds.return_value = (ga_credentials.AnonymousCredentials(), None)
         transport = transports.AnalyticsAdminServiceTransport(
@@ -126303,9 +126792,12 @@ def test_analytics_admin_service_base_transport_with_credentials_file():
 
 def test_analytics_admin_service_base_transport_with_adc():
     # Test the default credentials are used if credentials and credentials_file are None.
-    with mock.patch.object(google.auth, "default", autospec=True) as adc, mock.patch(
-        "google.analytics.admin_v1alpha.services.analytics_admin_service.transports.AnalyticsAdminServiceTransport._prep_wrapped_messages"
-    ) as Transport:
+    with (
+        mock.patch.object(google.auth, "default", autospec=True) as adc,
+        mock.patch(
+            "google.analytics.admin_v1alpha.services.analytics_admin_service.transports.AnalyticsAdminServiceTransport._prep_wrapped_messages"
+        ) as Transport,
+    ):
         Transport.return_value = None
         adc.return_value = (ga_credentials.AnonymousCredentials(), None)
         transport = transports.AnalyticsAdminServiceTransport()
@@ -126389,11 +126881,12 @@ def test_analytics_admin_service_transport_create_channel(
 ):
     # If credentials and host are not provided, the transport class should use
     # ADC credentials.
-    with mock.patch.object(
-        google.auth, "default", autospec=True
-    ) as adc, mock.patch.object(
-        grpc_helpers, "create_channel", autospec=True
-    ) as create_channel:
+    with (
+        mock.patch.object(google.auth, "default", autospec=True) as adc,
+        mock.patch.object(
+            grpc_helpers, "create_channel", autospec=True
+        ) as create_channel,
+    ):
         creds = ga_credentials.AnonymousCredentials()
         adc.return_value = (creds, None)
         transport_class(quota_project_id="octopus", scopes=["1", "2"])
