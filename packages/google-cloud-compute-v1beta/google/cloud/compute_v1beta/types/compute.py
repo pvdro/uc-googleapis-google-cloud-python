@@ -2399,6 +2399,7 @@ class AcceleratorTopologiesInfoAcceleratorTopologyInfoInfoPerTopologyState(
                 This value has been deprecated and is no
                 longer used.
         """
+
         UNDEFINED_STATE = 0
         AVAILABLE = 442079913
         DEGRADED = 396890926
@@ -2875,6 +2876,7 @@ class AccessConfig(proto.Message):
                 (Output only) Temporary tier for FIXED_STANDARD when fixed
                 standard tier is expired or not configured.
         """
+
         UNDEFINED_NETWORK_TIER = 0
         FIXED_STANDARD = 310464328
         PREMIUM = 399530551
@@ -2895,6 +2897,7 @@ class AccessConfig(proto.Message):
             ONE_TO_ONE_NAT (84090205):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         DIRECT_IPV6 = 4397213
         ONE_TO_ONE_NAT = 84090205
@@ -4866,6 +4869,7 @@ class Address(proto.Message):
             UNSPECIFIED_TYPE (53933922):
                 No description available.
         """
+
         UNDEFINED_ADDRESS_TYPE = 0
         EXTERNAL = 35607499
         INTERNAL = 279295677
@@ -4886,6 +4890,7 @@ class Address(proto.Message):
             UNSPECIFIED_VERSION (21850000):
                 No description available.
         """
+
         UNDEFINED_IP_VERSION = 0
         IPV4 = 2254341
         IPV6 = 2254343
@@ -4906,6 +4911,7 @@ class Address(proto.Message):
             VM (2743):
                 Reserved IPv6 address can be used on VM.
         """
+
         UNDEFINED_IPV6_ENDPOINT_TYPE = 0
         NETLB = 74173363
         VM = 2743
@@ -4935,6 +4941,7 @@ class Address(proto.Message):
                 (Output only) Temporary tier for FIXED_STANDARD when fixed
                 standard tier is expired or not configured.
         """
+
         UNDEFINED_NETWORK_TIER = 0
         FIXED_STANDARD = 310464328
         PREMIUM = 399530551
@@ -5008,6 +5015,7 @@ class Address(proto.Message):
             VPC_PEERING (400800170):
                 IP range for peer networks.
         """
+
         UNDEFINED_PURPOSE = 0
         DNS_RESOLVER = 476114556
         GCE_ENDPOINT = 230515243
@@ -5037,6 +5045,7 @@ class Address(proto.Message):
             RESERVING (514587225):
                 Address is being reserved.
         """
+
         UNDEFINED_STATUS = 0
         IN_USE = 17393485
         RESERVED = 432241448
@@ -5475,6 +5484,7 @@ class AdvancedMachineFeatures(proto.Message):
             STANDARD (484642493):
                 Most documented core/L2 events.
         """
+
         UNDEFINED_PERFORMANCE_MONITORING_UNIT = 0
         ARCHITECTURAL = 155113693
         ENHANCED = 476873590
@@ -13690,6 +13700,7 @@ class AggregatedListSubnetworksRequest(proto.Message):
             WITH_UTILIZATION (504090633):
                 Utilization data is included in the response.
         """
+
         UNDEFINED_VIEWS = 0
         DEFAULT = 115302945
         WITH_UTILIZATION = 504090633
@@ -15528,6 +15539,7 @@ class AllocationAggregateReservation(proto.Message):
             VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU7X (485271888):
                 No description available.
         """
+
         UNDEFINED_VM_FAMILY = 0
         VM_FAMILY_CLOUD_TPU_DEVICE_CT3 = 42845948
         VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L = 108020067
@@ -15555,6 +15567,7 @@ class AllocationAggregateReservation(proto.Message):
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_WORKLOAD_TYPE = 0
         BATCH = 62971674
         SERVING = 17781740
@@ -15682,6 +15695,7 @@ class AllocationReservationSharingPolicy(proto.Message):
             SERVICE_SHARE_TYPE_UNSPECIFIED (279057148):
                 No description available.
         """
+
         UNDEFINED_SERVICE_SHARE_TYPE = 0
         ALLOW_ALL = 475536235
         DISALLOW_ALL = 277786301
@@ -15785,6 +15799,7 @@ class AllocationResourceStatusHealthInfo(proto.Message):
                 The health status of the reservation is
                 unspecified.
         """
+
         UNDEFINED_HEALTH_STATUS = 0
         DEGRADED = 396890926
         HEALTHY = 439801213
@@ -15873,6 +15888,7 @@ class AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk(
             SCSI (2539686):
                 No description available.
         """
+
         UNDEFINED_INTERFACE = 0
         NVME = 2408800
         SCSI = 2539686
@@ -15966,6 +15982,7 @@ class AllocationSpecificSKUAllocationReservedInstanceProperties(proto.Message):
                 available. RECURRENT is used for GEN3 and Slice of Hardware
                 VMs.
         """
+
         UNDEFINED_MAINTENANCE_INTERVAL = 0
         AS_NEEDED = 500724834
         PERIODIC = 142804635
@@ -16793,6 +16810,7 @@ class AttachedDisk(proto.Message):
             X86_64 (425300551):
                 Machines with architecture X86_64
         """
+
         UNDEFINED_ARCHITECTURE = 0
         ARCHITECTURE_UNSPECIFIED = 394750507
         ARM64 = 62547450
@@ -16815,6 +16833,7 @@ class AttachedDisk(proto.Message):
             SCSI (2539686):
                 No description available.
         """
+
         UNDEFINED_INTERFACE = 0
         NVME = 2408800
         SCSI = 2539686
@@ -16837,6 +16856,7 @@ class AttachedDisk(proto.Message):
                 virtual machine at a time can be attached to a disk in
                 read-write mode.
         """
+
         UNDEFINED_MODE = 0
         READ_ONLY = 91950261
         READ_WRITE = 173607894
@@ -16856,6 +16876,7 @@ class AttachedDisk(proto.Message):
             PRESERVED (254159736):
                 Disk state has been preserved.
         """
+
         UNDEFINED_SAVED_STATE = 0
         DISK_SAVED_STATE_UNSPECIFIED = 391290831
         PRESERVED = 254159736
@@ -16873,6 +16894,7 @@ class AttachedDisk(proto.Message):
             SCRATCH (496778970):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         PERSISTENT = 460683927
         SCRATCH = 496778970
@@ -17247,6 +17269,7 @@ class AttachedDiskInitializeParams(proto.Message):
             X86_64 (425300551):
                 Machines with architecture X86_64
         """
+
         UNDEFINED_ARCHITECTURE = 0
         ARCHITECTURE_UNSPECIFIED = 394750507
         ARM64 = 62547450
@@ -17270,6 +17293,7 @@ class AttachedDiskInitializeParams(proto.Message):
                 Use the existing disk, this is the default
                 behaviour.
         """
+
         UNDEFINED_ON_UPDATE_ACTION = 0
         RECREATE_DISK = 494767853
         RECREATE_DISK_IF_SOURCE_CHANGED = 398099712
@@ -17534,6 +17558,7 @@ class AuditLogConfig(proto.Message):
             LOG_TYPE_UNSPECIFIED (154527053):
                 Default case. Should never be this.
         """
+
         UNDEFINED_LOG_TYPE = 0
         ADMIN_READ = 128951462
         DATA_READ = 305224971
@@ -17718,6 +17743,7 @@ class Autoscaler(proto.Message):
                 Autoscaler backend hasn't read new/updated
                 configuration
         """
+
         UNDEFINED_STATUS = 0
         ACTIVE = 314733318
         DELETING = 528602024
@@ -17765,13 +17791,13 @@ class Autoscaler(proto.Message):
         number=138946292,
         optional=True,
     )
-    scaling_schedule_status: MutableMapping[
-        str, "ScalingScheduleStatus"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=465950178,
-        message="ScalingScheduleStatus",
+    scaling_schedule_status: MutableMapping[str, "ScalingScheduleStatus"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=465950178,
+            message="ScalingScheduleStatus",
+        )
     )
     self_link: str = proto.Field(
         proto.STRING,
@@ -18164,6 +18190,7 @@ class AutoscalerStatusDetails(proto.Message):
                 autoscalers: in at least one of the zones you're
                 using there is a resource stockout.
         """
+
         UNDEFINED_TYPE = 0
         ALL_INSTANCES_UNHEALTHY = 404965477
         BACKEND_SERVICE_DOES_NOT_EXIST = 191417626
@@ -18346,6 +18373,7 @@ class AutoscalingPolicy(proto.Message):
                 Automatically create VMs according to the
                 policy, but do not scale the MIG in.
         """
+
         UNDEFINED_MODE = 0
         OFF = 78159
         ON = 2527
@@ -18405,13 +18433,13 @@ class AutoscalingPolicy(proto.Message):
         optional=True,
         message="AutoscalingPolicyScaleInControl",
     )
-    scaling_schedules: MutableMapping[
-        str, "AutoscalingPolicyScalingSchedule"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=355416580,
-        message="AutoscalingPolicyScalingSchedule",
+    scaling_schedules: MutableMapping[str, "AutoscalingPolicyScalingSchedule"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=355416580,
+            message="AutoscalingPolicyScalingSchedule",
+        )
     )
 
 
@@ -18479,6 +18507,7 @@ class AutoscalingPolicyCpuUtilization(proto.Message):
             PREDICTIVE_METHOD_UNSPECIFIED (52410265):
                 No description available.
         """
+
         UNDEFINED_PREDICTIVE_METHOD = 0
         NONE = 2402104
         OPTIMIZE_AVAILABILITY = 11629437
@@ -18619,6 +18648,7 @@ class AutoscalingPolicyCustomMetricUtilization(proto.Message):
                 the utilization target value to perform
                 autoscaling.
         """
+
         UNDEFINED_UTILIZATION_TARGET_TYPE = 0
         DELTA_PER_MINUTE = 87432861
         DELTA_PER_SECOND = 255180029
@@ -19057,6 +19087,7 @@ class Backend(proto.Message):
             UTILIZATION (157008386):
                 Balance based on the backend utilization.
         """
+
         UNDEFINED_BALANCING_MODE = 0
         CONNECTION = 246311646
         CUSTOM_METRICS = 331575765
@@ -19088,6 +19119,7 @@ class Backend(proto.Message):
             PREFERRED (418847841):
                 Traffic will be sent to this backend first.
         """
+
         UNDEFINED_PREFERENCE = 0
         DEFAULT = 115302945
         PREFERENCE_UNSPECIFIED = 496219571
@@ -19109,6 +19141,7 @@ class Backend(proto.Message):
             TRAFFIC_DURATION_UNSPECIFIED (265201166):
                 Traffic duration is unspecified.
         """
+
         UNDEFINED_TRAFFIC_DURATION = 0
         LONG = 2342524
         SHORT = 78875740
@@ -19326,6 +19359,7 @@ class BackendBucket(proto.Message):
                 responses cached by Cloud CDN will not be served
                 to clients.
         """
+
         UNDEFINED_COMPRESSION_MODE = 0
         AUTOMATIC = 165298699
         DISABLED = 516696700
@@ -19349,6 +19383,7 @@ class BackendBucket(proto.Message):
                 Signifies that this will be used for internal
                 Application Load Balancers.
         """
+
         UNDEFINED_LOAD_BALANCING_SCHEME = 0
         EXTERNAL_MANAGED = 512006923
         INTERNAL_MANAGED = 37350397
@@ -19714,6 +19749,7 @@ class BackendBucketCdnPolicy(proto.Message):
                 performance and increasing load on the origin
                 server.
         """
+
         UNDEFINED_CACHE_MODE = 0
         CACHE_ALL_STATIC = 355027945
         FORCE_CACHE_ALL = 486026928
@@ -20793,6 +20829,7 @@ class BackendService(proto.Message):
                 responses cached by Cloud CDN will not be served
                 to clients.
         """
+
         UNDEFINED_COMPRESSION_MODE = 0
         AUTOMATIC = 165298699
         DISABLED = 516696700
@@ -20826,6 +20863,7 @@ class BackendService(proto.Message):
             TEST_BY_PERCENTAGE (513738389):
                 No description available.
         """
+
         UNDEFINED_EXTERNAL_MANAGED_MIGRATION_STATE = 0
         PREPARE = 399612135
         TEST_ALL_TRAFFIC = 79728882
@@ -20893,6 +20931,7 @@ class BackendService(proto.Message):
                 IPv6 address over its IPv4 address (provided
                 there is a healthy IPv6 address).
         """
+
         UNDEFINED_IP_ADDRESS_SELECTION_POLICY = 0
         IPV4_ONLY = 22373798
         IPV6_ONLY = 79632100
@@ -20931,6 +20970,7 @@ class BackendService(proto.Message):
             INVALID_LOAD_BALANCING_SCHEME (275352060):
                 No description available.
         """
+
         UNDEFINED_LOAD_BALANCING_SCHEME = 0
         EXTERNAL = 35607499
         EXTERNAL_MANAGED = 512006923
@@ -21062,6 +21102,7 @@ class BackendService(proto.Message):
                 to use for computing the weights are specified
                 via the customMetrics fields.
         """
+
         UNDEFINED_LOCALITY_LB_POLICY = 0
         INVALID_LB_POLICY = 323318707
         LEAST_REQUEST = 46604921
@@ -21111,6 +21152,7 @@ class BackendService(proto.Message):
                 protocol, it can be used with any L3/L4
                 Forwarding Rules.
         """
+
         UNDEFINED_PROTOCOL = 0
         GRPC = 2196510
         H2C = 70809
@@ -21188,6 +21230,7 @@ class BackendService(proto.Message):
                 same backend VM while that VM remains healthy,
                 as long as the cookie has not expired.
         """
+
         UNDEFINED_SESSION_AFFINITY = 0
         CLIENT_IP = 345665051
         CLIENT_IP_NO_DESTINATION = 106122516
@@ -21762,6 +21805,7 @@ class BackendServiceCdnPolicy(proto.Message):
                 performance and increasing load on the origin
                 server.
         """
+
         UNDEFINED_CACHE_MODE = 0
         CACHE_ALL_STATIC = 355027945
         FORCE_CACHE_ALL = 486026928
@@ -22011,6 +22055,7 @@ class BackendServiceConnectionTrackingPolicy(proto.Message):
             NEVER_PERSIST (138646241):
                 No description available.
         """
+
         UNDEFINED_CONNECTION_PERSISTENCE_ON_UNHEALTHY_BACKENDS = 0
         ALWAYS_PERSIST = 38400900
         DEFAULT_FOR_PROTOCOL = 145265356
@@ -22045,6 +22090,7 @@ class BackendServiceConnectionTrackingPolicy(proto.Message):
             PER_SESSION (182099252):
                 No description available.
         """
+
         UNDEFINED_TRACKING_MODE = 0
         INVALID_TRACKING_MODE = 49234371
         PER_CONNECTION = 85162848
@@ -22460,6 +22506,7 @@ class BackendServiceHAPolicy(proto.Message):
             GARP_RA (527352630):
                 No description available.
         """
+
         UNDEFINED_FAST_I_P_MOVE = 0
         DISABLED = 516696700
         GARP_RA = 527352630
@@ -22968,6 +23015,7 @@ class BackendServiceLocalityLoadBalancingPolicyConfigPolicy(proto.Message):
                 to use for computing the weights are specified
                 via the customMetrics fields.
         """
+
         UNDEFINED_NAME = 0
         INVALID_LB_POLICY = 323318707
         LEAST_REQUEST = 46604921
@@ -23048,6 +23096,7 @@ class BackendServiceLogConfig(proto.Message):
             INCLUDE_ALL_OPTIONAL (535606965):
                 All optional fields.
         """
+
         UNDEFINED_OPTIONAL_MODE = 0
         CUSTOM = 388595569
         EXCLUDE_ALL_OPTIONAL = 168636099
@@ -23174,6 +23223,7 @@ class BackendServiceNetworkPassThroughLbTrafficPolicyZonalAffinity(proto.Message
             ZONAL_AFFINITY_STAY_WITHIN_ZONE (12177782):
                 No description available.
         """
+
         UNDEFINED_SPILLOVER = 0
         ZONAL_AFFINITY_DISABLED = 230207960
         ZONAL_AFFINITY_SPILL_CROSS_ZONE = 251048410
@@ -23338,12 +23388,12 @@ class BackendServiceTlsSettings(proto.Message):
         number=114030,
         optional=True,
     )
-    subject_alt_names: MutableSequence[
-        "BackendServiceTlsSettingsSubjectAltName"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=330029535,
-        message="BackendServiceTlsSettingsSubjectAltName",
+    subject_alt_names: MutableSequence["BackendServiceTlsSettingsSubjectAltName"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=330029535,
+            message="BackendServiceTlsSettingsSubjectAltName",
+        )
     )
 
 
@@ -23581,6 +23631,7 @@ class BfdPacket(proto.Message):
             REVERSE_CONCATENATED_PATH_DOWN (479337129):
                 No description available.
         """
+
         UNDEFINED_DIAGNOSTIC = 0
         ADMINISTRATIVELY_DOWN = 121685798
         CONCATENATED_PATH_DOWN = 26186892
@@ -23612,6 +23663,7 @@ class BfdPacket(proto.Message):
             UP (2715):
                 No description available.
         """
+
         UNDEFINED_STATE = 0
         ADMIN_DOWN = 128544690
         DOWN = 2104482
@@ -23790,6 +23842,7 @@ class BfdStatus(proto.Message):
             PASSIVE (462813959):
                 No description available.
         """
+
         UNDEFINED_BFD_SESSION_INITIALIZATION_MODE = 0
         ACTIVE = 314733318
         DISABLED = 516696700
@@ -23827,6 +23880,7 @@ class BfdStatus(proto.Message):
             REVERSE_CONCATENATED_PATH_DOWN (479337129):
                 No description available.
         """
+
         UNDEFINED_LOCAL_DIAGNOSTIC = 0
         ADMINISTRATIVELY_DOWN = 121685798
         CONCATENATED_PATH_DOWN = 26186892
@@ -23858,6 +23912,7 @@ class BfdStatus(proto.Message):
             UP (2715):
                 No description available.
         """
+
         UNDEFINED_LOCAL_STATE = 0
         ADMIN_DOWN = 128544690
         DOWN = 2104482
@@ -24014,6 +24069,7 @@ class BgpRoute(proto.Message):
             BGP_ORIGIN_INCOMPLETE (452839811):
                 No description available.
         """
+
         UNDEFINED_ORIGIN = 0
         BGP_ORIGIN_EGP = 378906473
         BGP_ORIGIN_IGP = 378910317
@@ -24079,6 +24135,7 @@ class BgpRouteAsPath(proto.Message):
             AS_PATH_TYPE_SET (302584650):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         AS_PATH_TYPE_SEQUENCE = 362887609
         AS_PATH_TYPE_SET = 302584650
@@ -24627,6 +24684,7 @@ class BulkInsertOperationStatus(proto.Message):
             STATUS_UNSPECIFIED (42133066):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DONE = 2104194
@@ -25082,12 +25140,12 @@ class CalendarModeAdviceResponse(proto.Message):
             their obtainability and minimize cost.
     """
 
-    recommendations: MutableSequence[
-        "CalendarModeRecommendation"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=324515802,
-        message="CalendarModeRecommendation",
+    recommendations: MutableSequence["CalendarModeRecommendation"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=324515802,
+            message="CalendarModeRecommendation",
+        )
     )
 
 
@@ -25132,13 +25190,13 @@ class CalendarModeRecommendation(proto.Message):
             correspond to keys specified in the request.
     """
 
-    recommendations_per_spec: MutableMapping[
-        str, "FutureResourcesRecommendation"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=61331554,
-        message="FutureResourcesRecommendation",
+    recommendations_per_spec: MutableMapping[str, "FutureResourcesRecommendation"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=61331554,
+            message="FutureResourcesRecommendation",
+        )
     )
 
 
@@ -25962,6 +26020,7 @@ class Commitment(proto.Message):
             MACHINE (469553191):
                 No description available.
         """
+
         UNDEFINED_CATEGORY = 0
         CATEGORY_UNSPECIFIED = 509189462
         LICENSE = 347869217
@@ -25987,6 +26046,7 @@ class Commitment(proto.Message):
             TWELVE_MONTH (173083962):
                 No description available.
         """
+
         UNDEFINED_PLAN = 0
         INVALID = 530283991
         THIRTY_SIX_MONTH = 266295942
@@ -26015,6 +26075,7 @@ class Commitment(proto.Message):
             NOT_YET_ACTIVE (20607337):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         ACTIVE = 314733318
         CANCELLED = 41957681
@@ -26132,6 +26193,7 @@ class Commitment(proto.Message):
                 ``optional Type type`` definition. This ensures that the
                 public documentation displays the new enum Type.
         """
+
         UNDEFINED_TYPE = 0
         ACCELERATOR_OPTIMIZED = 280848403
         ACCELERATOR_OPTIMIZED_A3 = 158574526
@@ -26822,12 +26884,12 @@ class CompositeHealthChecksScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    composite_health_checks: MutableSequence[
-        "CompositeHealthCheck"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=517891062,
-        message="CompositeHealthCheck",
+    composite_health_checks: MutableSequence["CompositeHealthCheck"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=517891062,
+            message="CompositeHealthCheck",
+        )
     )
     warning: "Warning" = proto.Field(
         proto.MESSAGE,
@@ -26875,6 +26937,7 @@ class ConfidentialInstanceConfig(proto.Message):
             TDX (82920):
                 Intel Trust Domain eXtension.
         """
+
         UNDEFINED_CONFIDENTIAL_INSTANCE_TYPE = 0
         CONFIDENTIAL_INSTANCE_TYPE_UNSPECIFIED = 115021829
         SEV = 81988
@@ -34060,6 +34123,7 @@ class DeprecationStatus(proto.Message):
             OBSOLETE (66532761):
                 No description available.
         """
+
         UNDEFINED_STATE = 0
         ACTIVE = 314733318
         DELETED = 120962041
@@ -35004,6 +35068,7 @@ class Disk(proto.Message):
                 The default AccessMode, means the disk can be
                 attached to single instance in RW mode.
         """
+
         UNDEFINED_ACCESS_MODE = 0
         READ_ONLY_MANY = 63460265
         READ_WRITE_MANY = 488743208
@@ -35024,6 +35089,7 @@ class Disk(proto.Message):
             X86_64 (425300551):
                 Machines with architecture X86_64
         """
+
         UNDEFINED_ARCHITECTURE = 0
         ARCHITECTURE_UNSPECIFIED = 394750507
         ARM64 = 62547450
@@ -35044,6 +35110,7 @@ class Disk(proto.Message):
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_INTERFACE = 0
         NVME = 2408800
         SCSI = 2539686
@@ -35079,6 +35146,7 @@ class Disk(proto.Message):
                 Disk is currently unavailable and cannot be
                 accessed, attached or detached.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -35099,6 +35167,7 @@ class Disk(proto.Message):
             SSD (82404):
                 No description available.
         """
+
         UNDEFINED_STORAGE_TYPE = 0
         HDD = 71368
         SSD = 82404
@@ -35119,13 +35188,13 @@ class Disk(proto.Message):
         optional=True,
         message="DiskAsyncReplication",
     )
-    async_secondary_disks: MutableMapping[
-        str, "DiskAsyncReplicationList"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=322925608,
-        message="DiskAsyncReplicationList",
+    async_secondary_disks: MutableMapping[str, "DiskAsyncReplicationList"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=322925608,
+            message="DiskAsyncReplicationList",
+        )
     )
     creation_timestamp: str = proto.Field(
         proto.STRING,
@@ -35674,6 +35743,7 @@ class DiskInstantiationConfig(proto.Message):
 
                 boot disk, additional read-write disks.
         """
+
         UNDEFINED_INSTANTIATE_FROM = 0
         ATTACH_READ_ONLY = 513775419
         BLANK = 63281460
@@ -35909,6 +35979,7 @@ class DiskResourceStatusAsyncReplicationStatus(proto.Message):
             STOPPING (350791796):
                 Replication is stopping.
         """
+
         UNDEFINED_STATE = 0
         ACTIVE = 314733318
         CREATED = 135924424
@@ -35985,6 +36056,7 @@ class DiskSettingsAccessLocation(proto.Message):
                 Only allowlisted regions will be able to
                 create region scoped snapshots
         """
+
         UNDEFINED_POLICY = 0
         ALL_REGIONS = 273143585
         POLICY_UNSPECIFIED = 197974922
@@ -36581,6 +36653,7 @@ class DistributionPolicy(proto.Message):
                 between any two zones. Recommended for highly
                 available serving workloads.
         """
+
         UNDEFINED_TARGET_SHAPE = 0
         ANY = 64972
         ANY_SINGLE_ZONE = 61100880
@@ -37006,6 +37079,7 @@ class ExchangedPeeringRoute(proto.Message):
                 The peering route corresponding to subnetwork
                 range.
         """
+
         UNDEFINED_TYPE = 0
         DYNAMIC_PEERING_ROUTE = 469794858
         STATIC_PEERING_ROUTE = 473407545
@@ -37409,6 +37483,7 @@ class ExternalVpnGateway(proto.Message):
                 addresses that are     redundant with eatch
                 other.
         """
+
         UNDEFINED_REDUNDANCY_TYPE = 0
         FOUR_IPS_REDUNDANCY = 520087913
         SINGLE_IP_INTERNALLY_REDUNDANT = 133914873
@@ -37642,6 +37717,7 @@ class FileContentBuffer(proto.Message):
             X509 (2674086):
                 No description available.
         """
+
         UNDEFINED_FILE_TYPE = 0
         BIN = 65767
         UNDEFINED = 137851184
@@ -37870,6 +37946,7 @@ class Firewall(proto.Message):
                 Indicates that firewall should apply to
                 incoming traffic.
         """
+
         UNDEFINED_DIRECTION = 0
         EGRESS = 432880501
         INGRESS = 516931221
@@ -38088,6 +38165,7 @@ class FirewallLogConfig(proto.Message):
             INCLUDE_ALL_METADATA (164619908):
                 No description available.
         """
+
         UNDEFINED_METADATA = 0
         EXCLUDE_ALL_METADATA = 334519954
         INCLUDE_ALL_METADATA = 164619908
@@ -38352,6 +38430,7 @@ class FirewallPolicy(proto.Message):
             USER_DEFINED (491485557):
                 No description available.
         """
+
         UNDEFINED_POLICY_SOURCE = 0
         SYSTEM = 313484847
         USER_DEFINED = 491485557
@@ -38371,6 +38450,7 @@ class FirewallPolicy(proto.Message):
             VPC_POLICY (74319208):
                 No description available.
         """
+
         UNDEFINED_POLICY_TYPE = 0
         RDMA_ROCE_POLICY = 148757145
         VPC_POLICY = 74319208
@@ -38755,6 +38835,7 @@ class FirewallPolicyRule(proto.Message):
             INGRESS (516931221):
                 No description available.
         """
+
         UNDEFINED_DIRECTION = 0
         EGRESS = 432880501
         INGRESS = 516931221
@@ -38772,6 +38853,7 @@ class FirewallPolicyRule(proto.Message):
             INTERNAL_MANAGED_LB (309241080):
                 No description available.
         """
+
         UNDEFINED_TARGET_TYPE = 0
         INSTANCES = 131337822
         INTERNAL_MANAGED_LB = 309241080
@@ -38840,12 +38922,12 @@ class FirewallPolicyRule(proto.Message):
         proto.STRING,
         number=528230647,
     )
-    target_secure_tags: MutableSequence[
-        "FirewallPolicyRuleSecureTag"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=468132403,
-        message="FirewallPolicyRuleSecureTag",
+    target_secure_tags: MutableSequence["FirewallPolicyRuleSecureTag"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=468132403,
+            message="FirewallPolicyRuleSecureTag",
+        )
     )
     target_service_accounts: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -39020,6 +39102,7 @@ class FirewallPolicyRuleMatcher(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_DEST_NETWORK_CONTEXT = 0
 
     class DestNetworkScope(proto.Enum):
@@ -39032,6 +39115,7 @@ class FirewallPolicyRuleMatcher(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_DEST_NETWORK_SCOPE = 0
 
     class DestNetworkType(proto.Enum):
@@ -39052,6 +39136,7 @@ class FirewallPolicyRuleMatcher(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_DEST_NETWORK_TYPE = 0
 
     class SrcNetworkContext(proto.Enum):
@@ -39074,6 +39159,7 @@ class FirewallPolicyRuleMatcher(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_SRC_NETWORK_CONTEXT = 0
 
     class SrcNetworkScope(proto.Enum):
@@ -39086,6 +39172,7 @@ class FirewallPolicyRuleMatcher(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_SRC_NETWORK_SCOPE = 0
 
     class SrcNetworkType(proto.Enum):
@@ -39108,6 +39195,7 @@ class FirewallPolicyRuleMatcher(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_SRC_NETWORK_TYPE = 0
 
     dest_address_groups: MutableSequence[str] = proto.RepeatedField(
@@ -39145,12 +39233,12 @@ class FirewallPolicyRuleMatcher(proto.Message):
         proto.STRING,
         number=119896492,
     )
-    layer4_configs: MutableSequence[
-        "FirewallPolicyRuleMatcherLayer4Config"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=373534261,
-        message="FirewallPolicyRuleMatcherLayer4Config",
+    layer4_configs: MutableSequence["FirewallPolicyRuleMatcherLayer4Config"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=373534261,
+            message="FirewallPolicyRuleMatcherLayer4Config",
+        )
     )
     src_address_groups: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -39187,12 +39275,12 @@ class FirewallPolicyRuleMatcher(proto.Message):
         proto.STRING,
         number=99086742,
     )
-    src_secure_tags: MutableSequence[
-        "FirewallPolicyRuleSecureTag"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=508791302,
-        message="FirewallPolicyRuleSecureTag",
+    src_secure_tags: MutableSequence["FirewallPolicyRuleSecureTag"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=508791302,
+            message="FirewallPolicyRuleSecureTag",
+        )
     )
     src_threat_intelligences: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -39271,6 +39359,7 @@ class FirewallPolicyRuleSecureTag(proto.Message):
             INEFFECTIVE (304458242):
                 No description available.
         """
+
         UNDEFINED_STATE = 0
         EFFECTIVE = 244201863
         INEFFECTIVE = 304458242
@@ -39956,6 +40045,7 @@ class ForwardingRule(proto.Message):
             TEST_BY_PERCENTAGE (513738389):
                 No description available.
         """
+
         UNDEFINED_EXTERNAL_MANAGED_BACKEND_BUCKET_MIGRATION_STATE = 0
         PREPARE = 399612135
         TEST_ALL_TRAFFIC = 79728882
@@ -39990,6 +40080,7 @@ class ForwardingRule(proto.Message):
             UDP (83873):
                 No description available.
         """
+
         UNDEFINED_I_P_PROTOCOL_ENUM = 0
         AH = 2087
         ESP = 68962
@@ -40014,6 +40105,7 @@ class ForwardingRule(proto.Message):
             UNSPECIFIED_VERSION (21850000):
                 No description available.
         """
+
         UNDEFINED_IP_VERSION = 0
         IPV4 = 2254341
         IPV6 = 2254343
@@ -40042,6 +40134,7 @@ class ForwardingRule(proto.Message):
             INVALID (530283991):
                 No description available.
         """
+
         UNDEFINED_LOAD_BALANCING_SCHEME = 0
         EXTERNAL = 35607499
         EXTERNAL_MANAGED = 512006923
@@ -40079,6 +40172,7 @@ class ForwardingRule(proto.Message):
                 (Output only) Temporary tier for FIXED_STANDARD when fixed
                 standard tier is expired or not configured.
         """
+
         UNDEFINED_NETWORK_TIER = 0
         FIXED_STANDARD = 310464328
         PREMIUM = 399530551
@@ -40113,6 +40207,7 @@ class ForwardingRule(proto.Message):
             STATUS_UNSPECIFIED (42133066):
                 No description available.
         """
+
         UNDEFINED_PSC_CONNECTION_STATUS = 0
         ACCEPTED = 246714279
         CLOSED = 380163436
@@ -40758,6 +40853,7 @@ class FutureReservation(proto.Message):
                 The reserved capacity is made up of highly
                 flexible, logical reservation blocks.
         """
+
         UNDEFINED_DEPLOYMENT_TYPE = 0
         DENSE = 64932607
         DEPLOYMENT_TYPE_UNSPECIFIED = 234847180
@@ -40778,6 +40874,7 @@ class FutureReservation(proto.Message):
                 Future Reservation has been submitted for
                 evaluation by GCP.
         """
+
         UNDEFINED_PLANNING_STATUS = 0
         DRAFT = 65307009
         PLANNING_STATUS_UNSPECIFIED = 252728940
@@ -40808,6 +40905,7 @@ class FutureReservation(proto.Message):
                 expected to continue as normal using the
                 redundancies.
         """
+
         UNDEFINED_PROTECTION_TIER = 0
         CAPACITY_OPTIMIZED = 17430466
         PROTECTION_TIER_UNSPECIFIED = 262261984
@@ -40833,6 +40931,7 @@ class FutureReservation(proto.Message):
             RESERVATION_MODE_UNSPECIFIED (233810606):
                 No description available.
         """
+
         UNDEFINED_RESERVATION_MODE = 0
         CALENDAR = 67431230
         DEFAULT = 115302945
@@ -40855,6 +40954,7 @@ class FutureReservation(proto.Message):
                 reservation. Instead, each instance has its own
                 maintenance window.
         """
+
         UNDEFINED_SCHEDULING_TYPE = 0
         GROUPED = 474540862
         GROUP_MAINTENANCE_TYPE_UNSPECIFIED = 447183678
@@ -41045,6 +41145,7 @@ class FutureReservationCommitmentInfo(proto.Message):
             TWELVE_MONTH (173083962):
                 No description available.
         """
+
         UNDEFINED_COMMITMENT_PLAN = 0
         INVALID = 530283991
         THIRTY_SIX_MONTH = 266295942
@@ -41068,6 +41169,7 @@ class FutureReservationCommitmentInfo(proto.Message):
                 No changes to associated parents Committed
                 Used Discount(s) terms.
         """
+
         UNDEFINED_PREVIOUS_COMMITMENT_TERMS = 0
         EXTEND = 448639770
         PREVIOUSCOMMITMENTTERM_UNSPECIFIED = 98482448
@@ -41211,6 +41313,7 @@ class FutureReservationStatus(proto.Message):
             AMENDMENT_STATUS_UNSPECIFIED (412250332):
                 No description available.
         """
+
         UNDEFINED_AMENDMENT_STATUS = 0
         AMENDMENT_APPROVED = 150573001
         AMENDMENT_DECLINED = 70395200
@@ -41266,6 +41369,7 @@ class FutureReservationStatus(proto.Message):
                 being created to provide total_count reserved instance
                 slots. This state will not persist past start_time + 24h.
         """
+
         UNDEFINED_PROCUREMENT_STATUS = 0
         APPROVED = 357258935
         CANCELLED = 41957681
@@ -41450,6 +41554,7 @@ class FutureReservationStatusLastKnownGoodState(proto.Message):
                 being created to provide total_count reserved instance
                 slots. This state will not persist past start_time + 24h.
         """
+
         UNDEFINED_PROCUREMENT_STATUS = 0
         APPROVED = 357258935
         CANCELLED = 41957681
@@ -41865,6 +41970,7 @@ class FutureResourcesRecommendation(proto.Message):
             RECOMMENDATION_TYPE_UNSPECIFIED (140641624):
                 Default value, unused.
         """
+
         UNDEFINED_RECOMMENDATION_TYPE = 0
         FUTURE_RESERVATION = 41036592
         RECOMMENDATION_TYPE_UNSPECIFIED = 140641624
@@ -41955,6 +42061,7 @@ class FutureResourcesRecommendationOtherLocation(proto.Message):
                 However, another location was better and was
                 recommended.
         """
+
         UNDEFINED_STATUS = 0
         CONDITIONS_NOT_MET = 363628457
         NOT_SUPPORTED = 317950466
@@ -42027,6 +42134,7 @@ class FutureResourcesSpec(proto.Message):
                 The reserved capacity is made up of highly
                 flexible, logical reservation blocks.
         """
+
         UNDEFINED_DEPLOYMENT_TYPE = 0
         DENSE = 64932607
         DEPLOYMENT_TYPE_UNSPECIFIED = 234847180
@@ -42108,6 +42216,7 @@ class FutureResourcesSpecAggregateResources(proto.Message):
             VM_FAMILY_CLOUD_TPU_POD_SLICE_TPU7X (485271888):
                 No description available.
         """
+
         UNDEFINED_VM_FAMILY = 0
         VM_FAMILY_CLOUD_TPU_DEVICE_CT3 = 42845948
         VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L = 108020067
@@ -42134,6 +42243,7 @@ class FutureResourcesSpecAggregateResources(proto.Message):
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_WORKLOAD_TYPE = 0
         BATCH = 62971674
         SERVING = 17781740
@@ -42186,6 +42296,7 @@ class FutureResourcesSpecLocalSsdPartition(proto.Message):
             SCSI (2539686):
                 No description available.
         """
+
         UNDEFINED_DISK_INTERFACE = 0
         NVME = 2408800
         SCSI = 2539686
@@ -42215,13 +42326,13 @@ class FutureResourcesSpecLocationPolicy(proto.Message):
             ALLOWed.
     """
 
-    locations: MutableMapping[
-        str, "FutureResourcesSpecLocationPolicyLocation"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=413423454,
-        message="FutureResourcesSpecLocationPolicyLocation",
+    locations: MutableMapping[str, "FutureResourcesSpecLocationPolicyLocation"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=413423454,
+            message="FutureResourcesSpecLocationPolicyLocation",
+        )
     )
 
 
@@ -42253,6 +42364,7 @@ class FutureResourcesSpecLocationPolicyLocation(proto.Message):
             PREFERENCE_UNSPECIFIED (496219571):
                 Default value, unused.
         """
+
         UNDEFINED_PREFERENCE = 0
         ALLOW = 62368553
         DENY = 2094604
@@ -42296,12 +42408,12 @@ class FutureResourcesSpecSpecificSKUResources(proto.Message):
         number=77317349,
         optional=True,
     )
-    local_ssd_partitions: MutableSequence[
-        "FutureResourcesSpecLocalSsdPartition"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=470688568,
-        message="FutureResourcesSpecLocalSsdPartition",
+    local_ssd_partitions: MutableSequence["FutureResourcesSpecLocalSsdPartition"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=470688568,
+            message="FutureResourcesSpecLocalSsdPartition",
+        )
     )
     machine_type: str = proto.Field(
         proto.STRING,
@@ -42442,6 +42554,7 @@ class GRPCHealthCheck(proto.Message):
                 service's named port defined in the instance
                 group's named ports.
         """
+
         UNDEFINED_PORT_SPECIFICATION = 0
         USE_FIXED_PORT = 190235748
         USE_NAMED_PORT = 349300671
@@ -42569,6 +42682,7 @@ class GRPCTLSHealthCheck(proto.Message):
                 service's named port defined in the instance
                 group's named ports.
         """
+
         UNDEFINED_PORT_SPECIFICATION = 0
         USE_FIXED_PORT = 190235748
         USE_NAMED_PORT = 349300671
@@ -44907,6 +45021,7 @@ class GetInstanceRequest(proto.Message):
                 The default / unset value. The API will
                 default to the BASIC view.
         """
+
         UNDEFINED_VIEW = 0
         BASIC = 62970894
         FULL = 2169487
@@ -44987,6 +45102,7 @@ class GetInstanceTemplateRequest(proto.Message):
                 The default / unset value. The API will
                 default to the BASIC view.
         """
+
         UNDEFINED_VIEW = 0
         BASIC = 62970894
         FULL = 2169487
@@ -46475,6 +46591,7 @@ class GetRegionInstanceTemplateRequest(proto.Message):
                 The default / unset value. The API will
                 default to the BASIC view.
         """
+
         UNDEFINED_VIEW = 0
         BASIC = 62970894
         FULL = 2169487
@@ -47042,6 +47159,7 @@ class GetReservationBlockRequest(proto.Message):
             FULL (2169487):
                 Includes detailed topology view.
         """
+
         UNDEFINED_VIEW = 0
         BASIC = 62970894
         BLOCK_VIEW_UNSPECIFIED = 275070479
@@ -47142,6 +47260,7 @@ class GetReservationSubBlockRequest(proto.Message):
                 The default / unset value. The API will
                 default to the BASIC view.
         """
+
         UNDEFINED_VIEW = 0
         SUB_BLOCK_VIEW_BASIC = 236009797
         SUB_BLOCK_VIEW_FULL = 440711800
@@ -47987,6 +48106,7 @@ class GetSubnetworkRequest(proto.Message):
             WITH_UTILIZATION (504090633):
                 Utilization data is included in the response.
         """
+
         UNDEFINED_VIEWS = 0
         DEFAULT = 115302945
         WITH_UTILIZATION = 504090633
@@ -48890,6 +49010,7 @@ class GlobalVmExtensionPolicy(proto.Message):
             SCOPED_RESOURCE_STATUS_UNSPECIFIED (437941996):
                 Default value. This value is unused.
         """
+
         UNDEFINED_SCOPED_RESOURCE_STATUS = 0
         SCOPED_RESOURCE_STATUS_DELETING = 404198387
         SCOPED_RESOURCE_STATUS_UNSPECIFIED = 437941996
@@ -48917,12 +49038,12 @@ class GlobalVmExtensionPolicy(proto.Message):
         number=3355,
         optional=True,
     )
-    instance_selectors: MutableSequence[
-        "GlobalVmExtensionPolicyInstanceSelector"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=520298826,
-        message="GlobalVmExtensionPolicyInstanceSelector",
+    instance_selectors: MutableSequence["GlobalVmExtensionPolicyInstanceSelector"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=520298826,
+            message="GlobalVmExtensionPolicyInstanceSelector",
+        )
     )
     kind: str = proto.Field(
         proto.STRING,
@@ -49230,6 +49351,7 @@ class GlobalVmExtensionPolicyRolloutOperationRolloutInput(proto.Message):
             SLOW_ROLLOUT (31032659):
                 No description available.
         """
+
         UNDEFINED_PREDEFINED_ROLLOUT_PLAN = 0
         FAST_ROLLOUT = 207153326
         ROLLOUT_PLAN_UNSPECIFIED = 144511983
@@ -49339,6 +49461,7 @@ class GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadata(
             STATE_UNSPECIFIED (470755401):
                 Default value. This value is unused.
         """
+
         UNDEFINED_STATE = 0
         STATE_CANCELLED = 534636259
         STATE_COMPLETED = 265728989
@@ -49441,6 +49564,7 @@ class GroupMaintenanceInfo(proto.Message):
                 reservation. Instead, each instance has its own
                 maintenance window.
         """
+
         UNDEFINED_SCHEDULING_TYPE = 0
         GROUPED = 474540862
         GROUP_MAINTENANCE_TYPE_UNSPECIFIED = 447183678
@@ -49701,6 +49825,7 @@ class GuestOsFeature(proto.Message):
             WINDOWS (456863331):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         BARE_METAL_LINUX_COMPATIBLE = 354232740
         FEATURE_TYPE_UNSPECIFIED = 531767259
@@ -49851,6 +49976,7 @@ class HTTP2HealthCheck(proto.Message):
                 service's named port defined in the instance
                 group's named ports.
         """
+
         UNDEFINED_PORT_SPECIFICATION = 0
         USE_FIXED_PORT = 190235748
         USE_NAMED_PORT = 349300671
@@ -49869,6 +49995,7 @@ class HTTP2HealthCheck(proto.Message):
             PROXY_V1 (334352940):
                 No description available.
         """
+
         UNDEFINED_PROXY_HEADER = 0
         NONE = 2402104
         PROXY_V1 = 334352940
@@ -50036,6 +50163,7 @@ class HTTPHealthCheck(proto.Message):
                 service's named port defined in the instance
                 group's named ports.
         """
+
         UNDEFINED_PORT_SPECIFICATION = 0
         USE_FIXED_PORT = 190235748
         USE_NAMED_PORT = 349300671
@@ -50054,6 +50182,7 @@ class HTTPHealthCheck(proto.Message):
             PROXY_V1 (334352940):
                 No description available.
         """
+
         UNDEFINED_PROXY_HEADER = 0
         NONE = 2402104
         PROXY_V1 = 334352940
@@ -50221,6 +50350,7 @@ class HTTPSHealthCheck(proto.Message):
                 service's named port defined in the instance
                 group's named ports.
         """
+
         UNDEFINED_PORT_SPECIFICATION = 0
         USE_FIXED_PORT = 190235748
         USE_NAMED_PORT = 349300671
@@ -50239,6 +50369,7 @@ class HTTPSHealthCheck(proto.Message):
             PROXY_V1 (334352940):
                 No description available.
         """
+
         UNDEFINED_PROXY_HEADER = 0
         NONE = 2402104
         PROXY_V1 = 334352940
@@ -50297,12 +50428,12 @@ class HealthAggregationPoliciesScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    health_aggregation_policies: MutableSequence[
-        "HealthAggregationPolicy"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=87589904,
-        message="HealthAggregationPolicy",
+    health_aggregation_policies: MutableSequence["HealthAggregationPolicy"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=87589904,
+            message="HealthAggregationPolicy",
+        )
     )
     warning: "Warning" = proto.Field(
         proto.MESSAGE,
@@ -50447,6 +50578,7 @@ class HealthAggregationPolicy(proto.Message):
             DNS_PUBLIC_IP_POLICY (366354794):
                 No description available.
         """
+
         UNDEFINED_POLICY_TYPE = 0
         BACKEND_SERVICE_POLICY = 415582023
         DNS_PUBLIC_IP_POLICY = 366354794
@@ -50848,6 +50980,7 @@ class HealthCheck(proto.Message):
             TCP (82881):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         GRPC = 2196510
         GRPC_WITH_TLS = 268089571
@@ -51254,6 +51387,7 @@ class HealthCheckService(proto.Message):
             NO_AGGREGATION (426445124):
                 No description available.
         """
+
         UNDEFINED_HEALTH_STATUS_AGGREGATION_POLICY = 0
         AND = 64951
         NO_AGGREGATION = 426445124
@@ -51282,6 +51416,7 @@ class HealthCheckService(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_HEALTH_STATUS_AGGREGATION_STRATEGY = 0
 
     creation_timestamp: str = proto.Field(
@@ -51672,6 +51807,7 @@ class HealthSource(proto.Message):
             BACKEND_SERVICE (285792202):
                 No description available.
         """
+
         UNDEFINED_SOURCE_TYPE = 0
         BACKEND_SERVICE = 285792202
 
@@ -51998,6 +52134,7 @@ class HealthStatus(proto.Message):
             UNHEALTHY (462118084):
                 No description available.
         """
+
         UNDEFINED_HEALTH_STATE = 0
         HEALTHY = 439801213
         UNHEALTHY = 462118084
@@ -52015,6 +52152,7 @@ class HealthStatus(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_IPV6_HEALTH_STATE = 0
 
     class WeightError(proto.Enum):
@@ -52051,6 +52189,7 @@ class HealthStatus(proto.Message):
                 updated to ENABLE or DRY_RUN and there has not been
                 sufficient time to parse and report the backend weight.
         """
+
         UNDEFINED_WEIGHT_ERROR = 0
         INVALID_WEIGHT = 383698400
         MISSING_WEIGHT = 384027537
@@ -52180,6 +52319,7 @@ class HealthStatusForNetworkEndpoint(proto.Message):
             UNKNOWN (433141802):
                 No description available.
         """
+
         UNDEFINED_HEALTH_STATE = 0
         DRAINING = 480455402
         HEALTHY = 439801213
@@ -52202,6 +52342,7 @@ class HealthStatusForNetworkEndpoint(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_IPV6_HEALTH_STATE = 0
 
     backend_service: "BackendServiceReference" = proto.Field(
@@ -52943,6 +53084,7 @@ class HttpRedirectAction(proto.Message):
                 Http Status Code 307 - Temporary Redirect
                 maintaining HTTP method.
         """
+
         UNDEFINED_REDIRECT_RESPONSE_CODE = 0
         FOUND = 67084130
         MOVED_PERMANENTLY_DEFAULT = 386698449
@@ -53230,12 +53372,12 @@ class HttpRouteAction(proto.Message):
         optional=True,
         message="UrlRewrite",
     )
-    weighted_backend_services: MutableSequence[
-        "WeightedBackendService"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=337028049,
-        message="WeightedBackendService",
+    weighted_backend_services: MutableSequence["WeightedBackendService"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=337028049,
+            message="WeightedBackendService",
+        )
     )
 
 
@@ -53620,12 +53762,12 @@ class HttpRouteRuleMatch(proto.Message):
         number=257898968,
         optional=True,
     )
-    query_parameter_matches: MutableSequence[
-        "HttpQueryParameterMatch"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=286231270,
-        message="HttpQueryParameterMatch",
+    query_parameter_matches: MutableSequence["HttpQueryParameterMatch"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=286231270,
+            message="HttpQueryParameterMatch",
+        )
     )
     regex_match: str = proto.Field(
         proto.STRING,
@@ -53995,6 +54137,7 @@ class Image(proto.Message):
             X86_64 (425300551):
                 Machines with architecture X86_64
         """
+
         UNDEFINED_ARCHITECTURE = 0
         ARCHITECTURE_UNSPECIFIED = 394750507
         ARM64 = 62547450
@@ -54011,6 +54154,7 @@ class Image(proto.Message):
             RAW (80904):
                 No description available.
         """
+
         UNDEFINED_SOURCE_TYPE = 0
         RAW = 80904
 
@@ -54033,6 +54177,7 @@ class Image(proto.Message):
             READY (77848963):
                 Image has been successfully created.
         """
+
         UNDEFINED_STATUS = 0
         DELETING = 528602024
         FAILED = 455706685
@@ -60093,6 +60238,7 @@ class Instance(proto.Message):
                 Indicates user chose to opt for VM shutdown
                 on key revocation.
         """
+
         UNDEFINED_KEY_REVOCATION_ACTION_TYPE = 0
         KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED = 467110106
         NONE = 2402104
@@ -60113,6 +60259,7 @@ class Instance(proto.Message):
                 Indicates user chose to opt for VM shutdown
                 on key revocation.
         """
+
         UNDEFINED_POST_KEY_REVOCATION_ACTION_TYPE = 0
         NOOP = 2402146
         POST_KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED = 228738393
@@ -60142,6 +60289,7 @@ class Instance(proto.Message):
                 Each network interface inherits
                 PrivateIpv6GoogleAccess from its subnetwork.
         """
+
         UNDEFINED_PRIVATE_IPV6_GOOGLE_ACCESS = 0
         ENABLE_BIDIRECTIONAL_ACCESS_TO_GOOGLE = 427975994
         ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE = 288210263
@@ -60190,6 +60338,7 @@ class Instance(proto.Message):
                 The instance has stopped (either by explicit
                 action or underlying failure).
         """
+
         UNDEFINED_STATUS = 0
         DEPROVISIONING = 428935662
         PENDING = 35394935
@@ -61250,6 +61399,7 @@ class InstanceGroupManager(proto.Message):
             UNKNOWN (433141802):
                 No description available.
         """
+
         UNDEFINED_FAILOVER_ACTION = 0
         NO_FAILOVER = 480957872
         UNKNOWN = 433141802
@@ -61273,6 +61423,7 @@ class InstanceGroupManager(proto.Message):
                 listManagedInstances API method. maxResults and
                 pageToken query parameters are respected.
         """
+
         UNDEFINED_LIST_MANAGED_INSTANCES_RESULTS = 0
         PAGELESS = 32183464
         PAGINATED = 40190637
@@ -61283,12 +61434,12 @@ class InstanceGroupManager(proto.Message):
         optional=True,
         message="InstanceGroupManagerAllInstancesConfig",
     )
-    auto_healing_policies: MutableSequence[
-        "InstanceGroupManagerAutoHealingPolicy"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=456799109,
-        message="InstanceGroupManagerAutoHealingPolicy",
+    auto_healing_policies: MutableSequence["InstanceGroupManagerAutoHealingPolicy"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=456799109,
+            message="InstanceGroupManagerAutoHealingPolicy",
+        )
     )
     base_instance_name: str = proto.Field(
         proto.STRING,
@@ -62020,6 +62171,7 @@ class InstanceGroupManagerInstanceLifecyclePolicy(proto.Message):
             REPAIR (266277773):
                 No description available.
         """
+
         UNDEFINED_DEFAULT_ACTION_ON_FAILURE = 0
         DELETE = 402225579
         DO_NOTHING = 451307513
@@ -62048,6 +62200,7 @@ class InstanceGroupManagerInstanceLifecyclePolicy(proto.Message):
             YES (87751):
                 No description available.
         """
+
         UNDEFINED_FORCE_UPDATE_ON_REPAIR = 0
         NO = 2497
         YES = 87751
@@ -62080,6 +62233,7 @@ class InstanceGroupManagerInstanceLifecyclePolicy(proto.Message):
                 instanceLifecyclePolicy.defaultActionOnFailure
                 field.
         """
+
         UNDEFINED_ON_FAILED_HEALTH_CHECK = 0
         DEFAULT_ACTION = 463967764
 
@@ -62145,6 +62299,7 @@ class InstanceGroupManagerInstanceLifecyclePolicyOnRepair(proto.Message):
                 MIG can select a different zone for the VM
                 during a repair.
         """
+
         UNDEFINED_ALLOW_CHANGING_ZONE = 0
         NO = 2497
         YES = 87751
@@ -62381,6 +62536,7 @@ class InstanceGroupManagerResizeRequest(proto.Message):
             SUCCEEDED (511103553):
                 The request succeeded.
         """
+
         UNDEFINED_STATE = 0
         ACCEPTED = 246714279
         CANCELLED = 41957681
@@ -62682,6 +62838,7 @@ class InstanceGroupManagerStandbyPolicy(proto.Message):
                 the standby pool when the group scales out, and
                 replenishes the standby pool afterwards.
         """
+
         UNDEFINED_MODE = 0
         MANUAL = 119397318
         SCALE_OUT_POOL = 635394
@@ -63015,6 +63172,7 @@ class InstanceGroupManagerTargetSizePolicy(proto.Message):
                 If mode is unspecified, MIG will behave as in the default
                 ``INDIVIDUAL`` mode.
         """
+
         UNDEFINED_MODE = 0
         BULK = 2050322
         INDIVIDUAL = 438800025
@@ -63179,6 +63337,7 @@ class InstanceGroupManagerUpdatePolicy(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_INSTANCE_REDISTRIBUTION_TYPE = 0
 
     class MinimalAction(proto.Enum):
@@ -63210,6 +63369,7 @@ class InstanceGroupManagerUpdatePolicy(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_MINIMAL_ACTION = 0
 
     class MostDisruptiveAllowedAction(proto.Enum):
@@ -63235,6 +63395,7 @@ class InstanceGroupManagerUpdatePolicy(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_MOST_DISRUPTIVE_ALLOWED_ACTION = 0
 
     class ReplacementMethod(proto.Enum):
@@ -63252,6 +63413,7 @@ class InstanceGroupManagerUpdatePolicy(proto.Message):
                 Default option: instances will be deleted and
                 created (with a new name)
         """
+
         UNDEFINED_REPLACEMENT_METHOD = 0
         RECREATE = 522644719
         SUBSTITUTE = 280924314
@@ -63276,6 +63438,7 @@ class InstanceGroupManagerUpdatePolicy(proto.Message):
                 to existing VMs only when you selectively target
                 specific or all VMs to be updated.
         """
+
         UNDEFINED_TYPE = 0
         OPPORTUNISTIC = 429530089
 
@@ -63496,6 +63659,7 @@ class InstanceGroupManagersApplyUpdatesRequest(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_MINIMAL_ACTION = 0
 
     class MostDisruptiveAllowedAction(proto.Enum):
@@ -63526,6 +63690,7 @@ class InstanceGroupManagersApplyUpdatesRequest(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_MOST_DISRUPTIVE_ALLOWED_ACTION = 0
 
     all_instances: bool = proto.Field(
@@ -63681,6 +63846,7 @@ class InstanceGroupManagersGetAvailableAcceleratorTopologiesResponseAcceleratorT
                 infrastructure unsuitable for forming a working
                 inter-chip connected group.
         """
+
         UNDEFINED_ACCELERATOR_TOPOLOGY_HEALTH = 0
         DEGRADED = 396890926
         HEALTHY = 439801213
@@ -63937,12 +64103,12 @@ class InstanceGroupManagersScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    instance_group_managers: MutableSequence[
-        "InstanceGroupManager"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=214072592,
-        message="InstanceGroupManager",
+    instance_group_managers: MutableSequence["InstanceGroupManager"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=214072592,
+            message="InstanceGroupManager",
+        )
     )
     warning: "Warning" = proto.Field(
         proto.MESSAGE,
@@ -63960,12 +64126,12 @@ class InstanceGroupManagersSetAutoHealingRequest(proto.Message):
 
     """
 
-    auto_healing_policies: MutableSequence[
-        "InstanceGroupManagerAutoHealingPolicy"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=456799109,
-        message="InstanceGroupManagerAutoHealingPolicy",
+    auto_healing_policies: MutableSequence["InstanceGroupManagerAutoHealingPolicy"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=456799109,
+            message="InstanceGroupManagerAutoHealingPolicy",
+        )
     )
 
 
@@ -64249,6 +64415,7 @@ class InstanceGroupsListInstancesRequest(proto.Message):
                 Includes instances in the generated list only
                 if they have a RUNNING state.
         """
+
         UNDEFINED_INSTANCE_STATE = 0
         ALL = 64897
         RUNNING = 121282975
@@ -64637,6 +64804,7 @@ class InstanceManagedByIgmErrorInstanceActionDetails(proto.Message):
                     performed as post-instance     creation
                     (subject to future extensions).
         """
+
         UNDEFINED_ACTION = 0
         ABANDONING = 388244813
         ADOPTING = 414293554
@@ -64963,6 +65131,7 @@ class InstanceProperties(proto.Message):
                 Indicates user chose to opt for VM shutdown
                 on key revocation.
         """
+
         UNDEFINED_KEY_REVOCATION_ACTION_TYPE = 0
         KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED = 467110106
         NONE = 2402104
@@ -64983,6 +65152,7 @@ class InstanceProperties(proto.Message):
                 Indicates user chose to opt for VM shutdown
                 on key revocation.
         """
+
         UNDEFINED_POST_KEY_REVOCATION_ACTION_TYPE = 0
         NOOP = 2402146
         POST_KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED = 228738393
@@ -65013,6 +65183,7 @@ class InstanceProperties(proto.Message):
                 Each network interface inherits
                 PrivateIpv6GoogleAccess from its subnetwork.
         """
+
         UNDEFINED_PRIVATE_IPV6_GOOGLE_ACCESS = 0
         ENABLE_BIDIRECTIONAL_ACCESS_TO_GOOGLE = 427975994
         ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE = 288210263
@@ -65685,6 +65856,7 @@ class InstanceWithNamedPorts(proto.Message):
                 The instance has stopped (either by explicit
                 action or underlying failure).
         """
+
         UNDEFINED_STATUS = 0
         DEPROVISIONING = 428935662
         PENDING = 35394935
@@ -65740,13 +65912,13 @@ class InstancesBulkInsertOperationMetadata(proto.Message):
             name is key). Example key: zones/us-central1-a
     """
 
-    per_location_status: MutableMapping[
-        str, "BulkInsertOperationStatus"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=167851162,
-        message="BulkInsertOperationStatus",
+    per_location_status: MutableMapping[str, "BulkInsertOperationStatus"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=167851162,
+            message="BulkInsertOperationStatus",
+        )
     )
 
 
@@ -65848,6 +66020,7 @@ class InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Messag
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         HIERARCHY = 69902869
         NETWORK = 413984270
@@ -65971,6 +66144,7 @@ class InstancesReportHostAsFaultyRequest(proto.Message):
             IMMEDIATE (152881041):
                 Default value. Disrupt the VM immediately.
         """
+
         UNDEFINED_DISRUPTION_SCHEDULE = 0
         DISRUPTION_SCHEDULE_UNSPECIFIED = 332543835
         FUTURE = 474513859
@@ -65981,12 +66155,12 @@ class InstancesReportHostAsFaultyRequest(proto.Message):
         number=95871619,
         optional=True,
     )
-    fault_reasons: MutableSequence[
-        "InstancesReportHostAsFaultyRequestFaultReason"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=168056210,
-        message="InstancesReportHostAsFaultyRequestFaultReason",
+    fault_reasons: MutableSequence["InstancesReportHostAsFaultyRequestFaultReason"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=168056210,
+            message="InstancesReportHostAsFaultyRequestFaultReason",
+        )
     )
 
 
@@ -66022,6 +66196,7 @@ class InstancesReportHostAsFaultyRequestFaultReason(proto.Message):
             UNRECOVERABLE_GPU_ERROR (363710747):
                 No description available.
         """
+
         UNDEFINED_BEHAVIOR = 0
         BEHAVIOR_UNSPECIFIED = 85734570
         PERFORMANCE = 135701520
@@ -66480,6 +66655,7 @@ class InstantSnapshot(proto.Message):
             X86_64 (425300551):
                 Machines with architecture X86_64
         """
+
         UNDEFINED_ARCHITECTURE = 0
         ARCHITECTURE_UNSPECIFIED = 394750507
         ARM64 = 62547450
@@ -66506,6 +66682,7 @@ class InstantSnapshot(proto.Message):
                 InstantSnapshot is currently unavailable and
                 cannot be used for Disk restoration
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -67158,6 +67335,7 @@ class Interconnect(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_AVAILABLE_FEATURES = 0
 
     class InterconnectType(proto.Enum):
@@ -67187,6 +67365,7 @@ class Interconnect(proto.Message):
                 A partner-managed interconnection shared
                 between customers via partner.
         """
+
         UNDEFINED_INTERCONNECT_TYPE = 0
         DEDICATED = 258411983
         IT_PRIVATE = 335677007
@@ -67215,6 +67394,7 @@ class Interconnect(proto.Message):
             LINK_TYPE_ETHERNET_400G_LR4 (127023690):
                 400G Ethernet, LR4 Optics.
         """
+
         UNDEFINED_LINK_TYPE = 0
         LINK_TYPE_ETHERNET_100G_LR = 337672551
         LINK_TYPE_ETHERNET_10G_LR = 236739749
@@ -67248,6 +67428,7 @@ class Interconnect(proto.Message):
                 attachments may be provisioned on this
                 interconnect.
         """
+
         UNDEFINED_OPERATIONAL_STATUS = 0
         OS_ACTIVE = 55721409
         OS_UNPROVISIONED = 239771840
@@ -67262,6 +67443,7 @@ class Interconnect(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_REQUESTED_FEATURES = 0
 
     class State(proto.Enum):
@@ -67291,6 +67473,7 @@ class Interconnect(proto.Message):
                 attachments may be provisioned on this
                 interconnect.
         """
+
         UNDEFINED_STATE = 0
         ACTIVE = 314733318
         UNPROVISIONED = 517333979
@@ -67308,6 +67491,7 @@ class Interconnect(proto.Message):
             SUBZONE_B (291575439):
                 Subzone B.
         """
+
         UNDEFINED_SUBZONE = 0
         SUBZONE_A = 291575438
         SUBZONE_B = 291575439
@@ -67354,12 +67538,12 @@ class Interconnect(proto.Message):
         number=422937596,
         optional=True,
     )
-    expected_outages: MutableSequence[
-        "InterconnectOutageNotification"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=264484123,
-        message="InterconnectOutageNotification",
+    expected_outages: MutableSequence["InterconnectOutageNotification"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=264484123,
+            message="InterconnectOutageNotification",
+        )
     )
     google_ip_address: str = proto.Field(
         proto.STRING,
@@ -67596,6 +67780,7 @@ class InterconnectApplicationAwareInterconnectBandwidthPercentage(proto.Message)
                 Traffic Class 6, corresponding to DSCP ranges
                 (48-63) 11xxxx.
         """
+
         UNDEFINED_TRAFFIC_CLASS = 0
         TC1 = 82850
         TC2 = 82851
@@ -68163,6 +68348,7 @@ class InterconnectAttachment(proto.Message):
             BPS_5G (355358572):
                 5 Gbit/s
         """
+
         UNDEFINED_BANDWIDTH = 0
         BPS_100G = 49547952
         BPS_100M = 49547958
@@ -68207,6 +68393,7 @@ class InterconnectAttachment(proto.Message):
             AVAILABILITY_DOMAIN_ANY (375256373):
                 No description available.
         """
+
         UNDEFINED_EDGE_AVAILABILITY_DOMAIN = 0
         AVAILABILITY_DOMAIN_1 = 349552090
         AVAILABILITY_DOMAIN_2 = 349552091
@@ -68249,6 +68436,7 @@ class InterconnectAttachment(proto.Message):
                 receive traffic from such interconnect
                 attachment.
         """
+
         UNDEFINED_ENCRYPTION = 0
         IPSEC = 69882282
         NONE = 2402104
@@ -68276,6 +68464,7 @@ class InterconnectAttachment(proto.Message):
                 Indicates that attachment is not ready to use
                 yet, because turnup is not complete.
         """
+
         UNDEFINED_OPERATIONAL_STATUS = 0
         OS_ACTIVE = 55721409
         OS_UNPROVISIONED = 239771840
@@ -68299,6 +68488,7 @@ class InterconnectAttachment(proto.Message):
                 The interconnect attachment will only be
                 assigned IPv4 addresses.
         """
+
         UNDEFINED_STACK_TYPE = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
@@ -68358,6 +68548,7 @@ class InterconnectAttachment(proto.Message):
                 Indicates that attachment is not ready to use
                 yet, because turnup is not complete.
         """
+
         UNDEFINED_STATE = 0
         ACTIVE = 314733318
         DEFUNCT = 115891759
@@ -68397,6 +68588,7 @@ class InterconnectAttachment(proto.Message):
                 Attachment to a partner interconnect, created
                 by the partner.
         """
+
         UNDEFINED_TYPE = 0
         DEDICATED = 258411983
         L2_DEDICATED = 336595510
@@ -68789,6 +68981,7 @@ class InterconnectAttachmentConfigurationConstraints(proto.Message):
                 MD5_UNSUPPORTED: BGP MD5 authentication must not be
                 configured
         """
+
         UNDEFINED_BGP_MD5 = 0
         MD5_OPTIONAL = 532156673
         MD5_REQUIRED = 218034496
@@ -68916,13 +69109,13 @@ class InterconnectAttachmentGroup(proto.Message):
             This field is a member of `oneof`_ ``_self_link``.
     """
 
-    attachments: MutableMapping[
-        str, "InterconnectAttachmentGroupAttachment"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=334744496,
-        message="InterconnectAttachmentGroupAttachment",
+    attachments: MutableMapping[str, "InterconnectAttachmentGroupAttachment"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=334744496,
+            message="InterconnectAttachmentGroupAttachment",
+        )
     )
     configured: "InterconnectAttachmentGroupConfigured" = proto.Field(
         proto.MESSAGE,
@@ -69059,6 +69252,7 @@ class InterconnectAttachmentGroupConfiguredAvailabilitySLA(proto.Message):
             PRODUCTION_NON_CRITICAL (117399223):
                 No description available.
         """
+
         UNDEFINED_EFFECTIVE_SLA = 0
         EFFECTIVE_SLA_UNSPECIFIED = 491000744
         NO_SLA = 161460618
@@ -69150,6 +69344,7 @@ class InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers(
             OTHER (75532016):
                 No description available.
         """
+
         UNDEFINED_BLOCKER_TYPE = 0
         BLOCKER_TYPE_UNSPECIFIED = 429793623
         INCOMPATIBLE_METROS = 290410432
@@ -69224,6 +69419,7 @@ class InterconnectAttachmentGroupIntent(proto.Message):
             PRODUCTION_NON_CRITICAL (117399223):
                 No description available.
         """
+
         UNDEFINED_AVAILABILITY_SLA = 0
         AVAILABILITY_SLA_UNSPECIFIED = 11186044
         NO_SLA = 161460618
@@ -69247,12 +69443,12 @@ class InterconnectAttachmentGroupLogicalStructure(proto.Message):
 
     """
 
-    regions: MutableSequence[
-        "InterconnectAttachmentGroupLogicalStructureRegion"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=12367871,
-        message="InterconnectAttachmentGroupLogicalStructureRegion",
+    regions: MutableSequence["InterconnectAttachmentGroupLogicalStructureRegion"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=12367871,
+            message="InterconnectAttachmentGroupLogicalStructureRegion",
+        )
     )
 
 
@@ -69540,6 +69736,7 @@ class InterconnectAttachmentGroupsOperationalStatus(proto.Message):
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_GROUP_STATUS = 0
         DEGRADED = 396890926
         FULLY_DOWN = 255514647
@@ -69631,6 +69828,7 @@ class InterconnectAttachmentGroupsOperationalStatusAttachmentStatus(proto.Messag
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_IS_ACTIVE = 0
         ACTIVE = 314733318
         INACTIVE = 270421099
@@ -69675,6 +69873,7 @@ class InterconnectAttachmentGroupsOperationalStatusAttachmentStatus(proto.Messag
             UNPROVISIONED (517333979):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         ATTACHMENT_STATUS_UNKNOWN = 472477561
         CONNECTION_DISABLED = 432687805
@@ -70104,12 +70303,12 @@ class InterconnectAttachmentsScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    interconnect_attachments: MutableSequence[
-        "InterconnectAttachment"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=425388415,
-        message="InterconnectAttachment",
+    interconnect_attachments: MutableSequence["InterconnectAttachment"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=425388415,
+            message="InterconnectAttachment",
+        )
     )
     warning: "Warning" = proto.Field(
         proto.MESSAGE,
@@ -70213,6 +70412,7 @@ class InterconnectDiagnostics(proto.Message):
             BUNDLE_AGGREGATION_TYPE_STATIC (50678873):
                 LACP is disabled.
         """
+
         UNDEFINED_BUNDLE_AGGREGATION_TYPE = 0
         BUNDLE_AGGREGATION_TYPE_LACP = 27758925
         BUNDLE_AGGREGATION_TYPE_STATIC = 50678873
@@ -70238,16 +70438,17 @@ class InterconnectDiagnostics(proto.Message):
                 the bundle (typically just one) have UP
                 operational status.
         """
+
         UNDEFINED_BUNDLE_OPERATIONAL_STATUS = 0
         BUNDLE_OPERATIONAL_STATUS_DOWN = 453842693
         BUNDLE_OPERATIONAL_STATUS_UP = 161366462
 
-    arp_caches: MutableSequence[
-        "InterconnectDiagnosticsARPEntry"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=414591761,
-        message="InterconnectDiagnosticsARPEntry",
+    arp_caches: MutableSequence["InterconnectDiagnosticsARPEntry"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=414591761,
+            message="InterconnectDiagnosticsARPEntry",
+        )
     )
     bundle_aggregation_type: str = proto.Field(
         proto.STRING,
@@ -70350,6 +70551,7 @@ class InterconnectDiagnosticsLinkLACPStatus(proto.Message):
                 this means the rest of the object should be
                 empty.
         """
+
         UNDEFINED_STATE = 0
         ACTIVE = 314733318
         DETACHED = 216562546
@@ -70445,6 +70647,7 @@ class InterconnectDiagnosticsLinkOpticalPower(proto.Message):
                 The value of the current optical power has
                 not crossed a warning threshold.
         """
+
         UNDEFINED_STATE = 0
         HIGH_ALARM = 305363284
         HIGH_WARNING = 220984799
@@ -70527,16 +70730,17 @@ class InterconnectDiagnosticsLinkStatus(proto.Message):
                 The interface has low level communication
                 with the remote end.
         """
+
         UNDEFINED_OPERATIONAL_STATUS = 0
         LINK_OPERATIONAL_STATUS_DOWN = 281653885
         LINK_OPERATIONAL_STATUS_UP = 305879862
 
-    arp_caches: MutableSequence[
-        "InterconnectDiagnosticsARPEntry"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=414591761,
-        message="InterconnectDiagnosticsARPEntry",
+    arp_caches: MutableSequence["InterconnectDiagnosticsARPEntry"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=414591761,
+            message="InterconnectDiagnosticsARPEntry",
+        )
     )
     circuit_id: str = proto.Field(
         proto.STRING,
@@ -70717,13 +70921,13 @@ class InterconnectGroup(proto.Message):
         optional=True,
         message="InterconnectGroupIntent",
     )
-    interconnects: MutableMapping[
-        str, "InterconnectGroupInterconnect"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=520187301,
-        message="InterconnectGroupInterconnect",
+    interconnects: MutableMapping[str, "InterconnectGroupInterconnect"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=520187301,
+            message="InterconnectGroupInterconnect",
+        )
     )
     kind: str = proto.Field(
         proto.STRING,
@@ -70805,6 +71009,7 @@ class InterconnectGroupConfiguredTopologyCapability(proto.Message):
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_SUPPORTED_SLA = 0
         NO_SLA = 161460618
         PRODUCTION_CRITICAL = 470416485
@@ -70892,6 +71097,7 @@ class InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers(
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_BLOCKER_TYPE = 0
         INCOMPATIBLE_METROS = 290410432
         NOT_AVAILABLE = 140722205
@@ -70964,6 +71170,7 @@ class InterconnectGroupIntent(proto.Message):
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_TOPOLOGY_CAPABILITY = 0
         NO_SLA = 161460618
         PRODUCTION_CRITICAL = 470416485
@@ -71007,12 +71214,12 @@ class InterconnectGroupPhysicalStructure(proto.Message):
 
     """
 
-    metros: MutableSequence[
-        "InterconnectGroupPhysicalStructureMetros"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=533067386,
-        message="InterconnectGroupPhysicalStructureMetros",
+    metros: MutableSequence["InterconnectGroupPhysicalStructureMetros"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=533067386,
+            message="InterconnectGroupPhysicalStructureMetros",
+        )
     )
 
 
@@ -71145,6 +71352,7 @@ class InterconnectGroupsCreateMembers(proto.Message):
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_INTENT_MISMATCH_BEHAVIOR = 0
         CREATE = 385389820
         REJECT = 266102687
@@ -71317,6 +71525,7 @@ class InterconnectGroupsCreateMembersInterconnectInput(proto.Message):
                 A partner-managed interconnection shared
                 between customers via partner.
         """
+
         UNDEFINED_INTERCONNECT_TYPE = 0
         DEDICATED = 258411983
         IT_PRIVATE = 335677007
@@ -71346,6 +71555,7 @@ class InterconnectGroupsCreateMembersInterconnectInput(proto.Message):
             LINK_TYPE_ETHERNET_400G_LR4 (127023690):
                 400G Ethernet, LR4 Optics.
         """
+
         UNDEFINED_LINK_TYPE = 0
         LINK_TYPE_ETHERNET_100G_LR = 337672551
         LINK_TYPE_ETHERNET_10G_LR = 236739749
@@ -71365,6 +71575,7 @@ class InterconnectGroupsCreateMembersInterconnectInput(proto.Message):
             IF_MACSEC (396279300):
                 Media Access Control security (MACsec)
         """
+
         UNDEFINED_REQUESTED_FEATURES = 0
         IF_CROSS_SITE_NETWORK = 469111095
         IF_L2_FORWARDING = 125563860
@@ -71610,6 +71821,7 @@ class InterconnectGroupsOperationalStatus(proto.Message):
             GROUPS_STATUS_UNSPECIFIED (261932693):
                 No description available.
         """
+
         UNDEFINED_GROUP_STATUS = 0
         DEGRADED = 396890926
         FULLY_DOWN = 255514647
@@ -71696,6 +71908,7 @@ class InterconnectGroupsOperationalStatusInterconnectStatus(proto.Message):
             IS_ACTIVE_UNSPECIFIED (274948243):
                 No description available.
         """
+
         UNDEFINED_IS_ACTIVE = 0
         ACTIVE = 314733318
         INACTIVE = 270421099
@@ -71967,6 +72180,7 @@ class InterconnectLocation(proto.Message):
             IF_MACSEC (396279300):
                 Media Access Control security (MACsec)
         """
+
         UNDEFINED_AVAILABLE_FEATURES = 0
         IF_CROSS_SITE_NETWORK = 469111095
         IF_L2_FORWARDING = 125563860
@@ -71986,6 +72200,7 @@ class InterconnectLocation(proto.Message):
             LINK_TYPE_ETHERNET_400G_LR4 (127023690):
                 400G Ethernet, LR4 Optics.
         """
+
         UNDEFINED_AVAILABLE_LINK_TYPES = 0
         LINK_TYPE_ETHERNET_100G_LR = 337672551
         LINK_TYPE_ETHERNET_10G_LR = 236739749
@@ -72028,6 +72243,7 @@ class InterconnectLocation(proto.Message):
             SOUTH_AMERICA (32597340):
                 No description available.
         """
+
         UNDEFINED_CONTINENT = 0
         AFRICA = 317443706
         ASIA_PAC = 119782269
@@ -72062,6 +72278,7 @@ class InterconnectLocation(proto.Message):
                 The InterconnectLocation is closed for
                 provisioning new Interconnects.
         """
+
         UNDEFINED_STATUS = 0
         AVAILABLE = 442079913
         CLOSED = 380163436
@@ -72141,23 +72358,23 @@ class InterconnectLocation(proto.Message):
         number=536567094,
         optional=True,
     )
-    region_infos: MutableSequence[
-        "InterconnectLocationRegionInfo"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=312194170,
-        message="InterconnectLocationRegionInfo",
+    region_infos: MutableSequence["InterconnectLocationRegionInfo"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=312194170,
+            message="InterconnectLocationRegionInfo",
+        )
     )
     self_link: str = proto.Field(
         proto.STRING,
         number=456214797,
         optional=True,
     )
-    single_region_production_critical_peer_locations: MutableSequence[
-        str
-    ] = proto.RepeatedField(
-        proto.STRING,
-        number=439537103,
+    single_region_production_critical_peer_locations: MutableSequence[str] = (
+        proto.RepeatedField(
+            proto.STRING,
+            number=439537103,
+        )
     )
     status: str = proto.Field(
         proto.STRING,
@@ -72331,6 +72548,7 @@ class InterconnectLocationRegionInfo(proto.Message):
                 [Deprecated] This region shares the same regional network
                 presence as this InterconnectLocation.
         """
+
         UNDEFINED_LOCATION_PRESENCE = 0
         GLOBAL = 494663587
         LOCAL_REGION = 403535464
@@ -72395,12 +72613,12 @@ class InterconnectMacsec(proto.Message):
         number=532597451,
         optional=True,
     )
-    pre_shared_keys: MutableSequence[
-        "InterconnectMacsecPreSharedKey"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=420308466,
-        message="InterconnectMacsecPreSharedKey",
+    pre_shared_keys: MutableSequence["InterconnectMacsecPreSharedKey"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=420308466,
+            message="InterconnectMacsecPreSharedKey",
+        )
     )
 
 
@@ -72420,12 +72638,12 @@ class InterconnectMacsecConfig(proto.Message):
             link.
     """
 
-    pre_shared_keys: MutableSequence[
-        "InterconnectMacsecConfigPreSharedKey"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=420308466,
-        message="InterconnectMacsecConfigPreSharedKey",
+    pre_shared_keys: MutableSequence["InterconnectMacsecConfigPreSharedKey"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=420308466,
+            message="InterconnectMacsecConfigPreSharedKey",
+        )
     )
 
 
@@ -72636,6 +72854,7 @@ class InterconnectOutageNotification(proto.Message):
                 window. The interconnect as a whole should
                 remain up, albeit with reduced bandwidth.
         """
+
         UNDEFINED_ISSUE_TYPE = 0
         IT_OUTAGE = 175779973
         IT_PARTIAL_OUTAGE = 92103971
@@ -72662,6 +72881,7 @@ class InterconnectOutageNotification(proto.Message):
             NSRC_GOOGLE (510574562):
                 [Deprecated] This notification was generated by Google.
         """
+
         UNDEFINED_SOURCE = 0
         GOOGLE = 497439289
         NSRC_GOOGLE = 510574562
@@ -72705,6 +72925,7 @@ class InterconnectOutageNotification(proto.Message):
                 [Deprecated] The outage associated with this notification
                 was canceled before the outage was due to start.
         """
+
         UNDEFINED_STATE = 0
         ACTIVE = 314733318
         CANCELLED = 41957681
@@ -72959,6 +73180,7 @@ class InterconnectRemoteLocation(proto.Message):
             SOUTH_AMERICA (32597340):
                 No description available.
         """
+
         UNDEFINED_CONTINENT = 0
         AFRICA = 317443706
         ASIA_PAC = 119782269
@@ -72984,6 +73206,7 @@ class InterconnectRemoteLocation(proto.Message):
                 bundleAggregationType as "static". GCP does not support LAGs
                 without LACP, so requestedLinkCount must be 1.
         """
+
         UNDEFINED_LACP = 0
         LACP_SUPPORTED = 339576113
         LACP_UNSUPPORTED = 203930104
@@ -73012,6 +73235,7 @@ class InterconnectRemoteLocation(proto.Message):
                 The InterconnectRemoteLocation is closed for
                 provisioning new Cross-Cloud Interconnects.
         """
+
         UNDEFINED_STATUS = 0
         AVAILABLE = 442079913
         CLOSED = 380163436
@@ -73204,6 +73428,7 @@ class InterconnectRemoteLocationConstraints(proto.Message):
                 to provision a redundant pair of Cross-Cloud Interconnects
                 using two different remote locations in the same city.
         """
+
         UNDEFINED_PORT_PAIR_REMOTE_LOCATION = 0
         PORT_PAIR_MATCHING_REMOTE_LOCATION = 207291859
         PORT_PAIR_UNCONSTRAINED_REMOTE_LOCATION = 60609829
@@ -73228,6 +73453,7 @@ class InterconnectRemoteLocationConstraints(proto.Message):
             PORT_PAIR_UNCONSTRAINED_VLAN (175227948):
                 PORT_PAIR_UNCONSTRAINED_VLAN means there is no constraint.
         """
+
         UNDEFINED_PORT_PAIR_VLAN = 0
         PORT_PAIR_MATCHING_VLAN = 250295358
         PORT_PAIR_UNCONSTRAINED_VLAN = 175227948
@@ -73887,6 +74113,7 @@ class LicenseCode(proto.Message):
             TERMINATED (250018339):
                 Reserved state.
         """
+
         UNDEFINED_STATE = 0
         DISABLED = 516696700
         ENABLED = 182130465
@@ -75481,6 +75708,7 @@ class ListBgpRoutesRoutersRequest(proto.Message):
             UNSPECIFIED_IP_VERSION (72938440):
                 No description available.
         """
+
         UNDEFINED_ADDRESS_FAMILY = 0
         IPV4 = 2254341
         IPV6 = 2254343
@@ -75501,6 +75729,7 @@ class ListBgpRoutesRoutersRequest(proto.Message):
             UNSPECIFIED_ROUTE_TYPE (248064440):
                 No description available.
         """
+
         UNDEFINED_ROUTE_TYPE = 0
         ADVERTISED = 20302109
         LEARNED = 231892419
@@ -79446,6 +79675,7 @@ class ListInstanceTemplatesRequest(proto.Message):
                 The default / unset value. The API will
                 default to the BASIC view.
         """
+
         UNDEFINED_VIEW = 0
         BASIC = 62970894
         FULL = 2169487
@@ -79991,6 +80221,7 @@ class ListInstancesRequest(proto.Message):
                 The default / unset value. The API will
                 default to the BASIC view.
         """
+
         UNDEFINED_VIEW = 0
         BASIC = 62970894
         FULL = 2169487
@@ -84427,6 +84658,7 @@ class ListPeeringRoutesNetworksRequest(proto.Message):
             OUTGOING (307438444):
                 For routes exported from local network.
         """
+
         UNDEFINED_DIRECTION = 0
         INCOMING = 338552870
         OUTGOING = 307438444
@@ -88234,6 +88466,7 @@ class ListRegionInstanceTemplatesRequest(proto.Message):
                 The default / unset value. The API will
                 default to the BASIC view.
         """
+
         UNDEFINED_VIEW = 0
         BASIC = 62970894
         FULL = 2169487
@@ -93967,6 +94200,7 @@ class ListSubnetworksRequest(proto.Message):
             WITH_UTILIZATION (504090633):
                 Utilization data is included in the response.
         """
+
         UNDEFINED_VIEWS = 0
         DEFAULT = 115302945
         WITH_UTILIZATION = 504090633
@@ -97520,6 +97754,7 @@ class LocationPolicy(proto.Message):
                 impact of zonal failure. Recommended for highly
                 available serving workloads.
         """
+
         UNDEFINED_TARGET_SHAPE = 0
         ANY = 64972
         ANY_SINGLE_ZONE = 61100880
@@ -97571,6 +97806,7 @@ class LocationPolicyLocation(proto.Message):
             PREFERENCE_UNSPECIFIED (496219571):
                 Default value, unused.
         """
+
         UNDEFINED_PREFERENCE = 0
         ALLOW = 62368553
         DENY = 2094604
@@ -97781,6 +98017,7 @@ class MachineImage(proto.Message):
             UPLOADING (267603489):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -97860,12 +98097,12 @@ class MachineImage(proto.Message):
         number=456214797,
         optional=True,
     )
-    source_disk_encryption_keys: MutableSequence[
-        "SourceDiskEncryptionKey"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=370408498,
-        message="SourceDiskEncryptionKey",
+    source_disk_encryption_keys: MutableSequence["SourceDiskEncryptionKey"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=370408498,
+            message="SourceDiskEncryptionKey",
+        )
     )
     source_instance: str = proto.Field(
         proto.STRING,
@@ -98076,6 +98313,7 @@ class MachineType(proto.Message):
             X86_64 (425300551):
                 Machines with architecture X86_64
         """
+
         UNDEFINED_ARCHITECTURE = 0
         ARCHITECTURE_UNSPECIFIED = 394750507
         ARM64 = 62547450
@@ -98563,6 +98801,7 @@ class ManagedInstance(proto.Message):
                     performed as post-instance     creation
                     (subject to future extensions).
         """
+
         UNDEFINED_CURRENT_ACTION = 0
         ABANDONING = 388244813
         ADOPTING = 414293554
@@ -98619,6 +98858,7 @@ class ManagedInstance(proto.Message):
                 The instance has stopped (either by explicit
                 action or underlying failure).
         """
+
         UNDEFINED_INSTANCE_STATUS = 0
         DEPROVISIONING = 428935662
         PENDING = 35394935
@@ -98652,6 +98892,7 @@ class ManagedInstance(proto.Message):
                 The managed instance will eventually be
                 DELETED.
         """
+
         UNDEFINED_TARGET_STATUS = 0
         ABANDONED = 81797556
         DELETED = 120962041
@@ -98677,12 +98918,12 @@ class ManagedInstance(proto.Message):
         number=18257045,
         optional=True,
     )
-    instance_health: MutableSequence[
-        "ManagedInstanceInstanceHealth"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=382667078,
-        message="ManagedInstanceInstanceHealth",
+    instance_health: MutableSequence["ManagedInstanceInstanceHealth"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=382667078,
+            message="ManagedInstanceInstanceHealth",
+        )
     )
     instance_status: str = proto.Field(
         proto.STRING,
@@ -98808,6 +99049,7 @@ class ManagedInstanceInstanceHealth(proto.Message):
                 instance but its health is not known at the
                 moment.
         """
+
         UNDEFINED_DETAILED_HEALTH_STATE = 0
         DRAINING = 480455402
         HEALTHY = 439801213
@@ -98912,6 +99154,7 @@ class ManagedInstancePropertiesFromFlexibilityPolicy(proto.Message):
                 Standard provisioning with user controlled
                 runtime, no discounts.
         """
+
         UNDEFINED_PROVISIONING_MODEL = 0
         FLEX_START = 101746812
         RESERVATION_BOUND = 293538571
@@ -99119,6 +99362,7 @@ class MetadataFilter(proto.Message):
                 set. AmetadataFilter must never be created with
                 this value.
         """
+
         UNDEFINED_FILTER_MATCH_CRITERIA = 0
         MATCH_ALL = 180663271
         MATCH_ANY = 180663346
@@ -99905,6 +100149,7 @@ class MultiMigStatusAcceleratorTopology(proto.Message):
                 accelerator topology cannot be activated due to
                 insufficient number of running VMs.
         """
+
         UNDEFINED_ACCELERATOR_TOPOLOGY_STATE = 0
         ACTIVATING = 378825968
         ACTIVE = 314733318
@@ -100100,12 +100345,12 @@ class NatIpInfo(proto.Message):
             This field is a member of `oneof`_ ``_nat_name``.
     """
 
-    nat_ip_info_mappings: MutableSequence[
-        "NatIpInfoNatIpInfoMapping"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=241401884,
-        message="NatIpInfoNatIpInfoMapping",
+    nat_ip_info_mappings: MutableSequence["NatIpInfoNatIpInfoMapping"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=241401884,
+            message="NatIpInfoNatIpInfoMapping",
+        )
     )
     nat_name: str = proto.Field(
         proto.STRING,
@@ -100152,6 +100397,7 @@ class NatIpInfoNatIpInfoMapping(proto.Message):
             MANUAL (119397318):
                 No description available.
         """
+
         UNDEFINED_MODE = 0
         AUTO = 2020783
         MANUAL = 119397318
@@ -100169,6 +100415,7 @@ class NatIpInfoNatIpInfoMapping(proto.Message):
             UNUSED (360643030):
                 No description available.
         """
+
         UNDEFINED_USAGE = 0
         IN_USE = 17393485
         UNUSED = 360643030
@@ -100373,6 +100620,7 @@ class Network(proto.Message):
             BEFORE_CLASSIC_FIREWALL (338458349):
                 No description available.
         """
+
         UNDEFINED_NETWORK_FIREWALL_POLICY_ENFORCEMENT_ORDER = 0
         AFTER_CLASSIC_FIREWALL = 154582608
         BEFORE_CLASSIC_FIREWALL = 338458349
@@ -100590,17 +100838,18 @@ class NetworkAttachment(proto.Message):
             INVALID (530283991):
                 No description available.
         """
+
         UNDEFINED_CONNECTION_PREFERENCE = 0
         ACCEPT_AUTOMATIC = 75250580
         ACCEPT_MANUAL = 373061341
         INVALID = 530283991
 
-    connection_endpoints: MutableSequence[
-        "NetworkAttachmentConnectedEndpoint"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=326078813,
-        message="NetworkAttachmentConnectedEndpoint",
+    connection_endpoints: MutableSequence["NetworkAttachmentConnectedEndpoint"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=326078813,
+            message="NetworkAttachmentConnectedEndpoint",
+        )
     )
     connection_preference: str = proto.Field(
         proto.STRING,
@@ -100815,6 +101064,7 @@ class NetworkAttachmentConnectedEndpoint(proto.Message):
             STATUS_UNSPECIFIED (42133066):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         ACCEPTED = 246714279
         CLOSED = 380163436
@@ -101152,13 +101402,13 @@ class NetworkEdgeSecurityServiceAggregatedList(proto.Message):
         number=3355,
         optional=True,
     )
-    items: MutableMapping[
-        str, "NetworkEdgeSecurityServicesScopedList"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=100526016,
-        message="NetworkEdgeSecurityServicesScopedList",
+    items: MutableMapping[str, "NetworkEdgeSecurityServicesScopedList"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=100526016,
+            message="NetworkEdgeSecurityServicesScopedList",
+        )
     )
     kind: str = proto.Field(
         proto.STRING,
@@ -101203,12 +101453,12 @@ class NetworkEdgeSecurityServicesScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    network_edge_security_services: MutableSequence[
-        "NetworkEdgeSecurityService"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=35530156,
-        message="NetworkEdgeSecurityService",
+    network_edge_security_services: MutableSequence["NetworkEdgeSecurityService"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=35530156,
+            message="NetworkEdgeSecurityService",
+        )
     )
     warning: "Warning" = proto.Field(
         proto.MESSAGE,
@@ -101508,6 +101758,7 @@ class NetworkEndpointGroup(proto.Message):
                 The network endpoint is handled by specified
                 serverless infrastructure.
         """
+
         UNDEFINED_NETWORK_ENDPOINT_TYPE = 0
         GCE_VM_IP = 401880793
         GCE_VM_IP_PORT = 501838375
@@ -102107,6 +102358,7 @@ class NetworkEndpointGroupPscData(proto.Message):
             STATUS_UNSPECIFIED (42133066):
                 No description available.
         """
+
         UNDEFINED_PSC_CONNECTION_STATUS = 0
         ACCEPTED = 246714279
         CLOSED = 380163436
@@ -102296,6 +102548,7 @@ class NetworkEndpointGroupsListEndpointsRequest(proto.Message):
                 Health status for network endpoints will not
                 be provided.
         """
+
         UNDEFINED_HEALTH_STATUS = 0
         SHOW = 2544381
         SKIP = 2547071
@@ -102418,12 +102671,12 @@ class NetworkEndpointGroupsScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    network_endpoint_groups: MutableSequence[
-        "NetworkEndpointGroup"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=29346733,
-        message="NetworkEndpointGroup",
+    network_endpoint_groups: MutableSequence["NetworkEndpointGroup"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=29346733,
+            message="NetworkEndpointGroup",
+        )
     )
     warning: "Warning" = proto.Field(
         proto.MESSAGE,
@@ -102735,6 +102988,7 @@ class NetworkInterface(proto.Message):
                 The network interface has enabled IGMP query
                 - v2.
         """
+
         UNDEFINED_IGMP_QUERY = 0
         IGMP_QUERY_DISABLED = 28285169
         IGMP_QUERY_V2 = 333493457
@@ -102759,6 +103013,7 @@ class NetworkInterface(proto.Message):
             UNSPECIFIED_IPV6_ACCESS_TYPE (313080613):
                 No description available.
         """
+
         UNDEFINED_IPV6_ACCESS_TYPE = 0
         EXTERNAL = 35607499
         INTERNAL = 279295677
@@ -102785,6 +103040,7 @@ class NetworkInterface(proto.Message):
             VIRTIO_NET (452123481):
                 VIRTIO
         """
+
         UNDEFINED_NIC_TYPE = 0
         GVNIC = 68209305
         IDPF = 2242641
@@ -102817,6 +103073,7 @@ class NetworkInterface(proto.Message):
             UNSPECIFIED_STACK_TYPE (298084569):
                 No description available.
         """
+
         UNDEFINED_STACK_TYPE = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
@@ -103160,6 +103417,7 @@ class NetworkPeering(proto.Message):
                 This Peering will only allow IPv4 traffic and routes to be
                 exchanged, even if the matching peering is IPV4_IPV6.
         """
+
         UNDEFINED_STACK_TYPE = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
@@ -103180,6 +103438,7 @@ class NetworkPeering(proto.Message):
                 peer, including the case when peer does not
                 exist.
         """
+
         UNDEFINED_STATE = 0
         ACTIVE = 314733318
         INACTIVE = 270421099
@@ -103210,6 +103469,7 @@ class NetworkPeering(proto.Message):
                 Peerings with update strategy UNSPECIFIED are
                 created with update strategy INDEPENDENT.
         """
+
         UNDEFINED_UPDATE_STRATEGY = 0
         CONSENSUS = 203373655
         INDEPENDENT = 127011674
@@ -103345,6 +103605,7 @@ class NetworkPeeringConnectionStatus(proto.Message):
                 Peerings with update strategy UNSPECIFIED are
                 created with update strategy INDEPENDENT.
         """
+
         UNDEFINED_UPDATE_STRATEGY = 0
         CONSENSUS = 203373655
         INDEPENDENT = 127011674
@@ -103419,6 +103680,7 @@ class NetworkPeeringConnectionStatusConsensusState(proto.Message):
                 The peer network admin has requested deletion
                 of this peering connection.
         """
+
         UNDEFINED_DELETE_STATUS = 0
         DELETE_ACKNOWLEDGED = 325293916
         DELETE_STATUS_UNSPECIFIED = 395396446
@@ -103449,6 +103711,7 @@ class NetworkPeeringConnectionStatusConsensusState(proto.Message):
             UPDATE_STATUS_UNSPECIFIED (120836480):
                 No description available.
         """
+
         UNDEFINED_UPDATE_STATUS = 0
         IN_SYNC = 2273653
         PENDING_LOCAL_ACKNOWLEDMENT = 229926592
@@ -103519,6 +103782,7 @@ class NetworkPeeringConnectionStatusTrafficConfiguration(proto.Message):
                 This Peering will only allow IPv4 traffic and routes to be
                 exchanged, even if the matching peering is IPV4_IPV6.
         """
+
         UNDEFINED_STACK_TYPE = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
@@ -103575,6 +103839,7 @@ class NetworkPerformanceConfig(proto.Message):
             TIER_1 (326919444):
                 No description available.
         """
+
         UNDEFINED_TOTAL_EGRESS_BANDWIDTH_TIER = 0
         DEFAULT = 115302945
         TIER_1 = 326919444
@@ -104098,6 +104363,7 @@ class NetworkPolicyTrafficClassificationRuleAction(proto.Message):
                 Allows to specify custom DSCP value from selected
                 traffic_class range.
         """
+
         UNDEFINED_DSCP_MODE = 0
         AUTO = 2020783
         CUSTOM = 388595569
@@ -104129,6 +104395,7 @@ class NetworkPolicyTrafficClassificationRuleAction(proto.Message):
                 Traffic Class 6, corresponding to DSCP ranges
                 (48-63) 11xxxx.
         """
+
         UNDEFINED_TRAFFIC_CLASS = 0
         TC1 = 82850
         TC2 = 82851
@@ -104268,6 +104535,7 @@ class NetworkPolicyTrafficClassificationRuleSecureTag(proto.Message):
             STATE_UNSPECIFIED (470755401):
                 No description available.
         """
+
         UNDEFINED_STATE = 0
         EFFECTIVE = 244201863
         INEFFECTIVE = 304458242
@@ -104434,6 +104702,7 @@ class NetworkProfileLocation(proto.Message):
             ZONE (2759596):
                 No description available.
         """
+
         UNDEFINED_SCOPE = 0
         REGION = 266017524
         ZONE = 2759596
@@ -104718,6 +104987,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             VPC_PEERING (400800170):
                 IP range for peer networks.
         """
+
         UNDEFINED_ADDRESS_PURPOSES = 0
         DNS_RESOLVER = 476114556
         GCE_ENDPOINT = 230515243
@@ -104740,6 +105010,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             ADDRESS_CREATION_BLOCKED (534937975):
                 No description available.
         """
+
         UNDEFINED_ALLOW_ADDRESS_CREATION = 0
         ADDRESS_CREATION_ALLOWED = 181903667
         ADDRESS_CREATION_BLOCKED = 534937975
@@ -104757,6 +105028,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             ALIAS_IP_RANGES_BLOCKED (281030444):
                 No description available.
         """
+
         UNDEFINED_ALLOW_ALIAS_IP_RANGES = 0
         ALIAS_IP_RANGES_ALLOWED = 464867048
         ALIAS_IP_RANGES_BLOCKED = 281030444
@@ -104773,6 +105045,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             AUTO_MODE_SUBNET_BLOCKED (207206006):
                 No description available.
         """
+
         UNDEFINED_ALLOW_AUTO_MODE_SUBNET = 0
         AUTO_MODE_SUBNET_ALLOWED = 391042610
         AUTO_MODE_SUBNET_BLOCKED = 207206006
@@ -104790,6 +105063,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             CLASS_D_FIREWALLS_BLOCKED (164382782):
                 No description available.
         """
+
         UNDEFINED_ALLOW_CLASS_D_FIREWALLS = 0
         CLASS_D_FIREWALLS_ALLOWED = 348219386
         CLASS_D_FIREWALLS_BLOCKED = 164382782
@@ -104806,6 +105080,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             CLOUD_NAT_BLOCKED (62094692):
                 No description available.
         """
+
         UNDEFINED_ALLOW_CLOUD_NAT = 0
         CLOUD_NAT_ALLOWED = 245931296
         CLOUD_NAT_BLOCKED = 62094692
@@ -104822,6 +105097,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             CLOUD_ROUTER_BLOCKED (181551680):
                 No description available.
         """
+
         UNDEFINED_ALLOW_CLOUD_ROUTER = 0
         CLOUD_ROUTER_ALLOWED = 365388284
         CLOUD_ROUTER_BLOCKED = 181551680
@@ -104838,6 +105114,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             DEFAULT_NIC_ATTACHMENT_BLOCKED (364604997):
                 No description available.
         """
+
         UNDEFINED_ALLOW_DEFAULT_NIC_ATTACHMENT = 0
         DEFAULT_NIC_ATTACHMENT_ALLOWED = 11570689
         DEFAULT_NIC_ATTACHMENT_BLOCKED = 364604997
@@ -104855,6 +105132,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             EXTERNAL_IP_ACCESS_BLOCKED (462564501):
                 No description available.
         """
+
         UNDEFINED_ALLOW_EXTERNAL_IP_ACCESS = 0
         EXTERNAL_IP_ACCESS_ALLOWED = 109530193
         EXTERNAL_IP_ACCESS_BLOCKED = 462564501
@@ -104872,6 +105150,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             FIREWALL_POLICY_BLOCKED (204651742):
                 No description available.
         """
+
         UNDEFINED_ALLOW_FIREWALL_POLICY = 0
         FIREWALL_POLICY_ALLOWED = 388488346
         FIREWALL_POLICY_BLOCKED = 204651742
@@ -104888,6 +105167,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             INTERCONNECT_BLOCKED (515879707):
                 No description available.
         """
+
         UNDEFINED_ALLOW_INTERCONNECT = 0
         INTERCONNECT_ALLOWED = 162845399
         INTERCONNECT_BLOCKED = 515879707
@@ -104904,6 +105184,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             IP_FORWARDING_BLOCKED (505629858):
                 No description available.
         """
+
         UNDEFINED_ALLOW_IP_FORWARDING = 0
         IP_FORWARDING_ALLOWED = 152595550
         IP_FORWARDING_BLOCKED = 505629858
@@ -104920,6 +105201,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             LOAD_BALANCING_BLOCKED (381442285):
                 No description available.
         """
+
         UNDEFINED_ALLOW_LOAD_BALANCING = 0
         LOAD_BALANCING_ALLOWED = 28407977
         LOAD_BALANCING_BLOCKED = 381442285
@@ -104936,6 +105218,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             MULTI_NIC_IN_SAME_NETWORK_BLOCKED (273718815):
                 No description available.
         """
+
         UNDEFINED_ALLOW_MULTI_NIC_IN_SAME_NETWORK = 0
         MULTI_NIC_IN_SAME_NETWORK_ALLOWED = 457555419
         MULTI_NIC_IN_SAME_NETWORK_BLOCKED = 273718815
@@ -104953,6 +105236,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             MULTI_NIC_IN_SAME_SUBNETWORK_BLOCKED (104207991):
                 No description available.
         """
+
         UNDEFINED_ALLOW_MULTI_NIC_IN_SAME_SUBNETWORK = 0
         MULTI_NIC_IN_SAME_SUBNETWORK_ALLOWED = 288044595
         MULTI_NIC_IN_SAME_SUBNETWORK_BLOCKED = 104207991
@@ -104969,6 +105253,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             MULTICAST_BLOCKED (397727845):
                 No description available.
         """
+
         UNDEFINED_ALLOW_MULTICAST = 0
         MULTICAST_ALLOWED = 44693537
         MULTICAST_BLOCKED = 397727845
@@ -104985,6 +105270,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             NCC_BLOCKED (283390907):
                 No description available.
         """
+
         UNDEFINED_ALLOW_NCC = 0
         NCC_ALLOWED = 467227511
         NCC_BLOCKED = 283390907
@@ -105001,6 +105287,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             NETWORK_MIGRATION_BLOCKED (367424074):
                 No description available.
         """
+
         UNDEFINED_ALLOW_NETWORK_MIGRATION = 0
         NETWORK_MIGRATION_ALLOWED = 14389766
         NETWORK_MIGRATION_BLOCKED = 367424074
@@ -105017,6 +105304,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             PACKET_MIRRORING_BLOCKED (445450553):
                 No description available.
         """
+
         UNDEFINED_ALLOW_PACKET_MIRRORING = 0
         PACKET_MIRRORING_ALLOWED = 92416245
         PACKET_MIRRORING_BLOCKED = 445450553
@@ -105033,6 +105321,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             PRIVATE_GOOGLE_ACCESS_BLOCKED (36950747):
                 No description available.
         """
+
         UNDEFINED_ALLOW_PRIVATE_GOOGLE_ACCESS = 0
         PRIVATE_GOOGLE_ACCESS_ALLOWED = 220787351
         PRIVATE_GOOGLE_ACCESS_BLOCKED = 36950747
@@ -105049,6 +105338,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             PSC_BLOCKED (524593965):
                 No description available.
         """
+
         UNDEFINED_ALLOW_PSC = 0
         PSC_ALLOWED = 171559657
         PSC_BLOCKED = 524593965
@@ -105065,6 +105355,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             SAME_NETWORK_UNICAST_BLOCKED (512767122):
                 No description available.
         """
+
         UNDEFINED_ALLOW_SAME_NETWORK_UNICAST = 0
         SAME_NETWORK_UNICAST_ALLOWED = 159732814
         SAME_NETWORK_UNICAST_BLOCKED = 512767122
@@ -105081,6 +105372,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             STATIC_ROUTES_BLOCKED (225212360):
                 No description available.
         """
+
         UNDEFINED_ALLOW_STATIC_ROUTES = 0
         STATIC_ROUTES_ALLOWED = 409048964
         STATIC_ROUTES_BLOCKED = 225212360
@@ -105097,6 +105389,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             SUBINTERFACES_BLOCKED (511720199):
                 No description available.
         """
+
         UNDEFINED_ALLOW_SUB_INTERFACES = 0
         SUBINTERFACES_ALLOWED = 158685891
         SUBINTERFACES_BLOCKED = 511720199
@@ -105113,6 +105406,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             SUBNETWORK_CREATION_BLOCKED (511615133):
                 No description available.
         """
+
         UNDEFINED_ALLOW_SUBNETWORK_CREATION = 0
         SUBNETWORK_CREATION_ALLOWED = 158580825
         SUBNETWORK_CREATION_BLOCKED = 511615133
@@ -105130,6 +105424,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             VPC_FIREWALL_RULES_BLOCKED (305749403):
                 No description available.
         """
+
         UNDEFINED_ALLOW_VPC_FIREWALL_RULES = 0
         VPC_FIREWALL_RULES_ALLOWED = 489586007
         VPC_FIREWALL_RULES_BLOCKED = 305749403
@@ -105146,6 +105441,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             VPC_PEERING_BLOCKED (77628471):
                 No description available.
         """
+
         UNDEFINED_ALLOW_VPC_PEERING = 0
         VPC_PEERING_ALLOWED = 261465075
         VPC_PEERING_BLOCKED = 77628471
@@ -105162,6 +105458,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             VPN_BLOCKED (515198305):
                 No description available.
         """
+
         UNDEFINED_ALLOW_VPN = 0
         VPN_ALLOWED = 162163997
         VPN_BLOCKED = 515198305
@@ -105178,6 +105475,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             VPC_POLICY (74319208):
                 No description available.
         """
+
         UNDEFINED_FIREWALL_POLICY_TYPES = 0
         RDMA_ROCE_POLICY = 148757145
         VPC_POLICY = 74319208
@@ -105202,6 +105500,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             VIRTIO_NET (452123481):
                 VIRTIO
         """
+
         UNDEFINED_INTERFACE_TYPES = 0
         GVNIC = 68209305
         IDPF = 2242641
@@ -105222,6 +105521,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             MULTICAST_ULL (532211630):
                 No description available.
         """
+
         UNDEFINED_MULTICAST = 0
         MULTICAST_SDN = 532209462
         MULTICAST_ULL = 532211630
@@ -105238,6 +105538,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             SUBNET_PURPOSE_PRIVATE (404371008):
                 No description available.
         """
+
         UNDEFINED_SUBNET_PURPOSES = 0
         SUBNET_PURPOSE_CUSTOM_HARDWARE = 283160275
         SUBNET_PURPOSE_PRIVATE = 404371008
@@ -105256,6 +105557,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             SUBNET_STACK_TYPE_IPV6_ONLY (98889336):
                 No description available.
         """
+
         UNDEFINED_SUBNET_STACK_TYPES = 0
         SUBNET_STACK_TYPE_IPV4_IPV6 = 41454485
         SUBNET_STACK_TYPE_IPV4_ONLY = 41631034
@@ -105293,6 +105595,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
                 Subnetwork used for Regional Envoy-based Load
                 Balancing.
         """
+
         UNDEFINED_SUBNETWORK_PURPOSES = 0
         GLOBAL_MANAGED_PROXY = 236463602
         INTERNAL_HTTPS_LOAD_BALANCER = 248748889
@@ -105319,6 +105622,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
                 New VMs in this subnet will only  be assigned
                 IPv6 addresses.
         """
+
         UNDEFINED_SUBNETWORK_STACK_TYPES = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
@@ -105336,6 +105640,7 @@ class NetworkProfileNetworkFeatures(proto.Message):
             UNICAST_ULL (379956325):
                 No description available.
         """
+
         UNDEFINED_UNICAST = 0
         UNICAST_SDN = 379954157
         UNICAST_ULL = 379956325
@@ -105598,6 +105903,7 @@ class NetworkProfileProfileType(proto.Message):
             VPC (85193):
                 VPC network.
         """
+
         UNDEFINED_NETWORK_TYPE = 0
         RDMA = 2510662
         ULL = 84117
@@ -105618,6 +105924,7 @@ class NetworkProfileProfileType(proto.Message):
                 RDMA over Converged Ethernet (RoCE) for Bare
                 Metal.
         """
+
         UNDEFINED_RDMA_SUBTYPE = 0
         FALCON = 455787729
         ROCE = 2520927
@@ -105635,6 +105942,7 @@ class NetworkProfileProfileType(proto.Message):
             PARTICIPANT (236028691):
                 Exchange participant.
         """
+
         UNDEFINED_ULL_SUBTYPE = 0
         OPERATOR = 282073252
         PARTICIPANT = 236028691
@@ -105649,6 +105957,7 @@ class NetworkProfileProfileType(proto.Message):
             REGIONAL (92288543):
                 Regionally bound VPC network.
         """
+
         UNDEFINED_VPC_SUBTYPE = 0
         REGIONAL = 92288543
 
@@ -105837,6 +106146,7 @@ class NetworkRoutingConfig(proto.Message):
             STANDARD (484642493):
                 No description available.
         """
+
         UNDEFINED_BGP_BEST_PATH_SELECTION_MODE = 0
         LEGACY = 94234569
         STANDARD = 484642493
@@ -105857,6 +106167,7 @@ class NetworkRoutingConfig(proto.Message):
             DEFAULT (115302945):
                 No description available.
         """
+
         UNDEFINED_BGP_INTER_REGION_COST = 0
         ADD_COST_TO_MED = 490583004
         DEFAULT = 115302945
@@ -105872,6 +106183,7 @@ class NetworkRoutingConfig(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_EFFECTIVE_BGP_INTER_REGION_COST = 0
 
     class RoutingMode(proto.Enum):
@@ -105890,6 +106202,7 @@ class NetworkRoutingConfig(proto.Message):
             REGIONAL (92288543):
                 No description available.
         """
+
         UNDEFINED_ROUTING_MODE = 0
         GLOBAL = 494663587
         REGIONAL = 92288543
@@ -106101,6 +106414,7 @@ class NetworksGetEffectiveFirewallsResponseEffectiveFirewallPolicy(proto.Message
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         HIERARCHY = 69902869
         NETWORK = 413984270
@@ -106375,6 +106689,7 @@ class NodeGroup(proto.Message):
                 available. RECURRENT is used for GEN3 and Slice of Hardware
                 VMs.
         """
+
         UNDEFINED_MAINTENANCE_INTERVAL = 0
         AS_NEEDED = 500724834
         PERIODIC = 142804635
@@ -106411,6 +106726,7 @@ class NodeGroup(proto.Message):
                 TERMINATE, and they will only restart if
                 automaticRestart = true.
         """
+
         UNDEFINED_MAINTENANCE_POLICY = 0
         DEFAULT = 115302945
         MAINTENANCE_POLICY_UNSPECIFIED = 72964182
@@ -106433,6 +106749,7 @@ class NodeGroup(proto.Message):
             READY (77848963):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -106655,6 +106972,7 @@ class NodeGroupAutoscalingPolicy(proto.Message):
                 Autoscaling will only scale out and will not
                 remove nodes.
         """
+
         UNDEFINED_MODE = 0
         MODE_UNSPECIFIED = 371348091
         OFF = 78159
@@ -106866,6 +107184,7 @@ class NodeGroupNode(proto.Message):
             NONE (2402104):
                 No description available.
         """
+
         UNDEFINED_CPU_OVERCOMMIT_TYPE = 0
         CPU_OVERCOMMIT_TYPE_UNSPECIFIED = 520665615
         ENABLED = 182130465
@@ -106889,6 +107208,7 @@ class NodeGroupNode(proto.Message):
             REPAIRING (413483285):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -106917,12 +107237,12 @@ class NodeGroupNode(proto.Message):
         number=95594102,
         message="LocalDisk",
     )
-    instance_consumption_data: MutableSequence[
-        "InstanceConsumptionData"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=84715576,
-        message="InstanceConsumptionData",
+    instance_consumption_data: MutableSequence["InstanceConsumptionData"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=84715576,
+            message="InstanceConsumptionData",
+        )
     )
     instances: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -107289,6 +107609,7 @@ class NodeTemplate(proto.Message):
             NONE (2402104):
                 No description available.
         """
+
         UNDEFINED_CPU_OVERCOMMIT_TYPE = 0
         CPU_OVERCOMMIT_TYPE_UNSPECIFIED = 520665615
         ENABLED = 182130465
@@ -107311,6 +107632,7 @@ class NodeTemplate(proto.Message):
             READY (77848963):
                 The node template is ready.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -108396,6 +108718,7 @@ class Operation(proto.Message):
             RUNNING (121282975):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         DONE = 2104194
         PENDING = 35394935
@@ -108998,6 +109321,7 @@ class PacketIntervals(proto.Message):
             MINUTE (126786068):
                 No description available.
         """
+
         UNDEFINED_DURATION = 0
         DURATION_UNSPECIFIED = 529071340
         HOUR = 2223588
@@ -109023,6 +109347,7 @@ class PacketIntervals(proto.Message):
             TYPE_UNSPECIFIED (437714322):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         LOOPBACK = 356174219
         RECEIVE = 189660867
@@ -109187,6 +109512,7 @@ class PacketMirroring(proto.Message):
             TRUE (2583950):
                 No description available.
         """
+
         UNDEFINED_ENABLE = 0
         FALSE = 66658563
         TRUE = 2583950
@@ -109390,6 +109716,7 @@ class PacketMirroringFilter(proto.Message):
             INGRESS (516931221):
                 Only ingress traffic is mirrored.
         """
+
         UNDEFINED_DIRECTION = 0
         BOTH = 2044801
         EGRESS = 432880501
@@ -109545,19 +109872,19 @@ class PacketMirroringMirroredResourceInfo(proto.Message):
             will be mirrored.
     """
 
-    instances: MutableSequence[
-        "PacketMirroringMirroredResourceInfoInstanceInfo"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=29097598,
-        message="PacketMirroringMirroredResourceInfoInstanceInfo",
+    instances: MutableSequence["PacketMirroringMirroredResourceInfoInstanceInfo"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=29097598,
+            message="PacketMirroringMirroredResourceInfoInstanceInfo",
+        )
     )
-    subnetworks: MutableSequence[
-        "PacketMirroringMirroredResourceInfoSubnetInfo"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=415853125,
-        message="PacketMirroringMirroredResourceInfoSubnetInfo",
+    subnetworks: MutableSequence["PacketMirroringMirroredResourceInfoSubnetInfo"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=415853125,
+            message="PacketMirroringMirroredResourceInfoSubnetInfo",
+        )
     )
     tags: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -114666,6 +114993,7 @@ class PerInstanceConfig(proto.Message):
                 The per-instance configuration has been
                 deleted, but the deletion is not yet applied.
         """
+
         UNDEFINED_STATUS = 0
         APPLYING = 352003508
         DELETING = 528602024
@@ -115246,21 +115574,21 @@ class PreservedState(proto.Message):
         number=95594102,
         message="PreservedStatePreservedDisk",
     )
-    external_i_ps: MutableMapping[
-        str, "PreservedStatePreservedNetworkIp"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=532687245,
-        message="PreservedStatePreservedNetworkIp",
+    external_i_ps: MutableMapping[str, "PreservedStatePreservedNetworkIp"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=532687245,
+            message="PreservedStatePreservedNetworkIp",
+        )
     )
-    internal_i_ps: MutableMapping[
-        str, "PreservedStatePreservedNetworkIp"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=215731675,
-        message="PreservedStatePreservedNetworkIp",
+    internal_i_ps: MutableMapping[str, "PreservedStatePreservedNetworkIp"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=215731675,
+            message="PreservedStatePreservedNetworkIp",
+        )
     )
     metadata: MutableMapping[str, str] = proto.MapField(
         proto.STRING,
@@ -115315,6 +115643,7 @@ class PreservedStatePreservedDisk(proto.Message):
             ON_PERMANENT_INSTANCE_DELETION (95727719):
                 No description available.
         """
+
         UNDEFINED_AUTO_DELETE = 0
         NEVER = 74175084
         ON_PERMANENT_INSTANCE_DELETION = 95727719
@@ -115336,6 +115665,7 @@ class PreservedStatePreservedDisk(proto.Message):
                 VM instance at a time can be attached to a disk inREAD_WRITE
                 mode.
         """
+
         UNDEFINED_MODE = 0
         READ_ONLY = 91950261
         READ_WRITE = 173607894
@@ -115397,6 +115727,7 @@ class PreservedStatePreservedNetworkIp(proto.Message):
             ON_PERMANENT_INSTANCE_DELETION (95727719):
                 No description available.
         """
+
         UNDEFINED_AUTO_DELETE = 0
         NEVER = 74175084
         ON_PERMANENT_INSTANCE_DELETION = 95727719
@@ -115508,6 +115839,7 @@ class PreviewFeature(proto.Message):
             ENABLED (182130465):
                 No description available.
         """
+
         UNDEFINED_ACTIVATION_STATUS = 0
         ACTIVATION_STATE_UNSPECIFIED = 632160
         DISABLED = 516696700
@@ -115704,6 +116036,7 @@ class PreviewFeatureRolloutOperationRolloutInput(proto.Message):
             ROLLOUT_PLAN_UNSPECIFIED (144511983):
                 No description available.
         """
+
         UNDEFINED_PREDEFINED_ROLLOUT_PLAN = 0
         ROLLOUT_PLAN_FAST_ROLLOUT = 167808726
         ROLLOUT_PLAN_TWO_DAY_ROLLOUT = 349866771
@@ -115800,6 +116133,7 @@ class PreviewFeatureStatusReleaseStatus(proto.Message):
             STAGE_UNSPECIFIED (63695670):
                 No description available.
         """
+
         UNDEFINED_STAGE = 0
         DEPRECATED = 463360435
         GA = 2266
@@ -115983,6 +116317,7 @@ class Project(proto.Message):
             CA_STANDARD (13156734):
                 No description available.
         """
+
         UNDEFINED_CLOUD_ARMOR_TIER = 0
         CA_ENTERPRISE_ANNUAL = 219921116
         CA_ENTERPRISE_PAYGO = 453530323
@@ -116010,6 +116345,7 @@ class Project(proto.Message):
                 (Output only) Temporary tier for FIXED_STANDARD when fixed
                 standard tier is expired or not configured.
         """
+
         UNDEFINED_DEFAULT_NETWORK_TIER = 0
         FIXED_STANDARD = 310464328
         PREMIUM = 399530551
@@ -116034,6 +116370,7 @@ class Project(proto.Message):
             CAMP_PLUS_PAYGO (165150985):
                 Plus tier protection monthly.
         """
+
         UNDEFINED_MANAGED_PROTECTION_TIER = 0
         CAMP_PLUS_ANNUAL = 406967142
         CAMP_PLUS_PAYGO = 165150985
@@ -116055,6 +116392,7 @@ class Project(proto.Message):
             ZONAL_ONLY (521198951):
                 No description available.
         """
+
         UNDEFINED_VM_DNS_SETTING = 0
         GLOBAL_DEFAULT = 345419141
         UNSPECIFIED_VM_DNS_SETTING = 35691930
@@ -116075,6 +116413,7 @@ class Project(proto.Message):
             UNSPECIFIED_XPN_PROJECT_STATUS (340393257):
                 No description available.
         """
+
         UNDEFINED_XPN_PROJECT_STATUS = 0
         HOST = 2223528
         UNSPECIFIED_XPN_PROJECT_STATUS = 340393257
@@ -116300,6 +116639,7 @@ class ProjectsSetCloudArmorTierRequest(proto.Message):
             CA_STANDARD (13156734):
                 Standard protection.
         """
+
         UNDEFINED_CLOUD_ARMOR_TIER = 0
         CA_ENTERPRISE_ANNUAL = 219921116
         CA_ENTERPRISE_PAYGO = 453530323
@@ -116345,6 +116685,7 @@ class ProjectsSetDefaultNetworkTierRequest(proto.Message):
                 (Output only) Temporary tier for FIXED_STANDARD when fixed
                 standard tier is expired or not configured.
         """
+
         UNDEFINED_NETWORK_TIER = 0
         FIXED_STANDARD = 310464328
         PREMIUM = 399530551
@@ -116386,6 +116727,7 @@ class ProjectsSetManagedProtectionTierRequest(proto.Message):
             CA_STANDARD (13156734):
                 Standard protection.
         """
+
         UNDEFINED_MANAGED_PROTECTION_TIER = 0
         CAMP_PLUS_ANNUAL = 406967142
         CAMP_PLUS_PAYGO = 165150985
@@ -116546,6 +116888,7 @@ class PublicAdvertisedPrefix(proto.Message):
                 deletion takes minutes and the BGP status can be
                 modified.
         """
+
         UNDEFINED_BYOIP_API_VERSION = 0
         V1 = 2715
         V2 = 2716
@@ -116568,6 +116911,7 @@ class PublicAdvertisedPrefix(proto.Message):
                 Cloud. All children Public Delegated Prefixes
                 will have IPv6 access type as INTERNAL.
         """
+
         UNDEFINED_IPV6_ACCESS_TYPE = 0
         EXTERNAL = 35607499
         INTERNAL = 279295677
@@ -116601,6 +116945,7 @@ class PublicAdvertisedPrefix(proto.Message):
                 The public delegated prefix is regional only.
                 The provisioning will take a few minutes.
         """
+
         UNDEFINED_PDP_SCOPE = 0
         GLOBAL = 494663587
         GLOBAL_AND_REGIONAL = 318053059
@@ -116644,6 +116989,7 @@ class PublicAdvertisedPrefix(proto.Message):
             VALIDATED (66197998):
                 Reverse DNS lookup is successful.
         """
+
         UNDEFINED_STATUS = 0
         ANNOUNCED_TO_INTERNET = 177880897
         INITIAL = 518841124
@@ -117031,6 +117377,7 @@ class PublicDelegatedPrefix(proto.Message):
                 delete. Announce and Withdraw APIs can be used
                 on this prefix to change the BGP status.
         """
+
         UNDEFINED_BYOIP_API_VERSION = 0
         V1 = 2715
         V2 = 2716
@@ -117055,6 +117402,7 @@ class PublicDelegatedPrefix(proto.Message):
                 delegated prefixes will have IPv6 access type as
                 INTERNAL.
         """
+
         UNDEFINED_IPV6_ACCESS_TYPE = 0
         EXTERNAL = 35607499
         INTERNAL = 279295677
@@ -117090,6 +117438,7 @@ class PublicDelegatedPrefix(proto.Message):
                 allocatablePrefixLength. Parent public delegated
                 prefix must have IPv6 access type as INTERNAL.
         """
+
         UNDEFINED_MODE = 0
         DELEGATION = 264149288
         EXTERNAL_IPV6_FORWARDING_RULE_CREATION = 398684356
@@ -117136,6 +117485,7 @@ class PublicDelegatedPrefix(proto.Message):
                 The public delegated prefix is currently
                 withdrawn but ready to be announced.
         """
+
         UNDEFINED_STATUS = 0
         ACTIVE = 314733318
         ANNOUNCED = 365103355
@@ -117485,6 +117835,7 @@ class PublicDelegatedPrefixPublicDelegatedSubPrefix(proto.Message):
                 delegated prefixes will have IPv6 access type as
                 INTERNAL.
         """
+
         UNDEFINED_IPV6_ACCESS_TYPE = 0
         EXTERNAL = 35607499
         INTERNAL = 279295677
@@ -117520,6 +117871,7 @@ class PublicDelegatedPrefixPublicDelegatedSubPrefix(proto.Message):
                 allocatablePrefixLength. Parent public delegated
                 prefix must have IPv6 access type as INTERNAL.
         """
+
         UNDEFINED_MODE = 0
         DELEGATION = 264149288
         EXTERNAL_IPV6_FORWARDING_RULE_CREATION = 398684356
@@ -117539,6 +117891,7 @@ class PublicDelegatedPrefixPublicDelegatedSubPrefix(proto.Message):
             INACTIVE (270421099):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         ACTIVE = 314733318
         INACTIVE = 270421099
@@ -117616,12 +117969,12 @@ class PublicDelegatedPrefixesScopedList(proto.Message):
             This field is a member of `oneof`_ ``_warning``.
     """
 
-    public_delegated_prefixes: MutableSequence[
-        "PublicDelegatedPrefix"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=315261206,
-        message="PublicDelegatedPrefix",
+    public_delegated_prefixes: MutableSequence["PublicDelegatedPrefix"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=315261206,
+            message="PublicDelegatedPrefix",
+        )
     )
     warning: "Warning" = proto.Field(
         proto.MESSAGE,
@@ -117996,6 +118349,7 @@ class Quota(proto.Message):
             XPN_SERVICE_PROJECTS (95191981):
                 No description available.
         """
+
         UNDEFINED_METRIC = 0
         A2_CPUS = 153206585
         AFFINITY_GROUPS = 108303563
@@ -118236,6 +118590,7 @@ class QuotaExceededInfo(proto.Message):
                 ROLLOUT_STATUS_UNSPECIFIED - Rollout status is not
                 specified. The default value.
         """
+
         UNDEFINED_ROLLOUT_STATUS = 0
         IN_PROGRESS = 469193735
         ROLLOUT_STATUS_UNSPECIFIED = 26864568
@@ -118400,6 +118755,7 @@ class QuotaStatusWarning(proto.Message):
             UNREACHABLE (13328052):
                 A given scope cannot be reached.
         """
+
         UNDEFINED_CODE = 0
         CLEANUP_FAILED = 150308440
         DEPRECATED_RESOURCE_USED = 391835586
@@ -118505,6 +118861,7 @@ class RawDisk(proto.Message):
             TAR (82821):
                 No description available.
         """
+
         UNDEFINED_CONTAINER_TYPE = 0
         TAR = 82821
 
@@ -118786,6 +119143,7 @@ class Region(proto.Message):
             UP (2715):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         DOWN = 2104482
         UP = 2715
@@ -119564,6 +119922,7 @@ class RegionInstanceGroupManagersApplyUpdatesRequest(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_MINIMAL_ACTION = 0
 
     class MostDisruptiveAllowedAction(proto.Enum):
@@ -119594,6 +119953,7 @@ class RegionInstanceGroupManagersApplyUpdatesRequest(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_MOST_DISRUPTIVE_ALLOWED_ACTION = 0
 
     all_instances: bool = proto.Field(
@@ -119881,12 +120241,12 @@ class RegionInstanceGroupManagersSetAutoHealingRequest(proto.Message):
 
     """
 
-    auto_healing_policies: MutableSequence[
-        "InstanceGroupManagerAutoHealingPolicy"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=456799109,
-        message="InstanceGroupManagerAutoHealingPolicy",
+    auto_healing_policies: MutableSequence["InstanceGroupManagerAutoHealingPolicy"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=456799109,
+            message="InstanceGroupManagerAutoHealingPolicy",
+        )
     )
 
 
@@ -120127,6 +120487,7 @@ class RegionInstanceGroupsListInstancesRequest(proto.Message):
                 Instance is in RUNNING state if it is
                 running.
         """
+
         UNDEFINED_INSTANCE_STATE = 0
         ALL = 64897
         RUNNING = 121282975
@@ -120370,6 +120731,7 @@ class RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewal
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         HIERARCHY = 69902869
         NETWORK = 413984270
@@ -122213,6 +122575,7 @@ class Reservation(proto.Message):
                 The reserved capacity is made up of highly
                 flexible, logical reservation blocks.
         """
+
         UNDEFINED_DEPLOYMENT_TYPE = 0
         DENSE = 64932607
         DEPLOYMENT_TYPE_UNSPECIFIED = 234847180
@@ -122245,6 +122608,7 @@ class Reservation(proto.Message):
                 expected to continue as normal using the
                 redundancies.
         """
+
         UNDEFINED_PROTECTION_TIER = 0
         CAPACITY_OPTIMIZED = 17430466
         PROTECTION_TIER_UNSPECIFIED = 262261984
@@ -122272,6 +122636,7 @@ class Reservation(proto.Message):
             RESERVATION_MODE_UNSPECIFIED (233810606):
                 No description available.
         """
+
         UNDEFINED_RESERVATION_MODE = 0
         CALENDAR = 67431230
         DEFAULT = 115302945
@@ -122294,6 +122659,7 @@ class Reservation(proto.Message):
                 reservation. Instead, each instance has its own
                 maintenance window.
         """
+
         UNDEFINED_SCHEDULING_TYPE = 0
         GROUPED = 474540862
         GROUP_MAINTENANCE_TYPE_UNSPECIFIED = 447183678
@@ -122327,6 +122693,7 @@ class Reservation(proto.Message):
             UPDATING (494614342):
                 Reservation update is in progress.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -122507,6 +122874,7 @@ class ReservationAdvancedDeploymentControl(proto.Message):
             RESERVATION_OPERATIONAL_MODE_UNSPECIFIED (194296603):
                 No description available.
         """
+
         UNDEFINED_RESERVATION_OPERATIONAL_MODE = 0
         ALL_CAPACITY = 500029880
         HIGHLY_AVAILABLE_CAPACITY = 110861600
@@ -122583,6 +122951,7 @@ class ReservationAffinity(proto.Message):
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_CONSUME_RESERVATION_TYPE = 0
         ANY_RESERVATION = 200008121
         NO_RESERVATION = 169322030
@@ -122799,6 +123168,7 @@ class ReservationBlock(proto.Message):
                 Reservation block has allocated all its
                 resources.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -122927,6 +123297,7 @@ class ReservationBlockHealthInfo(proto.Message):
                 The health status of the reservation block is
                 unspecified.
         """
+
         UNDEFINED_HEALTH_STATUS = 0
         DEGRADED = 396890926
         HEALTHY = 439801213
@@ -122979,12 +123350,12 @@ class ReservationBlockPhysicalTopology(proto.Message):
         number=335221242,
         optional=True,
     )
-    instances: MutableSequence[
-        "ReservationBlockPhysicalTopologyInstance"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=29097598,
-        message="ReservationBlockPhysicalTopologyInstance",
+    instances: MutableSequence["ReservationBlockPhysicalTopologyInstance"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=29097598,
+            message="ReservationBlockPhysicalTopologyInstance",
+        )
     )
 
 
@@ -123333,6 +123704,7 @@ class ReservationSubBlock(proto.Message):
                 Reservation subBlock has allocated all its
                 resources.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -123469,6 +123841,7 @@ class ReservationSubBlockHealthInfo(proto.Message):
                 The health status of the reservation subBlock
                 is unspecified.
         """
+
         UNDEFINED_HEALTH_STATUS = 0
         DEGRADED = 396890926
         HEALTHY = 439801213
@@ -123670,6 +124043,7 @@ class ReservationSubBlocksReportFaultyRequest(proto.Message):
             IMMEDIATE (152881041):
                 All VMs will be disrupted immediately.
         """
+
         UNDEFINED_DISRUPTION_SCHEDULE = 0
         DISRUPTION_SCHEDULE_UNSPECIFIED = 332543835
         IMMEDIATE = 152881041
@@ -123688,6 +124062,7 @@ class ReservationSubBlocksReportFaultyRequest(proto.Message):
             NVLINK_SWITCH (239107153):
                 The NVLink switch experienced the fault.
         """
+
         UNDEFINED_FAILURE_COMPONENT = 0
         FAILURE_COMPONENT_UNSPECIFIED = 332003744
         MULTIPLE_FAULTY_HOSTS = 423545298
@@ -123750,6 +124125,7 @@ class ReservationSubBlocksReportFaultyRequestFaultReason(proto.Message):
             SWITCH_FAILURE (254909279):
                 The subBlock experienced a switch failure.
         """
+
         UNDEFINED_BEHAVIOR = 0
         FAULT_BEHAVIOR_UNSPECIFIED = 447660743
         GPU_ERROR = 198817909
@@ -123808,6 +124184,7 @@ class ReservationsBlocksPerformMaintenanceRequest(proto.Message):
                 any VMs running on them. This is not allowed for
                 Standard ExR
         """
+
         UNDEFINED_MAINTENANCE_SCOPE = 0
         ALL = 64897
         MAINTENANCE_SCOPE_UNSPECIFIED = 78827328
@@ -123860,6 +124237,7 @@ class ReservationsPerformMaintenanceRequest(proto.Message):
                 any VMs running on them. This is not allowed for
                 Standard ExR
         """
+
         UNDEFINED_MAINTENANCE_SCOPE = 0
         ALL = 64897
         MAINTENANCE_SCOPE_UNSPECIFIED = 78827328
@@ -124516,6 +124894,7 @@ class ResourceCommitment(proto.Message):
             VCPU (2628978):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         ACCELERATOR = 429815371
         LOCAL_SSD = 508934896
@@ -124693,6 +125072,7 @@ class ResourcePolicy(proto.Message):
             READY (77848963):
                 Resource policy is ready to be used.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -124989,6 +125369,7 @@ class ResourcePolicyGroupPlacementPolicy(proto.Message):
                 demand. At the time of VM creation, the chips
                 are not connected.
         """
+
         UNDEFINED_ACCELERATOR_TOPOLOGY_MODE = 0
         AUTO_CONNECT = 491872826
         PROVISION_ONLY = 399134966
@@ -125005,6 +125386,7 @@ class ResourcePolicyGroupPlacementPolicy(proto.Message):
             UNSPECIFIED_COLLOCATION (464308205):
                 No description available.
         """
+
         UNDEFINED_COLLOCATION = 0
         COLLOCATED = 103257554
         UNSPECIFIED_COLLOCATION = 464308205
@@ -125410,6 +125792,7 @@ class ResourcePolicySnapshotSchedulePolicyRetentionPolicy(proto.Message):
             UNSPECIFIED_ON_SOURCE_DISK_DELETE (239140769):
                 No description available.
         """
+
         UNDEFINED_ON_SOURCE_DISK_DELETE = 0
         APPLY_RETENTION_POLICY = 535071332
         KEEP_AUTO_SNAPSHOTS = 258925689
@@ -125531,12 +125914,12 @@ class ResourcePolicyWeeklyCycle(proto.Message):
             of the week.
     """
 
-    day_of_weeks: MutableSequence[
-        "ResourcePolicyWeeklyCycleDayOfWeek"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=257871834,
-        message="ResourcePolicyWeeklyCycleDayOfWeek",
+    day_of_weeks: MutableSequence["ResourcePolicyWeeklyCycleDayOfWeek"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=257871834,
+            message="ResourcePolicyWeeklyCycleDayOfWeek",
+        )
     )
 
 
@@ -125596,6 +125979,7 @@ class ResourcePolicyWeeklyCycleDayOfWeek(proto.Message):
             WEDNESDAY (422029110):
                 No description available.
         """
+
         UNDEFINED_DAY = 0
         FRIDAY = 471398751
         INVALID = 530283991
@@ -125671,6 +126055,7 @@ class ResourcePolicyWorkloadPolicy(proto.Message):
                 demand. At the time of VM creation, the chips
                 are not connected.
         """
+
         UNDEFINED_ACCELERATOR_TOPOLOGY_MODE = 0
         AUTO_CONNECT = 491872826
         PROVISION_ONLY = 399134966
@@ -125689,6 +126074,7 @@ class ResourcePolicyWorkloadPolicy(proto.Message):
             SUBBLOCK (316202573):
                 VMs must be provisioned in the same subblock.
         """
+
         UNDEFINED_MAX_TOPOLOGY_DISTANCE = 0
         BLOCK = 63294573
         CLUSTER = 516333018
@@ -125708,6 +126094,7 @@ class ResourcePolicyWorkloadPolicy(proto.Message):
                 MIG provisions instances as close to each
                 other as possible for high throughput.
         """
+
         UNDEFINED_TYPE = 0
         HIGH_AVAILABILITY = 409487576
         HIGH_THROUGHPUT = 146499815
@@ -126075,6 +126462,7 @@ class ResourceStatusShutdownDetails(proto.Message):
             STOPPING (350791796):
                 The instance is stopping.
         """
+
         UNDEFINED_STOP_STATE = 0
         PENDING_STOP = 362509770
         STOPPING = 350791796
@@ -126091,6 +126479,7 @@ class ResourceStatusShutdownDetails(proto.Message):
             STOPPED (444276141):
                 The instance will be stopped.
         """
+
         UNDEFINED_TARGET_STATE = 0
         DELETED = 120962041
         STOPPED = 444276141
@@ -126460,6 +126849,7 @@ class Rollout(proto.Message):
             WAVE_FAILED (195452995):
                 The product failed to process the wave.
         """
+
         UNDEFINED_STATE = 0
         CANCELLED = 41957681
         CANCELLING = 226950512
@@ -126640,6 +127030,7 @@ class RolloutPlan(proto.Message):
             ZONAL (85547428):
                 Zonal scope.
         """
+
         UNDEFINED_LOCATION_SCOPE = 0
         LOCATION_SCOPE_UNSPECIFIED = 416410498
         REGIONAL = 92288543
@@ -126781,12 +127172,12 @@ class RolloutPlanWaveOrchestrationOptions(proto.Message):
             This field is a member of `oneof`_ ``_max_concurrent_resources_per_location``.
     """
 
-    delays: MutableSequence[
-        "RolloutPlanWaveOrchestrationOptionsDelay"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=275150672,
-        message="RolloutPlanWaveOrchestrationOptionsDelay",
+    delays: MutableSequence["RolloutPlanWaveOrchestrationOptionsDelay"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=275150672,
+            message="RolloutPlanWaveOrchestrationOptionsDelay",
+        )
     )
     max_concurrent_locations: int = proto.Field(
         proto.INT64,
@@ -126861,6 +127252,7 @@ class RolloutPlanWaveOrchestrationOptionsDelay(proto.Message):
                 batch as soon as the previous batch of LROs is
                 done.
         """
+
         UNDEFINED_DELIMITER = 0
         DELIMITER_BATCH = 253390530
         DELIMITER_LOCATION = 189398797
@@ -126891,6 +127283,7 @@ class RolloutPlanWaveOrchestrationOptionsDelay(proto.Message):
                 batch as soon as the previous batch of LROs is
                 done.
         """
+
         UNDEFINED_TYPE = 0
         TYPE_MINIMUM = 234909673
         TYPE_OFFSET = 165747000
@@ -127662,6 +128055,7 @@ class Route(proto.Message):
             INCOMPLETE (11941214):
                 No description available.
         """
+
         UNDEFINED_NEXT_HOP_ORIGIN = 0
         EGP = 68590
         IGP = 72434
@@ -127690,6 +128084,7 @@ class Route(proto.Message):
                 This route is being processed internally. The
                 status will change once processed.
         """
+
         UNDEFINED_ROUTE_STATUS = 0
         ACTIVE = 314733318
         DROPPED = 496235424
@@ -127719,6 +128114,7 @@ class Route(proto.Message):
             TRANSIT (187793843):
                 No description available.
         """
+
         UNDEFINED_ROUTE_TYPE = 0
         BGP = 65707
         STATIC = 308331118
@@ -127915,6 +128311,7 @@ class RouteAsPath(proto.Message):
             AS_SET (329846453):
                 No description available.
         """
+
         UNDEFINED_PATH_SEGMENT_TYPE = 0
         AS_CONFED_SEQUENCE = 222152624
         AS_CONFED_SET = 374040307
@@ -128089,6 +128486,7 @@ class RoutePolicy(proto.Message):
             ROUTE_POLICY_TYPE_IMPORT (397444755):
                 The Route Policy is an Import Policy.
         """
+
         UNDEFINED_TYPE = 0
         ROUTE_POLICY_TYPE_EXPORT = 293086882
         ROUTE_POLICY_TYPE_IMPORT = 397444755
@@ -128304,12 +128702,12 @@ class Router(proto.Message):
         number=3292052,
         optional=True,
     )
-    md5_authentication_keys: MutableSequence[
-        "RouterMd5AuthenticationKey"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=71063322,
-        message="RouterMd5AuthenticationKey",
+    md5_authentication_keys: MutableSequence["RouterMd5AuthenticationKey"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=71063322,
+            message="RouterMd5AuthenticationKey",
+        )
     )
     name: str = proto.Field(
         proto.STRING,
@@ -128540,6 +128938,7 @@ class RouterBgp(proto.Message):
             DEFAULT (115302945):
                 No description available.
         """
+
         UNDEFINED_ADVERTISE_MODE = 0
         CUSTOM = 388595569
         DEFAULT = 115302945
@@ -128555,6 +128954,7 @@ class RouterBgp(proto.Message):
                 Advertise all available subnets (including
                 peer VPC subnets).
         """
+
         UNDEFINED_ADVERTISED_GROUPS = 0
         ALL_SUBNETS = 3622872
 
@@ -128567,12 +128967,12 @@ class RouterBgp(proto.Message):
         proto.STRING,
         number=21065526,
     )
-    advertised_ip_ranges: MutableSequence[
-        "RouterAdvertisedIpRange"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=35449932,
-        message="RouterAdvertisedIpRange",
+    advertised_ip_ranges: MutableSequence["RouterAdvertisedIpRange"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=35449932,
+            message="RouterAdvertisedIpRange",
+        )
     )
     asn: int = proto.Field(
         proto.UINT32,
@@ -128781,6 +129181,7 @@ class RouterBgpPeer(proto.Message):
             DEFAULT (115302945):
                 No description available.
         """
+
         UNDEFINED_ADVERTISE_MODE = 0
         CUSTOM = 388595569
         DEFAULT = 115302945
@@ -128796,6 +129197,7 @@ class RouterBgpPeer(proto.Message):
                 Advertise all available subnets (including
                 peer VPC subnets).
         """
+
         UNDEFINED_ADVERTISED_GROUPS = 0
         ALL_SUBNETS = 3622872
 
@@ -128816,6 +129218,7 @@ class RouterBgpPeer(proto.Message):
             TRUE (2583950):
                 No description available.
         """
+
         UNDEFINED_ENABLE = 0
         FALSE = 66658563
         TRUE = 2583950
@@ -128853,6 +129256,7 @@ class RouterBgpPeer(proto.Message):
                 Default value, the BGP peer is manually
                 created and managed by user.
         """
+
         UNDEFINED_MANAGEMENT_TYPE = 0
         MANAGED_BY_ATTACHMENT = 458926411
         MANAGED_BY_USER = 317294067
@@ -128866,12 +129270,12 @@ class RouterBgpPeer(proto.Message):
         proto.STRING,
         number=21065526,
     )
-    advertised_ip_ranges: MutableSequence[
-        "RouterAdvertisedIpRange"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=35449932,
-        message="RouterAdvertisedIpRange",
+    advertised_ip_ranges: MutableSequence["RouterAdvertisedIpRange"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=35449932,
+            message="RouterAdvertisedIpRange",
+        )
     )
     advertised_route_priority: int = proto.Field(
         proto.UINT32,
@@ -128884,12 +129288,12 @@ class RouterBgpPeer(proto.Message):
         optional=True,
         message="RouterBgpPeerBfd",
     )
-    custom_learned_ip_ranges: MutableSequence[
-        "RouterBgpPeerCustomLearnedIpRange"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=481363012,
-        message="RouterBgpPeerCustomLearnedIpRange",
+    custom_learned_ip_ranges: MutableSequence["RouterBgpPeerCustomLearnedIpRange"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=481363012,
+            message="RouterBgpPeerCustomLearnedIpRange",
+        )
     )
     custom_learned_route_priority: int = proto.Field(
         proto.INT32,
@@ -129062,6 +129466,7 @@ class RouterBgpPeerBfd(proto.Message):
             PASSIVE (462813959):
                 No description available.
         """
+
         UNDEFINED_SESSION_INITIALIZATION_MODE = 0
         ACTIVE = 314733318
         DISABLED = 516696700
@@ -129236,6 +129641,7 @@ class RouterInterface(proto.Message):
             IPV6 (2254343):
                 No description available.
         """
+
         UNDEFINED_IP_VERSION = 0
         IPV4 = 2254341
         IPV6 = 2254343
@@ -129271,6 +129677,7 @@ class RouterInterface(proto.Message):
                 Default value, the interface is manually
                 created and managed by user.
         """
+
         UNDEFINED_MANAGEMENT_TYPE = 0
         MANAGED_BY_ATTACHMENT = 458926411
         MANAGED_BY_USER = 317294067
@@ -129658,6 +130065,7 @@ class RouterNat(proto.Message):
                 (Output only) Temporary tier for FIXED_STANDARD when fixed
                 standard tier is expired or not configured.
         """
+
         UNDEFINED_AUTO_NETWORK_TIER = 0
         FIXED_STANDARD = 310464328
         PREMIUM = 399530551
@@ -129682,6 +130090,7 @@ class RouterNat(proto.Message):
             ENDPOINT_TYPE_VM (57095474):
                 This is the default.
         """
+
         UNDEFINED_ENDPOINT_TYPES = 0
         ENDPOINT_TYPE_MANAGED_PROXY_LB = 439196930
         ENDPOINT_TYPE_SWG = 159344456
@@ -129712,6 +130121,7 @@ class RouterNat(proto.Message):
                 specified Nat IPs are not enough then the Nat
                 service fails for new VMs.
         """
+
         UNDEFINED_NAT_IP_ALLOCATE_OPTION = 0
         AUTO_ONLY = 182333500
         MANUAL_ONLY = 261251205
@@ -129747,6 +130157,7 @@ class RouterNat(proto.Message):
                 A list of Subnetworks are allowed to Nat
                 (specified in the field subnetwork below)
         """
+
         UNDEFINED_SOURCE_SUBNETWORK_IP_RANGES_TO_NAT = 0
         ALL_SUBNETWORKS_ALL_IP_RANGES = 179964376
         ALL_SUBNETWORKS_ALL_PRIMARY_IP_RANGES = 185573819
@@ -129783,6 +130194,7 @@ class RouterNat(proto.Message):
                 If this option is used, the nat64_subnetworks field must be
                 specified.
         """
+
         UNDEFINED_SOURCE_SUBNETWORK_IP_RANGES_TO_NAT64 = 0
         ALL_IPV6_SUBNETWORKS = 341632747
         LIST_OF_IPV6_SUBNETWORKS = 521079860
@@ -129801,6 +130213,7 @@ class RouterNat(proto.Message):
                 NAT used for public IP translation.
                 This is the default.
         """
+
         UNDEFINED_TYPE = 0
         PRIVATE = 403485027
         PUBLIC = 223389289
@@ -129854,12 +130267,12 @@ class RouterNat(proto.Message):
         number=3373707,
         optional=True,
     )
-    nat64_subnetworks: MutableSequence[
-        "RouterNatSubnetworkToNat64"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=63585701,
-        message="RouterNatSubnetworkToNat64",
+    nat64_subnetworks: MutableSequence["RouterNatSubnetworkToNat64"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=63585701,
+            message="RouterNatSubnetworkToNat64",
+        )
     )
     nat_ip_allocate_option: str = proto.Field(
         proto.STRING,
@@ -129972,6 +130385,7 @@ class RouterNatLogConfig(proto.Message):
             TRANSLATIONS_ONLY (357212649):
                 Export logs for successful connections only.
         """
+
         UNDEFINED_FILTER = 0
         ALL = 64897
         ERRORS_ONLY = 307484672
@@ -130143,6 +130557,7 @@ class RouterNatSubnetworkToNat(proto.Message):
             PRIMARY_IP_RANGE (297109954):
                 The primary range is allowed to Nat.
         """
+
         UNDEFINED_SOURCE_IP_RANGES_TO_NAT = 0
         ALL_IP_RANGES = 35608496
         LIST_OF_SECONDARY_IP_RANGES = 192289308
@@ -130416,6 +130831,7 @@ class RouterStatusBgpPeerStatus(proto.Message):
             UP (2715):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         DOWN = 2104482
         UNKNOWN = 433141802
@@ -130442,6 +130858,7 @@ class RouterStatusBgpPeerStatus(proto.Message):
             STATUS_REASON_UNSPECIFIED (394331913):
                 No description available.
         """
+
         UNDEFINED_STATUS_REASON = 0
         IPV4_PEER_ON_IPV6_ONLY_CONNECTION = 435936662
         IPV6_PEER_ON_IPV4_ONLY_CONNECTION = 436304082
@@ -130621,12 +131038,12 @@ class RouterStatusNatStatus(proto.Message):
         number=512367468,
         optional=True,
     )
-    rule_status: MutableSequence[
-        "RouterStatusNatStatusNatRuleStatus"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=140223125,
-        message="RouterStatusNatStatusNatRuleStatus",
+    rule_status: MutableSequence["RouterStatusNatStatusNatRuleStatus"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=140223125,
+            message="RouterStatusNatStatusNatRuleStatus",
+        )
     )
     user_allocated_nat_ip_resources: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -131082,6 +131499,7 @@ class SSLHealthCheck(proto.Message):
                 service's named port defined in the instance
                 group's named ports.
         """
+
         UNDEFINED_PORT_SPECIFICATION = 0
         USE_FIXED_PORT = 190235748
         USE_NAMED_PORT = 349300671
@@ -131100,6 +131518,7 @@ class SSLHealthCheck(proto.Message):
             PROXY_V1 (334352940):
                 No description available.
         """
+
         UNDEFINED_PROXY_HEADER = 0
         NONE = 2402104
         PROXY_V1 = 334352940
@@ -131250,6 +131669,7 @@ class SavedAttachedDisk(proto.Message):
             SCSI (2539686):
                 No description available.
         """
+
         UNDEFINED_INTERFACE = 0
         NVME = 2408800
         SCSI = 2539686
@@ -131271,6 +131691,7 @@ class SavedAttachedDisk(proto.Message):
                 virtual machine at a time can be attached to a disk in
                 read-write mode.
         """
+
         UNDEFINED_MODE = 0
         READ_ONLY = 91950261
         READ_WRITE = 173607894
@@ -131291,6 +131712,7 @@ class SavedAttachedDisk(proto.Message):
             UP_TO_DATE (101306702):
                 No description available.
         """
+
         UNDEFINED_STORAGE_BYTES_STATUS = 0
         UPDATING = 494614342
         UP_TO_DATE = 101306702
@@ -131308,6 +131730,7 @@ class SavedAttachedDisk(proto.Message):
             SCRATCH (496778970):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         PERSISTENT = 460683927
         SCRATCH = 496778970
@@ -131448,6 +131871,7 @@ class SavedDisk(proto.Message):
             X86_64 (425300551):
                 Machines with architecture X86_64
         """
+
         UNDEFINED_ARCHITECTURE = 0
         ARCHITECTURE_UNSPECIFIED = 394750507
         ARM64 = 62547450
@@ -131469,6 +131893,7 @@ class SavedDisk(proto.Message):
             UP_TO_DATE (101306702):
                 No description available.
         """
+
         UNDEFINED_STORAGE_BYTES_STATUS = 0
         UPDATING = 494614342
         UP_TO_DATE = 101306702
@@ -131547,6 +131972,7 @@ class ScalingScheduleStatus(proto.Message):
                 The current autoscaling recommendation is not
                 influenced by this scaling schedule.
         """
+
         UNDEFINED_STATE = 0
         ACTIVE = 314733318
         DISABLED = 516696700
@@ -131718,6 +132144,7 @@ class Scheduling(proto.Message):
                 Stop the VM without storing in-memory
                 content. default action.
         """
+
         UNDEFINED_INSTANCE_TERMINATION_ACTION = 0
         DELETE = 402225579
         INSTANCE_TERMINATION_ACTION_UNSPECIFIED = 92954803
@@ -131755,6 +132182,7 @@ class Scheduling(proto.Message):
                 available. RECURRENT is used for GEN3 and Slice of Hardware
                 VMs.
         """
+
         UNDEFINED_MAINTENANCE_INTERVAL = 0
         AS_NEEDED = 500724834
         PERIODIC = 142804635
@@ -131785,6 +132213,7 @@ class Scheduling(proto.Message):
                 restarted outside the window of maintenance
                 events.
         """
+
         UNDEFINED_ON_HOST_MAINTENANCE = 0
         MIGRATE = 165699979
         TERMINATE = 527617601
@@ -131808,6 +132237,7 @@ class Scheduling(proto.Message):
                 Standard provisioning with user controlled
                 runtime, no discounts.
         """
+
         UNDEFINED_PROVISIONING_MODEL = 0
         FLEX_START = 101746812
         RESERVATION_BOUND = 293538571
@@ -131983,6 +132413,7 @@ class SchedulingNodeAffinity(proto.Message):
             OPERATOR_UNSPECIFIED (128892924):
                 No description available.
         """
+
         UNDEFINED_OPERATOR = 0
         IN = 2341
         NOT_IN = 161144369
@@ -132457,6 +132888,7 @@ class SecurityPolicy(proto.Message):
             FIREWALL (219901184):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         CLOUD_ARMOR = 260640373
         CLOUD_ARMOR_EDGE = 250728775
@@ -132578,12 +133010,12 @@ class SecurityPolicy(proto.Message):
         number=3575610,
         optional=True,
     )
-    user_defined_fields: MutableSequence[
-        "SecurityPolicyUserDefinedField"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=28312739,
-        message="SecurityPolicyUserDefinedField",
+    user_defined_fields: MutableSequence["SecurityPolicyUserDefinedField"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=28312739,
+            message="SecurityPolicyUserDefinedField",
+        )
     )
 
 
@@ -132706,6 +133138,7 @@ class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfig(proto.Messag
             STANDARD (484642493):
                 No description available.
         """
+
         UNDEFINED_RULE_VISIBILITY = 0
         PREMIUM = 399530551
         STANDARD = 484642493
@@ -132862,6 +133295,7 @@ class SecurityPolicyAdaptiveProtectionConfigLayer7DdosDefenseConfigThresholdConf
             UNSPECIFIED_TYPE (53933922):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         HTTP_HEADER_HOST = 374321891
         HTTP_PATH = 311503228
@@ -132932,6 +133366,7 @@ class SecurityPolicyAdvancedOptionsConfig(proto.Message):
             STANDARD_WITH_GRAPHQL (106979218):
                 No description available.
         """
+
         UNDEFINED_JSON_PARSING = 0
         DISABLED = 516696700
         STANDARD = 484642493
@@ -132949,6 +133384,7 @@ class SecurityPolicyAdvancedOptionsConfig(proto.Message):
             VERBOSE (532219234):
                 No description available.
         """
+
         UNDEFINED_LOG_LEVEL = 0
         NORMAL = 161067239
         VERBOSE = 532219234
@@ -133135,6 +133571,7 @@ class SecurityPolicyDdosProtectionConfig(proto.Message):
             PREVIEW (399798184):
                 No description available.
         """
+
         UNDEFINED_DDOS_ADAPTIVE_PROTECTION = 0
         DISABLED = 516696700
         ENABLED = 182130465
@@ -133154,6 +133591,7 @@ class SecurityPolicyDdosProtectionConfig(proto.Message):
             STANDARD (484642493):
                 No description available.
         """
+
         UNDEFINED_DDOS_PROTECTION = 0
         ADVANCED = 63789090
         ADVANCED_PREVIEW = 40905867
@@ -133482,6 +133920,7 @@ class SecurityPolicyRule(proto.Message):
             INGRESS (516931221):
                 No description available.
         """
+
         UNDEFINED_DIRECTION = 0
         EGRESS = 432880501
         INGRESS = 516931221
@@ -133683,6 +134122,7 @@ class SecurityPolicyRuleMatcher(proto.Message):
                 Matches the source IP address of a request to
                 the IP ranges supplied in config.
         """
+
         UNDEFINED_VERSIONED_EXPR = 0
         FIREWALL = 219901184
         SRC_IPS_V1 = 70925961
@@ -133735,12 +134175,12 @@ class SecurityPolicyRuleMatcherConfig(proto.Message):
         proto.STRING,
         number=337357713,
     )
-    layer4_configs: MutableSequence[
-        "SecurityPolicyRuleMatcherConfigLayer4Config"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=373534261,
-        message="SecurityPolicyRuleMatcherConfigLayer4Config",
+    layer4_configs: MutableSequence["SecurityPolicyRuleMatcherConfigLayer4Config"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=373534261,
+            message="SecurityPolicyRuleMatcherConfigLayer4Config",
+        )
     )
     src_ip_ranges: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -133952,12 +134392,12 @@ class SecurityPolicyRulePreconfiguredWafConfig(proto.Message):
             preconfigured WAF evaluation.
     """
 
-    exclusions: MutableSequence[
-        "SecurityPolicyRulePreconfiguredWafConfigExclusion"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=208665701,
-        message="SecurityPolicyRulePreconfiguredWafConfigExclusion",
+    exclusions: MutableSequence["SecurityPolicyRulePreconfiguredWafConfigExclusion"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=208665701,
+            message="SecurityPolicyRulePreconfiguredWafConfigExclusion",
+        )
     )
 
 
@@ -134090,6 +134530,7 @@ class SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams(proto.Message
                 The operator matches if the field value
                 starts with the specified value.
         """
+
         UNDEFINED_OP = 0
         CONTAINS = 215180831
         ENDS_WITH = 490402221
@@ -134298,6 +134739,7 @@ class SecurityPolicyRuleRateLimitOptions(proto.Message):
             XFF_IP (438707118):
                 No description available.
         """
+
         UNDEFINED_ENFORCE_ON_KEY = 0
         ALL = 64897
         ALL_IPS = 343973966
@@ -134498,6 +134940,7 @@ class SecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig(proto.Message):
             XFF_IP (438707118):
                 No description available.
         """
+
         UNDEFINED_ENFORCE_ON_KEY_TYPE = 0
         ALL = 64897
         ALL_IPS = 343973966
@@ -134600,6 +135043,7 @@ class SecurityPolicyRuleRedirectOptions(proto.Message):
             GOOGLE_RECAPTCHA (518803009):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         EXTERNAL_302 = 395733761
         GOOGLE_RECAPTCHA = 518803009
@@ -134698,6 +135142,7 @@ class SecurityPolicyUserDefinedField(proto.Message):
             UDP (83873):
                 No description available.
         """
+
         UNDEFINED_BASE = 0
         IPV4 = 2254341
         IPV6 = 2254343
@@ -134933,6 +135378,7 @@ class ServerBinding(proto.Message):
             SERVER_BINDING_TYPE_UNSPECIFIED (180825512):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         RESTART_NODE_ON_ANY_SERVER = 502950985
         RESTART_NODE_ON_MINIMAL_SERVERS = 204166495
@@ -135184,29 +135630,30 @@ class ServiceAttachment(proto.Message):
             CONNECTION_PREFERENCE_UNSPECIFIED (34590772):
                 No description available.
         """
+
         UNDEFINED_CONNECTION_PREFERENCE = 0
         ACCEPT_AUTOMATIC = 75250580
         ACCEPT_MANUAL = 373061341
         CONNECTION_PREFERENCE_UNSPECIFIED = 34590772
 
-    connected_endpoints: MutableSequence[
-        "ServiceAttachmentConnectedEndpoint"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=72223688,
-        message="ServiceAttachmentConnectedEndpoint",
+    connected_endpoints: MutableSequence["ServiceAttachmentConnectedEndpoint"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=72223688,
+            message="ServiceAttachmentConnectedEndpoint",
+        )
     )
     connection_preference: str = proto.Field(
         proto.STRING,
         number=285818076,
         optional=True,
     )
-    consumer_accept_lists: MutableSequence[
-        "ServiceAttachmentConsumerProjectLimit"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=402725703,
-        message="ServiceAttachmentConsumerProjectLimit",
+    consumer_accept_lists: MutableSequence["ServiceAttachmentConsumerProjectLimit"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=402725703,
+            message="ServiceAttachmentConsumerProjectLimit",
+        )
     )
     consumer_reject_lists: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
@@ -135455,6 +135902,7 @@ class ServiceAttachmentConnectedEndpoint(proto.Message):
             STATUS_UNSPECIFIED (42133066):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         ACCEPTED = 246714279
         CLOSED = 380163436
@@ -135661,6 +136109,7 @@ class ServiceAttachmentTunnelingConfig(proto.Message):
             UNSPECIFIED_ENCAPSULATION_PROFILE (368782710):
                 No description available.
         """
+
         UNDEFINED_ENCAPSULATION_PROFILE = 0
         GENEVE_SECURITY_V1 = 374039743
         UNSPECIFIED_ENCAPSULATION_PROFILE = 368782710
@@ -135682,6 +136131,7 @@ class ServiceAttachmentTunnelingConfig(proto.Message):
             UNSPECIFIED_ROUTING_MODE (126139844):
                 No description available.
         """
+
         UNDEFINED_ROUTING_MODE = 0
         PACKET_INJECTION = 321485248
         STANDARD_ROUTING = 141399332
@@ -136297,6 +136747,7 @@ class SetCommonInstanceMetadataOperationMetadataPerLocationOperationInfo(proto.M
             UNSPECIFIED (526786327):
                 No description available.
         """
+
         UNDEFINED_STATE = 0
         ABANDONED = 81797556
         DONE = 2104194
@@ -141191,6 +141642,7 @@ class ShareSettings(proto.Message):
                 Shared-reservation is open to specific
                 projects
         """
+
         UNDEFINED_SHARE_TYPE = 0
         LOCAL = 72607563
         ORGANIZATION = 274978099
@@ -141992,6 +142444,7 @@ class Snapshot(proto.Message):
             X86_64 (425300551):
                 Machines with architecture X86_64
         """
+
         UNDEFINED_ARCHITECTURE = 0
         ARCHITECTURE_UNSPECIFIED = 394750507
         ARM64 = 62547450
@@ -142009,6 +142462,7 @@ class Snapshot(proto.Message):
             STANDARD (484642493):
                 No description available.
         """
+
         UNDEFINED_SNAPSHOT_TYPE = 0
         ARCHIVE = 506752162
         STANDARD = 484642493
@@ -142032,6 +142486,7 @@ class Snapshot(proto.Message):
             UPLOADING (267603489):
                 Snapshot is being uploaded.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -142055,6 +142510,7 @@ class Snapshot(proto.Message):
             UP_TO_DATE (101306702):
                 No description available.
         """
+
         UNDEFINED_STORAGE_BYTES_STATUS = 0
         UPDATING = 494614342
         UP_TO_DATE = 101306702
@@ -142515,6 +142971,7 @@ class SnapshotSettingsAccessLocation(proto.Message):
                 Only allowlisted regions will be able to
                 restore region scoped snapshots
         """
+
         UNDEFINED_POLICY = 0
         ALL_REGIONS = 273143585
         POLICY_UNSPECIFIED = 197974922
@@ -142596,6 +143053,7 @@ class SnapshotSettingsStorageLocationSettings(proto.Message):
             STORAGE_LOCATION_POLICY_UNSPECIFIED (250644592):
                 No description available.
         """
+
         UNDEFINED_POLICY = 0
         LOCAL_REGION = 403535464
         NEAREST_MULTI_REGION = 212467515
@@ -142852,6 +143310,7 @@ class SourceInstanceProperties(proto.Message):
                 Indicates user chose to opt for VM shutdown
                 on key revocation.
         """
+
         UNDEFINED_KEY_REVOCATION_ACTION_TYPE = 0
         KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED = 467110106
         NONE = 2402104
@@ -142872,6 +143331,7 @@ class SourceInstanceProperties(proto.Message):
                 Indicates user chose to opt for VM shutdown
                 on key revocation.
         """
+
         UNDEFINED_POST_KEY_REVOCATION_ACTION_TYPE = 0
         NOOP = 2402146
         POST_KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED = 228738393
@@ -143092,6 +143552,7 @@ class SslCertificate(proto.Message):
             TYPE_UNSPECIFIED (437714322):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         MANAGED = 479501183
         SELF_MANAGED = 434437516
@@ -143384,6 +143845,7 @@ class SslCertificateManagedSslCertificate(proto.Message):
                 managed SslCertificate resource. For details on which domain
                 failed, consult domain_status field.
         """
+
         UNDEFINED_STATUS = 0
         ACTIVE = 314733318
         MANAGED_CERTIFICATE_STATUS_UNSPECIFIED = 474800850
@@ -143799,6 +144261,7 @@ class SslPolicy(proto.Message):
             TLS_1_3 (33116737):
                 TLS 1.3
         """
+
         UNDEFINED_MIN_TLS_VERSION = 0
         TLS_1_0 = 33116734
         TLS_1_1 = 33116735
@@ -143838,6 +144301,7 @@ class SslPolicy(proto.Message):
                 SSL features, intended to meet stricter
                 compliance requirements.
         """
+
         UNDEFINED_PROFILE = 0
         COMPATIBLE = 179357396
         CUSTOM = 388595569
@@ -144349,29 +144813,29 @@ class StatefulPolicyPreservedState(proto.Message):
             network interface name.
     """
 
-    disks: MutableMapping[
-        str, "StatefulPolicyPreservedStateDiskDevice"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=95594102,
-        message="StatefulPolicyPreservedStateDiskDevice",
+    disks: MutableMapping[str, "StatefulPolicyPreservedStateDiskDevice"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=95594102,
+            message="StatefulPolicyPreservedStateDiskDevice",
+        )
     )
-    external_i_ps: MutableMapping[
-        str, "StatefulPolicyPreservedStateNetworkIp"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=532687245,
-        message="StatefulPolicyPreservedStateNetworkIp",
+    external_i_ps: MutableMapping[str, "StatefulPolicyPreservedStateNetworkIp"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=532687245,
+            message="StatefulPolicyPreservedStateNetworkIp",
+        )
     )
-    internal_i_ps: MutableMapping[
-        str, "StatefulPolicyPreservedStateNetworkIp"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=215731675,
-        message="StatefulPolicyPreservedStateNetworkIp",
+    internal_i_ps: MutableMapping[str, "StatefulPolicyPreservedStateNetworkIp"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=215731675,
+            message="StatefulPolicyPreservedStateNetworkIp",
+        )
     )
 
 
@@ -144410,6 +144874,7 @@ class StatefulPolicyPreservedStateDiskDevice(proto.Message):
             ON_PERMANENT_INSTANCE_DELETION (95727719):
                 No description available.
         """
+
         UNDEFINED_AUTO_DELETE = 0
         NEVER = 74175084
         ON_PERMANENT_INSTANCE_DELETION = 95727719
@@ -144457,6 +144922,7 @@ class StatefulPolicyPreservedStateNetworkIp(proto.Message):
             ON_PERMANENT_INSTANCE_DELETION (95727719):
                 No description available.
         """
+
         UNDEFINED_AUTO_DELETE = 0
         NEVER = 74175084
         ON_PERMANENT_INSTANCE_DELETION = 95727719
@@ -145122,6 +145588,7 @@ class StoragePool(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_CAPACITY_PROVISIONING_TYPE = 0
 
     class PerformanceProvisioningType(proto.Enum):
@@ -145139,6 +145606,7 @@ class StoragePool(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_PERFORMANCE_PROVISIONING_TYPE = 0
 
     class State(proto.Enum):
@@ -145165,6 +145633,7 @@ class StoragePool(proto.Message):
             READY (77848963):
                 StoragePool is ready for use.
         """
+
         UNDEFINED_STATE = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -145450,6 +145919,7 @@ class StoragePoolDisk(proto.Message):
                 Disk is currently unavailable and cannot be
                 accessed, attached or detached.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -146622,6 +147092,7 @@ class Subnetwork(proto.Message):
             UNSPECIFIED_IPV6_ACCESS_TYPE (313080613):
                 No description available.
         """
+
         UNDEFINED_IPV6_ACCESS_TYPE = 0
         EXTERNAL = 35607499
         INTERNAL = 279295677
@@ -146650,6 +147121,7 @@ class Subnetwork(proto.Message):
             VM_ONLY (236773428):
                 No description available.
         """
+
         UNDEFINED_IPV6_GCE_ENDPOINT = 0
         VM_AND_FR = 41830108
         VM_ONLY = 236773428
@@ -146674,6 +147146,7 @@ class Subnetwork(proto.Message):
                 Outbound private IPv6 access from VMs in this
                 subnet to Google services.
         """
+
         UNDEFINED_PRIVATE_IPV6_GOOGLE_ACCESS = 0
         DISABLE_GOOGLE_ACCESS = 450958579
         ENABLE_BIDIRECTIONAL_ACCESS_TO_GOOGLE = 427975994
@@ -146713,6 +147186,7 @@ class Subnetwork(proto.Message):
                 Subnetwork used for Regional Envoy-based Load
                 Balancing.
         """
+
         UNDEFINED_PURPOSE = 0
         GLOBAL_MANAGED_PROXY = 236463602
         INTERNAL_HTTPS_LOAD_BALANCER = 248748889
@@ -146737,6 +147211,7 @@ class Subnetwork(proto.Message):
                 Only the primary range of the VM NIC will
                 respond to ARP.
         """
+
         UNDEFINED_RESOLVE_SUBNET_MASK = 0
         ARP_ALL_RANGES = 445655380
         ARP_PRIMARY_RANGE = 120210048
@@ -146760,6 +147235,7 @@ class Subnetwork(proto.Message):
                 The BACKUP subnet that could be promoted to
                 ACTIVE.
         """
+
         UNDEFINED_ROLE = 0
         ACTIVE = 314733318
         BACKUP = 341010882
@@ -146789,6 +147265,7 @@ class Subnetwork(proto.Message):
             UNSPECIFIED_STACK_TYPE (298084569):
                 No description available.
         """
+
         UNDEFINED_STACK_TYPE = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
@@ -146813,6 +147290,7 @@ class Subnetwork(proto.Message):
             READY (77848963):
                 Subnetwork is ready for use.
         """
+
         UNDEFINED_STATE = 0
         DRAINING = 480455402
         READY = 77848963
@@ -146949,12 +147427,12 @@ class Subnetwork(proto.Message):
         number=3506294,
         optional=True,
     )
-    secondary_ip_ranges: MutableSequence[
-        "SubnetworkSecondaryRange"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=136658915,
-        message="SubnetworkSecondaryRange",
+    secondary_ip_ranges: MutableSequence["SubnetworkSecondaryRange"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=136658915,
+            message="SubnetworkSecondaryRange",
+        )
     )
     self_link: str = proto.Field(
         proto.STRING,
@@ -147225,6 +147703,7 @@ class SubnetworkLogConfig(proto.Message):
             INTERVAL_5_SEC (72752429):
                 No description available.
         """
+
         UNDEFINED_AGGREGATION_INTERVAL = 0
         INTERVAL_10_MIN = 487155916
         INTERVAL_15_MIN = 491773521
@@ -147250,6 +147729,7 @@ class SubnetworkLogConfig(proto.Message):
             INCLUDE_ALL_METADATA (164619908):
                 No description available.
         """
+
         UNDEFINED_METADATA = 0
         CUSTOM_METADATA = 62450749
         EXCLUDE_ALL_METADATA = 334519954
@@ -147658,6 +148138,7 @@ class Subsetting(proto.Message):
                 substantial imbalance in the count of clients
                 and backends.
         """
+
         UNDEFINED_POLICY = 0
         CONSISTENT_HASH_SUBSETTING = 108989492
         NONE = 2402104
@@ -148039,6 +148520,7 @@ class TCPHealthCheck(proto.Message):
                 service's named port defined in the instance
                 group's named ports.
         """
+
         UNDEFINED_PORT_SPECIFICATION = 0
         USE_FIXED_PORT = 190235748
         USE_NAMED_PORT = 349300671
@@ -148057,6 +148539,7 @@ class TCPHealthCheck(proto.Message):
             PROXY_V1 (334352940):
                 No description available.
         """
+
         UNDEFINED_PROXY_HEADER = 0
         NONE = 2402104
         PROXY_V1 = 334352940
@@ -148817,6 +149300,7 @@ class TargetHttpsProxiesSetQuicOverrideRequest(proto.Message):
                 option is implicit if no QUIC override has been
                 specified in the request.
         """
+
         UNDEFINED_QUIC_OVERRIDE = 0
         DISABLE = 241807048
         ENABLE = 438835587
@@ -149164,6 +149648,7 @@ class TargetHttpsProxy(proto.Message):
                 option is implicit if no QUIC override has been
                 specified in the request.
         """
+
         UNDEFINED_QUIC_OVERRIDE = 0
         DISABLE = 241807048
         ENABLE = 438835587
@@ -149228,6 +149713,7 @@ class TargetHttpsProxy(proto.Message):
                 security stance and mitigated the risk of replay
                 attacks using other mechanisms.
         """
+
         UNDEFINED_TLS_EARLY_DATA = 0
         DISABLED = 516696700
         PERMISSIVE = 504345247
@@ -149604,6 +150090,7 @@ class TargetInstance(proto.Message):
             NO_NAT (161455491):
                 No NAT performed.
         """
+
         UNDEFINED_NAT_POLICY = 0
         NO_NAT = 161455491
 
@@ -150034,6 +150521,7 @@ class TargetPool(proto.Message):
                 same backend VM while that VM remains healthy,
                 as long as the cookie has not expired.
         """
+
         UNDEFINED_SESSION_AFFINITY = 0
         CLIENT_IP = 345665051
         CLIENT_IP_NO_DESTINATION = 106122516
@@ -150491,6 +150979,7 @@ class TargetSslProxiesSetProxyHeaderRequest(proto.Message):
             PROXY_V1 (334352940):
                 No description available.
         """
+
         UNDEFINED_PROXY_HEADER = 0
         NONE = 2402104
         PROXY_V1 = 334352940
@@ -150618,6 +151107,7 @@ class TargetSslProxy(proto.Message):
             PROXY_V1 (334352940):
                 No description available.
         """
+
         UNDEFINED_PROXY_HEADER = 0
         NONE = 2402104
         PROXY_V1 = 334352940
@@ -150828,6 +151318,7 @@ class TargetTcpProxiesSetProxyHeaderRequest(proto.Message):
             PROXY_V1 (334352940):
                 No description available.
         """
+
         UNDEFINED_PROXY_HEADER = 0
         NONE = 2402104
         PROXY_V1 = 334352940
@@ -150944,6 +151435,7 @@ class TargetTcpProxy(proto.Message):
             INTERNAL_MANAGED (37350397):
                 No description available.
         """
+
         UNDEFINED_LOAD_BALANCING_SCHEME = 0
         EXTERNAL = 35607499
         EXTERNAL_MANAGED = 512006923
@@ -150962,6 +151454,7 @@ class TargetTcpProxy(proto.Message):
             PROXY_V1 (334352940):
                 No description available.
         """
+
         UNDEFINED_PROXY_HEADER = 0
         NONE = 2402104
         PROXY_V1 = 334352940
@@ -151295,6 +151788,7 @@ class TargetVpnGateway(proto.Message):
             READY (77848963):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         CREATING = 455564985
         DELETING = 528602024
@@ -154311,6 +154805,7 @@ class UpcomingMaintenance(proto.Message):
                 Maintenance due to planned update to the
                 instance.
         """
+
         UNDEFINED_MAINTENANCE_REASONS = 0
         FAILURE_DISK = 8573778
         FAILURE_GPU = 467876919
@@ -154345,6 +154840,7 @@ class UpcomingMaintenance(proto.Message):
                 Unknown maintenance status. Do not use this
                 value.
         """
+
         UNDEFINED_MAINTENANCE_STATUS = 0
         ONGOING = 473158491
         PENDING = 35394935
@@ -154369,6 +154865,7 @@ class UpcomingMaintenance(proto.Message):
                 Unscheduled maintenance (e.g. emergency
                 maintenance during uptime guarantee).
         """
+
         UNDEFINED_TYPE = 0
         MULTIPLE = 362714640
         SCHEDULED = 478400653
@@ -155207,6 +155704,7 @@ class UpdateInstanceRequest(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_MINIMAL_ACTION = 0
 
     class MostDisruptiveAllowedAction(proto.Enum):
@@ -155223,6 +155721,7 @@ class UpdateInstanceRequest(proto.Message):
                 A value indicating that the enum field is not
                 set.
         """
+
         UNDEFINED_MOST_DISRUPTIVE_ALLOWED_ACTION = 0
 
     instance: str = proto.Field(
@@ -157466,6 +157965,7 @@ class UrlMapsValidateRequest(proto.Message):
                 inference is not possible, EXTERNAL will be used
                 as the default type.
         """
+
         UNDEFINED_LOAD_BALANCING_SCHEMES = 0
         EXTERNAL = 35607499
         EXTERNAL_MANAGED = 512006923
@@ -157664,6 +158164,7 @@ class UsableSubnetwork(proto.Message):
                 addresses that are only accessible over the VPC
                 network.
         """
+
         UNDEFINED_IPV6_ACCESS_TYPE = 0
         EXTERNAL = 35607499
         INTERNAL = 279295677
@@ -157702,6 +158203,7 @@ class UsableSubnetwork(proto.Message):
                 Subnetwork used for Regional Envoy-based Load
                 Balancing.
         """
+
         UNDEFINED_PURPOSE = 0
         GLOBAL_MANAGED_PROXY = 236463602
         INTERNAL_HTTPS_LOAD_BALANCER = 248748889
@@ -157731,6 +158233,7 @@ class UsableSubnetwork(proto.Message):
                 The BACKUP subnet that could be promoted to
                 ACTIVE.
         """
+
         UNDEFINED_ROLE = 0
         ACTIVE = 314733318
         BACKUP = 341010882
@@ -157758,6 +158261,7 @@ class UsableSubnetwork(proto.Message):
                 New VMs in this subnet will only be assigned
                 IPv6 addresses.
         """
+
         UNDEFINED_STACK_TYPE = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
@@ -157798,12 +158302,12 @@ class UsableSubnetwork(proto.Message):
         number=3506294,
         optional=True,
     )
-    secondary_ip_ranges: MutableSequence[
-        "UsableSubnetworkSecondaryRange"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=136658915,
-        message="UsableSubnetworkSecondaryRange",
+    secondary_ip_ranges: MutableSequence["UsableSubnetworkSecondaryRange"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=136658915,
+            message="UsableSubnetworkSecondaryRange",
+        )
     )
     stack_type: str = proto.Field(
         proto.STRING,
@@ -158442,6 +158946,7 @@ class VmExtensionPolicy(proto.Message):
             STATE_UNSPECIFIED (470755401):
                 Default value. Do not use.
         """
+
         UNDEFINED_STATE = 0
         ACTIVE = 314733318
         DELETING = 528602024
@@ -158457,13 +158962,13 @@ class VmExtensionPolicy(proto.Message):
         number=422937596,
         optional=True,
     )
-    extension_policies: MutableMapping[
-        str, "VmExtensionPolicyExtensionPolicy"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=227761488,
-        message="VmExtensionPolicyExtensionPolicy",
+    extension_policies: MutableMapping[str, "VmExtensionPolicyExtensionPolicy"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=227761488,
+            message="VmExtensionPolicyExtensionPolicy",
+        )
     )
     global_resource_link: str = proto.Field(
         proto.STRING,
@@ -158475,12 +158980,12 @@ class VmExtensionPolicy(proto.Message):
         number=3355,
         optional=True,
     )
-    instance_selectors: MutableSequence[
-        "VmExtensionPolicyInstanceSelector"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=520298826,
-        message="VmExtensionPolicyInstanceSelector",
+    instance_selectors: MutableSequence["VmExtensionPolicyInstanceSelector"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=520298826,
+            message="VmExtensionPolicyInstanceSelector",
+        )
     )
     kind: str = proto.Field(
         proto.STRING,
@@ -158910,6 +159415,7 @@ class VpnGateway(proto.Message):
                 Every HA-VPN gateway interface is configured
                 with an IPv6 address.
         """
+
         UNDEFINED_GATEWAY_IP_VERSION = 0
         IPV4 = 2254341
         IPV6 = 2254343
@@ -158932,6 +159438,7 @@ class VpnGateway(proto.Message):
             IPV6_ONLY (79632100):
                 Enable VPN gateway with only IPv6 protocol.
         """
+
         UNDEFINED_STACK_TYPE = 0
         IPV4_IPV6 = 22197249
         IPV4_ONLY = 22373798
@@ -158997,12 +159504,12 @@ class VpnGateway(proto.Message):
         number=425908881,
         optional=True,
     )
-    vpn_interfaces: MutableSequence[
-        "VpnGatewayVpnGatewayInterface"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=91842181,
-        message="VpnGatewayVpnGatewayInterface",
+    vpn_interfaces: MutableSequence["VpnGatewayVpnGatewayInterface"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=91842181,
+            message="VpnGatewayVpnGatewayInterface",
+        )
     )
 
 
@@ -159172,12 +159679,12 @@ class VpnGatewayStatus(proto.Message):
             VpnGateway.
     """
 
-    vpn_connections: MutableSequence[
-        "VpnGatewayStatusVpnConnection"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=439334538,
-        message="VpnGatewayStatusVpnConnection",
+    vpn_connections: MutableSequence["VpnGatewayStatusVpnConnection"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=439334538,
+            message="VpnGatewayStatusVpnConnection",
+        )
     )
 
 
@@ -159229,6 +159736,7 @@ class VpnGatewayStatusHighAvailabilityRequirementState(proto.Message):
                 redundancy from the Cloud VPN gateway to the
                 peer gateway
         """
+
         UNDEFINED_STATE = 0
         CONNECTION_REDUNDANCY_MET = 505242907
         CONNECTION_REDUNDANCY_NOT_MET = 511863311
@@ -159245,6 +159753,7 @@ class VpnGatewayStatusHighAvailabilityRequirementState(proto.Message):
             INCOMPLETE_TUNNELS_COVERAGE (55917437):
                 No description available.
         """
+
         UNDEFINED_UNSATISFIED_REASON = 0
         INCOMPLETE_TUNNELS_COVERAGE = 55917437
 
@@ -159708,6 +160217,7 @@ class VpnTunnel(proto.Message):
                 HIGH: A VPN tunnel which can support up to 6
                 Gbps.
         """
+
         UNDEFINED_CAPACITY_TIER = 0
         DEFAULT = 115302945
         HIGH = 2217378
@@ -159789,6 +160299,7 @@ class VpnTunnel(proto.Message):
                 ForwardingRule and Route resources are needed to
                 setup VPN tunnel.
         """
+
         UNDEFINED_STATUS = 0
         ALLOCATING_RESOURCES = 320922816
         AUTHORIZATION_ERROR = 23580290
@@ -160493,6 +161004,7 @@ class Warning(proto.Message):
             UNREACHABLE (13328052):
                 A given scope cannot be reached.
         """
+
         UNDEFINED_CODE = 0
         CLEANUP_FAILED = 150308440
         DEPRECATED_RESOURCE_USED = 391835586
@@ -160666,6 +161178,7 @@ class Warnings(proto.Message):
             UNREACHABLE (13328052):
                 A given scope cannot be reached.
         """
+
         UNDEFINED_CODE = 0
         CLEANUP_FAILED = 150308440
         DEPRECATED_RESOURCE_USED = 391835586
@@ -161044,13 +161557,13 @@ class WireGroupEndpoint(proto.Message):
                - Value: an Interconnect object.
     """
 
-    interconnects: MutableMapping[
-        str, "WireGroupEndpointInterconnect"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=520187301,
-        message="WireGroupEndpointInterconnect",
+    interconnects: MutableMapping[str, "WireGroupEndpointInterconnect"] = (
+        proto.MapField(
+            proto.STRING,
+            proto.MESSAGE,
+            number=520187301,
+            message="WireGroupEndpointInterconnect",
+        )
     )
 
 
@@ -161281,6 +161794,7 @@ class WireGroupProperties(proto.Message):
                 A single pseudowire over two Interconnect
                 connections with no redundancy.
         """
+
         UNDEFINED_TYPE = 0
         BOX_AND_CROSS = 311344644
         REDUNDANT = 3891405
@@ -161416,6 +161930,7 @@ class WireProperties(proto.Message):
                 bandwidth from unused or underused wires to
                 other wires in the group.
         """
+
         UNDEFINED_BANDWIDTH_ALLOCATION = 0
         ALLOCATE_PER_WIRE = 358730057
         SHARED_WITH_WIRE_GROUP = 286454628
@@ -161441,6 +161956,7 @@ class WireProperties(proto.Message):
             NONE (2402104):
                 Default.
         """
+
         UNDEFINED_FAULT_RESPONSE = 0
         DISABLE_PORT = 287086488
         NONE = 2402104
@@ -161682,6 +162198,7 @@ class XpnResourceId(proto.Message):
             XPN_RESOURCE_TYPE_UNSPECIFIED (151607034):
                 No description available.
         """
+
         UNDEFINED_TYPE = 0
         PROJECT = 408671993
         XPN_RESOURCE_TYPE_UNSPECIFIED = 151607034
@@ -161771,6 +162288,7 @@ class Zone(proto.Message):
             UP (2715):
                 No description available.
         """
+
         UNDEFINED_STATUS = 0
         DOWN = 2104482
         UP = 2715
