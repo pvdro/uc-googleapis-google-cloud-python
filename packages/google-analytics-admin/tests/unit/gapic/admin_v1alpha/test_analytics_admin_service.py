@@ -22,17 +22,17 @@ try:
 except ImportError:  # pragma: NO COVER
     import mock
 
-from collections.abc import AsyncIterable, Iterable
 import json
 import math
+from collections.abc import AsyncIterable, Iterable, Mapping, Sequence
 
+import grpc
+import pytest
 from google.api_core import api_core_version
 from google.protobuf import json_format
-import grpc
 from grpc.experimental import aio
 from proto.marshal.rules import wrappers
 from proto.marshal.rules.dates import DurationRule, TimestampRule
-import pytest
 from requests import PreparedRequest, Request, Response
 from requests.sessions import Session
 
@@ -43,19 +43,24 @@ try:
 except ImportError:  # pragma: NO COVER
     HAS_GOOGLE_AUTH_AIO = False
 
-from google.api_core import gapic_v1, grpc_helpers, grpc_helpers_async, path_template
-from google.api_core import client_options
-from google.api_core import exceptions as core_exceptions
-from google.api_core import retry as retries
 import google.auth
-from google.auth import credentials as ga_credentials
-from google.auth.exceptions import MutualTLSChannelError
-from google.oauth2 import service_account
 import google.protobuf.duration_pb2 as duration_pb2  # type: ignore
 import google.protobuf.field_mask_pb2 as field_mask_pb2  # type: ignore
 import google.protobuf.timestamp_pb2 as timestamp_pb2  # type: ignore
 import google.protobuf.wrappers_pb2 as wrappers_pb2  # type: ignore
 import google.type.date_pb2 as date_pb2  # type: ignore
+from google.api_core import (
+    client_options,
+    gapic_v1,
+    grpc_helpers,
+    grpc_helpers_async,
+    path_template,
+)
+from google.api_core import exceptions as core_exceptions
+from google.api_core import retry as retries
+from google.auth import credentials as ga_credentials
+from google.auth.exceptions import MutualTLSChannelError
+from google.oauth2 import service_account
 
 from google.analytics.admin_v1alpha.services.analytics_admin_service import (
     AnalyticsAdminServiceAsyncClient,
@@ -63,6 +68,17 @@ from google.analytics.admin_v1alpha.services.analytics_admin_service import (
     pagers,
     transports,
 )
+from google.analytics.admin_v1alpha.types import (
+    access_report,
+    analytics_admin,
+    audience,
+    channel_group,
+    event_create_and_edit,
+    expanded_data_set,
+    resources,
+    subproperty_event_filter,
+)
+from google.analytics.admin_v1alpha.types import audience as gaa_audience
 from google.analytics.admin_v1alpha.types import channel_group as gaa_channel_group
 from google.analytics.admin_v1alpha.types import (
     expanded_data_set as gaa_expanded_data_set,
@@ -70,14 +86,6 @@ from google.analytics.admin_v1alpha.types import (
 from google.analytics.admin_v1alpha.types import (
     subproperty_event_filter as gaa_subproperty_event_filter,
 )
-from google.analytics.admin_v1alpha.types import access_report, analytics_admin
-from google.analytics.admin_v1alpha.types import audience
-from google.analytics.admin_v1alpha.types import audience as gaa_audience
-from google.analytics.admin_v1alpha.types import channel_group
-from google.analytics.admin_v1alpha.types import event_create_and_edit
-from google.analytics.admin_v1alpha.types import expanded_data_set
-from google.analytics.admin_v1alpha.types import resources
-from google.analytics.admin_v1alpha.types import subproperty_event_filter
 
 CRED_INFO_JSON = {
     "credential_source": "/path/to/file",
@@ -1013,10 +1021,9 @@ def test_analytics_admin_service_client_get_mtls_endpoint_and_cert_source(client
                             client_cert_source=mock_client_cert_source,
                             api_endpoint=mock_api_endpoint,
                         )
-                        (
-                            api_endpoint,
-                            cert_source,
-                        ) = client_class.get_mtls_endpoint_and_cert_source(options)
+                        api_endpoint, cert_source = (
+                            client_class.get_mtls_endpoint_and_cert_source(options)
+                        )
                         assert api_endpoint == mock_api_endpoint
                         assert cert_source is expected_cert_source
 
@@ -1061,10 +1068,9 @@ def test_analytics_admin_service_client_get_mtls_endpoint_and_cert_source(client
                             client_cert_source=mock_client_cert_source,
                             api_endpoint=mock_api_endpoint,
                         )
-                        (
-                            api_endpoint,
-                            cert_source,
-                        ) = client_class.get_mtls_endpoint_and_cert_source(options)
+                        api_endpoint, cert_source = (
+                            client_class.get_mtls_endpoint_and_cert_source(options)
+                        )
                         assert api_endpoint == mock_api_endpoint
                         assert cert_source is expected_cert_source
 
@@ -1100,10 +1106,9 @@ def test_analytics_admin_service_client_get_mtls_endpoint_and_cert_source(client
                 "google.auth.transport.mtls.default_client_cert_source",
                 return_value=mock_client_cert_source,
             ):
-                (
-                    api_endpoint,
-                    cert_source,
-                ) = client_class.get_mtls_endpoint_and_cert_source()
+                api_endpoint, cert_source = (
+                    client_class.get_mtls_endpoint_and_cert_source()
+                )
                 assert api_endpoint == client_class.DEFAULT_MTLS_ENDPOINT
                 assert cert_source == mock_client_cert_source
 
@@ -1363,9 +1368,7 @@ def test_analytics_admin_service_client_create_channel_credentials_file(
         google.auth, "load_credentials_from_file", autospec=True
     ) as load_creds, mock.patch.object(
         google.auth, "default", autospec=True
-    ) as adc, mock.patch.object(
-        grpc_helpers, "create_channel"
-    ) as create_channel:
+    ) as adc, mock.patch.object(grpc_helpers, "create_channel") as create_channel:
         creds = ga_credentials.AnonymousCredentials()
         file_creds = ga_credentials.AnonymousCredentials()
         load_creds.return_value = (file_creds, None)
@@ -3034,9 +3037,9 @@ def test_list_account_summaries_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_account_summaries
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_account_summaries] = (
+            mock_rpc
+        )
         request = {}
         client.list_account_summaries(request)
 
@@ -5146,9 +5149,9 @@ def test_create_firebase_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_firebase_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_firebase_link] = (
+            mock_rpc
+        )
         request = {}
         client.create_firebase_link(request)
 
@@ -5497,9 +5500,9 @@ def test_delete_firebase_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_firebase_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_firebase_link] = (
+            mock_rpc
+        )
         request = {}
         client.delete_firebase_link(request)
 
@@ -5832,9 +5835,9 @@ def test_list_firebase_links_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_firebase_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_firebase_links] = (
+            mock_rpc
+        )
         request = {}
         client.list_firebase_links(request)
 
@@ -6378,9 +6381,9 @@ def test_get_global_site_tag_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_global_site_tag
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_global_site_tag] = (
+            mock_rpc
+        )
         request = {}
         client.get_global_site_tag(request)
 
@@ -6729,9 +6732,9 @@ def test_create_google_ads_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_google_ads_link] = (
+            mock_rpc
+        )
         request = {}
         client.create_google_ads_link(request)
 
@@ -7090,9 +7093,9 @@ def test_update_google_ads_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_google_ads_link] = (
+            mock_rpc
+        )
         request = {}
         client.update_google_ads_link(request)
 
@@ -7446,9 +7449,9 @@ def test_delete_google_ads_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_google_ads_link] = (
+            mock_rpc
+        )
         request = {}
         client.delete_google_ads_link(request)
 
@@ -7782,9 +7785,9 @@ def test_list_google_ads_links_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_google_ads_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_google_ads_links] = (
+            mock_rpc
+        )
         request = {}
         client.list_google_ads_links(request)
 
@@ -14834,9 +14837,9 @@ def test_get_conversion_event_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_conversion_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_conversion_event] = (
+            mock_rpc
+        )
         request = {}
         client.get_conversion_event(request)
 
@@ -15521,9 +15524,9 @@ def test_list_conversion_events_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_conversion_events
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_conversion_events] = (
+            mock_rpc
+        )
         request = {}
         client.list_conversion_events(request)
 
@@ -16067,9 +16070,9 @@ def test_create_key_event_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_key_event] = (
+            mock_rpc
+        )
         request = {}
         client.create_key_event(request)
 
@@ -16410,9 +16413,9 @@ def test_update_key_event_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_key_event] = (
+            mock_rpc
+        )
         request = {}
         client.update_key_event(request)
 
@@ -17081,9 +17084,9 @@ def test_delete_key_event_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_key_event] = (
+            mock_rpc
+        )
         request = {}
         client.delete_key_event(request)
 
@@ -22861,9 +22864,9 @@ def test_list_custom_dimensions_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_custom_dimensions
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_custom_dimensions] = (
+            mock_rpc
+        )
         request = {}
         client.list_custom_dimensions(request)
 
@@ -23746,9 +23749,9 @@ def test_get_custom_dimension_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_custom_dimension
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_custom_dimension] = (
+            mock_rpc
+        )
         request = {}
         client.get_custom_dimension(request)
 
@@ -24114,9 +24117,9 @@ def test_create_custom_metric_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_custom_metric] = (
+            mock_rpc
+        )
         request = {}
         client.create_custom_metric(request)
 
@@ -24494,9 +24497,9 @@ def test_update_custom_metric_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_custom_metric] = (
+            mock_rpc
+        )
         request = {}
         client.update_custom_metric(request)
 
@@ -24864,9 +24867,9 @@ def test_list_custom_metrics_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_custom_metrics
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_custom_metrics] = (
+            mock_rpc
+        )
         request = {}
         client.list_custom_metrics(request)
 
@@ -25406,9 +25409,9 @@ def test_archive_custom_metric_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.archive_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.archive_custom_metric] = (
+            mock_rpc
+        )
         request = {}
         client.archive_custom_metric(request)
 
@@ -25753,9 +25756,9 @@ def test_get_custom_metric_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_custom_metric] = (
+            mock_rpc
+        )
         request = {}
         client.get_custom_metric(request)
 
@@ -26854,9 +26857,9 @@ def test_create_data_stream_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_data_stream] = (
+            mock_rpc
+        )
         request = {}
         client.create_data_stream(request)
 
@@ -27231,9 +27234,9 @@ def test_delete_data_stream_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_data_stream] = (
+            mock_rpc
+        )
         request = {}
         client.delete_data_stream(request)
 
@@ -27564,9 +27567,9 @@ def test_update_data_stream_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_data_stream] = (
+            mock_rpc
+        )
         request = {}
         client.update_data_stream(request)
 
@@ -27944,9 +27947,9 @@ def test_list_data_streams_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_data_streams
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_data_streams] = (
+            mock_rpc
+        )
         request = {}
         client.list_data_streams(request)
 
@@ -30387,9 +30390,9 @@ def test_archive_audience_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.archive_audience
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.archive_audience] = (
+            mock_rpc
+        )
         request = {}
         client.archive_audience(request)
 
@@ -30634,9 +30637,9 @@ def test_get_search_ads360_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_search_ads360_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_search_ads360_link] = (
+            mock_rpc
+        )
         request = {}
         client.get_search_ads360_link(request)
 
@@ -33350,9 +33353,9 @@ def test_run_access_report_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.run_access_report
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.run_access_report] = (
+            mock_rpc
+        )
         request = {}
         client.run_access_report(request)
 
@@ -33609,9 +33612,9 @@ def test_create_access_binding_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_access_binding] = (
+            mock_rpc
+        )
         request = {}
         client.create_access_binding(request)
 
@@ -33966,9 +33969,9 @@ def test_get_access_binding_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_access_binding] = (
+            mock_rpc
+        )
         request = {}
         client.get_access_binding(request)
 
@@ -34310,9 +34313,9 @@ def test_update_access_binding_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_access_binding] = (
+            mock_rpc
+        )
         request = {}
         client.update_access_binding(request)
 
@@ -34652,9 +34655,9 @@ def test_delete_access_binding_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_access_binding] = (
+            mock_rpc
+        )
         request = {}
         client.delete_access_binding(request)
 
@@ -34987,9 +34990,9 @@ def test_list_access_bindings_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_access_bindings
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_access_bindings] = (
+            mock_rpc
+        )
         request = {}
         client.list_access_bindings(request)
 
@@ -36540,9 +36543,9 @@ def test_get_expanded_data_set_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_expanded_data_set
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_expanded_data_set] = (
+            mock_rpc
+        )
         request = {}
         client.get_expanded_data_set(request)
 
@@ -38508,9 +38511,9 @@ def test_get_channel_group_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_channel_group] = (
+            mock_rpc
+        )
         request = {}
         client.get_channel_group(request)
 
@@ -38859,9 +38862,9 @@ def test_list_channel_groups_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_channel_groups
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_channel_groups] = (
+            mock_rpc
+        )
         request = {}
         client.list_channel_groups(request)
 
@@ -39411,9 +39414,9 @@ def test_create_channel_group_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_channel_group] = (
+            mock_rpc
+        )
         request = {}
         client.create_channel_group(request)
 
@@ -39775,9 +39778,9 @@ def test_update_channel_group_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_channel_group] = (
+            mock_rpc
+        )
         request = {}
         client.update_channel_group(request)
 
@@ -40132,9 +40135,9 @@ def test_delete_channel_group_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_channel_group] = (
+            mock_rpc
+        )
         request = {}
         client.delete_channel_group(request)
 
@@ -40482,9 +40485,9 @@ def test_create_big_query_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_big_query_link] = (
+            mock_rpc
+        )
         request = {}
         client.create_big_query_link(request)
 
@@ -40866,9 +40869,9 @@ def test_get_big_query_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_big_query_link] = (
+            mock_rpc
+        )
         request = {}
         client.get_big_query_link(request)
 
@@ -41225,9 +41228,9 @@ def test_list_big_query_links_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_big_query_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_big_query_links] = (
+            mock_rpc
+        )
         request = {}
         client.list_big_query_links(request)
 
@@ -41767,9 +41770,9 @@ def test_delete_big_query_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_big_query_link] = (
+            mock_rpc
+        )
         request = {}
         client.delete_big_query_link(request)
 
@@ -42113,9 +42116,9 @@ def test_update_big_query_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_big_query_link] = (
+            mock_rpc
+        )
         request = {}
         client.update_big_query_link(request)
 
@@ -43261,9 +43264,9 @@ def test_get_ad_sense_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_ad_sense_link] = (
+            mock_rpc
+        )
         request = {}
         client.get_ad_sense_link(request)
 
@@ -43606,9 +43609,9 @@ def test_create_ad_sense_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_ad_sense_link] = (
+            mock_rpc
+        )
         request = {}
         client.create_ad_sense_link(request)
 
@@ -43957,9 +43960,9 @@ def test_delete_ad_sense_link_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_ad_sense_link] = (
+            mock_rpc
+        )
         request = {}
         client.delete_ad_sense_link(request)
 
@@ -44292,9 +44295,9 @@ def test_list_ad_sense_links_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_ad_sense_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_ad_sense_links] = (
+            mock_rpc
+        )
         request = {}
         client.list_ad_sense_links(request)
 
@@ -44841,9 +44844,9 @@ def test_get_event_create_rule_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_event_create_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_event_create_rule] = (
+            mock_rpc
+        )
         request = {}
         client.get_event_create_rule(request)
 
@@ -46791,9 +46794,9 @@ def test_get_event_edit_rule_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_event_edit_rule] = (
+            mock_rpc
+        )
         request = {}
         client.get_event_edit_rule(request)
 
@@ -47140,9 +47143,9 @@ def test_list_event_edit_rules_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_event_edit_rules
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_event_edit_rules] = (
+            mock_rpc
+        )
         request = {}
         client.list_event_edit_rules(request)
 
@@ -47691,9 +47694,9 @@ def test_create_event_edit_rule_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_event_edit_rule] = (
+            mock_rpc
+        )
         request = {}
         client.create_event_edit_rule(request)
 
@@ -48048,9 +48051,9 @@ def test_update_event_edit_rule_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_event_edit_rule] = (
+            mock_rpc
+        )
         request = {}
         client.update_event_edit_rule(request)
 
@@ -48402,9 +48405,9 @@ def test_delete_event_edit_rule_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_event_edit_rule] = (
+            mock_rpc
+        )
         request = {}
         client.delete_event_edit_rule(request)
 
@@ -49717,9 +49720,9 @@ def test_get_calculated_metric_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_calculated_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_calculated_metric] = (
+            mock_rpc
+        )
         request = {}
         client.get_calculated_metric(request)
 
@@ -51735,9 +51738,9 @@ def test_create_rollup_property_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_rollup_property
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_rollup_property] = (
+            mock_rpc
+        )
         request = {}
         client.create_rollup_property(request)
 
@@ -53509,9 +53512,9 @@ def test_provision_subproperty_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.provision_subproperty
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.provision_subproperty] = (
+            mock_rpc
+        )
         request = {}
         client.provision_subproperty(request)
 
@@ -57668,9 +57671,9 @@ def test_submit_user_deletion_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.submit_user_deletion
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.submit_user_deletion] = (
+            mock_rpc
+        )
         request = {}
         client.submit_user_deletion(request)
 
@@ -60233,9 +60236,9 @@ def test_list_account_summaries_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_account_summaries
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_account_summaries] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_account_summaries(request)
@@ -61255,9 +61258,9 @@ def test_create_firebase_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_firebase_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_firebase_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_firebase_link(request)
@@ -61447,9 +61450,9 @@ def test_delete_firebase_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_firebase_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_firebase_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_firebase_link(request)
@@ -61623,9 +61626,9 @@ def test_list_firebase_links_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_firebase_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_firebase_links] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_firebase_links(request)
@@ -61882,9 +61885,9 @@ def test_get_global_site_tag_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_global_site_tag
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_global_site_tag] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_global_site_tag(request)
@@ -62067,9 +62070,9 @@ def test_create_google_ads_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_google_ads_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_google_ads_link(request)
@@ -62260,9 +62263,9 @@ def test_update_google_ads_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_google_ads_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_google_ads_link(request)
@@ -62445,9 +62448,9 @@ def test_delete_google_ads_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_google_ads_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_google_ads_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_google_ads_link(request)
@@ -62622,9 +62625,9 @@ def test_list_google_ads_links_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_google_ads_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_google_ads_links] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_google_ads_links(request)
@@ -66294,9 +66297,9 @@ def test_get_conversion_event_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_conversion_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_conversion_event] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_conversion_event(request)
@@ -66655,9 +66658,9 @@ def test_list_conversion_events_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_conversion_events
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_conversion_events] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_conversion_events(request)
@@ -66913,9 +66916,9 @@ def test_create_key_event_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_key_event] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_key_event(request)
@@ -67103,9 +67106,9 @@ def test_update_key_event_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_key_event] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_key_event(request)
@@ -67468,9 +67471,9 @@ def test_delete_key_event_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_key_event
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_key_event] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_key_event(request)
@@ -70497,9 +70500,9 @@ def test_list_custom_dimensions_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_custom_dimensions
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_custom_dimensions] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_custom_dimensions(request)
@@ -70936,9 +70939,9 @@ def test_get_custom_dimension_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_custom_dimension
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_custom_dimension] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_custom_dimension(request)
@@ -71118,9 +71121,9 @@ def test_create_custom_metric_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_custom_metric] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_custom_metric(request)
@@ -71310,9 +71313,9 @@ def test_update_custom_metric_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_custom_metric] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_custom_metric(request)
@@ -71494,9 +71497,9 @@ def test_list_custom_metrics_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_custom_metrics
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_custom_metrics] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_custom_metrics(request)
@@ -71754,9 +71757,9 @@ def test_archive_custom_metric_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.archive_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.archive_custom_metric] = (
+            mock_rpc
+        )
 
         request = {}
         client.archive_custom_metric(request)
@@ -71930,9 +71933,9 @@ def test_get_custom_metric_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_custom_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_custom_metric] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_custom_metric(request)
@@ -72491,9 +72494,9 @@ def test_create_data_stream_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_data_stream] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_data_stream(request)
@@ -72691,9 +72694,9 @@ def test_delete_data_stream_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_data_stream] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_data_stream(request)
@@ -72867,9 +72870,9 @@ def test_update_data_stream_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_data_stream
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_data_stream] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_data_stream(request)
@@ -73057,9 +73060,9 @@ def test_list_data_streams_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_data_streams
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_data_streams] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_data_streams(request)
@@ -74297,9 +74300,9 @@ def test_archive_audience_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.archive_audience
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.archive_audience] = (
+            mock_rpc
+        )
 
         request = {}
         client.archive_audience(request)
@@ -74420,9 +74423,9 @@ def test_get_search_ads360_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_search_ads360_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_search_ads360_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_search_ads360_link(request)
@@ -75798,9 +75801,9 @@ def test_run_access_report_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.run_access_report
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.run_access_report] = (
+            mock_rpc
+        )
 
         request = {}
         client.run_access_report(request)
@@ -75839,9 +75842,9 @@ def test_create_access_binding_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_access_binding] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_access_binding(request)
@@ -76031,9 +76034,9 @@ def test_get_access_binding_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_access_binding] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_access_binding(request)
@@ -76213,9 +76216,9 @@ def test_update_access_binding_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_access_binding] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_access_binding(request)
@@ -76394,9 +76397,9 @@ def test_delete_access_binding_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_access_binding
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_access_binding] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_access_binding(request)
@@ -76570,9 +76573,9 @@ def test_list_access_bindings_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_access_bindings
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_access_bindings] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_access_bindings(request)
@@ -77383,9 +77386,9 @@ def test_get_expanded_data_set_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_expanded_data_set
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_expanded_data_set] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_expanded_data_set(request)
@@ -78389,9 +78392,9 @@ def test_get_channel_group_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_channel_group] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_channel_group(request)
@@ -78570,9 +78573,9 @@ def test_list_channel_groups_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_channel_groups
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_channel_groups] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_channel_groups(request)
@@ -78829,9 +78832,9 @@ def test_create_channel_group_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_channel_group] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_channel_group(request)
@@ -79021,9 +79024,9 @@ def test_update_channel_group_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_channel_group] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_channel_group(request)
@@ -79213,9 +79216,9 @@ def test_delete_channel_group_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_channel_group
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_channel_group] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_channel_group(request)
@@ -79390,9 +79393,9 @@ def test_create_big_query_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_big_query_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_big_query_link(request)
@@ -79582,9 +79585,9 @@ def test_get_big_query_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_big_query_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_big_query_link(request)
@@ -79763,9 +79766,9 @@ def test_list_big_query_links_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_big_query_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_big_query_links] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_big_query_links(request)
@@ -80023,9 +80026,9 @@ def test_delete_big_query_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_big_query_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_big_query_link(request)
@@ -80200,9 +80203,9 @@ def test_update_big_query_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_big_query_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_big_query_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_big_query_link(request)
@@ -80782,9 +80785,9 @@ def test_get_ad_sense_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_ad_sense_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_ad_sense_link(request)
@@ -80963,9 +80966,9 @@ def test_create_ad_sense_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_ad_sense_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_ad_sense_link(request)
@@ -81155,9 +81158,9 @@ def test_delete_ad_sense_link_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_ad_sense_link
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_ad_sense_link] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_ad_sense_link(request)
@@ -81331,9 +81334,9 @@ def test_list_ad_sense_links_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_ad_sense_links
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_ad_sense_links] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_ad_sense_links(request)
@@ -81591,9 +81594,9 @@ def test_get_event_create_rule_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_event_create_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_event_create_rule] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_event_create_rule(request)
@@ -82607,9 +82610,9 @@ def test_get_event_edit_rule_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_event_edit_rule] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_event_edit_rule(request)
@@ -82792,9 +82795,9 @@ def test_list_event_edit_rules_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.list_event_edit_rules
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.list_event_edit_rules] = (
+            mock_rpc
+        )
 
         request = {}
         client.list_event_edit_rules(request)
@@ -83053,9 +83056,9 @@ def test_create_event_edit_rule_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_event_edit_rule] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_event_edit_rule(request)
@@ -83247,9 +83250,9 @@ def test_update_event_edit_rule_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.update_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.update_event_edit_rule] = (
+            mock_rpc
+        )
 
         request = {}
         client.update_event_edit_rule(request)
@@ -83442,9 +83445,9 @@ def test_delete_event_edit_rule_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.delete_event_edit_rule
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.delete_event_edit_rule] = (
+            mock_rpc
+        )
 
         request = {}
         client.delete_event_edit_rule(request)
@@ -84139,9 +84142,9 @@ def test_get_calculated_metric_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.get_calculated_metric
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.get_calculated_metric] = (
+            mock_rpc
+        )
 
         request = {}
         client.get_calculated_metric(request)
@@ -85172,9 +85175,9 @@ def test_create_rollup_property_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.create_rollup_property
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.create_rollup_property] = (
+            mock_rpc
+        )
 
         request = {}
         client.create_rollup_property(request)
@@ -86138,9 +86141,9 @@ def test_provision_subproperty_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.provision_subproperty
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.provision_subproperty] = (
+            mock_rpc
+        )
 
         request = {}
         client.provision_subproperty(request)
@@ -88337,9 +88340,9 @@ def test_submit_user_deletion_rest_use_cached_wrapped_rpc():
         mock_rpc.return_value.name = (
             "foo"  # operation_request.operation in compute client(s) expect a string.
         )
-        client._transport._wrapped_methods[
-            client._transport.submit_user_deletion
-        ] = mock_rpc
+        client._transport._wrapped_methods[client._transport.submit_user_deletion] = (
+            mock_rpc
+        )
 
         request = {}
         client.submit_user_deletion(request)
