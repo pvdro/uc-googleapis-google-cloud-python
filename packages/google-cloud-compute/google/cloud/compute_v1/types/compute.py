@@ -727,6 +727,8 @@ __protobuf__ = proto.module(
         "InstanceAggregatedList",
         "InstanceConsumptionData",
         "InstanceConsumptionInfo",
+        "InstanceFlexibilityPolicy",
+        "InstanceFlexibilityPolicyInstanceSelection",
         "InstanceGroup",
         "InstanceGroupAggregatedList",
         "InstanceGroupList",
@@ -22069,6 +22071,11 @@ class BulkInsertInstanceResource(proto.Message):
             The maximum number of instances to create.
 
             This field is a member of `oneof`_ ``_count``.
+        instance_flexibility_policy (google.cloud.compute_v1.types.InstanceFlexibilityPolicy):
+            A flexible specification of machine type of
+            instances to create.
+
+            This field is a member of `oneof`_ ``_instance_flexibility_policy``.
         instance_properties (google.cloud.compute_v1.types.InstanceProperties):
             The instance properties defining the VM
             instances to be created. Required if
@@ -22138,6 +22145,12 @@ class BulkInsertInstanceResource(proto.Message):
         proto.INT64,
         number=94851343,
         optional=True,
+    )
+    instance_flexibility_policy: "InstanceFlexibilityPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=26937090,
+        optional=True,
+        message="InstanceFlexibilityPolicy",
     )
     instance_properties: "InstanceProperties" = proto.Field(
         proto.MESSAGE,
@@ -53515,6 +53528,83 @@ class InstanceConsumptionInfo(proto.Message):
     )
 
 
+class InstanceFlexibilityPolicy(proto.Message):
+    r"""A flexible specification of machine types for instances to
+    create.
+
+    Attributes:
+        instance_selections (MutableMapping[str, google.cloud.compute_v1.types.InstanceFlexibilityPolicyInstanceSelection]):
+            Specification of alternative, flexible
+            instance subsets. One of them will be selected
+            to create the instances based on various
+            criteria, like:
+
+            - ranks,
+            - location policy,
+            - current capacity,
+            - available reservations (you can specify
+              affinity in InstanceProperties),
+            - SWAN/GOOSE limitations.
+            Key is an arbitrary, unique RFC1035 string that
+            identifies the instance selection.
+    """
+
+    instance_selections: MutableMapping[
+        str, "InstanceFlexibilityPolicyInstanceSelection"
+    ] = proto.MapField(
+        proto.STRING,
+        proto.MESSAGE,
+        number=22954577,
+        message="InstanceFlexibilityPolicyInstanceSelection",
+    )
+
+
+class InstanceFlexibilityPolicyInstanceSelection(proto.Message):
+    r"""Specification of machine type to use. Every position inside this
+    message is an alternative. The count specified in the shape
+    flexibility must not exceed the number of entries in
+    per_instance_properties or the capacity of the name_pattern, if
+    used.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        disks (MutableSequence[google.cloud.compute_v1.types.AttachedDisk]):
+            Disks to be attached to the instances created
+            from in this selection. They override the disks
+            specified in the instance properties.
+        machine_types (MutableSequence[str]):
+            Alternative machine types to use for instances that are
+            created from these properties. This field only accepts a
+            machine type names, for example ``n2-standard-4`` and not
+            URLs or partial URLs.
+        rank (int):
+            Rank when prioritizing the shape
+            flexibilities. The instance selections with rank
+            are considered first, in the ascending order of
+            the rank.
+            If not set, defaults to 0.
+
+            This field is a member of `oneof`_ ``_rank``.
+    """
+
+    disks: MutableSequence["AttachedDisk"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=95594102,
+        message="AttachedDisk",
+    )
+    machine_types: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=79720065,
+    )
+    rank: int = proto.Field(
+        proto.INT64,
+        number=3492908,
+        optional=True,
+    )
+
+
 class InstanceGroup(proto.Message):
     r"""Represents an Instance Group resource.
 
@@ -58161,7 +58251,7 @@ class InstancesReportHostAsFaultyRequestFaultReason(proto.Message):
             SILENT_DATA_CORRUPTION (111360678):
                 No description available.
             UNRECOVERABLE_GPU_ERROR (363710747):
-                No description available.
+                Unrecoverable GPU error identified by an XID
         """
 
         UNDEFINED_BEHAVIOR = 0
@@ -59794,6 +59884,7 @@ class InterconnectAttachment(proto.Message):
                - BPS_20G: 20 Gbit/s
                - BPS_50G: 50 Gbit/s
                - BPS_100G: 100 Gbit/s
+               - BPS_400G: 400 Gbit/s
 
             Check the Bandwidth enum for the list of possible values.
 
@@ -60238,6 +60329,7 @@ class InterconnectAttachment(proto.Message):
            - BPS_20G: 20 Gbit/s
            - BPS_50G: 50 Gbit/s
            - BPS_100G: 100 Gbit/s
+           - BPS_400G: 400 Gbit/s
 
         Values:
             UNDEFINED_BANDWIDTH (0):
@@ -60259,6 +60351,8 @@ class InterconnectAttachment(proto.Message):
                 2 Gbit/s
             BPS_300M (49607540):
                 300 Mbit/s
+            BPS_400G (49637325):
+                400 Gbit/s
             BPS_400M (49637331):
                 400 Mbit/s
             BPS_500M (49667122):
@@ -60280,6 +60374,7 @@ class InterconnectAttachment(proto.Message):
         BPS_20G = 278693967
         BPS_2G = 355358479
         BPS_300M = 49607540
+        BPS_400G = 49637325
         BPS_400M = 49637331
         BPS_500M = 49667122
         BPS_50G = 278696850
