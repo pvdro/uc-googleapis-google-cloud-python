@@ -223,6 +223,9 @@ __protobuf__ = proto.module(
         "BundledLocalSsds",
         "CacheInvalidationRule",
         "CacheKeyPolicy",
+        "CachePolicy",
+        "CachePolicyCacheKeyPolicy",
+        "CachePolicyNegativeCachingPolicy",
         "CalendarModeAdviceRequest",
         "CalendarModeAdviceResponse",
         "CalendarModeAdviceRpcRequest",
@@ -294,6 +297,7 @@ __protobuf__ = proto.module(
         "DeleteInstanceTemplateRequest",
         "DeleteInstancesInstanceGroupManagerRequest",
         "DeleteInstancesRegionInstanceGroupManagerRequest",
+        "DeleteInstantSnapshotGroupRequest",
         "DeleteInstantSnapshotRequest",
         "DeleteInterconnectAttachmentGroupRequest",
         "DeleteInterconnectAttachmentRequest",
@@ -328,6 +332,7 @@ __protobuf__ = proto.module(
         "DeleteRegionInstanceGroupManagerRequest",
         "DeleteRegionInstanceGroupManagerResizeRequestRequest",
         "DeleteRegionInstanceTemplateRequest",
+        "DeleteRegionInstantSnapshotGroupRequest",
         "DeleteRegionInstantSnapshotRequest",
         "DeleteRegionMultiMigRequest",
         "DeleteRegionNetworkEndpointGroupRequest",
@@ -424,6 +429,7 @@ __protobuf__ = proto.module(
         "ExternalVpnGateway",
         "ExternalVpnGatewayInterface",
         "ExternalVpnGatewayList",
+        "ExternalVpnGatewayParams",
         "FileContentBuffer",
         "Firewall",
         "FirewallList",
@@ -514,6 +520,7 @@ __protobuf__ = proto.module(
         "GetIamPolicyImageRequest",
         "GetIamPolicyInstanceRequest",
         "GetIamPolicyInstanceTemplateRequest",
+        "GetIamPolicyInstantSnapshotGroupRequest",
         "GetIamPolicyInstantSnapshotRequest",
         "GetIamPolicyInterconnectAttachmentGroupRequest",
         "GetIamPolicyInterconnectGroupRequest",
@@ -526,6 +533,7 @@ __protobuf__ = proto.module(
         "GetIamPolicyRegionBackendBucketRequest",
         "GetIamPolicyRegionBackendServiceRequest",
         "GetIamPolicyRegionDiskRequest",
+        "GetIamPolicyRegionInstantSnapshotGroupRequest",
         "GetIamPolicyRegionInstantSnapshotRequest",
         "GetIamPolicyRegionNetworkFirewallPolicyRequest",
         "GetIamPolicyRegionSnapshotRequest",
@@ -545,6 +553,7 @@ __protobuf__ = proto.module(
         "GetInstanceRequest",
         "GetInstanceSettingRequest",
         "GetInstanceTemplateRequest",
+        "GetInstantSnapshotGroupRequest",
         "GetInstantSnapshotRequest",
         "GetInterconnectAttachmentGroupRequest",
         "GetInterconnectAttachmentRequest",
@@ -595,6 +604,7 @@ __protobuf__ = proto.module(
         "GetRegionInstanceGroupManagerResizeRequestRequest",
         "GetRegionInstanceGroupRequest",
         "GetRegionInstanceTemplateRequest",
+        "GetRegionInstantSnapshotGroupRequest",
         "GetRegionInstantSnapshotRequest",
         "GetRegionMultiMigMemberRequest",
         "GetRegionMultiMigRequest",
@@ -615,6 +625,7 @@ __protobuf__ = proto.module(
         "GetRegionUrlMapRequest",
         "GetReservationBlockRequest",
         "GetReservationRequest",
+        "GetReservationSlotRequest",
         "GetReservationSubBlockRequest",
         "GetResourcePolicyRequest",
         "GetRolloutPlanRequest",
@@ -747,6 +758,7 @@ __protobuf__ = proto.module(
         "InsertInstanceGroupRequest",
         "InsertInstanceRequest",
         "InsertInstanceTemplateRequest",
+        "InsertInstantSnapshotGroupRequest",
         "InsertInstantSnapshotRequest",
         "InsertInterconnectAttachmentGroupRequest",
         "InsertInterconnectAttachmentRequest",
@@ -778,6 +790,7 @@ __protobuf__ = proto.module(
         "InsertRegionInstanceGroupManagerRequest",
         "InsertRegionInstanceGroupManagerResizeRequestRequest",
         "InsertRegionInstanceTemplateRequest",
+        "InsertRegionInstantSnapshotGroupRequest",
         "InsertRegionInstantSnapshotRequest",
         "InsertRegionMultiMigRequest",
         "InsertRegionNetworkEndpointGroupRequest",
@@ -821,6 +834,8 @@ __protobuf__ = proto.module(
         "InstanceAggregatedList",
         "InstanceConsumptionData",
         "InstanceConsumptionInfo",
+        "InstanceFlexibilityPolicy",
+        "InstanceFlexibilityPolicyInstanceSelection",
         "InstanceGroup",
         "InstanceGroupAggregatedList",
         "InstanceGroupList",
@@ -846,6 +861,7 @@ __protobuf__ = proto.module(
         "InstanceGroupManagerStatusAllInstancesConfig",
         "InstanceGroupManagerStatusBulkInstanceOperation",
         "InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck",
+        "InstanceGroupManagerStatusInstanceStatusSummary",
         "InstanceGroupManagerStatusStateful",
         "InstanceGroupManagerStatusStatefulPerInstanceConfigs",
         "InstanceGroupManagerStatusVersionTarget",
@@ -917,7 +933,12 @@ __protobuf__ = proto.module(
         "InstancesStartWithEncryptionKeyRequest",
         "InstantSnapshot",
         "InstantSnapshotAggregatedList",
+        "InstantSnapshotGroup",
+        "InstantSnapshotGroupParameters",
+        "InstantSnapshotGroupResourceStatus",
+        "InstantSnapshotGroupSourceInfo",
         "InstantSnapshotList",
+        "InstantSnapshotParams",
         "InstantSnapshotResourceStatus",
         "InstantSnapshotsScopedList",
         "Int64RangeMatch",
@@ -1043,6 +1064,8 @@ __protobuf__ = proto.module(
         "ListInstancesInstanceGroupsRequest",
         "ListInstancesRegionInstanceGroupsRequest",
         "ListInstancesRequest",
+        "ListInstantSnapshotGroups",
+        "ListInstantSnapshotGroupsRequest",
         "ListInstantSnapshotsRequest",
         "ListInterconnectAttachmentGroupsRequest",
         "ListInterconnectAttachmentsRequest",
@@ -1093,6 +1116,7 @@ __protobuf__ = proto.module(
         "ListRegionInstanceGroupManagersRequest",
         "ListRegionInstanceGroupsRequest",
         "ListRegionInstanceTemplatesRequest",
+        "ListRegionInstantSnapshotGroupsRequest",
         "ListRegionInstantSnapshotsRequest",
         "ListRegionMultiMigMembersRequest",
         "ListRegionMultiMigsRequest",
@@ -1112,6 +1136,7 @@ __protobuf__ = proto.module(
         "ListRegionZonesRequest",
         "ListRegionsRequest",
         "ListReservationBlocksRequest",
+        "ListReservationSlotsRequest",
         "ListReservationSubBlocksRequest",
         "ListReservationsRequest",
         "ListResourcePoliciesRequest",
@@ -1156,6 +1181,7 @@ __protobuf__ = proto.module(
         "LocationPolicyLocationConstraints",
         "MachineImage",
         "MachineImageList",
+        "MachineImageParams",
         "MachineType",
         "MachineTypeAggregatedList",
         "MachineTypeList",
@@ -1488,6 +1514,11 @@ __protobuf__ = proto.module(
         "ReservationBlocksGetResponse",
         "ReservationBlocksListResponse",
         "ReservationList",
+        "ReservationSlot",
+        "ReservationSlotPhysicalTopology",
+        "ReservationSlotStatus",
+        "ReservationSlotsGetResponse",
+        "ReservationSlotsListResponse",
         "ReservationSubBlock",
         "ReservationSubBlockHealthInfo",
         "ReservationSubBlockPhysicalTopology",
@@ -1667,6 +1698,7 @@ __protobuf__ = proto.module(
         "SetIamPolicyImageRequest",
         "SetIamPolicyInstanceRequest",
         "SetIamPolicyInstanceTemplateRequest",
+        "SetIamPolicyInstantSnapshotGroupRequest",
         "SetIamPolicyInstantSnapshotRequest",
         "SetIamPolicyInterconnectAttachmentGroupRequest",
         "SetIamPolicyInterconnectGroupRequest",
@@ -1679,6 +1711,7 @@ __protobuf__ = proto.module(
         "SetIamPolicyRegionBackendBucketRequest",
         "SetIamPolicyRegionBackendServiceRequest",
         "SetIamPolicyRegionDiskRequest",
+        "SetIamPolicyRegionInstantSnapshotGroupRequest",
         "SetIamPolicyRegionInstantSnapshotRequest",
         "SetIamPolicyRegionNetworkFirewallPolicyRequest",
         "SetIamPolicyRegionSnapshotRequest",
@@ -1882,6 +1915,7 @@ __protobuf__ = proto.module(
         "TargetVpnGateway",
         "TargetVpnGatewayAggregatedList",
         "TargetVpnGatewayList",
+        "TargetVpnGatewayParams",
         "TargetVpnGatewaysScopedList",
         "TestFailure",
         "TestIamPermissionsAddressRequest",
@@ -1901,6 +1935,7 @@ __protobuf__ = proto.module(
         "TestIamPermissionsInstanceGroupRequest",
         "TestIamPermissionsInstanceRequest",
         "TestIamPermissionsInstanceTemplateRequest",
+        "TestIamPermissionsInstantSnapshotGroupRequest",
         "TestIamPermissionsInstantSnapshotRequest",
         "TestIamPermissionsInterconnectAttachmentGroupRequest",
         "TestIamPermissionsInterconnectAttachmentRequest",
@@ -1928,6 +1963,7 @@ __protobuf__ = proto.module(
         "TestIamPermissionsRegionHealthSourceRequest",
         "TestIamPermissionsRegionInstanceGroupManagerRequest",
         "TestIamPermissionsRegionInstanceGroupRequest",
+        "TestIamPermissionsRegionInstantSnapshotGroupRequest",
         "TestIamPermissionsRegionInstantSnapshotRequest",
         "TestIamPermissionsRegionNetworkFirewallPolicyRequest",
         "TestIamPermissionsRegionNotificationEndpointRequest",
@@ -1992,6 +2028,7 @@ __protobuf__ = proto.module(
         "UpdateRegionInstanceGroupManagerRequest",
         "UpdateRegionUrlMapRequest",
         "UpdateReservationRequest",
+        "UpdateReservationSlotRequest",
         "UpdateReservationsRegionCommitmentRequest",
         "UpdateRoutePolicyRouterRequest",
         "UpdateRouterRequest",
@@ -2031,6 +2068,7 @@ __protobuf__ = proto.module(
         "VpnGateway",
         "VpnGatewayAggregatedList",
         "VpnGatewayList",
+        "VpnGatewayParams",
         "VpnGatewayStatus",
         "VpnGatewayStatusHighAvailabilityRequirementState",
         "VpnGatewayStatusTunnel",
@@ -2042,6 +2080,7 @@ __protobuf__ = proto.module(
         "VpnTunnelAggregatedList",
         "VpnTunnelCipherSuite",
         "VpnTunnelList",
+        "VpnTunnelParams",
         "VpnTunnelPhase1Algorithms",
         "VpnTunnelPhase2Algorithms",
         "VpnTunnelsScopedList",
@@ -2065,6 +2104,7 @@ __protobuf__ = proto.module(
         "WireProperties",
         "WithdrawPublicAdvertisedPrefixeRequest",
         "WithdrawPublicDelegatedPrefixeRequest",
+        "WorkloadIdentityConfig",
         "XpnHostList",
         "XpnResourceId",
         "Zone",
@@ -15907,7 +15947,7 @@ class AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDisk(
 
 class AllocationSpecificSKUAllocationReservedInstanceProperties(proto.Message):
     r"""Properties of the SKU instances being reserved.
-    Next ID: 9
+    Next ID: 10
 
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
@@ -24401,6 +24441,11 @@ class BulkInsertDiskResource(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        instant_snapshot_group_parameters (google.cloud.compute_v1beta.types.InstantSnapshotGroupParameters):
+            The parameters for the instant snapshot
+            group.
+
+            This field is a member of `oneof`_ ``_instant_snapshot_group_parameters``.
         source_consistency_group_policy (str):
             The URL of the DiskConsistencyGroupPolicy for
             the group of disks to clone. This may be a full
@@ -24419,6 +24464,12 @@ class BulkInsertDiskResource(proto.Message):
             This field is a member of `oneof`_ ``_source_consistency_group_policy``.
     """
 
+    instant_snapshot_group_parameters: "InstantSnapshotGroupParameters" = proto.Field(
+        proto.MESSAGE,
+        number=17051623,
+        optional=True,
+        message="InstantSnapshotGroupParameters",
+    )
     source_consistency_group_policy: str = proto.Field(
         proto.STRING,
         number=19616093,
@@ -24497,6 +24548,11 @@ class BulkInsertInstanceResource(proto.Message):
             The maximum number of instances to create.
 
             This field is a member of `oneof`_ ``_count``.
+        instance_flexibility_policy (google.cloud.compute_v1beta.types.InstanceFlexibilityPolicy):
+            A flexible specification of machine type of
+            instances to create.
+
+            This field is a member of `oneof`_ ``_instance_flexibility_policy``.
         instance_properties (google.cloud.compute_v1beta.types.InstanceProperties):
             The instance properties defining the VM
             instances to be created. Required if
@@ -24566,6 +24622,12 @@ class BulkInsertInstanceResource(proto.Message):
         proto.INT64,
         number=94851343,
         optional=True,
+    )
+    instance_flexibility_policy: "InstanceFlexibilityPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=26937090,
+        optional=True,
+        message="InstanceFlexibilityPolicy",
     )
     instance_properties: "InstanceProperties" = proto.Field(
         proto.MESSAGE,
@@ -25102,6 +25164,376 @@ class CacheKeyPolicy(proto.Message):
     query_string_whitelist: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=52456496,
+    )
+
+
+class CachePolicy(proto.Message):
+    r"""Message containing CachePolicy configuration for URL Map's
+    Route Action.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        cache_bypass_request_header_names (MutableSequence[str]):
+            Bypass the cache when the specified request
+            headers are matched by name, e.g. Pragma or
+            Authorization headers. Values are
+            case-insensitive. Up to 5 header names can be
+            specified. The cache is bypassed for all
+            cachePolicy.cacheMode settings.
+        cache_key_policy (google.cloud.compute_v1beta.types.CachePolicyCacheKeyPolicy):
+            The CacheKeyPolicy for this CachePolicy.
+
+            This field is a member of `oneof`_ ``_cache_key_policy``.
+        cache_mode (str):
+            Specifies the cache setting for all responses from this
+            route. If not specified, the default value is
+            CACHE_ALL_STATIC. Check the CacheMode enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_cache_mode``.
+        client_ttl (google.cloud.compute_v1beta.types.Duration):
+            Specifies a separate client (e.g. browser client) maximum
+            TTL. This is used to clamp the max-age (or Expires) value
+            sent to the client. With FORCE_CACHE_ALL, the lesser of
+            client_ttl and default_ttl is used for the response max-age
+            directive, along with a "public" directive. For cacheable
+            content in CACHE_ALL_STATIC mode, client_ttl clamps the
+            max-age from the origin (if specified), or else sets the
+            response max-age directive to the lesser of the client_ttl
+            and default_ttl, and also ensures a "public" cache-control
+            directive is present. If a client TTL is not specified, a
+            default value (1 hour) will be used. The maximum allowed
+            value is 31,622,400s (1 year).
+
+            This field is a member of `oneof`_ ``_client_ttl``.
+        default_ttl (google.cloud.compute_v1beta.types.Duration):
+            Specifies the default TTL for cached content served by this
+            origin for responses that do not have an existing valid TTL
+            (max-age or s-maxage). Setting a TTL of "0" means "always
+            revalidate". The value of defaultTTL cannot be set to a
+            value greater than that of maxTTL. When the cacheMode is set
+            to FORCE_CACHE_ALL, the defaultTTL will overwrite the TTL
+            set in all responses. The maximum allowed value is
+            31,622,400s (1 year). Infrequently accessed objects may be
+            evicted from the cache before the defined TTL.
+
+            This field is a member of `oneof`_ ``_default_ttl``.
+        max_ttl (google.cloud.compute_v1beta.types.Duration):
+            Specifies the maximum allowed TTL for cached
+            content served by this origin.
+            Cache directives that attempt to set a max-age
+            or s-maxage higher than this, or an Expires
+            header more than maxTTL seconds in the future
+            will be capped at the value of maxTTL, as if it
+            were the value of an s-maxage Cache-Control
+            directive.
+            Headers sent to the client will not be modified.
+            Setting a TTL of "0" means "always revalidate".
+            The maximum allowed value is 31,622,400s (1
+            year). Infrequently accessed objects may be
+            evicted from the cache before the defined TTL.
+
+            This field is a member of `oneof`_ ``_max_ttl``.
+        negative_caching (bool):
+            Negative caching allows per-status code TTLs to be set, in
+            order to apply fine-grained caching for common errors or
+            redirects. This can reduce the load on your origin and
+            improve end-user experience by reducing response latency.
+            When the cache mode is set to CACHE_ALL_STATIC or
+            USE_ORIGIN_HEADERS, negative caching applies to responses
+            with the specified response code that lack any
+            Cache-Control, Expires, or Pragma: no-cache directives. When
+            the cache mode is set to FORCE_CACHE_ALL, negative caching
+            applies to all responses with the specified response code,
+            and override any caching headers. By default, Cloud CDN will
+            apply the following default TTLs to these status codes: HTTP
+            300 (Multiple Choice), 301, 308 (Permanent Redirects): 10m
+            HTTP 404 (Not Found), 410 (Gone), 451 (Unavailable For Legal
+            Reasons): 120s HTTP 405 (Method Not Found), 501 (Not
+            Implemented): 60s. These defaults can be overridden in
+            negative_caching_policy.
+
+            This field is a member of `oneof`_ ``_negative_caching``.
+        negative_caching_policy (MutableSequence[google.cloud.compute_v1beta.types.CachePolicyNegativeCachingPolicy]):
+            Sets a cache TTL for the specified HTTP status code.
+            negative_caching must be enabled to configure
+            negative_caching_policy. Omitting the policy and leaving
+            negative_caching enabled will use Cloud CDN's default cache
+            TTLs. Note that when specifying an explicit
+            negative_caching_policy, you should take care to specify a
+            cache TTL for all response codes that you wish to cache.
+            Cloud CDN will not apply any default negative caching when a
+            policy exists.
+        request_coalescing (bool):
+            If true then Cloud CDN will combine multiple
+            concurrent cache fill requests into a small
+            number of requests to the origin.
+
+            This field is a member of `oneof`_ ``_request_coalescing``.
+        serve_while_stale (google.cloud.compute_v1beta.types.Duration):
+            Serve existing content from the cache (if
+            available) when revalidating content with the
+            origin, or when an error is encountered when
+            refreshing the cache.
+            This setting defines the default "max-stale"
+            duration for any cached responses that do not
+            specify a max-stale directive. Stale responses
+            that exceed the TTL configured here will not be
+            served. The default limit (max-stale) is 86400s
+            (1 day), which will allow stale content to be
+            served up to this limit beyond the max-age (or
+            s-maxage) of a cached response.
+            The maximum allowed value is 604800 (1 week).
+            Set this to zero (0) to disable
+            serve-while-stale.
+
+            This field is a member of `oneof`_ ``_serve_while_stale``.
+    """
+
+    class CacheMode(proto.Enum):
+        r"""Specifies the cache setting for all responses from this route. If
+        not specified, the default value is CACHE_ALL_STATIC.
+
+        Values:
+            UNDEFINED_CACHE_MODE (0):
+                A value indicating that the enum field is not
+                set.
+            CACHE_ALL_STATIC (355027945):
+                Automatically cache static content, including
+                common image formats, media (video and audio),
+                and web assets (JavaScript and CSS). Requests
+                and responses that are marked as uncacheable, as
+                well as dynamic content (including HTML), will
+                not be cached.
+            FORCE_CACHE_ALL (486026928):
+                Cache all content, ignoring any "private",
+                "no-store" or "no-cache" directives in
+                Cache-Control response headers. Warning: this
+                may result in Cloud CDN caching private,
+                per-user (user identifiable) content.
+            USE_ORIGIN_HEADERS (55380261):
+                Requires the origin to set valid caching
+                headers to cache content. Responses without
+                these headers will not be cached at the edge,
+                and will require a full trip to the origin on
+                every request, potentially impacting performance
+                and increasing load on the origin server.
+        """
+
+        UNDEFINED_CACHE_MODE = 0
+        CACHE_ALL_STATIC = 355027945
+        FORCE_CACHE_ALL = 486026928
+        USE_ORIGIN_HEADERS = 55380261
+
+    cache_bypass_request_header_names: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=197581440,
+    )
+    cache_key_policy: "CachePolicyCacheKeyPolicy" = proto.Field(
+        proto.MESSAGE,
+        number=159263727,
+        optional=True,
+        message="CachePolicyCacheKeyPolicy",
+    )
+    cache_mode: str = proto.Field(
+        proto.STRING,
+        number=28877888,
+        optional=True,
+    )
+    client_ttl: "Duration" = proto.Field(
+        proto.MESSAGE,
+        number=29034360,
+        optional=True,
+        message="Duration",
+    )
+    default_ttl: "Duration" = proto.Field(
+        proto.MESSAGE,
+        number=100253422,
+        optional=True,
+        message="Duration",
+    )
+    max_ttl: "Duration" = proto.Field(
+        proto.MESSAGE,
+        number=307578001,
+        optional=True,
+        message="Duration",
+    )
+    negative_caching: bool = proto.Field(
+        proto.BOOL,
+        number=336110005,
+        optional=True,
+    )
+    negative_caching_policy: MutableSequence["CachePolicyNegativeCachingPolicy"] = (
+        proto.RepeatedField(
+            proto.MESSAGE,
+            number=155359996,
+            message="CachePolicyNegativeCachingPolicy",
+        )
+    )
+    request_coalescing: bool = proto.Field(
+        proto.BOOL,
+        number=532808276,
+        optional=True,
+    )
+    serve_while_stale: "Duration" = proto.Field(
+        proto.MESSAGE,
+        number=236682203,
+        optional=True,
+        message="Duration",
+    )
+
+
+class CachePolicyCacheKeyPolicy(proto.Message):
+    r"""Message containing what to include in the cache key for a
+    request for Cache Policy defined on Route Action.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        excluded_query_parameters (MutableSequence[str]):
+            Names of query string parameters to exclude in cache keys.
+            All other parameters will be included. Either specify
+            excluded_query_parameters or included_query_parameters, not
+            both. '&' and '=' will be percent encoded and not treated as
+            delimiters.
+
+            Note: This field applies to routes that use backend
+            services. Attempting to set it on a route that points
+            exclusively to Backend Buckets will result in a
+            configuration error. For routes that point to a Backend
+            Bucket, use includedQueryParameters to define which
+            parameters should be a part of the cache key.
+        include_host (bool):
+            If true, requests to different hosts will be
+            cached separately.
+            Note: This setting is only applicable to routes
+            that use a Backend Service. It does not affect
+            requests served by a Backend Bucket, as the host
+            is never included in a Backend Bucket's cache
+            key. Attempting to set it on a route that points
+            exclusively to Backend Buckets will result in a
+            configuration error.
+
+            This field is a member of `oneof`_ ``_include_host``.
+        include_protocol (bool):
+            If true, http and https requests will be
+            cached separately.
+            Note: This setting is only applicable to routes
+            that use a Backend Service. It does not affect
+            requests served by a Backend Bucket, as the
+            protocol is never included in a Backend Bucket's
+            cache key. Attempting to set on a route that
+            points exclusively to Backend Buckets will
+            result in a configuration error.
+
+            This field is a member of `oneof`_ ``_include_protocol``.
+        include_query_string (bool):
+            If true, include query string parameters in the cache key
+            according to included_query_parameters and
+            excluded_query_parameters. If neither is set, the entire
+            query string will be included. If false, the query string
+            will be excluded from the cache key entirely.
+
+            Note: This field applies to routes that use backend
+            services. Attempting to set it on a route that points
+            exclusively to Backend Buckets will result in a
+            configuration error. For routes that point to a Backend
+            Bucket, use includedQueryParameters to define which
+            parameters should be a part of the cache key.
+
+            This field is a member of `oneof`_ ``_include_query_string``.
+        included_cookie_names (MutableSequence[str]):
+            Allows HTTP cookies (by name) to be used in
+            the cache key. The name=value pair will be used
+            in the cache key Cloud CDN generates.
+
+            Note: This setting is only applicable to routes
+            that use a Backend Service. It does not affect
+            requests served by a Backend Bucket. Attempting
+            to set it on a route that points exclusively to
+            Backend Buckets will result in a configuration
+            error. Up to 5 cookie names can be specified.
+        included_header_names (MutableSequence[str]):
+            Allows HTTP request headers (by name) to be
+            used in the cache key.
+        included_query_parameters (MutableSequence[str]):
+            Names of query string parameters to include in cache keys.
+            All other parameters will be excluded. Either specify
+            included_query_parameters or excluded_query_parameters, not
+            both. '&' and '=' will be percent encoded and not treated as
+            delimiters.
+    """
+
+    excluded_query_parameters: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=124896150,
+    )
+    include_host: bool = proto.Field(
+        proto.BOOL,
+        number=486867679,
+        optional=True,
+    )
+    include_protocol: bool = proto.Field(
+        proto.BOOL,
+        number=303507535,
+        optional=True,
+    )
+    include_query_string: bool = proto.Field(
+        proto.BOOL,
+        number=474036639,
+        optional=True,
+    )
+    included_cookie_names: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=66987088,
+    )
+    included_header_names: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=533756345,
+    )
+    included_query_parameters: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=2319076,
+    )
+
+
+class CachePolicyNegativeCachingPolicy(proto.Message):
+    r"""Specify CDN TTLs for response error codes.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        code (int):
+            The HTTP status code to define a TTL against.
+            Only HTTP status codes 300, 301, 302, 307, 308,
+            404, 405, 410, 421, 451 and 501 can be specified
+            as values, and you cannot specify a status code
+            more than once.
+
+            This field is a member of `oneof`_ ``_code``.
+        ttl (google.cloud.compute_v1beta.types.Duration):
+            The TTL (in seconds) for which to cache
+            responses with the corresponding status code.
+            The maximum allowed value is 1800s (30 minutes).
+            Infrequently accessed objects may be evicted
+            from the cache before the defined TTL.
+
+            This field is a member of `oneof`_ ``_ttl``.
+    """
+
+    code: int = proto.Field(
+        proto.INT32,
+        number=3059181,
+        optional=True,
+    )
+    ttl: "Duration" = proto.Field(
+        proto.MESSAGE,
+        number=115180,
+        optional=True,
+        message="Duration",
     )
 
 
@@ -26145,6 +26577,8 @@ class Commitment(proto.Message):
                 No description available.
             GENERAL_PURPOSE_N4 (301912158):
                 No description available.
+            GENERAL_PURPOSE_N4A (232471459):
+                No description available.
             GENERAL_PURPOSE_N4D (232471462):
                 No description available.
             GENERAL_PURPOSE_T2D (232477166):
@@ -26214,6 +26648,7 @@ class Commitment(proto.Message):
         GENERAL_PURPOSE_N2 = 301912156
         GENERAL_PURPOSE_N2D = 232471400
         GENERAL_PURPOSE_N4 = 301912158
+        GENERAL_PURPOSE_N4A = 232471459
         GENERAL_PURPOSE_N4D = 232471462
         GENERAL_PURPOSE_T2D = 232477166
         GRAPHICS_OPTIMIZED = 68500563
@@ -29584,6 +30019,64 @@ class DeleteInstancesRegionInstanceGroupManagerRequest(proto.Message):
     )
 
 
+class DeleteInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for InstantSnapshotGroups.Delete. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        instant_snapshot_group (str):
+            Name of the InstantSnapshot resource to
+            delete.
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed.
+
+            For example, consider a situation where you make
+            an initial request and the request times out. If
+            you make the request again with the same request
+            ID, the server can check if original operation
+            with the same request ID was received, and if
+            so, will ignore the second request. This
+            prevents clients from accidentally creating
+            duplicate commitments.
+
+            The request ID must be
+            a valid UUID with the exception that zero UUID
+            is not supported
+            (00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        zone (str):
+            The name of the zone for this request.
+    """
+
+    instant_snapshot_group: str = proto.Field(
+        proto.STRING,
+        number=223180386,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class DeleteInstantSnapshotRequest(proto.Message):
     r"""A request message for InstantSnapshots.Delete. See the method
     description for details.
@@ -31458,6 +31951,64 @@ class DeleteRegionInstanceTemplateRequest(proto.Message):
     instance_template: str = proto.Field(
         proto.STRING,
         number=309248228,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+
+
+class DeleteRegionInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for RegionInstantSnapshotGroups.Delete. See
+    the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        instant_snapshot_group (str):
+            Name of the InstantSnapshotGroup resource to
+            delete.
+        project (str):
+            Project ID for this request.
+        region (str):
+            The name of the region for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed.
+
+            For example, consider a situation where you make
+            an initial request and the request times out. If
+            you make the request again with the same request
+            ID, the server can check if original operation
+            with the same request ID was received, and if
+            so, will ignore the second request. This
+            prevents clients from accidentally creating
+            duplicate commitments.
+
+            The request ID must be
+            a valid UUID with the exception that zero UUID
+            is not supported
+            (00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+    """
+
+    instant_snapshot_group: str = proto.Field(
+        proto.STRING,
+        number=223180386,
     )
     project: str = proto.Field(
         proto.STRING,
@@ -37426,6 +37977,11 @@ class ExternalVpnGateway(proto.Message):
             except the last character, which cannot be a dash.
 
             This field is a member of `oneof`_ ``_name``.
+        params (google.cloud.compute_v1beta.types.ExternalVpnGatewayParams):
+            Input only. [Input Only] Additional params passed with the
+            request, but not persisted as part of resource payload.
+
+            This field is a member of `oneof`_ ``_params``.
         redundancy_type (str):
             Indicates the user-supplied redundancy type
             of this external VPN gateway. Check the
@@ -37528,6 +38084,12 @@ class ExternalVpnGateway(proto.Message):
         proto.STRING,
         number=3373707,
         optional=True,
+    )
+    params: "ExternalVpnGatewayParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="ExternalVpnGatewayParams",
     )
     redundancy_type: str = proto.Field(
         proto.STRING,
@@ -37682,6 +38244,37 @@ class ExternalVpnGatewayList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class ExternalVpnGatewayParams(proto.Message):
+    r"""
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Tag keys/values directly bound to this resource. Tag keys
+            and values have the same definition as resource manager
+            tags. The field is allowed for INSERT only. The keys/values
+            to set on the resource should be specified in either ID { :
+            } or Namespaced format { : }. For example the following are
+            valid inputs:
+
+            - {"tagKeys/333" : "tagValues/444", "tagKeys/123" :
+              "tagValues/456"}
+            - {"123/environment" : "production", "345/abc" : "xyz"}
+              Note:
+            - Invalid combinations of ID & namespaced format is not
+              supported. For instance: {"123/environment" :
+              "tagValues/444"} is invalid.
+            - Inconsistent format is not supported. For instance:
+              {"tagKeys/333" : "tagValues/444", "123/env" : "prod"} is
+              invalid.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -38445,14 +39038,20 @@ class FirewallPolicy(proto.Message):
             UNDEFINED_POLICY_TYPE (0):
                 A value indicating that the enum field is not
                 set.
+            RDMA_FALCON_POLICY (66315047):
+                No description available.
             RDMA_ROCE_POLICY (148757145):
+                No description available.
+            ULL_POLICY (100494364):
                 No description available.
             VPC_POLICY (74319208):
                 No description available.
         """
 
         UNDEFINED_POLICY_TYPE = 0
+        RDMA_FALCON_POLICY = 66315047
         RDMA_ROCE_POLICY = 148757145
+        ULL_POLICY = 100494364
         VPC_POLICY = 74319208
 
     associations: MutableSequence["FirewallPolicyAssociation"] = proto.RepeatedField(
@@ -39431,10 +40030,8 @@ class FixedOrPercent(proto.Message):
 
 
 class FlexibleTimeRange(proto.Message):
-    r"""A flexible specification of a time range that has 3 points of
-    flexibility: (1) a flexible start time, (2) a flexible end time,
-    (3) a flexible duration.
-
+    r"""Specifies a flexible time range with flexible start time and
+    duration.
     It is possible to specify a contradictory time range that cannot
     be matched by any Interval. This causes a validation error.
 
@@ -39612,15 +40209,6 @@ class ForwardingRule(proto.Message):
 
             This field is a member of `oneof`_ ``_allow_psc_global_access``.
         allow_psc_packet_injection (bool):
-            This is used in PSC consumer ForwardingRule to control
-            whether the producer is allowed to inject packets into the
-            consumer's network. If set to true, the target service
-            attachment must have tunneling enabled and
-            TunnelingConfig.RoutingMode set to PACKET_INJECTION Non-PSC
-            forwarding rules should not use this field.
-
-            This field was never released to any customers and is
-            deprecated and will be removed in the future.
 
             This field is a member of `oneof`_ ``_allow_psc_packet_injection``.
         backend_service (str):
@@ -40671,6 +41259,12 @@ class FutureReservation(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        advanced_deployment_control (google.cloud.compute_v1beta.types.ReservationAdvancedDeploymentControl):
+            Advanced control for cluster management,
+            applicable only to DENSE deployment type future
+            reservations.
+
+            This field is a member of `oneof`_ ``_advanced_deployment_control``.
         aggregate_reservation (google.cloud.compute_v1beta.types.AllocationAggregateReservation):
             Aggregate reservation details for the future
             reservation.
@@ -40960,6 +41554,12 @@ class FutureReservation(proto.Message):
         GROUP_MAINTENANCE_TYPE_UNSPECIFIED = 447183678
         INDEPENDENT = 127011674
 
+    advanced_deployment_control: "ReservationAdvancedDeploymentControl" = proto.Field(
+        proto.MESSAGE,
+        number=410618144,
+        optional=True,
+        message="ReservationAdvancedDeploymentControl",
+    )
     aggregate_reservation: "AllocationAggregateReservation" = proto.Field(
         proto.MESSAGE,
         number=291567948,
@@ -43963,6 +44563,45 @@ class GetIamPolicyInstanceTemplateRequest(proto.Message):
     )
 
 
+class GetIamPolicyInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for InstantSnapshotGroups.GetIamPolicy. See
+    the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        options_requested_policy_version (int):
+            Requested IAM Policy version.
+
+            This field is a member of `oneof`_ ``_options_requested_policy_version``.
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        zone (str):
+            The name of the zone for this request.
+    """
+
+    options_requested_policy_version: int = proto.Field(
+        proto.INT32,
+        number=499220029,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class GetIamPolicyInstantSnapshotRequest(proto.Message):
     r"""A request message for InstantSnapshots.GetIamPolicy. See the
     method description for details.
@@ -44366,6 +45005,46 @@ class GetIamPolicyRegionBackendServiceRequest(proto.Message):
 class GetIamPolicyRegionDiskRequest(proto.Message):
     r"""A request message for RegionDisks.GetIamPolicy. See the
     method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        options_requested_policy_version (int):
+            Requested IAM Policy version.
+
+            This field is a member of `oneof`_ ``_options_requested_policy_version``.
+        project (str):
+            Project ID for this request.
+        region (str):
+            The name of the region for this request.
+        resource (str):
+            Name or id of the resource for this request.
+    """
+
+    options_requested_policy_version: int = proto.Field(
+        proto.INT32,
+        number=499220029,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+
+
+class GetIamPolicyRegionInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for
+    RegionInstantSnapshotGroups.GetIamPolicy. See the method
+    description for details.
 
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
@@ -45120,6 +45799,34 @@ class GetInstanceTemplateRequest(proto.Message):
         proto.STRING,
         number=3619493,
         optional=True,
+    )
+
+
+class GetInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for InstantSnapshotGroups.Get. See the
+    method description for details.
+
+    Attributes:
+        instant_snapshot_group (str):
+            Name of the InstantSnapshotGroup resource to
+            return.
+        project (str):
+            Project ID for this request.
+        zone (str):
+            The name of the zone for this request.
+    """
+
+    instant_snapshot_group: str = proto.Field(
+        proto.STRING,
+        number=223180386,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
     )
 
 
@@ -46616,6 +47323,34 @@ class GetRegionInstanceTemplateRequest(proto.Message):
     )
 
 
+class GetRegionInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for RegionInstantSnapshotGroups.Get. See
+    the method description for details.
+
+    Attributes:
+        instant_snapshot_group (str):
+            Name of the InstantSnapshotGroup resource to
+            return.
+        project (str):
+            Project ID for this request.
+        region (str):
+            The name of the region for this request.
+    """
+
+    instant_snapshot_group: str = proto.Field(
+        proto.STRING,
+        number=223180386,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+
+
 class GetRegionInstantSnapshotRequest(proto.Message):
     r"""A request message for RegionInstantSnapshots.Get. See the
     method description for details.
@@ -47208,6 +47943,43 @@ class GetReservationRequest(proto.Message):
     reservation: str = proto.Field(
         proto.STRING,
         number=47530956,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
+class GetReservationSlotRequest(proto.Message):
+    r"""A request message for ReservationSlots.Get. See the method
+    description for details.
+
+    Attributes:
+        parent_name (str):
+            The name of the parent reservation and parent block,
+            formatted as
+            reservations/{reservation_name}/reservationBlocks/{reservation_block_name}/reservationSubBlocks/{reservation_sub_block_name}
+        project (str):
+            The project ID for this request.
+        reservation_slot (str):
+            The name of the reservation slot, formatted
+            as RFC1035 or a resource ID number.
+        zone (str):
+            The name of the zone for this request,
+            formatted as RFC1035.
+    """
+
+    parent_name: str = proto.Field(
+        proto.STRING,
+        number=478151936,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    reservation_slot: str = proto.Field(
+        proto.STRING,
+        number=277470865,
     )
     zone: str = proto.Field(
         proto.STRING,
@@ -53219,6 +53991,11 @@ class HttpRouteAction(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        cache_policy (google.cloud.compute_v1beta.types.CachePolicy):
+            Cache policy for this URL Map’s route. Available only for
+            Global EXTERNAL_MANAGED load balancer schemes.
+
+            This field is a member of `oneof`_ ``_cache_policy``.
         cors_policy (google.cloud.compute_v1beta.types.CorsPolicy):
             The specification for allowing client-side
             cross-origin requests. For more information
@@ -53330,6 +54107,12 @@ class HttpRouteAction(proto.Message):
             specified in this HttpRouteAction.
     """
 
+    cache_policy: "CachePolicy" = proto.Field(
+        proto.MESSAGE,
+        number=457366671,
+        optional=True,
+        message="CachePolicy",
+    )
     cors_policy: "CorsPolicy" = proto.Field(
         proto.MESSAGE,
         number=398943748,
@@ -55879,6 +56662,73 @@ class InsertInstanceTemplateRequest(proto.Message):
     )
 
 
+class InsertInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for InstantSnapshotGroups.Insert. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        instant_snapshot_group_resource (google.cloud.compute_v1beta.types.InstantSnapshotGroup):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed.
+
+            For example, consider a situation where you make
+            an initial request and the request times out. If
+            you make the request again with the same request
+            ID, the server can check if original operation
+            with the same request ID was received, and if
+            so, will ignore the second request. This
+            prevents clients from accidentally creating
+            duplicate commitments.
+
+            The request ID must be
+            a valid UUID with the exception that zero UUID
+            is not supported
+            (00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        source_consistency_group (str):
+            begin_interface: MixerMutationRequestBuilder
+
+            This field is a member of `oneof`_ ``_source_consistency_group``.
+        zone (str):
+            Name of the zone for this request.
+    """
+
+    instant_snapshot_group_resource: "InstantSnapshotGroup" = proto.Field(
+        proto.MESSAGE,
+        number=145067339,
+        message="InstantSnapshotGroup",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    source_consistency_group: str = proto.Field(
+        proto.STRING,
+        number=531359348,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class InsertInstantSnapshotRequest(proto.Message):
     r"""A request message for InstantSnapshots.Insert. See the method
     description for details.
@@ -57673,6 +58523,73 @@ class InsertRegionInstanceTemplateRequest(proto.Message):
     request_id: str = proto.Field(
         proto.STRING,
         number=37109963,
+        optional=True,
+    )
+
+
+class InsertRegionInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for RegionInstantSnapshotGroups.Insert. See
+    the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        instant_snapshot_group_resource (google.cloud.compute_v1beta.types.InstantSnapshotGroup):
+            The body resource for this request
+        project (str):
+            Project ID for this request.
+        region (str):
+            Name of the region for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed.
+
+            For example, consider a situation where you make
+            an initial request and the request times out. If
+            you make the request again with the same request
+            ID, the server can check if original operation
+            with the same request ID was received, and if
+            so, will ignore the second request. This
+            prevents clients from accidentally creating
+            duplicate commitments.
+
+            The request ID must be
+            a valid UUID with the exception that zero UUID
+            is not supported
+            (00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        source_consistency_group (str):
+            begin_interface: MixerMutationRequestBuilder
+
+            This field is a member of `oneof`_ ``_source_consistency_group``.
+    """
+
+    instant_snapshot_group_resource: "InstantSnapshotGroup" = proto.Field(
+        proto.MESSAGE,
+        number=145067339,
+        message="InstantSnapshotGroup",
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    source_consistency_group: str = proto.Field(
+        proto.STRING,
+        number=531359348,
         optional=True,
     )
 
@@ -60212,6 +61129,9 @@ class Instance(proto.Message):
             can be specified via the 'tags.items' field.
 
             This field is a member of `oneof`_ ``_tags``.
+        workload_identity_config (google.cloud.compute_v1beta.types.WorkloadIdentityConfig):
+
+            This field is a member of `oneof`_ ``_workload_identity_config``.
         zone (str):
             Output only. [Output Only] URL of the zone where the
             instance resides. You must specify this field as part of the
@@ -60619,6 +61539,12 @@ class Instance(proto.Message):
         optional=True,
         message="Tags",
     )
+    workload_identity_config: "WorkloadIdentityConfig" = proto.Field(
+        proto.MESSAGE,
+        number=338198811,
+        optional=True,
+        message="WorkloadIdentityConfig",
+    )
     zone: str = proto.Field(
         proto.STRING,
         number=3744684,
@@ -60787,6 +61713,83 @@ class InstanceConsumptionInfo(proto.Message):
     min_node_cpus: int = proto.Field(
         proto.INT32,
         number=317231675,
+        optional=True,
+    )
+
+
+class InstanceFlexibilityPolicy(proto.Message):
+    r"""A flexible specification of machine types for instances to
+    create.
+
+    Attributes:
+        instance_selections (MutableMapping[str, google.cloud.compute_v1beta.types.InstanceFlexibilityPolicyInstanceSelection]):
+            Specification of alternative, flexible
+            instance subsets. One of them will be selected
+            to create the instances based on various
+            criteria, like:
+
+            - ranks,
+            - location policy,
+            - current capacity,
+            - available reservations (you can specify
+              affinity in InstanceProperties),
+            - SWAN/GOOSE limitations.
+            Key is an arbitrary, unique RFC1035 string that
+            identifies the instance selection.
+    """
+
+    instance_selections: MutableMapping[
+        str, "InstanceFlexibilityPolicyInstanceSelection"
+    ] = proto.MapField(
+        proto.STRING,
+        proto.MESSAGE,
+        number=22954577,
+        message="InstanceFlexibilityPolicyInstanceSelection",
+    )
+
+
+class InstanceFlexibilityPolicyInstanceSelection(proto.Message):
+    r"""Specification of machine type to use. Every position inside this
+    message is an alternative. The count specified in the shape
+    flexibility must not exceed the number of entries in
+    per_instance_properties or the capacity of the name_pattern, if
+    used.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        disks (MutableSequence[google.cloud.compute_v1beta.types.AttachedDisk]):
+            Disks to be attached to the instances created
+            from in this selection. They override the disks
+            specified in the instance properties.
+        machine_types (MutableSequence[str]):
+            Alternative machine types to use for instances that are
+            created from these properties. This field only accepts a
+            machine type names, for example ``n2-standard-4`` and not
+            URLs or partial URLs.
+        rank (int):
+            Rank when prioritizing the shape
+            flexibilities. The instance selections with rank
+            are considered first, in the ascending order of
+            the rank.
+            If not set, defaults to 0.
+
+            This field is a member of `oneof`_ ``_rank``.
+    """
+
+    disks: MutableSequence["AttachedDisk"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=95594102,
+        message="AttachedDisk",
+    )
+    machine_types: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=79720065,
+    )
+    rank: int = proto.Field(
+        proto.INT64,
+        number=3492908,
         optional=True,
     )
 
@@ -62876,6 +63879,12 @@ class InstanceGroupManagerStatus(proto.Message):
             operation.
 
             This field is a member of `oneof`_ ``_bulk_instance_operation``.
+        current_instance_statuses (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusInstanceStatusSummary):
+            Output only. [Output Only] The list of instance statuses and
+            the number of instances in this managed instance group that
+            have the status. Currently only shown for TPU MIGs
+
+            This field is a member of `oneof`_ ``_current_instance_statuses``.
         is_stable (bool):
             Output only. [Output Only] A bit indicating whether the
             managed instance group is in a stable state. A stable state
@@ -62916,6 +63925,14 @@ class InstanceGroupManagerStatus(proto.Message):
             number=501667466,
             optional=True,
             message="InstanceGroupManagerStatusBulkInstanceOperation",
+        )
+    )
+    current_instance_statuses: "InstanceGroupManagerStatusInstanceStatusSummary" = (
+        proto.Field(
+            proto.MESSAGE,
+            number=269432644,
+            optional=True,
+            message="InstanceGroupManagerStatusInstanceStatusSummary",
         )
     )
     is_stable: bool = proto.Field(
@@ -63030,6 +64047,159 @@ class InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck(proto.Mes
     timestamp: str = proto.Field(
         proto.STRING,
         number=55126294,
+        optional=True,
+    )
+
+
+class InstanceGroupManagerStatusInstanceStatusSummary(proto.Message):
+    r"""The list of instance statuses and the number of instances in
+    this managed instance group that have the status. For more
+    information about how to interpret each status check the
+    instance lifecycle documentation. Currently only shown for TPU
+    MIGs.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        deprovisioning (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have DEPROVISIONING status.
+
+            This field is a member of `oneof`_ ``_deprovisioning``.
+        non_existent (int):
+            Output only. [Output Only] The number of instances that have
+            not been created yet or have been deleted. Includes only
+            instances that would be shown in the listManagedInstances
+            method and not all instances that have been deleted in the
+            lifetime of the MIG. Does not include FlexStart instances
+            that are waiting for the resources availability, they are
+            considered as 'pending'.
+
+            This field is a member of `oneof`_ ``_non_existent``.
+        pending (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have PENDING status, that is
+            FlexStart instances that are waiting for resources.
+            Instances that do not exist because of the other reasons are
+            counted as 'non_existent'.
+
+            This field is a member of `oneof`_ ``_pending``.
+        pending_stop (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have PENDING_STOP status.
+
+            This field is a member of `oneof`_ ``_pending_stop``.
+        provisioning (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have PROVISIONING status.
+
+            This field is a member of `oneof`_ ``_provisioning``.
+        repairing (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have REPAIRING status.
+
+            This field is a member of `oneof`_ ``_repairing``.
+        running (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have RUNNING status.
+
+            This field is a member of `oneof`_ ``_running``.
+        staging (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have STAGING status.
+
+            This field is a member of `oneof`_ ``_staging``.
+        stopped (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have STOPPED status.
+
+            This field is a member of `oneof`_ ``_stopped``.
+        stopping (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have STOPPING status.
+
+            This field is a member of `oneof`_ ``_stopping``.
+        suspended (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have SUSPENDED status.
+
+            This field is a member of `oneof`_ ``_suspended``.
+        suspending (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have SUSPENDING status.
+
+            This field is a member of `oneof`_ ``_suspending``.
+        terminated (int):
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have TERMINATED status.
+
+            This field is a member of `oneof`_ ``_terminated``.
+    """
+
+    deprovisioning: int = proto.Field(
+        proto.INT32,
+        number=462169582,
+        optional=True,
+    )
+    non_existent: int = proto.Field(
+        proto.INT32,
+        number=468485062,
+        optional=True,
+    )
+    pending: int = proto.Field(
+        proto.INT32,
+        number=391154071,
+        optional=True,
+    )
+    pending_stop: int = proto.Field(
+        proto.INT32,
+        number=163159466,
+        optional=True,
+    )
+    provisioning: int = proto.Field(
+        proto.INT32,
+        number=121098989,
+        optional=True,
+    )
+    repairing: int = proto.Field(
+        proto.INT32,
+        number=311243061,
+        optional=True,
+    )
+    running: int = proto.Field(
+        proto.INT32,
+        number=477042111,
+        optional=True,
+    )
+    staging: int = proto.Field(
+        proto.INT32,
+        number=249960507,
+        optional=True,
+    )
+    stopped: int = proto.Field(
+        proto.INT32,
+        number=263164365,
+        optional=True,
+    )
+    stopping: int = proto.Field(
+        proto.INT32,
+        number=105035892,
+        optional=True,
+    )
+    suspended: int = proto.Field(
+        proto.INT32,
+        number=485854683,
+        optional=True,
+    )
+    suspending: int = proto.Field(
+        proto.INT32,
+        number=29113894,
+        optional=True,
+    )
+    terminated: int = proto.Field(
+        proto.INT32,
+        number=301796899,
         optional=True,
     )
 
@@ -65112,6 +66282,9 @@ class InstanceProperties(proto.Message):
             comply with RFC1035.
 
             This field is a member of `oneof`_ ``_tags``.
+        workload_identity_config (google.cloud.compute_v1beta.types.WorkloadIdentityConfig):
+
+            This field is a member of `oneof`_ ``_workload_identity_config``.
     """
 
     class KeyRevocationActionType(proto.Enum):
@@ -65323,6 +66496,12 @@ class InstanceProperties(proto.Message):
         number=3552281,
         optional=True,
         message="Tags",
+    )
+    workload_identity_config: "WorkloadIdentityConfig" = proto.Field(
+        proto.MESSAGE,
+        number=338198811,
+        optional=True,
+        message="WorkloadIdentityConfig",
     )
 
 
@@ -66189,16 +67368,20 @@ class InstancesReportHostAsFaultyRequestFaultReason(proto.Message):
                 set.
             BEHAVIOR_UNSPECIFIED (85734570):
                 Public reportable behaviors
+            CHIP_ERROR (263151669):
+                Any GPU or TPU errors or faults where the
+                accelerator becomes unusable
             PERFORMANCE (135701520):
                 No description available.
             SILENT_DATA_CORRUPTION (111360678):
                 No description available.
             UNRECOVERABLE_GPU_ERROR (363710747):
-                No description available.
+                Unrecoverable GPU error identified by an XID
         """
 
         UNDEFINED_BEHAVIOR = 0
         BEHAVIOR_UNSPECIFIED = 85734570
+        CHIP_ERROR = 263151669
         PERFORMANCE = 135701520
         SILENT_DATA_CORRUPTION = 111360678
         UNRECOVERABLE_GPU_ERROR = 363710747
@@ -66558,6 +67741,12 @@ class InstantSnapshot(proto.Message):
             except the last character, which cannot be a dash.
 
             This field is a member of `oneof`_ ``_name``.
+        params (google.cloud.compute_v1beta.types.InstantSnapshotParams):
+            Input only. Additional params passed with the
+            request, but not persisted as part of resource
+            payload.
+
+            This field is a member of `oneof`_ ``_params``.
         region (str):
             Output only. [Output Only] URL of the region where the
             instant snapshot resides. You must specify this field as
@@ -66623,6 +67812,21 @@ class InstantSnapshot(proto.Message):
             current or a previous instance of a given disk name.
 
             This field is a member of `oneof`_ ``_source_disk_id``.
+        source_instant_snapshot_group (str):
+            Output only. [Output Only] URL of the source instant
+            snapshot this instant snapshot is part of. Note that the
+            source instant snapshot group must be in the same
+            zone/region as the instant snapshot to be created. This can
+            be a full or valid partial URL.
+
+            This field is a member of `oneof`_ ``_source_instant_snapshot_group``.
+        source_instant_snapshot_group_id (str):
+            Output only. [Output Only] The ID value of the source
+            instant snapshot group this InstantSnapshot is part of. This
+            value may be used to determine whether the InstantSnapshot
+            was created as part of an InstantSnapshotGroup creation.
+
+            This field is a member of `oneof`_ ``_source_instant_snapshot_group_id``.
         status (str):
             Output only. [Output Only] The status of the
             instantSnapshot. This can beCREATING, DELETING, FAILED,
@@ -66735,6 +67939,12 @@ class InstantSnapshot(proto.Message):
         number=3373707,
         optional=True,
     )
+    params: "InstantSnapshotParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="InstantSnapshotParams",
+    )
     region: str = proto.Field(
         proto.STRING,
         number=138946292,
@@ -66774,6 +67984,16 @@ class InstantSnapshot(proto.Message):
     source_disk_id: str = proto.Field(
         proto.STRING,
         number=454190809,
+        optional=True,
+    )
+    source_instant_snapshot_group: str = proto.Field(
+        proto.STRING,
+        number=525991686,
+        optional=True,
+    )
+    source_instant_snapshot_group_id: str = proto.Field(
+        proto.STRING,
+        number=167103732,
         optional=True,
     )
     status: str = proto.Field(
@@ -66872,6 +68092,263 @@ class InstantSnapshotAggregatedList(proto.Message):
     )
 
 
+class InstantSnapshotGroup(proto.Message):
+    r"""Represents an InstantSnapshotGroup resource.
+
+    An instant snapshot group is a set of instant snapshots that
+    represents a point in time state of a consistency group.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        creation_timestamp (str):
+            Output only. [Output Only] Creation timestamp inRFC3339 text
+            format.
+
+            This field is a member of `oneof`_ ``_creation_timestamp``.
+        description (str):
+            Optional. An optional description of this
+            resource. Provide this property when you create
+            the resource.
+
+            This field is a member of `oneof`_ ``_description``.
+        id (int):
+            Output only. [Output Only] The unique identifier for the
+            resource. This identifier is defined by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        kind (str):
+            Output only. [Output Only] Type of the resource.
+            Alwayscompute#instantSnapshotGroup for InstantSnapshotGroup
+            resources.
+
+            This field is a member of `oneof`_ ``_kind``.
+        name (str):
+            Identifier. Name of the resource; provided by the client
+            when the resource is created. The name must be 1-63
+            characters long, and comply withRFC1035. Specifically, the
+            name must be 1-63 characters long and match the regular
+            expression ``[a-z]([-a-z0-9]*[a-z0-9])?`` which means the
+            first character must be a lowercase letter, and all
+            following characters must be a dash, lowercase letter, or
+            digit, except the last character, which cannot be a dash.
+
+            This field is a member of `oneof`_ ``_name``.
+        region (str):
+            Output only. [Output Only] URL of the region where the
+            instant snapshot group resides. You must specify this field
+            as part of the HTTP request URL. It is not settable as a
+            field in the request body.
+
+            This field is a member of `oneof`_ ``_region``.
+        resource_status (google.cloud.compute_v1beta.types.InstantSnapshotGroupResourceStatus):
+
+            This field is a member of `oneof`_ ``_resource_status``.
+        self_link (str):
+            Output only. [Output Only] Server-defined URL for the
+            resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        self_link_with_id (str):
+            Output only. [Output Only] Server-defined URL for this
+            resource's resource id.
+
+            This field is a member of `oneof`_ ``_self_link_with_id``.
+        source_consistency_group (str):
+
+            This field is a member of `oneof`_ ``_source_consistency_group``.
+        status (str):
+            Output only. [Output Only] Check the Status enum for the
+            list of possible values.
+
+            This field is a member of `oneof`_ ``_status``.
+        zone (str):
+            Output only. [Output Only] URL of the zone where the instant
+            snapshot group resides. You must specify this field as part
+            of the HTTP request URL. It is not settable as a field in
+            the request body.
+
+            This field is a member of `oneof`_ ``_zone``.
+    """
+
+    class Status(proto.Enum):
+        r"""Output only. [Output Only]
+
+        Values:
+            UNDEFINED_STATUS (0):
+                A value indicating that the enum field is not
+                set.
+            CREATING (455564985):
+                No description available.
+            DELETING (528602024):
+                No description available.
+            FAILED (455706685):
+                No description available.
+            INVALID (530283991):
+                No description available.
+            READY (77848963):
+                No description available.
+            UNKNOWN (433141802):
+                No description available.
+        """
+
+        UNDEFINED_STATUS = 0
+        CREATING = 455564985
+        DELETING = 528602024
+        FAILED = 455706685
+        INVALID = 530283991
+        READY = 77848963
+        UNKNOWN = 433141802
+
+    creation_timestamp: str = proto.Field(
+        proto.STRING,
+        number=30525366,
+        optional=True,
+    )
+    description: str = proto.Field(
+        proto.STRING,
+        number=422937596,
+        optional=True,
+    )
+    id: int = proto.Field(
+        proto.UINT64,
+        number=3355,
+        optional=True,
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+        optional=True,
+    )
+    resource_status: "InstantSnapshotGroupResourceStatus" = proto.Field(
+        proto.MESSAGE,
+        number=249429315,
+        optional=True,
+        message="InstantSnapshotGroupResourceStatus",
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    self_link_with_id: str = proto.Field(
+        proto.STRING,
+        number=44520962,
+        optional=True,
+    )
+    source_consistency_group: str = proto.Field(
+        proto.STRING,
+        number=531359348,
+        optional=True,
+    )
+    status: str = proto.Field(
+        proto.STRING,
+        number=181260274,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+        optional=True,
+    )
+
+
+class InstantSnapshotGroupParameters(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        source_instant_snapshot_group (str):
+            The source instant snapshot group used to
+            create disks. You can provide this as a partial
+            or full URL to the resource. For example, the
+            following are valid values:
+
+
+                 -
+              https://www.googleapis.com/compute/v1/projects/project/zones/zone/instantSnapshotGroups/instantSnapshotGroup
+                 -
+              projects/project/zones/zone/instantSnapshotGroups/instantSnapshotGroup
+                 -
+              zones/zone/instantSnapshotGroups/instantSnapshotGroup
+
+            This field is a member of `oneof`_ ``_source_instant_snapshot_group``.
+    """
+
+    source_instant_snapshot_group: str = proto.Field(
+        proto.STRING,
+        number=525991686,
+        optional=True,
+    )
+
+
+class InstantSnapshotGroupResourceStatus(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        consistency_membership_resolution_time (str):
+            Output only. [Output Only]
+
+            This field is a member of `oneof`_ ``_consistency_membership_resolution_time``.
+        source_info (google.cloud.compute_v1beta.types.InstantSnapshotGroupSourceInfo):
+            Output only. [Output Only]
+
+            This field is a member of `oneof`_ ``_source_info``.
+    """
+
+    consistency_membership_resolution_time: str = proto.Field(
+        proto.STRING,
+        number=346675870,
+        optional=True,
+    )
+    source_info: "InstantSnapshotGroupSourceInfo" = proto.Field(
+        proto.MESSAGE,
+        number=451907154,
+        optional=True,
+        message="InstantSnapshotGroupSourceInfo",
+    )
+
+
+class InstantSnapshotGroupSourceInfo(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        consistency_group (str):
+
+            This field is a member of `oneof`_ ``_consistency_group``.
+        consistency_group_id (str):
+
+            This field is a member of `oneof`_ ``_consistency_group_id``.
+    """
+
+    consistency_group: str = proto.Field(
+        proto.STRING,
+        number=508183960,
+        optional=True,
+    )
+    consistency_group_id: str = proto.Field(
+        proto.STRING,
+        number=85599522,
+        optional=True,
+    )
+
+
 class InstantSnapshotList(proto.Message):
     r"""Contains a list of InstantSnapshot resources.
 
@@ -66943,6 +68420,28 @@ class InstantSnapshotList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class InstantSnapshotParams(proto.Message):
+    r"""Additional instant snapshot params.
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Input only. Resource manager tags to be bound to the instant
+            snapshot. Tag keys and values have the same definition as
+            resource manager tags. Keys and values can be either in
+            numeric format, such as ``tagKeys/{tag_key_id}`` and
+            ``tagValues/{tag_value_id}`` or in namespaced format such as
+            ``{org_id|project_id}/{tag_key_short_name}`` and
+            ``{tag_value_short_name}``. The field is ignored (both PUT &
+            PATCH) when empty.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -67312,10 +68811,9 @@ class Interconnect(proto.Message):
 
             This field is a member of `oneof`_ ``_state``.
         subzone (str):
-            Specific subzone in the InterconnectLocation
-            that represents where this connection is to be
-            provisioned. Check the Subzone enum for the list
-            of possible values.
+            To be deprecated.
+            Check the Subzone enum for the list of possible
+            values.
 
             This field is a member of `oneof`_ ``_subzone``.
         wire_groups (MutableSequence[str]):
@@ -67479,8 +68977,7 @@ class Interconnect(proto.Message):
         UNPROVISIONED = 517333979
 
     class Subzone(proto.Enum):
-        r"""Specific subzone in the InterconnectLocation that represents
-        where this connection is to be provisioned.
+        r"""To be deprecated.
 
         Values:
             UNDEFINED_SUBZONE (0):
@@ -67870,6 +69367,7 @@ class InterconnectAttachment(proto.Message):
                - BPS_20G: 20 Gbit/s
                - BPS_50G: 50 Gbit/s
                - BPS_100G: 100 Gbit/s
+               - BPS_400G: 400 Gbit/s
 
             Check the Bandwidth enum for the list of possible values.
 
@@ -68314,6 +69812,7 @@ class InterconnectAttachment(proto.Message):
            - BPS_20G: 20 Gbit/s
            - BPS_50G: 50 Gbit/s
            - BPS_100G: 100 Gbit/s
+           - BPS_400G: 400 Gbit/s
 
         Values:
             UNDEFINED_BANDWIDTH (0):
@@ -80267,6 +81766,258 @@ class ListInstancesRequest(proto.Message):
     )
 
 
+class ListInstantSnapshotGroups(proto.Message):
+    r"""Contains a list of InstantSnapshotGroup resources.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        etag (str):
+
+            This field is a member of `oneof`_ ``_etag``.
+        id (str):
+            [Output Only] Unique identifier for the resource; defined by
+            the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        items (MutableSequence[google.cloud.compute_v1beta.types.InstantSnapshotGroup]):
+            A list of InstantSnapshotGroup resources.
+        kind (str):
+            Output only. Type of resource.
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            [Output Only] This token allows you to get the next page of
+            results for list requests. If the number of results is
+            larger thanmaxResults, use the nextPageToken as a value for
+            the query parameter pageToken in the next list request.
+            Subsequent list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        self_link (str):
+            Output only. [Output Only] Server-defined URL for this
+            resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        unreachables (MutableSequence[str]):
+            Output only. [Output Only] Unreachable resources.
+            end_interface: MixerListResponseWithEtagBuilder
+        warning (google.cloud.compute_v1beta.types.Warning):
+            [Output Only] Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    etag: str = proto.Field(
+        proto.STRING,
+        number=3123477,
+        optional=True,
+    )
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    items: MutableSequence["InstantSnapshotGroup"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=100526016,
+        message="InstantSnapshotGroup",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    unreachables: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=243372063,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
+class ListInstantSnapshotGroupsRequest(proto.Message):
+    r"""A request message for InstantSnapshotGroups.List. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request.
+
+            If you want to use AIP-160, your expression must specify the
+            field name, an operator, and the value that you want to use
+            for filtering. The value must be a string, a number, or a
+            boolean. The operator must be either ``=``, ``!=``, ``>``,
+            ``<``, ``<=``, ``>=`` or ``:``.
+
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``.
+
+            The ``:*`` comparison can be used to test whether a key has
+            been defined. For example, to find all objects with
+            ``owner`` label use:
+
+            ::
+
+               labels.owner:*
+
+            You can also filter nested fields. For example, you could
+            specify ``scheduling.automaticRestart = false`` to include
+            instances only if they are not scheduled for automatic
+            restarts. You can use filtering on nested fields to filter
+            based onresource labels.
+
+            To filter on multiple expressions, provide each separate
+            expression within parentheses. For example:
+
+            ::
+
+               (scheduling.automaticRestart = true)
+               (cpuPlatform = "Intel Skylake")
+
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+
+            ::
+
+               (cpuPlatform = "Intel Skylake") OR
+               (cpuPlatform = "Intel Broadwell") AND
+               (scheduling.automaticRestart = true)
+
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")``
+
+            The literal value is interpreted as a regular expression
+            using GoogleRE2 library syntax. The literal value must match
+            the entire field.
+
+            For example, to filter for instances that do not end with
+            name "instance", you would use ``name ne .*instance``.
+
+            You cannot combine constraints on multiple fields using
+            regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name.
+
+            You can also sort results in descending order based on the
+            creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first.
+
+            Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        project (str):
+            Project ID for this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false.
+
+            For example, when partial success behavior is
+            enabled, aggregatedList for a single zone scope
+            either returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+        zone (str):
+            The name of the zone for this request.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class ListInstantSnapshotsRequest(proto.Message):
     r"""A request message for InstantSnapshots.List. See the method
     description for details.
@@ -88512,6 +90263,169 @@ class ListRegionInstanceTemplatesRequest(proto.Message):
     )
 
 
+class ListRegionInstantSnapshotGroupsRequest(proto.Message):
+    r"""A request message for RegionInstantSnapshotGroups.List. See
+    the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request.
+
+            If you want to use AIP-160, your expression must specify the
+            field name, an operator, and the value that you want to use
+            for filtering. The value must be a string, a number, or a
+            boolean. The operator must be either ``=``, ``!=``, ``>``,
+            ``<``, ``<=``, ``>=`` or ``:``.
+
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``.
+
+            The ``:*`` comparison can be used to test whether a key has
+            been defined. For example, to find all objects with
+            ``owner`` label use:
+
+            ::
+
+               labels.owner:*
+
+            You can also filter nested fields. For example, you could
+            specify ``scheduling.automaticRestart = false`` to include
+            instances only if they are not scheduled for automatic
+            restarts. You can use filtering on nested fields to filter
+            based onresource labels.
+
+            To filter on multiple expressions, provide each separate
+            expression within parentheses. For example:
+
+            ::
+
+               (scheduling.automaticRestart = true)
+               (cpuPlatform = "Intel Skylake")
+
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+
+            ::
+
+               (cpuPlatform = "Intel Skylake") OR
+               (cpuPlatform = "Intel Broadwell") AND
+               (scheduling.automaticRestart = true)
+
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")``
+
+            The literal value is interpreted as a regular expression
+            using GoogleRE2 library syntax. The literal value must match
+            the entire field.
+
+            For example, to filter for instances that do not end with
+            name "instance", you would use ``name ne .*instance``.
+
+            You cannot combine constraints on multiple fields using
+            regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name.
+
+            You can also sort results in descending order based on the
+            creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first.
+
+            Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        project (str):
+            Project ID for this request.
+        region (str):
+            The name of the region for this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false.
+
+            For example, when partial success behavior is
+            enabled, aggregatedList for a single zone scope
+            either returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+
+
 class ListRegionInstantSnapshotsRequest(proto.Message):
     r"""A request message for RegionInstantSnapshots.List. See the
     method description for details.
@@ -91611,6 +93525,178 @@ class ListReservationBlocksRequest(proto.Message):
     reservation: str = proto.Field(
         proto.STRING,
         number=47530956,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
+class ListReservationSlotsRequest(proto.Message):
+    r"""A request message for ReservationSlots.List. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request.
+
+            If you want to use AIP-160, your expression must specify the
+            field name, an operator, and the value that you want to use
+            for filtering. The value must be a string, a number, or a
+            boolean. The operator must be either ``=``, ``!=``, ``>``,
+            ``<``, ``<=``, ``>=`` or ``:``.
+
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``.
+
+            The ``:*`` comparison can be used to test whether a key has
+            been defined. For example, to find all objects with
+            ``owner`` label use:
+
+            ::
+
+               labels.owner:*
+
+            You can also filter nested fields. For example, you could
+            specify ``scheduling.automaticRestart = false`` to include
+            instances only if they are not scheduled for automatic
+            restarts. You can use filtering on nested fields to filter
+            based onresource labels.
+
+            To filter on multiple expressions, provide each separate
+            expression within parentheses. For example:
+
+            ::
+
+               (scheduling.automaticRestart = true)
+               (cpuPlatform = "Intel Skylake")
+
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+
+            ::
+
+               (cpuPlatform = "Intel Skylake") OR
+               (cpuPlatform = "Intel Broadwell") AND
+               (scheduling.automaticRestart = true)
+
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")``
+
+            The literal value is interpreted as a regular expression
+            using GoogleRE2 library syntax. The literal value must match
+            the entire field.
+
+            For example, to filter for instances that do not end with
+            name "instance", you would use ``name ne .*instance``.
+
+            You cannot combine constraints on multiple fields using
+            regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name.
+
+            You can also sort results in descending order based on the
+            creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first.
+
+            Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        parent_name (str):
+            The name of the parent reservation and parent block,
+            formatted as
+            reservations/{reservation_name}/reservationBlocks/{reservation_block_name}/reservationSubBlocks/{reservation_sub_block_name}
+        project (str):
+            The project ID for this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false.
+
+            For example, when partial success behavior is
+            enabled, aggregatedList for a single zone scope
+            either returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+        zone (str):
+            The name of the zone for this request,
+            formatted as RFC1035.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    parent_name: str = proto.Field(
+        proto.STRING,
+        number=478151936,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
     )
     return_partial_success: bool = proto.Field(
         proto.BOOL,
@@ -97938,6 +100024,12 @@ class MachineImage(proto.Message):
             except the last character, which cannot be a dash.
 
             This field is a member of `oneof`_ ``_name``.
+        params (google.cloud.compute_v1beta.types.MachineImageParams):
+            Input only. [Input Only] Additional parameters that are
+            passed in the request, but are not persisted in the
+            resource.
+
+            This field is a member of `oneof`_ ``_params``.
         satisfies_pzi (bool):
             Output only. Reserved for future use.
 
@@ -98077,6 +100169,12 @@ class MachineImage(proto.Message):
         number=3373707,
         optional=True,
     )
+    params: "MachineImageParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="MachineImageParams",
+    )
     satisfies_pzi: bool = proto.Field(
         proto.BOOL,
         number=480964257,
@@ -98204,6 +100302,28 @@ class MachineImageList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class MachineImageParams(proto.Message):
+    r"""Machine Image parameters
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Input only. Resource manager tags to be bound to the machine
+            image. Tag keys and values have the same definition as
+            resource manager tags. Keys and values can be either in
+            numeric format, such as ``tagKeys/{tag_key_id}`` and
+            ``tagValues/{tag_value_id}`` or in namespaced format such as
+            ``{org_id|project_id}/{tag_key_short_name}`` and
+            ``{tag_value_short_name}``. The field is ignored (both PUT &
+            PATCH) when empty.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -101583,6 +103703,20 @@ class NetworkEndpointGroup(proto.Message):
     are located. For more information about using NEGs for different
     use cases, seeNetwork endpoint groups overview.
 
+    Note: Use the following APIs to manage network endpoint groups:
+
+       -
+       To manage NEGs with zonal scope (such as zonal NEGs, hybrid
+    connectivity    NEGs): zonal
+       API
+       -
+       To manage NEGs with regional scope (such as regional internet
+    NEGs,    serverless NEGs, Private Service Connect NEGs):
+    regional    API
+       -
+       To manage NEGs with global scope (such as global internet
+    NEGs):global    API
+
 
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
@@ -102816,6 +104950,11 @@ class NetworkInterface(proto.Message):
             An array of alias IP ranges for this network
             interface. You can only specify this field for
             network interfaces in VPC networks.
+        enable_vpc_scoped_dns (bool):
+            Optional. If true, DNS resolution will be enabled over this
+            interface. Only valid with network_attachment.
+
+            This field is a member of `oneof`_ ``_enable_vpc_scoped_dns``.
         fingerprint (str):
             Fingerprint hash of contents stored in this
             network interface. This field will be ignored
@@ -103089,6 +105228,11 @@ class NetworkInterface(proto.Message):
         proto.MESSAGE,
         number=165085631,
         message="AliasIpRange",
+    )
+    enable_vpc_scoped_dns: bool = proto.Field(
+        proto.BOOL,
+        number=283425868,
+        optional=True,
     )
     fingerprint: str = proto.Field(
         proto.STRING,
@@ -103379,10 +105523,8 @@ class NetworkPeering(proto.Message):
 
             This field is a member of `oneof`_ ``_stack_type``.
         state (str):
-            Output only. [Output Only] State for the peering, either
-            ``ACTIVE`` or ``INACTIVE``. The peering is ``ACTIVE`` when
-            there's a matching configuration in the peer network. Check
-            the State enum for the list of possible values.
+            Output only. [Output Only] State for the peering. Check the
+            State enum for the list of possible values.
 
             This field is a member of `oneof`_ ``_state``.
         state_details (str):
@@ -103423,9 +105565,7 @@ class NetworkPeering(proto.Message):
         IPV4_ONLY = 22373798
 
     class State(proto.Enum):
-        r"""Output only. [Output Only] State for the peering, either ``ACTIVE``
-        or ``INACTIVE``. The peering is ``ACTIVE`` when there's a matching
-        configuration in the peer network.
+        r"""Output only. [Output Only] State for the peering.
 
         Values:
             UNDEFINED_STATE (0):
@@ -105470,14 +107610,20 @@ class NetworkProfileNetworkFeatures(proto.Message):
             UNDEFINED_FIREWALL_POLICY_TYPES (0):
                 A value indicating that the enum field is not
                 set.
+            RDMA_FALCON_POLICY (66315047):
+                No description available.
             RDMA_ROCE_POLICY (148757145):
+                No description available.
+            ULL_POLICY (100494364):
                 No description available.
             VPC_POLICY (74319208):
                 No description available.
         """
 
         UNDEFINED_FIREWALL_POLICY_TYPES = 0
+        RDMA_FALCON_POLICY = 66315047
         RDMA_ROCE_POLICY = 148757145
+        ULL_POLICY = 100494364
         VPC_POLICY = 74319208
 
     class InterfaceTypes(proto.Enum):
@@ -122438,6 +124584,14 @@ class Reservation(proto.Message):
             resource.
 
             This field is a member of `oneof`_ ``_description``.
+        early_access_maintenance (str):
+            Indicates the early access maintenance for the reservation.
+            If this field is absent or set to NO_EARLY_ACCESS, the
+            reservation is not enrolled in early access maintenance and
+            the standard notice applies. Check the
+            EarlyAccessMaintenance enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_early_access_maintenance``.
         enable_emergent_maintenance (bool):
             Indicates whether Compute Engine allows
             unplanned maintenance for your VMs; for example,
@@ -122580,6 +124734,29 @@ class Reservation(proto.Message):
         DENSE = 64932607
         DEPLOYMENT_TYPE_UNSPECIFIED = 234847180
         FLEXIBLE = 379880395
+
+    class EarlyAccessMaintenance(proto.Enum):
+        r"""Indicates the early access maintenance for the reservation. If this
+        field is absent or set to NO_EARLY_ACCESS, the reservation is not
+        enrolled in early access maintenance and the standard notice
+        applies.
+
+        Values:
+            UNDEFINED_EARLY_ACCESS_MAINTENANCE (0):
+                A value indicating that the enum field is not
+                set.
+            NO_EARLY_ACCESS (220751774):
+                No early access.
+            WAVE1 (82367576):
+                Wave 1: Fastest notification period
+            WAVE2 (82367577):
+                Wave 2: Medium notification period
+        """
+
+        UNDEFINED_EARLY_ACCESS_MAINTENANCE = 0
+        NO_EARLY_ACCESS = 220751774
+        WAVE1 = 82367576
+        WAVE2 = 82367577
 
     class ProtectionTier(proto.Enum):
         r"""Protection tier for the workload which specifies the workload
@@ -122742,6 +124919,11 @@ class Reservation(proto.Message):
     description: str = proto.Field(
         proto.STRING,
         number=422937596,
+        optional=True,
+    )
+    early_access_maintenance: str = proto.Field(
+        proto.STRING,
+        number=343918356,
         optional=True,
     )
     enable_emergent_maintenance: bool = proto.Field(
@@ -123574,6 +125756,335 @@ class ReservationList(proto.Message):
         proto.MESSAGE,
         number=100526016,
         message="Reservation",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
+class ReservationSlot(proto.Message):
+    r"""Represents a reservation slot resource.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        creation_timestamp (str):
+            Output only. [Output Only] The creation timestamp, formatted
+            asRFC3339 text.
+
+            This field is a member of `oneof`_ ``_creation_timestamp``.
+        id (int):
+            Output only. [Output Only] The unique identifier for this
+            resource. This identifier is defined by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        kind (str):
+            Output only. [Output Only] The type of resource.
+            Alwayscompute#reservationSlot for reservation slots.
+
+            This field is a member of `oneof`_ ``_kind``.
+        name (str):
+            Output only. [Output Only] The name of the reservation slot.
+
+            This field is a member of `oneof`_ ``_name``.
+        physical_topology (google.cloud.compute_v1beta.types.ReservationSlotPhysicalTopology):
+            Output only. [Output Only] The physical topology of the
+            reservation slot.
+
+            This field is a member of `oneof`_ ``_physical_topology``.
+        self_link (str):
+            Output only. [Output Only] A server-defined fully-qualified
+            URL for this resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        self_link_with_id (str):
+            Output only. [Output Only] A server-defined URL for this
+            resource with the resource ID.
+
+            This field is a member of `oneof`_ ``_self_link_with_id``.
+        share_settings (google.cloud.compute_v1beta.types.ShareSettings):
+            Specify share settings to create a shared
+            slot. Set to empty to inherit the share settings
+            from a parent resource.
+
+            This field is a member of `oneof`_ ``_share_settings``.
+        state (str):
+            Output only. [Output Only] The state of the reservation
+            slot. Check the State enum for the list of possible values.
+
+            This field is a member of `oneof`_ ``_state``.
+        status (google.cloud.compute_v1beta.types.ReservationSlotStatus):
+            Output only. [Output Only] The status of the reservation
+            slot.
+
+            This field is a member of `oneof`_ ``_status``.
+        zone (str):
+            Output only. [Output Only] The zone in which the reservation
+            slot resides.
+
+            This field is a member of `oneof`_ ``_zone``.
+    """
+
+    class State(proto.Enum):
+        r"""Output only. [Output Only] The state of the reservation slot.
+
+        Values:
+            UNDEFINED_STATE (0):
+                A value indicating that the enum field is not
+                set.
+            ACTIVE (314733318):
+                The reservation slot has allocated all its
+                resources.
+            CREATING (455564985):
+                The resources are being allocated for the
+                reservation slot.
+            DELETING (528602024):
+                The reservation slot is currently being
+                deleted.
+            STATE_UNSPECIFIED (470755401):
+                No description available.
+        """
+
+        UNDEFINED_STATE = 0
+        ACTIVE = 314733318
+        CREATING = 455564985
+        DELETING = 528602024
+        STATE_UNSPECIFIED = 470755401
+
+    creation_timestamp: str = proto.Field(
+        proto.STRING,
+        number=30525366,
+        optional=True,
+    )
+    id: int = proto.Field(
+        proto.UINT64,
+        number=3355,
+        optional=True,
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    name: str = proto.Field(
+        proto.STRING,
+        number=3373707,
+        optional=True,
+    )
+    physical_topology: "ReservationSlotPhysicalTopology" = proto.Field(
+        proto.MESSAGE,
+        number=279778519,
+        optional=True,
+        message="ReservationSlotPhysicalTopology",
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    self_link_with_id: str = proto.Field(
+        proto.STRING,
+        number=44520962,
+        optional=True,
+    )
+    share_settings: "ShareSettings" = proto.Field(
+        proto.MESSAGE,
+        number=266668163,
+        optional=True,
+        message="ShareSettings",
+    )
+    state: str = proto.Field(
+        proto.STRING,
+        number=109757585,
+        optional=True,
+    )
+    status: "ReservationSlotStatus" = proto.Field(
+        proto.MESSAGE,
+        number=181260274,
+        optional=True,
+        message="ReservationSlotStatus",
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+        optional=True,
+    )
+
+
+class ReservationSlotPhysicalTopology(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        block (str):
+            The unique identifier of the capacity block
+            within the cluster.
+
+            This field is a member of `oneof`_ ``_block``.
+        cluster (str):
+            The cluster name of the reservation
+            sub-block.
+
+            This field is a member of `oneof`_ ``_cluster``.
+        host (str):
+            The unique identifier of the capacity host
+            within the capacity sub-block.
+
+            This field is a member of `oneof`_ ``_host``.
+        sub_block (str):
+            The unique identifier of the capacity
+            sub-block within the capacity block.
+
+            This field is a member of `oneof`_ ``_sub_block``.
+    """
+
+    block: str = proto.Field(
+        proto.STRING,
+        number=93832333,
+        optional=True,
+    )
+    cluster: str = proto.Field(
+        proto.STRING,
+        number=335221242,
+        optional=True,
+    )
+    host: str = proto.Field(
+        proto.STRING,
+        number=3208616,
+        optional=True,
+    )
+    sub_block: str = proto.Field(
+        proto.STRING,
+        number=478033358,
+        optional=True,
+    )
+
+
+class ReservationSlotStatus(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        physical_topology (google.cloud.compute_v1beta.types.ReservationSlotPhysicalTopology):
+            Output only. [Output Only] The physical topology of the
+            reservation sub-block.
+
+            This field is a member of `oneof`_ ``_physical_topology``.
+        rdma_ip_addresses (MutableSequence[str]):
+            Output only. The RDMA IP address of the
+            physical host.
+        running_instances (MutableSequence[str]):
+            Output only. The URIs of the instances
+            currently running on this slot.
+    """
+
+    physical_topology: "ReservationSlotPhysicalTopology" = proto.Field(
+        proto.MESSAGE,
+        number=279778519,
+        optional=True,
+        message="ReservationSlotPhysicalTopology",
+    )
+    rdma_ip_addresses: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=167842531,
+    )
+    running_instances: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=536292350,
+    )
+
+
+class ReservationSlotsGetResponse(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        resource (google.cloud.compute_v1beta.types.ReservationSlot):
+
+            This field is a member of `oneof`_ ``_resource``.
+    """
+
+    resource: "ReservationSlot" = proto.Field(
+        proto.MESSAGE,
+        number=195806222,
+        optional=True,
+        message="ReservationSlot",
+    )
+
+
+class ReservationSlotsListResponse(proto.Message):
+    r"""A list of reservation slots within a single reservation.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        id (str):
+            The unique identifier for the resource;
+            defined by the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        items (MutableSequence[google.cloud.compute_v1beta.types.ReservationSlot]):
+            A list of reservation slot resources.
+        kind (str):
+            The type of resource.
+            Alwayscompute#reservationSlot for a list of
+            reservation slots.
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            This token allows you to get the next page of
+            results for list requests. If the number of
+            results is larger thanmaxResults, use the
+            nextPageToken as a value for the query parameter
+            pageToken in the next list request. Subsequent
+            list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        self_link (str):
+            The server-defined URL for this resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        warning (google.cloud.compute_v1beta.types.Warning):
+            An informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    items: MutableSequence["ReservationSlot"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=100526016,
+        message="ReservationSlot",
     )
     kind: str = proto.Field(
         proto.STRING,
@@ -126249,6 +128760,11 @@ class ResourceStatusEffectiveInstanceMetadata(proto.Message):
             level.
 
             This field is a member of `oneof`_ ``_enable_oslogin_metadata_value``.
+        gce_container_declaration_metadata_value (bool):
+            Effective gce-container-declaration value at
+            Instance level.
+
+            This field is a member of `oneof`_ ``_gce_container_declaration_metadata_value``.
         serial_port_enable_metadata_value (bool):
             Effective serial-port-enable value at
             Instance level.
@@ -126288,6 +128804,11 @@ class ResourceStatusEffectiveInstanceMetadata(proto.Message):
     enable_oslogin_metadata_value: bool = proto.Field(
         proto.BOOL,
         number=216603159,
+        optional=True,
+    )
+    gce_container_declaration_metadata_value: bool = proto.Field(
+        proto.BOOL,
+        number=219617210,
         optional=True,
     )
     serial_port_enable_metadata_value: bool = proto.Field(
@@ -132107,6 +134628,14 @@ class Scheduling(proto.Message):
             instance states.
 
             This field is a member of `oneof`_ ``_preemptible``.
+        preemption_notice_duration (google.cloud.compute_v1beta.types.Duration):
+            Specifies the Metadata Service preemption
+            notice duration before the  GCE ACPI G2 Soft
+            Off signal is triggered for Spot  VMs only. If
+            not specified, there will be no wait before the
+            G2 Soft  Off signal is triggered.
+
+            This field is a member of `oneof`_ ``_preemption_notice_duration``.
         provisioning_model (str):
             Specifies the provisioning model of the
             instance. Check the ProvisioningModel enum for
@@ -132322,6 +134851,12 @@ class Scheduling(proto.Message):
         proto.BOOL,
         number=324203169,
         optional=True,
+    )
+    preemption_notice_duration: "Duration" = proto.Field(
+        proto.MESSAGE,
+        number=486176437,
+        optional=True,
+        message="Duration",
     )
     provisioning_model: str = proto.Field(
         proto.STRING,
@@ -137334,6 +139869,40 @@ class SetIamPolicyInstanceTemplateRequest(proto.Message):
     )
 
 
+class SetIamPolicyInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for InstantSnapshotGroups.SetIamPolicy. See
+    the method description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        zone (str):
+            The name of the zone for this request.
+        zone_set_policy_request_resource (google.cloud.compute_v1beta.types.ZoneSetPolicyRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+    zone_set_policy_request_resource: "ZoneSetPolicyRequest" = proto.Field(
+        proto.MESSAGE,
+        number=382082107,
+        message="ZoneSetPolicyRequest",
+    )
+
+
 class SetIamPolicyInstantSnapshotRequest(proto.Message):
     r"""A request message for InstantSnapshots.SetIamPolicy. See the
     method description for details.
@@ -137682,6 +140251,41 @@ class SetIamPolicyRegionBackendServiceRequest(proto.Message):
 class SetIamPolicyRegionDiskRequest(proto.Message):
     r"""A request message for RegionDisks.SetIamPolicy. See the
     method description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        region (str):
+            The name of the region for this request.
+        region_set_policy_request_resource (google.cloud.compute_v1beta.types.RegionSetPolicyRequest):
+            The body resource for this request
+        resource (str):
+            Name or id of the resource for this request.
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    region_set_policy_request_resource: "RegionSetPolicyRequest" = proto.Field(
+        proto.MESSAGE,
+        number=276489091,
+        message="RegionSetPolicyRequest",
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+
+
+class SetIamPolicyRegionInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for
+    RegionInstantSnapshotGroups.SetIamPolicy. See the method
+    description for details.
 
     Attributes:
         project (str):
@@ -145990,18 +148594,18 @@ class StoragePoolExapoolProvisionedCapacityGb(proto.Message):
 
     Attributes:
         capacity_optimized (int):
-            Output only. Size, in GiB, of provisioned
+            Size, in GiB, of provisioned
             capacity-optimized capacity for this Exapool
 
             This field is a member of `oneof`_ ``_capacity_optimized``.
         read_optimized (int):
-            Output only. Size, in GiB, of provisioned
-            read-optimized capacity for this Exapool
+            Size, in GiB, of provisioned read-optimized
+            capacity for this Exapool
 
             This field is a member of `oneof`_ ``_read_optimized``.
         write_optimized (int):
-            Output only. Size, in GiB, of provisioned
-            write-optimized capacity for this Exapool
+            Size, in GiB, of provisioned write-optimized
+            capacity for this Exapool
 
             This field is a member of `oneof`_ ``_write_optimized``.
     """
@@ -146791,9 +149395,9 @@ class Subnetwork(proto.Message):
     Attributes:
         allow_subnet_cidr_routes_overlap (bool):
             Whether this subnetwork's ranges can conflict with existing
-            static routes. Setting this to true allows this subnetwork's
+            custom routes. Setting this to true allows this subnetwork's
             primary and secondary ranges to overlap with (and contain)
-            static routes that have already been configured on the
+            custom routes that have already been configured on the
             corresponding network.
 
             For example if a static route has range 10.1.0.0/16, a
@@ -146812,8 +149416,6 @@ class Subnetwork(proto.Message):
 
             The default value is false and applies to all existing
             subnetworks and automatically created subnetworks.
-
-            This field cannot be set to true at resource creation time.
 
             This field is a member of `oneof`_ ``_allow_subnet_cidr_routes_overlap``.
         creation_timestamp (str):
@@ -147028,7 +149630,8 @@ class Subnetwork(proto.Message):
             belong to the primary ipCidrRange of the
             subnetwork. The alias IPs may belong to either
             primary or secondary ranges. This field can be
-            updated with apatch request.
+            updated with apatch request. Supports both IPv4
+            and IPv6 ranges.
         self_link (str):
             [Output Only] Server-defined URL for the resource.
 
@@ -147801,26 +150404,36 @@ class SubnetworkSecondaryRange(proto.Message):
 
     Attributes:
         ip_cidr_range (str):
-            The range of IP addresses belonging to this
-            subnetwork secondary range. Provide this
-            property when you create the subnetwork. Ranges
-            must be unique and non-overlapping with all
-            primary and secondary IP ranges within a
-            network. Only IPv4 is supported. The range can
-            be any range listed in theValid
-            ranges list.
+            The range of IP addresses belonging to this subnetwork
+            secondary range. Provide this property when you create the
+            subnetwork. Ranges must be unique and non-overlapping with
+            all primary and secondary IP ranges within a network. Both
+            IPv4 and IPv6 ranges are supported. For IPv4, the range can
+            be any range listed in theValid ranges list.
+
+            For IPv6: The range must have a /64 prefix length. The range
+            must be omitted, for auto-allocation from Google-defined ULA
+            IPv6 range. For BYOGUA internal IPv6 secondary range, the
+            range may be specified along with the ``ipCollection``
+            field. If an ``ipCollection`` is specified, the requested
+            ip_cidr_range must lie within the range of the PDP
+            referenced by the ``ipCollection`` field for allocation. If
+            ``ipCollection`` field is specified, but ip_cidr_range is
+            not, the range is auto-allocated from the PDP referenced by
+            the ``ipCollection`` field.
 
             This field is a member of `oneof`_ ``_ip_cidr_range``.
         range_name (str):
             The name associated with this subnetwork
-            secondary range, used when adding an alias IP
-            range to a VM instance. The name must be 1-63
-            characters long, and comply withRFC1035. The
-            name must be unique within the subnetwork.
+            secondary range, used when adding an alias
+            IP/IPv6 range to a VM instance. The name must be
+            1-63 characters long, and comply withRFC1035.
+            The name must be unique within the subnetwork.
 
             This field is a member of `oneof`_ ``_range_name``.
         reserved_internal_range (str):
-            The URL of the reserved internal range.
+            The URL of the reserved internal range. Only
+            IPv4 is supported.
 
             This field is a member of `oneof`_ ``_reserved_internal_range``.
     """
@@ -151748,6 +154361,11 @@ class TargetVpnGateway(proto.Message):
             gateway is created.
 
             This field is a member of `oneof`_ ``_network``.
+        params (google.cloud.compute_v1beta.types.TargetVpnGatewayParams):
+            Input only. [Input Only] Additional params passed with the
+            request, but not persisted as part of resource payload.
+
+            This field is a member of `oneof`_ ``_params``.
         region (str):
             [Output Only] URL of the region where the target VPN gateway
             resides. You must specify this field as part of the HTTP
@@ -151838,6 +154456,12 @@ class TargetVpnGateway(proto.Message):
         proto.STRING,
         number=232872494,
         optional=True,
+    )
+    params: "TargetVpnGatewayParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="TargetVpnGatewayParams",
     )
     region: str = proto.Field(
         proto.STRING,
@@ -152014,6 +154638,37 @@ class TargetVpnGatewayList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class TargetVpnGatewayParams(proto.Message):
+    r"""
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Tag keys/values directly bound to this resource. Tag keys
+            and values have the same definition as resource manager
+            tags. The field is allowed for INSERT only. The keys/values
+            to set on the resource should be specified in either ID { :
+            } or Namespaced format { : }. For example the following are
+            valid inputs:
+
+            - {"tagKeys/333" : "tagValues/444", "tagKeys/123" :
+              "tagValues/456"}
+            - {"123/environment" : "production", "345/abc" : "xyz"}
+              Note:
+            - Invalid combinations of ID & namespaced format is not
+              supported. For instance: {"123/environment" :
+              "tagValues/444"} is invalid.
+            - Inconsistent format is not supported. For instance:
+              {"tagKeys/333" : "tagValues/444", "123/env" : "prod"} is
+              invalid.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -152655,6 +155310,41 @@ class TestIamPermissionsInstanceTemplateRequest(proto.Message):
         proto.MESSAGE,
         number=439214758,
         message="TestPermissionsRequest",
+    )
+
+
+class TestIamPermissionsInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for
+    InstantSnapshotGroups.TestIamPermissions. See the method
+    description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1beta.types.TestPermissionsRequest):
+            The body resource for this request
+        zone (str):
+            The name of the zone for this request.
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
     )
 
 
@@ -153507,6 +156197,41 @@ class TestIamPermissionsRegionInstanceGroupManagerRequest(proto.Message):
 class TestIamPermissionsRegionInstanceGroupRequest(proto.Message):
     r"""A request message for
     RegionInstanceGroups.TestIamPermissions. See the method
+    description for details.
+
+    Attributes:
+        project (str):
+            Project ID for this request.
+        region (str):
+            The name of the region for this request.
+        resource (str):
+            Name or id of the resource for this request.
+        test_permissions_request_resource (google.cloud.compute_v1beta.types.TestPermissionsRequest):
+            The body resource for this request
+    """
+
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    region: str = proto.Field(
+        proto.STRING,
+        number=138946292,
+    )
+    resource: str = proto.Field(
+        proto.STRING,
+        number=195806222,
+    )
+    test_permissions_request_resource: "TestPermissionsRequest" = proto.Field(
+        proto.MESSAGE,
+        number=439214758,
+        message="TestPermissionsRequest",
+    )
+
+
+class TestIamPermissionsRegionInstantSnapshotGroupRequest(proto.Message):
+    r"""A request message for
+    RegionInstantSnapshotGroups.TestIamPermissions. See the method
     description for details.
 
     Attributes:
@@ -156704,6 +159429,60 @@ class UpdateReservationRequest(proto.Message):
     )
 
 
+class UpdateReservationSlotRequest(proto.Message):
+    r"""A request message for ReservationSlots.Update. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        parent_name (str):
+            The name of the sub-block resource.
+        project (str):
+            The project ID for this request.
+        reservation_slot (str):
+            The name of the slot resource.
+        reservation_slot_resource (google.cloud.compute_v1beta.types.ReservationSlot):
+            The body resource for this request
+        update_mask (str):
+            The fields to be updated as part of this
+            request.
+
+            This field is a member of `oneof`_ ``_update_mask``.
+        zone (str):
+            The name of the zone for this request,
+            formatted as RFC1035.
+    """
+
+    parent_name: str = proto.Field(
+        proto.STRING,
+        number=478151936,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    reservation_slot: str = proto.Field(
+        proto.STRING,
+        number=277470865,
+    )
+    reservation_slot_resource: "ReservationSlot" = proto.Field(
+        proto.MESSAGE,
+        number=408545788,
+        message="ReservationSlot",
+    )
+    update_mask: str = proto.Field(
+        proto.STRING,
+        number=500079778,
+        optional=True,
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class UpdateReservationsRegionCommitmentRequest(proto.Message):
     r"""A request message for RegionCommitments.UpdateReservations.
     See the method description for details.
@@ -158329,7 +161108,8 @@ class UsableSubnetworkSecondaryRange(proto.Message):
     Attributes:
         ip_cidr_range (str):
             The range of IP addresses belonging to this
-            subnetwork secondary range.
+            subnetwork secondary range. Can be Ipv4 or Ipv6
+            range.
 
             This field is a member of `oneof`_ ``_ip_cidr_range``.
         range_name (str):
@@ -159376,6 +162156,11 @@ class VpnGateway(proto.Message):
             gateway is created.
 
             This field is a member of `oneof`_ ``_network``.
+        params (google.cloud.compute_v1beta.types.VpnGatewayParams):
+            Input only. [Input Only] Additional params passed with the
+            request, but not persisted as part of resource payload.
+
+            This field is a member of `oneof`_ ``_params``.
         region (str):
             Output only. [Output Only] URL of the region where the VPN
             gateway resides.
@@ -159488,6 +162273,12 @@ class VpnGateway(proto.Message):
         proto.STRING,
         number=232872494,
         optional=True,
+    )
+    params: "VpnGatewayParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="VpnGatewayParams",
     )
     region: str = proto.Field(
         proto.STRING,
@@ -159667,6 +162458,37 @@ class VpnGatewayList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class VpnGatewayParams(proto.Message):
+    r"""
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Tag keys/values directly bound to this resource. Tag keys
+            and values have the same definition as resource manager
+            tags. The field is allowed for INSERT only. The keys/values
+            to set on the resource should be specified in either ID { :
+            } or Namespaced format { : }. For example the following are
+            valid inputs:
+
+            - {"tagKeys/333" : "tagValues/444", "tagKeys/123" :
+              "tagValues/456"}
+            - {"123/environment" : "production", "345/abc" : "xyz"}
+              Note:
+            - Invalid combinations of ID & namespaced format is not
+              supported. For instance: {"123/environment" :
+              "tagValues/444"} is invalid.
+            - Inconsistent format is not supported. For instance:
+              {"tagKeys/333" : "tagValues/444", "123/env" : "prod"} is
+              invalid.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -160074,6 +162896,11 @@ class VpnTunnel(proto.Message):
             except the last character, which cannot be a dash.
 
             This field is a member of `oneof`_ ``_name``.
+        params (google.cloud.compute_v1beta.types.VpnTunnelParams):
+            Input only. [Input Only] Additional params passed with the
+            request, but not persisted as part of resource payload.
+
+            This field is a member of `oneof`_ ``_params``.
         peer_external_gateway (str):
             URL of the peer side external VPN gateway to
             which this VPN tunnel is connected.
@@ -160375,6 +163202,12 @@ class VpnTunnel(proto.Message):
         number=3373707,
         optional=True,
     )
+    params: "VpnTunnelParams" = proto.Field(
+        proto.MESSAGE,
+        number=78313862,
+        optional=True,
+        message="VpnTunnelParams",
+    )
     peer_external_gateway: str = proto.Field(
         proto.STRING,
         number=384956173,
@@ -160628,6 +163461,37 @@ class VpnTunnelList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
+    )
+
+
+class VpnTunnelParams(proto.Message):
+    r"""
+
+    Attributes:
+        resource_manager_tags (MutableMapping[str, str]):
+            Tag keys/values directly bound to this resource. Tag keys
+            and values have the same definition as resource manager
+            tags. The field is allowed for INSERT only. The keys/values
+            to set on the resource should be specified in either ID { :
+            } or Namespaced format { : }. For example the following are
+            valid inputs:
+
+            - {"tagKeys/333" : "tagValues/444", "tagKeys/123" :
+              "tagValues/456"}
+            - {"123/environment" : "production", "345/abc" : "xyz"}
+              Note:
+            - Invalid combinations of ID & namespaced format is not
+              supported. For instance: {"123/environment" :
+              "tagValues/444"} is invalid.
+            - Inconsistent format is not supported. For instance:
+              {"tagKeys/333" : "tagValues/444", "123/env" : "prod"} is
+              invalid.
+    """
+
+    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=377671164,
     )
 
 
@@ -162086,6 +164950,32 @@ class WithdrawPublicDelegatedPrefixeRequest(proto.Message):
     request_id: str = proto.Field(
         proto.STRING,
         number=37109963,
+        optional=True,
+    )
+
+
+class WorkloadIdentityConfig(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        identity (str):
+
+            This field is a member of `oneof`_ ``_identity``.
+        identity_certificate_enabled (bool):
+
+            This field is a member of `oneof`_ ``_identity_certificate_enabled``.
+    """
+
+    identity: str = proto.Field(
+        proto.STRING,
+        number=401109182,
+        optional=True,
+    )
+    identity_certificate_enabled: bool = proto.Field(
+        proto.BOOL,
+        number=342892440,
         optional=True,
     )
 
