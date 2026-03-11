@@ -100,8 +100,10 @@ __protobuf__ = proto.module(
         "AggregatedListRegionCommitmentsRequest",
         "AggregatedListRegionCompositeHealthChecksRequest",
         "AggregatedListRegionHealthAggregationPoliciesRequest",
+        "AggregatedListRegionHealthCheckServicesRequest",
         "AggregatedListRegionHealthSourcesRequest",
         "AggregatedListRegionNetworkPoliciesRequest",
+        "AggregatedListRegionNotificationEndpointsRequest",
         "AggregatedListReservationsRequest",
         "AggregatedListResourcePoliciesRequest",
         "AggregatedListRoutersRequest",
@@ -180,6 +182,7 @@ __protobuf__ = proto.module(
         "BackendServiceConnectionTrackingPolicy",
         "BackendServiceCustomMetric",
         "BackendServiceDynamicForwarding",
+        "BackendServiceDynamicForwardingForwardProxy",
         "BackendServiceDynamicForwardingIpPortSelection",
         "BackendServiceFailoverPolicy",
         "BackendServiceGroupHealth",
@@ -672,6 +675,10 @@ __protobuf__ = proto.module(
         "GetTargetVpnGatewayRequest",
         "GetTrafficClassificationRuleRegionNetworkPolicyRequest",
         "GetUrlMapRequest",
+        "GetVersionOperationMetadata",
+        "GetVersionOperationMetadataSbomInfo",
+        "GetVersionReservationSlotRequest",
+        "GetVersionReservationSubBlockRequest",
         "GetVpnGatewayRequest",
         "GetVpnTunnelRequest",
         "GetWireGroupRequest",
@@ -695,6 +702,7 @@ __protobuf__ = proto.module(
         "GlobalVmExtensionPolicyRolloutOperationRolloutInput",
         "GlobalVmExtensionPolicyRolloutOperationRolloutStatus",
         "GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadata",
+        "GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadataLocationRolloutStatus",
         "GroupMaintenanceInfo",
         "GuestAttributes",
         "GuestAttributesEntry",
@@ -712,8 +720,10 @@ __protobuf__ = proto.module(
         "HealthCheckLogConfig",
         "HealthCheckReference",
         "HealthCheckService",
+        "HealthCheckServiceAggregatedList",
         "HealthCheckServiceReference",
         "HealthCheckServicesList",
+        "HealthCheckServicesScopedList",
         "HealthChecksAggregatedList",
         "HealthChecksScopedList",
         "HealthSource",
@@ -867,6 +877,8 @@ __protobuf__ = proto.module(
         "InstanceGroupManagerResourcePolicies",
         "InstanceGroupManagerStandbyPolicy",
         "InstanceGroupManagerStatus",
+        "InstanceGroupManagerStatusAcceleratorTopology",
+        "InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails",
         "InstanceGroupManagerStatusAllInstancesConfig",
         "InstanceGroupManagerStatusBulkInstanceOperation",
         "InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck",
@@ -1315,8 +1327,10 @@ __protobuf__ = proto.module(
         "NodeTypeList",
         "NodeTypesScopedList",
         "NotificationEndpoint",
+        "NotificationEndpointAggregatedList",
         "NotificationEndpointGrpcSettings",
         "NotificationEndpointList",
+        "NotificationEndpointsScopedList",
         "Operation",
         "OperationAggregatedList",
         "OperationList",
@@ -1536,11 +1550,13 @@ __protobuf__ = proto.module(
         "ReservationSlotPhysicalTopology",
         "ReservationSlotStatus",
         "ReservationSlotsGetResponse",
+        "ReservationSlotsGetVersionRequest",
         "ReservationSlotsListResponse",
         "ReservationSubBlock",
         "ReservationSubBlockHealthInfo",
         "ReservationSubBlockPhysicalTopology",
         "ReservationSubBlocksGetResponse",
+        "ReservationSubBlocksGetVersionRequest",
         "ReservationSubBlocksListResponse",
         "ReservationSubBlocksReportFaultyRequest",
         "ReservationSubBlocksReportFaultyRequestFaultReason",
@@ -11360,6 +11376,193 @@ class AggregatedListRegionHealthAggregationPoliciesRequest(proto.Message):
     )
 
 
+class AggregatedListRegionHealthCheckServicesRequest(proto.Message):
+    r"""A request message for
+    RegionHealthCheckServices.AggregatedList. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request.
+
+            If you want to use AIP-160, your expression must specify the
+            field name, an operator, and the value that you want to use
+            for filtering. The value must be a string, a number, or a
+            boolean. The operator must be either ``=``, ``!=``, ``>``,
+            ``<``, ``<=``, ``>=`` or ``:``.
+
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``.
+
+            The ``:*`` comparison can be used to test whether a key has
+            been defined. For example, to find all objects with
+            ``owner`` label use:
+
+            ::
+
+               labels.owner:*
+
+            You can also filter nested fields. For example, you could
+            specify ``scheduling.automaticRestart = false`` to include
+            instances only if they are not scheduled for automatic
+            restarts. You can use filtering on nested fields to filter
+            based onresource labels.
+
+            To filter on multiple expressions, provide each separate
+            expression within parentheses. For example:
+
+            ::
+
+               (scheduling.automaticRestart = true)
+               (cpuPlatform = "Intel Skylake")
+
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+
+            ::
+
+               (cpuPlatform = "Intel Skylake") OR
+               (cpuPlatform = "Intel Broadwell") AND
+               (scheduling.automaticRestart = true)
+
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")``
+
+            The literal value is interpreted as a regular expression
+            using GoogleRE2 library syntax. The literal value must match
+            the entire field.
+
+            For example, to filter for instances that do not end with
+            name "instance", you would use ``name ne .*instance``.
+
+            You cannot combine constraints on multiple fields using
+            regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        include_all_scopes (bool):
+            Indicates whether every visible scope for
+            each scope type (zone, region, global) should be
+            included in the response. For new resource types
+            added after this field, the flag has no effect
+            as new resource types will always include every
+            visible scope for each scope type in response.
+            For resource types which predate this field, if
+            this flag is omitted or false, only scopes of
+            the scope types where the resource type is
+            expected to be found will be included.
+
+            This field is a member of `oneof`_ ``_include_all_scopes``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name.
+
+            You can also sort results in descending order based on the
+            creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first.
+
+            Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        project (str):
+            Name of the project scoping this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false.
+
+            For example, when partial success behavior is
+            enabled, aggregatedList for a single zone scope
+            either returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+        service_project_number (int):
+            The Shared VPC service project id or service
+            project number for which aggregated list request
+            is invoked for subnetworks list-usable api.
+
+            This field is a member of `oneof`_ ``_service_project_number``.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    include_all_scopes: bool = proto.Field(
+        proto.BOOL,
+        number=391327988,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+    service_project_number: int = proto.Field(
+        proto.INT64,
+        number=316757497,
+        optional=True,
+    )
+
+
 class AggregatedListRegionHealthSourcesRequest(proto.Message):
     r"""A request message for RegionHealthSources.AggregatedList. See
     the method description for details.
@@ -11672,6 +11875,193 @@ class AggregatedListRegionNetworkPoliciesRequest(proto.Message):
             This field is a member of `oneof`_ ``_page_token``.
         project (str):
             Project ID for this request.
+        return_partial_success (bool):
+            Opt-in for partial success behavior which
+            provides partial results in case of failure. The
+            default value is false.
+
+            For example, when partial success behavior is
+            enabled, aggregatedList for a single zone scope
+            either returns all resources in the zone or no
+            resources, with an error code.
+
+            This field is a member of `oneof`_ ``_return_partial_success``.
+        service_project_number (int):
+            The Shared VPC service project id or service
+            project number for which aggregated list request
+            is invoked for subnetworks list-usable api.
+
+            This field is a member of `oneof`_ ``_service_project_number``.
+    """
+
+    filter: str = proto.Field(
+        proto.STRING,
+        number=336120696,
+        optional=True,
+    )
+    include_all_scopes: bool = proto.Field(
+        proto.BOOL,
+        number=391327988,
+        optional=True,
+    )
+    max_results: int = proto.Field(
+        proto.UINT32,
+        number=54715419,
+        optional=True,
+    )
+    order_by: str = proto.Field(
+        proto.STRING,
+        number=160562920,
+        optional=True,
+    )
+    page_token: str = proto.Field(
+        proto.STRING,
+        number=19994697,
+        optional=True,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    return_partial_success: bool = proto.Field(
+        proto.BOOL,
+        number=517198390,
+        optional=True,
+    )
+    service_project_number: int = proto.Field(
+        proto.INT64,
+        number=316757497,
+        optional=True,
+    )
+
+
+class AggregatedListRegionNotificationEndpointsRequest(proto.Message):
+    r"""A request message for
+    RegionNotificationEndpoints.AggregatedList. See the method
+    description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        filter (str):
+            A filter expression that filters resources listed in the
+            response. Most Compute resources support two types of filter
+            expressions: expressions that support regular expressions
+            and expressions that follow API improvement proposal
+            AIP-160. These two types of filter expressions cannot be
+            mixed in one request.
+
+            If you want to use AIP-160, your expression must specify the
+            field name, an operator, and the value that you want to use
+            for filtering. The value must be a string, a number, or a
+            boolean. The operator must be either ``=``, ``!=``, ``>``,
+            ``<``, ``<=``, ``>=`` or ``:``.
+
+            For example, if you are filtering Compute Engine instances,
+            you can exclude instances named ``example-instance`` by
+            specifying ``name != example-instance``.
+
+            The ``:*`` comparison can be used to test whether a key has
+            been defined. For example, to find all objects with
+            ``owner`` label use:
+
+            ::
+
+               labels.owner:*
+
+            You can also filter nested fields. For example, you could
+            specify ``scheduling.automaticRestart = false`` to include
+            instances only if they are not scheduled for automatic
+            restarts. You can use filtering on nested fields to filter
+            based onresource labels.
+
+            To filter on multiple expressions, provide each separate
+            expression within parentheses. For example:
+
+            ::
+
+               (scheduling.automaticRestart = true)
+               (cpuPlatform = "Intel Skylake")
+
+            By default, each expression is an ``AND`` expression.
+            However, you can include ``AND`` and ``OR`` expressions
+            explicitly. For example:
+
+            ::
+
+               (cpuPlatform = "Intel Skylake") OR
+               (cpuPlatform = "Intel Broadwell") AND
+               (scheduling.automaticRestart = true)
+
+            If you want to use a regular expression, use the ``eq``
+            (equal) or ``ne`` (not equal) operator against a single
+            un-parenthesized expression with or without quotes or
+            against multiple parenthesized expressions. Examples:
+
+            ``fieldname eq unquoted literal``
+            ``fieldname eq 'single quoted literal'``
+            ``fieldname eq "double quoted literal"``
+            ``(fieldname1 eq literal) (fieldname2 ne "literal")``
+
+            The literal value is interpreted as a regular expression
+            using GoogleRE2 library syntax. The literal value must match
+            the entire field.
+
+            For example, to filter for instances that do not end with
+            name "instance", you would use ``name ne .*instance``.
+
+            You cannot combine constraints on multiple fields using
+            regular expressions.
+
+            This field is a member of `oneof`_ ``_filter``.
+        include_all_scopes (bool):
+            Indicates whether every visible scope for
+            each scope type (zone, region, global) should be
+            included in the response. For new resource types
+            added after this field, the flag has no effect
+            as new resource types will always include every
+            visible scope for each scope type in response.
+            For resource types which predate this field, if
+            this flag is omitted or false, only scopes of
+            the scope types where the resource type is
+            expected to be found will be included.
+
+            This field is a member of `oneof`_ ``_include_all_scopes``.
+        max_results (int):
+            The maximum number of results per page that should be
+            returned. If the number of available results is larger than
+            ``maxResults``, Compute Engine returns a ``nextPageToken``
+            that can be used to get the next page of results in
+            subsequent list requests. Acceptable values are ``0`` to
+            ``500``, inclusive. (Default: ``500``)
+
+            This field is a member of `oneof`_ ``_max_results``.
+        order_by (str):
+            Sorts list results by a certain order. By default, results
+            are returned in alphanumerical order based on the resource
+            name.
+
+            You can also sort results in descending order based on the
+            creation timestamp using
+            ``orderBy="creationTimestamp desc"``. This sorts results
+            based on the ``creationTimestamp`` field in reverse
+            chronological order (newest result first). Use this to sort
+            resources like operations so that the newest operation is
+            returned first.
+
+            Currently, only sorting by ``name`` or
+            ``creationTimestamp desc`` is supported.
+
+            This field is a member of `oneof`_ ``_order_by``.
+        page_token (str):
+            Specifies a page token to use. Set ``pageToken`` to the
+            ``nextPageToken`` returned by a previous list request to get
+            the next page of results.
+
+            This field is a member of `oneof`_ ``_page_token``.
+        project (str):
+            Name of the project scoping this request.
         return_partial_success (bool):
             Opt-in for partial success behavior which
             provides partial results in case of failure. The
@@ -22273,6 +22663,10 @@ class BackendServiceDynamicForwarding(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        forward_proxy (google.cloud.compute_v1beta.types.BackendServiceDynamicForwardingForwardProxy):
+            Dynamic Forwarding Proxy configuration.
+
+            This field is a member of `oneof`_ ``_forward_proxy``.
         ip_port_selection (google.cloud.compute_v1beta.types.BackendServiceDynamicForwardingIpPortSelection):
             IP:PORT based dynamic forwarding
             configuration.
@@ -22280,11 +22674,67 @@ class BackendServiceDynamicForwarding(proto.Message):
             This field is a member of `oneof`_ ``_ip_port_selection``.
     """
 
+    forward_proxy: "BackendServiceDynamicForwardingForwardProxy" = proto.Field(
+        proto.MESSAGE,
+        number=483776628,
+        optional=True,
+        message="BackendServiceDynamicForwardingForwardProxy",
+    )
     ip_port_selection: "BackendServiceDynamicForwardingIpPortSelection" = proto.Field(
         proto.MESSAGE,
         number=527934822,
         optional=True,
         message="BackendServiceDynamicForwardingIpPortSelection",
+    )
+
+
+class BackendServiceDynamicForwardingForwardProxy(proto.Message):
+    r"""Defines Dynamic Forwarding Proxy configuration.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        enabled (bool):
+            A boolean flag enabling dynamic forwarding
+            proxy.
+
+            This field is a member of `oneof`_ ``_enabled``.
+        proxy_mode (str):
+            Determines the dynamic forwarding proxy mode.
+            Check the ProxyMode enum for the list of
+            possible values.
+
+            This field is a member of `oneof`_ ``_proxy_mode``.
+    """
+
+    class ProxyMode(proto.Enum):
+        r"""Determines the dynamic forwarding proxy mode.
+
+        Values:
+            UNDEFINED_PROXY_MODE (0):
+                A value indicating that the enum field is not
+                set.
+            CLOUD_RUN (214253889):
+                Dynamic forwarding directly to Cloud Run
+                services.
+            DIRECT_FORWARDING (492448019):
+                Dynamic forwarding based on the Http Host
+                header.
+        """
+
+        UNDEFINED_PROXY_MODE = 0
+        CLOUD_RUN = 214253889
+        DIRECT_FORWARDING = 492448019
+
+    enabled: bool = proto.Field(
+        proto.BOOL,
+        number=1018689,
+        optional=True,
+    )
+    proxy_mode: str = proto.Field(
+        proto.STRING,
+        number=286358740,
+        optional=True,
     )
 
 
@@ -22331,8 +22781,8 @@ class BackendServiceFailoverPolicy(proto.Message):
 
     Attributes:
         disable_connection_drain_on_failover (bool):
-            This can be set to true only if the protocol
-            isTCP.
+            This can be set to true if the protocol
+            isTCP, UDP, or UNSPECIFIED.
             The default is false.
 
             This field is a member of `oneof`_ ``_disable_connection_drain_on_failover``.
@@ -37441,6 +37891,13 @@ class DistributionPolicy(proto.Message):
         zones (MutableSequence[google.cloud.compute_v1beta.types.DistributionPolicyZoneConfiguration]):
             Zones where the regional managed instance
             group will create and manage its instances.
+            By default, a regional MIG doesn't automatically
+            select an AI zone to create instances, even if
+            an AI zone is available in the specified region.
+            To create instances in an AI zone in the
+            selected region, you must explicitly specify it
+            in the distribution policy together with the
+            other preferred zones.
     """
 
     class TargetShape(proto.Enum):
@@ -49530,6 +49987,201 @@ class GetUrlMapRequest(proto.Message):
     )
 
 
+class GetVersionOperationMetadata(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        inline_sbom_info (google.cloud.compute_v1beta.types.GetVersionOperationMetadataSbomInfo):
+
+            This field is a member of `oneof`_ ``_inline_sbom_info``.
+    """
+
+    inline_sbom_info: "GetVersionOperationMetadataSbomInfo" = proto.Field(
+        proto.MESSAGE,
+        number=7079706,
+        optional=True,
+        message="GetVersionOperationMetadataSbomInfo",
+    )
+
+
+class GetVersionOperationMetadataSbomInfo(proto.Message):
+    r"""
+
+    Attributes:
+        current_component_versions (MutableMapping[str, str]):
+            SBOM versions currently applied to the
+            resource. The key is the component name and the
+            value is the version.
+        target_component_versions (MutableMapping[str, str]):
+            SBOM versions scheduled for the next
+            maintenance. The key is the component name and
+            the value is the version.
+    """
+
+    current_component_versions: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=273325091,
+    )
+    target_component_versions: MutableMapping[str, str] = proto.MapField(
+        proto.STRING,
+        proto.STRING,
+        number=345997579,
+    )
+
+
+class GetVersionReservationSlotRequest(proto.Message):
+    r"""A request message for ReservationSlots.GetVersion. See the
+    method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        parent_name (str):
+            The name of the parent reservation and parent block. In the
+            format of
+            reservations/{reservation_name}/reservationBlocks/{reservation_block_name}/reservationSubBlocks/{reservation_sub_block_name}
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed.
+
+            For example, consider a situation where you make
+            an initial request and the request times out. If
+            you make the request again with the same request
+            ID, the server can check if original operation
+            with the same request ID was received, and if
+            so, will ignore the second request. This
+            prevents clients from accidentally creating
+            duplicate commitments.
+
+            The request ID must be
+            a valid UUID with the exception that zero UUID
+            is not supported
+            (00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        reservation_slot (str):
+            The name of the reservation slot.
+            Name should conform to RFC1035 or be a resource
+            ID.
+        reservation_slots_get_version_request_resource (google.cloud.compute_v1beta.types.ReservationSlotsGetVersionRequest):
+            The body resource for this request
+        zone (str):
+            Name of the zone for this request. Zone name
+            should conform to RFC1035.
+    """
+
+    parent_name: str = proto.Field(
+        proto.STRING,
+        number=478151936,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    reservation_slot: str = proto.Field(
+        proto.STRING,
+        number=277470865,
+    )
+    reservation_slots_get_version_request_resource: "ReservationSlotsGetVersionRequest" = proto.Field(
+        proto.MESSAGE,
+        number=335316011,
+        message="ReservationSlotsGetVersionRequest",
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
+class GetVersionReservationSubBlockRequest(proto.Message):
+    r"""A request message for ReservationSubBlocks.GetVersion. See
+    the method description for details.
+
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        parent_name (str):
+            The name of the parent reservation and parent block. In the
+            format of
+            reservations/{reservation_name}/reservationBlocks/{reservation_block_name}
+        project (str):
+            Project ID for this request.
+        request_id (str):
+            An optional request ID to identify requests.
+            Specify a unique request ID so that if you must
+            retry your request, the server will know to
+            ignore the request if it has already been
+            completed.
+
+            For example, consider a situation where you make
+            an initial request and the request times out. If
+            you make the request again with the same request
+            ID, the server can check if original operation
+            with the same request ID was received, and if
+            so, will ignore the second request. This
+            prevents clients from accidentally creating
+            duplicate commitments.
+
+            The request ID must be
+            a valid UUID with the exception that zero UUID
+            is not supported
+            (00000000-0000-0000-0000-000000000000).
+
+            This field is a member of `oneof`_ ``_request_id``.
+        reservation_sub_block (str):
+            The name of the reservation subBlock.
+            Name should conform to RFC1035 or be a resource
+            ID.
+        reservation_sub_blocks_get_version_request_resource (google.cloud.compute_v1beta.types.ReservationSubBlocksGetVersionRequest):
+            The body resource for this request
+        zone (str):
+            Name of the zone for this request. Zone name
+            should conform to RFC1035.
+    """
+
+    parent_name: str = proto.Field(
+        proto.STRING,
+        number=478151936,
+    )
+    project: str = proto.Field(
+        proto.STRING,
+        number=227560217,
+    )
+    request_id: str = proto.Field(
+        proto.STRING,
+        number=37109963,
+        optional=True,
+    )
+    reservation_sub_block: str = proto.Field(
+        proto.STRING,
+        number=22750491,
+    )
+    reservation_sub_blocks_get_version_request_resource: "ReservationSubBlocksGetVersionRequest" = proto.Field(
+        proto.MESSAGE,
+        number=223034677,
+        message="ReservationSubBlocksGetVersionRequest",
+    )
+    zone: str = proto.Field(
+        proto.STRING,
+        number=3744684,
+    )
+
+
 class GetVpnGatewayRequest(proto.Message):
     r"""A request message for VpnGateways.Get. See the method
     description for details.
@@ -50459,9 +51111,12 @@ class GlobalVmExtensionPolicyRolloutOperationRolloutInput(proto.Message):
 
             This field is a member of `oneof`_ ``_name``.
         predefined_rollout_plan (str):
-            Optional. Predefined rollout plan.
-            Check the PredefinedRolloutPlan enum for the
-            list of possible values.
+            Optional. Specifies the predefined rollout plan for the
+            policy. Valid values are ``SLOW_ROLLOUT`` and
+            ``FAST_ROLLOUT``. The recommended value is ``SLOW_ROLLOUT``
+            for progressive rollout. For more information, see Rollout
+            plans for global policies. Check the PredefinedRolloutPlan
+            enum for the list of possible values.
 
             This field is a member of `oneof`_ ``_predefined_rollout_plan``.
         retry_uuid (str):
@@ -50483,7 +51138,10 @@ class GlobalVmExtensionPolicyRolloutOperationRolloutInput(proto.Message):
     """
 
     class PredefinedRolloutPlan(proto.Enum):
-        r"""Optional. Predefined rollout plan.
+        r"""Optional. Specifies the predefined rollout plan for the policy.
+        Valid values are ``SLOW_ROLLOUT`` and ``FAST_ROLLOUT``. The
+        recommended value is ``SLOW_ROLLOUT`` for progressive rollout. For
+        more information, see Rollout plans for global policies.
 
         Values:
             UNDEFINED_PREDEFINED_ROLLOUT_PLAN (0):
@@ -50565,6 +51223,10 @@ class GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadata(
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        location_rollout_status (MutableMapping[str, google.cloud.compute_v1beta.types.GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadataLocationRolloutStatus]):
+            Output only. [Output Only] The rollout status for each
+            location. The list of the locations is the same as the list
+            of locations in the rollout plan.
         rollout (str):
             Output only. [Output Only] The name of the rollout. Ex.
             projects//locations/global/rollouts/.
@@ -50616,6 +51278,15 @@ class GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadata(
         STATE_UNKNOWN = 230861404
         STATE_UNSPECIFIED = 470755401
 
+    location_rollout_status: MutableMapping[
+        str,
+        "GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadataLocationRolloutStatus",
+    ] = proto.MapField(
+        proto.STRING,
+        proto.MESSAGE,
+        number=278036490,
+        message="GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadataLocationRolloutStatus",
+    )
     rollout: str = proto.Field(
         proto.STRING,
         number=303366577,
@@ -50626,6 +51297,55 @@ class GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadata(
         number=459057399,
         optional=True,
     )
+    state: str = proto.Field(
+        proto.STRING,
+        number=109757585,
+        optional=True,
+    )
+
+
+class GlobalVmExtensionPolicyRolloutOperationRolloutStatusRolloutMetadataLocationRolloutStatus(
+    proto.Message
+):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        state (str):
+            Output only. [Output Only] The state of the location
+            rollout. Check the State enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_state``.
+    """
+
+    class State(proto.Enum):
+        r"""Output only. [Output Only] The state of the location rollout.
+
+        Values:
+            UNDEFINED_STATE (0):
+                A value indicating that the enum field is not
+                set.
+            LOCATION_ROLLOUT_STATE_COMPLETED (134765221):
+                The location rollout is completed.
+            LOCATION_ROLLOUT_STATE_FAILED (53286403):
+                The location rollout has failed.
+            LOCATION_ROLLOUT_STATE_NOT_STARTED (471817423):
+                The location rollout has not started.
+            LOCATION_ROLLOUT_STATE_SKIPPED (54074890):
+                The location rollout is skipped.
+            LOCATION_ROLLOUT_STATE_UNSPECIFIED (242367761):
+                Default value. This value is unused.
+        """
+
+        UNDEFINED_STATE = 0
+        LOCATION_ROLLOUT_STATE_COMPLETED = 134765221
+        LOCATION_ROLLOUT_STATE_FAILED = 53286403
+        LOCATION_ROLLOUT_STATE_NOT_STARTED = 471817423
+        LOCATION_ROLLOUT_STATE_SKIPPED = 54074890
+        LOCATION_ROLLOUT_STATE_UNSPECIFIED = 242367761
+
     state: str = proto.Field(
         proto.STRING,
         number=109757585,
@@ -52628,6 +53348,88 @@ class HealthCheckService(proto.Message):
     )
 
 
+class HealthCheckServiceAggregatedList(proto.Message):
+    r"""Contains a list of HealthCheckServicesScopedList.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        id (str):
+            [Output Only] Unique identifier for the resource; defined by
+            the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        items (MutableMapping[str, google.cloud.compute_v1beta.types.HealthCheckServicesScopedList]):
+            A list of HealthCheckServicesScopedList
+            resources.
+        kind (str):
+            Output only. Type of resource.
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            [Output Only] This token allows you to get the next page of
+            results for list requests. If the number of results is
+            larger thanmaxResults, use the nextPageToken as a value for
+            the query parameter pageToken in the next list request.
+            Subsequent list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        self_link (str):
+            Output only. [Output Only] Server-defined URL for this
+            resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        unreachables (MutableSequence[str]):
+            Output only. [Output Only] Unreachable resources.
+        warning (google.cloud.compute_v1beta.types.Warning):
+            [Output Only] Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    items: MutableMapping[str, "HealthCheckServicesScopedList"] = proto.MapField(
+        proto.STRING,
+        proto.MESSAGE,
+        number=100526016,
+        message="HealthCheckServicesScopedList",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    unreachables: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=243372063,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
 class HealthCheckServiceReference(proto.Message):
     r"""A full or valid partial URL to a health check service. For
     example, the following are valid URLs:
@@ -52722,6 +53524,35 @@ class HealthCheckServicesList(proto.Message):
         proto.STRING,
         number=456214797,
         optional=True,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
+class HealthCheckServicesScopedList(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        resources (MutableSequence[google.cloud.compute_v1beta.types.HealthCheckService]):
+            A list of HealthCheckServices contained in
+            this scope.
+        warning (google.cloud.compute_v1beta.types.Warning):
+            Informational warning which replaces the list
+            of backend services when the list is empty.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    resources: MutableSequence["HealthCheckService"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=164412965,
+        message="HealthCheckService",
     )
     warning: "Warning" = proto.Field(
         proto.MESSAGE,
@@ -64289,6 +65120,10 @@ class InstanceGroupManagerStatus(proto.Message):
             configuration on the group.
 
             This field is a member of `oneof`_ ``_all_instances_config``.
+        applied_accelerator_topologies (MutableSequence[google.cloud.compute_v1beta.types.InstanceGroupManagerStatusAcceleratorTopology]):
+            Output only. [Output Only] The accelerator topology applied
+            to this MIG. Currently only one accelerator topology is
+            supported.
         autoscaler (str):
             Output only. [Output Only] The URL of theAutoscaler that
             targets this instance group manager.
@@ -64334,6 +65169,13 @@ class InstanceGroupManagerStatus(proto.Message):
         optional=True,
         message="InstanceGroupManagerStatusAllInstancesConfig",
     )
+    applied_accelerator_topologies: MutableSequence[
+        "InstanceGroupManagerStatusAcceleratorTopology"
+    ] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=481392547,
+        message="InstanceGroupManagerStatusAcceleratorTopology",
+    )
     autoscaler: str = proto.Field(
         proto.STRING,
         number=517258967,
@@ -64371,6 +65213,114 @@ class InstanceGroupManagerStatus(proto.Message):
         number=289386200,
         optional=True,
         message="InstanceGroupManagerStatusVersionTarget",
+    )
+
+
+class InstanceGroupManagerStatusAcceleratorTopology(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        accelerator_topology (str):
+            Output only. [Output Only] Topology in the format of:
+            "16x16", "4x4x4", etc. The value is the same as configured
+            in the WorkloadPolicy.
+
+            This field is a member of `oneof`_ ``_accelerator_topology``.
+        state (str):
+            Output only. [Output Only] The state of the accelerator
+            topology. Check the State enum for the list of possible
+            values.
+
+            This field is a member of `oneof`_ ``_state``.
+        state_details (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails):
+            Output only. [Output Only] The result of the latest
+            accelerator topology state check.
+
+            This field is a member of `oneof`_ ``_state_details``.
+    """
+
+    class State(proto.Enum):
+        r"""Output only. [Output Only] The state of the accelerator topology.
+
+        Values:
+            UNDEFINED_STATE (0):
+                A value indicating that the enum field is not
+                set.
+            ACTIVATING (378825968):
+                The accelerator topology is being activated.
+            ACTIVE (314733318):
+                The accelerator topology is active.
+            DEACTIVATING (57182257):
+                The accelerator topology is being
+                deactivated.
+            FAILED (455706685):
+                The accelerator topology failed.
+            INCOMPLETE (11941214):
+                The configuration is incomplete and the
+                accelerator topology cannot be activated due to
+                insufficient number of running VMs.
+            REACTIVATING (253727587):
+                The accelerator topology is being
+                reactivated.
+        """
+
+        UNDEFINED_STATE = 0
+        ACTIVATING = 378825968
+        ACTIVE = 314733318
+        DEACTIVATING = 57182257
+        FAILED = 455706685
+        INCOMPLETE = 11941214
+        REACTIVATING = 253727587
+
+    accelerator_topology: str = proto.Field(
+        proto.STRING,
+        number=389323203,
+        optional=True,
+    )
+    state: str = proto.Field(
+        proto.STRING,
+        number=109757585,
+        optional=True,
+    )
+    state_details: "InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails" = proto.Field(
+        proto.MESSAGE,
+        number=95566996,
+        optional=True,
+        message="InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails",
+    )
+
+
+class InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails(
+    proto.Message
+):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        error (google.cloud.compute_v1beta.types.Error):
+            Output only. [Output Only] Encountered errors.
+
+            This field is a member of `oneof`_ ``_error``.
+        timestamp (str):
+            Output only. [Output Only] Timestamp is shown only if there
+            is an error. The field has // RFC3339 // text format.
+
+            This field is a member of `oneof`_ ``_timestamp``.
+    """
+
+    error: "Error" = proto.Field(
+        proto.MESSAGE,
+        number=96784904,
+        optional=True,
+        message="Error",
+    )
+    timestamp: str = proto.Field(
+        proto.STRING,
+        number=55126294,
+        optional=True,
     )
 
 
@@ -111650,6 +112600,88 @@ class NotificationEndpoint(proto.Message):
     )
 
 
+class NotificationEndpointAggregatedList(proto.Message):
+    r"""Contains a list of NotificationEndpointsScopedList.
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        id (str):
+            [Output Only] Unique identifier for the resource; defined by
+            the server.
+
+            This field is a member of `oneof`_ ``_id``.
+        items (MutableMapping[str, google.cloud.compute_v1beta.types.NotificationEndpointsScopedList]):
+            A list of NotificationEndpointsScopedList
+            resources.
+        kind (str):
+            Output only. Type of resource.
+
+            This field is a member of `oneof`_ ``_kind``.
+        next_page_token (str):
+            [Output Only] This token allows you to get the next page of
+            results for list requests. If the number of results is
+            larger thanmaxResults, use the nextPageToken as a value for
+            the query parameter pageToken in the next list request.
+            Subsequent list requests will have their own nextPageToken
+            to continue paging through the results.
+
+            This field is a member of `oneof`_ ``_next_page_token``.
+        self_link (str):
+            Output only. [Output Only] Server-defined URL for this
+            resource.
+
+            This field is a member of `oneof`_ ``_self_link``.
+        unreachables (MutableSequence[str]):
+            Output only. [Output Only] Unreachable resources.
+        warning (google.cloud.compute_v1beta.types.Warning):
+            [Output Only] Informational warning message.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    @property
+    def raw_page(self):
+        return self
+
+    id: str = proto.Field(
+        proto.STRING,
+        number=3355,
+        optional=True,
+    )
+    items: MutableMapping[str, "NotificationEndpointsScopedList"] = proto.MapField(
+        proto.STRING,
+        proto.MESSAGE,
+        number=100526016,
+        message="NotificationEndpointsScopedList",
+    )
+    kind: str = proto.Field(
+        proto.STRING,
+        number=3292052,
+        optional=True,
+    )
+    next_page_token: str = proto.Field(
+        proto.STRING,
+        number=79797525,
+        optional=True,
+    )
+    self_link: str = proto.Field(
+        proto.STRING,
+        number=456214797,
+        optional=True,
+    )
+    unreachables: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=243372063,
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
 class NotificationEndpointGrpcSettings(proto.Message):
     r"""Represents a gRPC setting that describes one gRPC
     notification endpoint and the retry duration attempting to send
@@ -111798,6 +112830,36 @@ class NotificationEndpointList(proto.Message):
     )
 
 
+class NotificationEndpointsScopedList(proto.Message):
+    r"""
+
+    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
+
+    Attributes:
+        resources (MutableSequence[google.cloud.compute_v1beta.types.NotificationEndpoint]):
+            A list of NotificationEndpoints contained in
+            this scope.
+        warning (google.cloud.compute_v1beta.types.Warning):
+            Informational warning which replaces the list
+            of notification endpoints when the list is
+            empty.
+
+            This field is a member of `oneof`_ ``_warning``.
+    """
+
+    resources: MutableSequence["NotificationEndpoint"] = proto.RepeatedField(
+        proto.MESSAGE,
+        number=164412965,
+        message="NotificationEndpoint",
+    )
+    warning: "Warning" = proto.Field(
+        proto.MESSAGE,
+        number=50704284,
+        optional=True,
+        message="Warning",
+    )
+
+
 class Operation(proto.Message):
     r"""Represents an Operation resource.
 
@@ -111854,6 +112916,9 @@ class Operation(proto.Message):
             the operation, this field will be populated.
 
             This field is a member of `oneof`_ ``_error``.
+        get_version_operation_metadata (google.cloud.compute_v1beta.types.GetVersionOperationMetadata):
+
+            This field is a member of `oneof`_ ``_get_version_operation_metadata``.
         http_error_message (str):
             [Output Only] If the operation fails, this field contains
             the HTTP error message that was returned, such as
@@ -112013,6 +113078,12 @@ class Operation(proto.Message):
         number=96784904,
         optional=True,
         message="Error",
+    )
+    get_version_operation_metadata: "GetVersionOperationMetadata" = proto.Field(
+        proto.MESSAGE,
+        number=173230167,
+        optional=True,
+        message="GetVersionOperationMetadata",
     )
     http_error_message: str = proto.Field(
         proto.STRING,
@@ -127254,6 +128325,43 @@ class ReservationSlotsGetResponse(proto.Message):
     )
 
 
+class ReservationSlotsGetVersionRequest(proto.Message):
+    r"""
+
+    Attributes:
+        sbom_selections (MutableSequence[str]):
+            The SBOM selection to return. Duplicate
+            values in the list will be ignored. Check the
+            SbomSelections enum for the list of possible
+            values.
+    """
+
+    class SbomSelections(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_SBOM_SELECTIONS (0):
+                A value indicating that the enum field is not
+                set.
+            SBOM_SELECTION_CURRENT (423856692):
+                No description available.
+            SBOM_SELECTION_TARGET (152837462):
+                No description available.
+            SBOM_SELECTION_UNSPECIFIED (379615858):
+                No description available.
+        """
+
+        UNDEFINED_SBOM_SELECTIONS = 0
+        SBOM_SELECTION_CURRENT = 423856692
+        SBOM_SELECTION_TARGET = 152837462
+        SBOM_SELECTION_UNSPECIFIED = 379615858
+
+    sbom_selections: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=69155705,
+    )
+
+
 class ReservationSlotsListResponse(proto.Message):
     r"""A list of reservation slots within a single reservation.
 
@@ -127661,6 +128769,42 @@ class ReservationSubBlocksGetResponse(proto.Message):
         number=195806222,
         optional=True,
         message="ReservationSubBlock",
+    )
+
+
+class ReservationSubBlocksGetVersionRequest(proto.Message):
+    r"""
+
+    Attributes:
+        sbom_selections (MutableSequence[str]):
+            The SBOM selection to return.
+            Check the SbomSelections enum for the list of
+            possible values.
+    """
+
+    class SbomSelections(proto.Enum):
+        r"""
+
+        Values:
+            UNDEFINED_SBOM_SELECTIONS (0):
+                A value indicating that the enum field is not
+                set.
+            SBOM_SELECTION_CURRENT (423856692):
+                No description available.
+            SBOM_SELECTION_TARGET (152837462):
+                No description available.
+            SBOM_SELECTION_UNSPECIFIED (379615858):
+                No description available.
+        """
+
+        UNDEFINED_SBOM_SELECTIONS = 0
+        SBOM_SELECTION_CURRENT = 423856692
+        SBOM_SELECTION_TARGET = 152837462
+        SBOM_SELECTION_UNSPECIFIED = 379615858
+
+    sbom_selections: MutableSequence[str] = proto.RepeatedField(
+        proto.STRING,
+        number=69155705,
     )
 
 
@@ -137401,7 +138545,7 @@ class SecurityPolicyDdosProtectionConfig(proto.Message):
             This field is a member of `oneof`_ ``_ddos_adaptive_protection``.
         ddos_impacted_baseline_threshold (float):
             DDoS Protection for Network Load Balancers
-            (and VMs with public IPs) builds DDos
+            (and VMs with public IPs) builds DDoS
             mitigations that minimize collateral damage. It
             quantifies this as the fraction of a non-abuse
             baseline that's inadvertently blocked.
@@ -137412,15 +138556,16 @@ class SecurityPolicyDdosProtectionConfig(proto.Message):
             keeping collateral damage low, possibly at the
             cost of its effectiveness in rate limiting some
             or all of the attack. It should typically be
-            unset, so Advanced DDos (and Adaptive
+            unset, so Advanced DDoS (and Adaptive
             Protection) uses the best mitigation it can
             find. Setting the threshold is advised if there
             are logs for false positive detections with high
-            collateral damage, and will cause Advanced DDos
+            collateral damage, and will cause Advanced DDoS
             to attempt to find a less aggressive rule that
-            satisfies the constraint; Failing that, it will
-            fall back to no mitigation (smaller attack) or
-            to broader network throttles (larger attack).
+            satisfies the constraint. If a suitable rule
+            cannot be found, the system falls back to either
+            no mitigation for smaller attacks or broader
+            network throttles for larger ones.
 
             This field is a member of `oneof`_ ``_ddos_impacted_baseline_threshold``.
         ddos_protection (str):
@@ -148469,13 +149614,13 @@ class SslPolicy(proto.Message):
 
             This field is a member of `oneof`_ ``_name``.
         profile (str):
-            Profile specifies the set of SSL features
-            that can be used by the load balancer when
-            negotiating SSL with clients. This can be one
-            ofCOMPATIBLE, MODERN, RESTRICTED, orCUSTOM. If
-            using CUSTOM, the set of SSL features to enable
-            must be specified in the customFeatures field.
-            Check the Profile enum for the list of possible
+            Profile specifies the set of SSL features that can be used
+            by the load balancer when negotiating SSL with clients. This
+            can be one ofCOMPATIBLE, MODERN, RESTRICTED,FIPS_202205, or
+            CUSTOM. If usingCUSTOM, the set of SSL features to enable
+            must be specified in the customFeatures field. If using
+            FIPS_202205, the min_tls_version field must be set to
+            TLS_1_2. Check the Profile enum for the list of possible
             values.
 
             This field is a member of `oneof`_ ``_profile``.
@@ -148523,11 +149668,12 @@ class SslPolicy(proto.Message):
         TLS_1_3 = 33116737
 
     class Profile(proto.Enum):
-        r"""Profile specifies the set of SSL features that can be used by
-        the load balancer when negotiating SSL with clients. This can be
-        one ofCOMPATIBLE, MODERN, RESTRICTED, orCUSTOM. If using CUSTOM,
-        the set of SSL features to enable must be specified in the
-        customFeatures field.
+        r"""Profile specifies the set of SSL features that can be used by the
+        load balancer when negotiating SSL with clients. This can be one
+        ofCOMPATIBLE, MODERN, RESTRICTED,FIPS_202205, or CUSTOM. If
+        usingCUSTOM, the set of SSL features to enable must be specified in
+        the customFeatures field. If using FIPS_202205, the min_tls_version
+        field must be set to TLS_1_2.
 
         Values:
             UNDEFINED_PROFILE (0):
@@ -160042,6 +161188,11 @@ class UpdateInstanceRequest(proto.Message):
     .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
 
     Attributes:
+        discard_local_ssd (bool):
+            Whether to discard local SSDs from the
+            instance during restart default value is false.
+
+            This field is a member of `oneof`_ ``_discard_local_ssd``.
         instance (str):
             Name of the instance resource to update.
         instance_resource (google.cloud.compute_v1beta.types.Instance):
@@ -160127,6 +161278,11 @@ class UpdateInstanceRequest(proto.Message):
 
         UNDEFINED_MOST_DISRUPTIVE_ALLOWED_ACTION = 0
 
+    discard_local_ssd: bool = proto.Field(
+        proto.BOOL,
+        number=319517903,
+        optional=True,
+    )
     instance: str = proto.Field(
         proto.STRING,
         number=18257045,
