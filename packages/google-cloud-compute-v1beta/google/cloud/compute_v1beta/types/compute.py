@@ -247,14 +247,11 @@ __protobuf__ = proto.module(
         "Commitment",
         "CommitmentAggregatedList",
         "CommitmentList",
-        "CommitmentParams",
         "CommitmentResourceStatus",
         "CommitmentsScopedList",
         "CompositeHealthCheck",
         "CompositeHealthCheckAggregatedList",
-        "CompositeHealthCheckHealth",
         "CompositeHealthCheckList",
-        "CompositeHealthChecksGetHealthResponseHealthSourceHealth",
         "CompositeHealthChecksScopedList",
         "ConfidentialInstanceConfig",
         "ConfigureAcceleratorTopologiesInstanceGroupManagerRequest",
@@ -417,7 +414,6 @@ __protobuf__ = proto.module(
         "DiskTypeAggregatedList",
         "DiskTypeList",
         "DiskTypesScopedList",
-        "DiskUpdateKmsKeyRequest",
         "DisksAddResourcePoliciesRequest",
         "DisksRemoveResourcePoliciesRequest",
         "DisksResizeRequest",
@@ -466,7 +462,6 @@ __protobuf__ = proto.module(
         "ForwardingRulesScopedList",
         "FutureReservation",
         "FutureReservationCommitmentInfo",
-        "FutureReservationParams",
         "FutureReservationSpecificSKUProperties",
         "FutureReservationStatus",
         "FutureReservationStatusExistingMatchingUsageInfo",
@@ -525,8 +520,6 @@ __protobuf__ = proto.module(
         "GetHealthBackendServiceRequest",
         "GetHealthCheckRequest",
         "GetHealthRegionBackendServiceRequest",
-        "GetHealthRegionCompositeHealthCheckRequest",
-        "GetHealthRegionHealthSourceRequest",
         "GetHealthTargetPoolRequest",
         "GetIamPolicyBackendBucketRequest",
         "GetIamPolicyBackendServiceRequest",
@@ -735,10 +728,7 @@ __protobuf__ = proto.module(
         "HealthChecksScopedList",
         "HealthSource",
         "HealthSourceAggregatedList",
-        "HealthSourceHealth",
         "HealthSourceList",
-        "HealthSourcesGetHealthResponseSourceInfo",
-        "HealthSourcesGetHealthResponseSourceInfoBackendInfo",
         "HealthSourcesScopedList",
         "HealthStatus",
         "HealthStatusForNetworkEndpoint",
@@ -902,7 +892,6 @@ __protobuf__ = proto.module(
         "InstanceGroupManagersAbandonInstancesRequest",
         "InstanceGroupManagersApplyUpdatesRequest",
         "InstanceGroupManagersConfigureAcceleratorTopologiesRequest",
-        "InstanceGroupManagersConfigureAcceleratorTopologiesRequestAcceleratorTopologyConfiguration",
         "InstanceGroupManagersCreateInstancesRequest",
         "InstanceGroupManagersDeleteInstancesRequest",
         "InstanceGroupManagersDeletePerInstanceConfigsReq",
@@ -1480,7 +1469,6 @@ __protobuf__ = proto.module(
         "RegionAutoscalerList",
         "RegionCommitmentsUpdateReservationsRequest",
         "RegionDiskTypeList",
-        "RegionDiskUpdateKmsKeyRequest",
         "RegionDisksAddResourcePoliciesRequest",
         "RegionDisksRemoveResourcePoliciesRequest",
         "RegionDisksResizeRequest",
@@ -1518,7 +1506,6 @@ __protobuf__ = proto.module(
         "RegionNetworkFirewallPoliciesGetEffectiveFirewallsResponseEffectiveFirewallPolicy",
         "RegionSetLabelsRequest",
         "RegionSetPolicyRequest",
-        "RegionSnapshotUpdateKmsKeyRequest",
         "RegionTargetHttpsProxiesSetSslCertificatesRequest",
         "RegionUrlMapsValidateRequest",
         "RemoveAssociationFirewallPolicyRequest",
@@ -1631,7 +1618,6 @@ __protobuf__ = proto.module(
         "RolloutRolloutEntityOrchestratedEntity",
         "RolloutWaveDetails",
         "RolloutWaveDetailsOrchestratedWaveDetails",
-        "RolloutWaveDetailsOrchestratedWaveDetailsLocationStatus",
         "RolloutsListResponse",
         "Route",
         "RouteAsPath",
@@ -1860,7 +1846,6 @@ __protobuf__ = proto.module(
         "SnapshotSettingsAccessLocationAccessLocationPreference",
         "SnapshotSettingsStorageLocationSettings",
         "SnapshotSettingsStorageLocationSettingsStorageLocationPreference",
-        "SnapshotUpdateKmsKeyRequest",
         "SnapshotsScopedList",
         "SourceDiskEncryptionKey",
         "SourceInstanceParams",
@@ -2071,10 +2056,6 @@ __protobuf__ = proto.module(
         "UpdateHealthCheckRequest",
         "UpdateInstanceGroupManagerRequest",
         "UpdateInstanceRequest",
-        "UpdateKmsKeyDiskRequest",
-        "UpdateKmsKeyRegionDiskRequest",
-        "UpdateKmsKeyRegionSnapshotRequest",
-        "UpdateKmsKeySnapshotRequest",
         "UpdateLicenseRequest",
         "UpdateNamedSetRouterRequest",
         "UpdateNetworkInterfaceInstanceRequest",
@@ -2101,9 +2082,7 @@ __protobuf__ = proto.module(
         "UpdateZoneVmExtensionPolicyRequest",
         "UrlMap",
         "UrlMapList",
-        "UrlMapQuotaUsage",
         "UrlMapReference",
-        "UrlMapStatus",
         "UrlMapTest",
         "UrlMapTestHeader",
         "UrlMapValidationResult",
@@ -19527,16 +19506,6 @@ class Backend(proto.Message):
             possible values.
 
             This field is a member of `oneof`_ ``_preference``.
-        service (str):
-            Represents a service backend (e.g., Cloud Run
-            service, PSC Service Attachment).
-            e.g.
-            "run.googleapis.com/projects/123456789/locations/us-central1/services/my-service"
-            for Cloud Run service.
-            "compute.googleapis.com/projects/123456789/regions/us-central1/serviceAttachments/my-service-attachment"
-            for PSC Service Attachment.
-
-            This field is a member of `oneof`_ ``_service``.
         traffic_duration (str):
             Check the TrafficDuration enum for the list
             of possible values.
@@ -19726,11 +19695,6 @@ class Backend(proto.Message):
     preference: str = proto.Field(
         proto.STRING,
         number=150781147,
-        optional=True,
-    )
-    service: str = proto.Field(
-        proto.STRING,
-        number=373540533,
         optional=True,
     )
     traffic_duration: str = proto.Field(
@@ -20795,7 +20759,7 @@ class BackendService(proto.Message):
 
             ::
 
-               - A regional backend service with the service protocol set to HTTP,
+               - A regional backend service with the service_protocol set to HTTP,
                HTTPS, HTTP2 or H2C, and load_balancing_scheme set to
                INTERNAL_MANAGED.
                - A global backend service with the
@@ -21067,7 +21031,7 @@ class BackendService(proto.Message):
                metrics to use for computing the weights are specified via thecustomMetrics field.
 
                This field is applicable to either:
-                  - A regional backend service with the service protocol set to HTTP,
+                  - A regional backend service with the service_protocol set to HTTP,
                   HTTPS, HTTP2 or H2C, and load_balancing_scheme set to
                   INTERNAL_MANAGED.
                   - A global backend service with the
@@ -21198,7 +21162,7 @@ class BackendService(proto.Message):
                - A global backend service with the loadBalancingScheme set to
                INTERNAL_SELF_MANAGED or EXTERNAL_MANAGED.
                - A regional backend
-               service with the service protocol set to HTTP, HTTPS, HTTP2 or H2C, and
+               service with the serviceProtocol set to HTTP, HTTPS, HTTP2 or H2C, and
                loadBalancingScheme set to INTERNAL_MANAGED or EXTERNAL_MANAGED. Not
                supported for Serverless NEGs.
 
@@ -21540,7 +21504,7 @@ class BackendService(proto.Message):
            metrics to use for computing the weights are specified via thecustomMetrics field.
 
            This field is applicable to either:
-              - A regional backend service with the service protocol set to HTTP,
+              - A regional backend service with the service_protocol set to HTTP,
               HTTPS, HTTP2 or H2C, and load_balancing_scheme set to
               INTERNAL_MANAGED.
               - A global backend service with the
@@ -25023,8 +24987,7 @@ class BulkInsertDiskResource(proto.Message):
 
             This field is a member of `oneof`_ ``_instant_snapshot_group_parameters``.
         snapshot_group_parameters (google.cloud.compute_v1beta.types.SnapshotGroupParameters):
-            The parameters for the snapshot group. The
-            usage of snapshot group feature is restricted.
+            The parameters for the snapshot group.
 
             This field is a member of `oneof`_ ``_snapshot_group_parameters``.
         source_consistency_group_policy (str):
@@ -25763,74 +25726,64 @@ class CachePolicy(proto.Message):
 
     Attributes:
         cache_bypass_request_header_names (MutableSequence[str]):
-            Bypass the cache when the specified request headers are
-            matched by name, e.g. Pragma or Authorization headers.
-            Values are case-insensitive. Up to 5 header names can be
-            specified. The cache is bypassed for all ``cacheMode``
-            values.
+            Bypass the cache when the specified request
+            headers are matched by name, e.g. Pragma or
+            Authorization headers. Values are
+            case-insensitive. Up to 5 header names can be
+            specified. The cache is bypassed for all
+            cachePolicy.cacheMode settings.
         cache_key_policy (google.cloud.compute_v1beta.types.CachePolicyCacheKeyPolicy):
-            The cache key configuration. If not
-            specified, the default behavior depends on the
-            backend type: for Backend Services, the complete
-            request URI is used; for Backend Buckets, the
-            request URI is used without the protocol or
-            host, and only query parameters known to Cloud
-            Storage are included.
+            The CacheKeyPolicy for this CachePolicy.
 
             This field is a member of `oneof`_ ``_cache_key_policy``.
         cache_mode (str):
             Specifies the cache setting for all responses from this
-            route. If not specified, Cloud CDN uses ``CACHE_ALL_STATIC``
-            mode. Check the CacheMode enum for the list of possible
-            values.
+            route. If not specified, the default value is
+            CACHE_ALL_STATIC. Check the CacheMode enum for the list of
+            possible values.
 
             This field is a member of `oneof`_ ``_cache_mode``.
         client_ttl (google.cloud.compute_v1beta.types.Duration):
             Specifies a separate client (e.g. browser client) maximum
-            TTL for cached content. This is used to clamp the max-age
-            (or Expires) value sent to the client. With
-            ``FORCE_CACHE_ALL``, the lesser of ``clientTtl`` and
-            ``defaultTtl`` is used for the response max-age directive,
-            along with a "public" directive. For cacheable content in
-            ``CACHE_ALL_STATIC`` mode, ``clientTtl`` clamps the max-age
-            from the origin (if specified), or else sets the response
-            max-age directive to the lesser of the ``clientTtl`` and
-            ``defaultTtl``, and also ensures a "public" cache-control
-            directive is present. The maximum allowed value is
-            31,622,400s (1 year). If not specified, Cloud CDN uses 3600s
-            (1 hour) for ``CACHE_ALL_STATIC`` mode. Cannot exceed
-            ``maxTtl``. Cannot be specified when ``cacheMode`` is
-            ``USE_ORIGIN_HEADERS``.
+            TTL. This is used to clamp the max-age (or Expires) value
+            sent to the client. With FORCE_CACHE_ALL, the lesser of
+            client_ttl and default_ttl is used for the response max-age
+            directive, along with a "public" directive. For cacheable
+            content in CACHE_ALL_STATIC mode, client_ttl clamps the
+            max-age from the origin (if specified), or else sets the
+            response max-age directive to the lesser of the client_ttl
+            and default_ttl, and also ensures a "public" cache-control
+            directive is present. If a client TTL is not specified, a
+            default value (1 hour) will be used. The maximum allowed
+            value is 31,622,400s (1 year).
 
             This field is a member of `oneof`_ ``_client_ttl``.
         default_ttl (google.cloud.compute_v1beta.types.Duration):
-            Specifies the default TTL for cached content for responses
-            that do not have an existing valid TTL (max-age or
-            s-maxage). Setting a TTL of "0" means "always revalidate".
-            The value of ``defaultTtl`` cannot be set to a value greater
-            than that of ``maxTtl``. When the ``cacheMode`` is set to
-            ``FORCE_CACHE_ALL``, the ``defaultTtl`` will overwrite the
-            TTL set in all responses. The maximum allowed value is
+            Specifies the default TTL for cached content served by this
+            origin for responses that do not have an existing valid TTL
+            (max-age or s-maxage). Setting a TTL of "0" means "always
+            revalidate". The value of defaultTTL cannot be set to a
+            value greater than that of maxTTL. When the cacheMode is set
+            to FORCE_CACHE_ALL, the defaultTTL will overwrite the TTL
+            set in all responses. The maximum allowed value is
             31,622,400s (1 year). Infrequently accessed objects may be
-            evicted from the cache before the defined TTL. If not
-            specified, Cloud CDN uses 3600s (1 hour) for
-            ``CACHE_ALL_STATIC`` and ``FORCE_CACHE_ALL`` modes. Cannot
-            be specified when ``cacheMode`` is ``USE_ORIGIN_HEADERS``.
+            evicted from the cache before the defined TTL.
 
             This field is a member of `oneof`_ ``_default_ttl``.
         max_ttl (google.cloud.compute_v1beta.types.Duration):
-            Specifies the maximum allowed TTL for cached content. Cache
-            directives that attempt to set a max-age or s-maxage higher
-            than this, or an Expires header more than ``maxTtl`` seconds
-            in the future will be capped at the value of ``maxTtl``, as
-            if it were the value of an s-maxage Cache-Control directive.
-            Headers sent to the client will not be modified. Setting a
-            TTL of "0" means "always revalidate". The maximum allowed
-            value is 31,622,400s (1 year). Infrequently accessed objects
-            may be evicted from the cache before the defined TTL. If not
-            specified, Cloud CDN uses 86400s (1 day) for
-            ``CACHE_ALL_STATIC`` mode. Can be specified only for
-            ``CACHE_ALL_STATIC`` cache mode.
+            Specifies the maximum allowed TTL for cached
+            content served by this origin.
+            Cache directives that attempt to set a max-age
+            or s-maxage higher than this, or an Expires
+            header more than maxTTL seconds in the future
+            will be capped at the value of maxTTL, as if it
+            were the value of an s-maxage Cache-Control
+            directive.
+            Headers sent to the client will not be modified.
+            Setting a TTL of "0" means "always revalidate".
+            The maximum allowed value is 31,622,400s (1
+            year). Infrequently accessed objects may be
+            evicted from the cache before the defined TTL.
 
             This field is a member of `oneof`_ ``_max_ttl``.
         negative_caching (bool):
@@ -25838,41 +25791,35 @@ class CachePolicy(proto.Message):
             order to apply fine-grained caching for common errors or
             redirects. This can reduce the load on your origin and
             improve end-user experience by reducing response latency.
-            When the ``cacheMode`` is set to ``CACHE_ALL_STATIC`` or
-            ``USE_ORIGIN_HEADERS``, negative caching applies to
-            responses with the specified response code that lack any
+            When the cache mode is set to CACHE_ALL_STATIC or
+            USE_ORIGIN_HEADERS, negative caching applies to responses
+            with the specified response code that lack any
             Cache-Control, Expires, or Pragma: no-cache directives. When
-            the ``cacheMode`` is set to ``FORCE_CACHE_ALL``, negative
-            caching applies to all responses with the specified response
-            code, and overrides any caching headers. By default, Cloud
-            CDN applies the following TTLs to these HTTP status codes:
-
-            - 300 (Multiple Choice), 301, 308 (Permanent Redirects): 10m
-            - 404 (Not Found), 410 (Gone), 451 (Unavailable For Legal
-              Reasons): 120s
-            - 405 (Method Not Found), 501 (Not Implemented): 60s
-
-            These defaults can be overridden in
-            ``negativeCachingPolicy``. If not specified, Cloud CDN
-            applies negative caching by default.
+            the cache mode is set to FORCE_CACHE_ALL, negative caching
+            applies to all responses with the specified response code,
+            and override any caching headers. By default, Cloud CDN will
+            apply the following default TTLs to these status codes: HTTP
+            300 (Multiple Choice), 301, 308 (Permanent Redirects): 10m
+            HTTP 404 (Not Found), 410 (Gone), 451 (Unavailable For Legal
+            Reasons): 120s HTTP 405 (Method Not Found), 501 (Not
+            Implemented): 60s. These defaults can be overridden in
+            negative_caching_policy.
 
             This field is a member of `oneof`_ ``_negative_caching``.
         negative_caching_policy (MutableSequence[google.cloud.compute_v1beta.types.CachePolicyNegativeCachingPolicy]):
             Sets a cache TTL for the specified HTTP status code.
-            ``negativeCaching`` must be enabled to configure
-            ``negativeCachingPolicy``. Omitting the policy and leaving
-            ``negativeCaching`` enabled will use Cloud CDN's default
-            cache TTLs. Note that when specifying an explicit
-            ``negativeCachingPolicy``, you should take care to specify a
+            negative_caching must be enabled to configure
+            negative_caching_policy. Omitting the policy and leaving
+            negative_caching enabled will use Cloud CDN's default cache
+            TTLs. Note that when specifying an explicit
+            negative_caching_policy, you should take care to specify a
             cache TTL for all response codes that you wish to cache.
             Cloud CDN will not apply any default negative caching when a
             policy exists.
         request_coalescing (bool):
             If true then Cloud CDN will combine multiple
             concurrent cache fill requests into a small
-            number of requests to the origin. If not
-            specified, Cloud CDN applies request coalescing
-            by default.
+            number of requests to the origin.
 
             This field is a member of `oneof`_ ``_request_coalescing``.
         serve_while_stale (google.cloud.compute_v1beta.types.Duration):
@@ -25897,7 +25844,7 @@ class CachePolicy(proto.Message):
 
     class CacheMode(proto.Enum):
         r"""Specifies the cache setting for all responses from this route. If
-        not specified, Cloud CDN uses ``CACHE_ALL_STATIC`` mode.
+        not specified, the default value is CACHE_ALL_STATIC.
 
         Values:
             UNDEFINED_CACHE_MODE (0):
@@ -25999,16 +25946,16 @@ class CachePolicyCacheKeyPolicy(proto.Message):
         excluded_query_parameters (MutableSequence[str]):
             Names of query string parameters to exclude in cache keys.
             All other parameters will be included. Either specify
-            ``excludedQueryParameters`` or ``includedQueryParameters``,
-            not both. '&' and '=' will be percent encoded and not
-            treated as delimiters.
+            excluded_query_parameters or included_query_parameters, not
+            both. '&' and '=' will be percent encoded and not treated as
+            delimiters.
 
             Note: This field applies to routes that use backend
             services. Attempting to set it on a route that points
             exclusively to Backend Buckets will result in a
             configuration error. For routes that point to a Backend
-            Bucket, use ``includedQueryParameters`` to define which
-            parameters should be part of the cache key.
+            Bucket, use includedQueryParameters to define which
+            parameters should be a part of the cache key.
         include_host (bool):
             If true, requests to different hosts will be
             cached separately.
@@ -26035,8 +25982,8 @@ class CachePolicyCacheKeyPolicy(proto.Message):
             This field is a member of `oneof`_ ``_include_protocol``.
         include_query_string (bool):
             If true, include query string parameters in the cache key
-            according to ``includedQueryParameters`` and
-            ``excludedQueryParameters``. If neither is set, the entire
+            according to included_query_parameters and
+            excluded_query_parameters. If neither is set, the entire
             query string will be included. If false, the query string
             will be excluded from the cache key entirely.
 
@@ -26044,8 +25991,8 @@ class CachePolicyCacheKeyPolicy(proto.Message):
             services. Attempting to set it on a route that points
             exclusively to Backend Buckets will result in a
             configuration error. For routes that point to a Backend
-            Bucket, use ``includedQueryParameters`` to define which
-            parameters should be part of the cache key.
+            Bucket, use includedQueryParameters to define which
+            parameters should be a part of the cache key.
 
             This field is a member of `oneof`_ ``_include_query_string``.
         included_cookie_names (MutableSequence[str]):
@@ -26065,9 +26012,9 @@ class CachePolicyCacheKeyPolicy(proto.Message):
         included_query_parameters (MutableSequence[str]):
             Names of query string parameters to include in cache keys.
             All other parameters will be excluded. Either specify
-            ``includedQueryParameters`` or ``excludedQueryParameters``,
-            not both. '&' and '=' will be percent encoded and not
-            treated as delimiters.
+            included_query_parameters or excluded_query_parameters, not
+            both. '&' and '=' will be percent encoded and not treated as
+            delimiters.
     """
 
     excluded_query_parameters: MutableSequence[str] = proto.RepeatedField(
@@ -26938,12 +26885,6 @@ class Commitment(proto.Message):
             except the last character, which cannot be a dash.
 
             This field is a member of `oneof`_ ``_name``.
-        params (google.cloud.compute_v1beta.types.CommitmentParams):
-            Input only. Additional params passed with the
-            request, but not persisted as part of resource
-            payload.
-
-            This field is a member of `oneof`_ ``_params``.
         plan (str):
             The minimum time duration that you commit to purchasing
             resources. The plan that you choose determines the preset
@@ -27337,12 +27278,6 @@ class Commitment(proto.Message):
         number=3373707,
         optional=True,
     )
-    params: "CommitmentParams" = proto.Field(
-        proto.MESSAGE,
-        number=78313862,
-        optional=True,
-        message="CommitmentParams",
-    )
     plan: str = proto.Field(
         proto.STRING,
         number=3443497,
@@ -27556,28 +27491,6 @@ class CommitmentList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
-    )
-
-
-class CommitmentParams(proto.Message):
-    r"""Additional commitment params.
-
-    Attributes:
-        resource_manager_tags (MutableMapping[str, str]):
-            Input only. Resource manager tags to be bound to the
-            commitment. Tag keys and values have the same definition as
-            resource manager tags. Keys and values can be either in
-            numeric format, such as ``tagKeys/{tag_key_id}`` and
-            ``tagValues/{tag_value_id}`` or in namespaced format such as
-            ``{org_id|project_id}/{tag_key_short_name}`` and
-            ``{tag_value_short_name}``. The field is ignored (both PUT &
-            PATCH) when empty.
-    """
-
-    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
-        proto.STRING,
-        proto.STRING,
-        number=377671164,
     )
 
 
@@ -27864,68 +27777,6 @@ class CompositeHealthCheckAggregatedList(proto.Message):
     )
 
 
-class CompositeHealthCheckHealth(proto.Message):
-    r"""Response message for RegionCompositeHealthChecks.GetHealth
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        health_sources (MutableSequence[google.cloud.compute_v1beta.types.CompositeHealthChecksGetHealthResponseHealthSourceHealth]):
-            Health sources and their corresponding health
-            states.
-        health_state (str):
-            Health state of the CompositeHealthCheck.
-            Check the HealthState enum for the list of
-            possible values.
-
-            This field is a member of `oneof`_ ``_health_state``.
-        kind (str):
-            Output only. [Output Only] Type of resource.
-            Alwayscompute#compositeHealthCheckHealth for the health of
-            composite health checks.
-
-            This field is a member of `oneof`_ ``_kind``.
-    """
-
-    class HealthState(proto.Enum):
-        r"""Health state of the CompositeHealthCheck.
-
-        Values:
-            UNDEFINED_HEALTH_STATE (0):
-                A value indicating that the enum field is not
-                set.
-            HEALTHY (439801213):
-                No description available.
-            UNHEALTHY (462118084):
-                No description available.
-            UNKNOWN (433141802):
-                No description available.
-        """
-
-        UNDEFINED_HEALTH_STATE = 0
-        HEALTHY = 439801213
-        UNHEALTHY = 462118084
-        UNKNOWN = 433141802
-
-    health_sources: MutableSequence[
-        "CompositeHealthChecksGetHealthResponseHealthSourceHealth"
-    ] = proto.RepeatedField(
-        proto.MESSAGE,
-        number=397879509,
-        message="CompositeHealthChecksGetHealthResponseHealthSourceHealth",
-    )
-    health_state: str = proto.Field(
-        proto.STRING,
-        number=324007150,
-        optional=True,
-    )
-    kind: str = proto.Field(
-        proto.STRING,
-        number=3292052,
-        optional=True,
-    )
-
-
 class CompositeHealthCheckList(proto.Message):
     r"""
 
@@ -27998,57 +27849,6 @@ class CompositeHealthCheckList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
-    )
-
-
-class CompositeHealthChecksGetHealthResponseHealthSourceHealth(proto.Message):
-    r"""
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        health_state (str):
-            Health state of the associated HealthSource
-            resource. Check the HealthState enum for the
-            list of possible values.
-
-            This field is a member of `oneof`_ ``_health_state``.
-        source (str):
-            Fully qualified URL of the associated
-            HealthSource resource.
-
-            This field is a member of `oneof`_ ``_source``.
-    """
-
-    class HealthState(proto.Enum):
-        r"""Health state of the associated HealthSource resource.
-
-        Values:
-            UNDEFINED_HEALTH_STATE (0):
-                A value indicating that the enum field is not
-                set.
-            HEALTHY (439801213):
-                No description available.
-            UNHEALTHY (462118084):
-                No description available.
-            UNKNOWN (433141802):
-                No description available.
-        """
-
-        UNDEFINED_HEALTH_STATE = 0
-        HEALTHY = 439801213
-        UNHEALTHY = 462118084
-        UNKNOWN = 433141802
-
-    health_state: str = proto.Field(
-        proto.STRING,
-        number=324007150,
-        optional=True,
-    )
-    source: str = proto.Field(
-        proto.STRING,
-        number=177235995,
-        optional=True,
     )
 
 
@@ -37898,35 +37698,6 @@ class DiskTypesScopedList(proto.Message):
     )
 
 
-class DiskUpdateKmsKeyRequest(proto.Message):
-    r"""
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        kms_key_name (str):
-            Optional. The new KMS key to replace the current one on the
-            disk. If empty, the disk will be re-encrypted using the
-            primary version of the disk's current KMS key.
-
-            The KMS key can be provided in the following formats:
-
-            ::
-
-                 - projects/project_id/locations/location/keyRings/key_ring/cryptoKeys/key
-
-            Where project is the project ID or project number.
-
-            This field is a member of `oneof`_ ``_kms_key_name``.
-    """
-
-    kms_key_name: str = proto.Field(
-        proto.STRING,
-        number=484373913,
-        optional=True,
-    )
-
-
 class DisksAddResourcePoliciesRequest(proto.Message):
     r"""
 
@@ -38345,7 +38116,7 @@ class EnableXpnResourceProjectRequest(proto.Message):
 
 
 class Error(proto.Message):
-    r"""Output only. Encountered errors.
+    r"""Reason why the topology state change failed
 
     Attributes:
         errors (MutableSequence[google.cloud.compute_v1beta.types.Errors]):
@@ -42267,11 +42038,6 @@ class FutureReservation(proto.Message):
             new commitment or update an existing commitment.
 
             This field is a member of `oneof`_ ``_commitment_info``.
-        confidential_compute_type (str):
-            Check the ConfidentialComputeType enum for
-            the list of possible values.
-
-            This field is a member of `oneof`_ ``_confidential_compute_type``.
         creation_timestamp (str):
             Output only. [Output Only] The creation timestamp for this
             future reservation inRFC3339 text format.
@@ -42323,12 +42089,6 @@ class FutureReservation(proto.Message):
             reservations name format will be -date-####.
 
             This field is a member of `oneof`_ ``_name_prefix``.
-        params (google.cloud.compute_v1beta.types.FutureReservationParams):
-            Input only. Additional params passed with the
-            request, but not persisted as part of resource
-            payload.
-
-            This field is a member of `oneof`_ ``_params``.
         planning_status (str):
             Planning state before being submitted for
             evaluation Check the PlanningStatus enum for the
@@ -42404,23 +42164,6 @@ class FutureReservation(proto.Message):
 
             This field is a member of `oneof`_ ``_zone``.
     """
-
-    class ConfidentialComputeType(proto.Enum):
-        r"""
-
-        Values:
-            UNDEFINED_CONFIDENTIAL_COMPUTE_TYPE (0):
-                A value indicating that the enum field is not
-                set.
-            CONFIDENTIAL_COMPUTE_TYPE_TDX (301241954):
-                Intel Trust Domain Extensions.
-            CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED (42227601):
-                No description available.
-        """
-
-        UNDEFINED_CONFIDENTIAL_COMPUTE_TYPE = 0
-        CONFIDENTIAL_COMPUTE_TYPE_TDX = 301241954
-        CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED = 42227601
 
     class DeploymentType(proto.Enum):
         r"""Type of the deployment requested as part of future
@@ -42580,11 +42323,6 @@ class FutureReservation(proto.Message):
         optional=True,
         message="FutureReservationCommitmentInfo",
     )
-    confidential_compute_type: str = proto.Field(
-        proto.STRING,
-        number=386447257,
-        optional=True,
-    )
     creation_timestamp: str = proto.Field(
         proto.STRING,
         number=30525366,
@@ -42624,12 +42362,6 @@ class FutureReservation(proto.Message):
         proto.STRING,
         number=236409542,
         optional=True,
-    )
-    params: "FutureReservationParams" = proto.Field(
-        proto.MESSAGE,
-        number=78313862,
-        optional=True,
-        message="FutureReservationParams",
     )
     planning_status: str = proto.Field(
         proto.STRING,
@@ -42791,28 +42523,6 @@ class FutureReservationCommitmentInfo(proto.Message):
         proto.STRING,
         number=447490085,
         optional=True,
-    )
-
-
-class FutureReservationParams(proto.Message):
-    r"""Additional future reservation params.
-
-    Attributes:
-        resource_manager_tags (MutableMapping[str, str]):
-            Input only. Resource manager tags to be bound to the future
-            reservation. Tag keys and values have the same definition as
-            resource manager tags. Keys and values can be either in
-            numeric format, such as ``tagKeys/{tag_key_id}`` and
-            ``tagValues/{tag_value_id}`` or in namespaced format such as
-            ``{org_id|project_id}/{tag_key_short_name}`` and
-            ``{tag_value_short_name}``. The field is ignored (both PUT &
-            PATCH) when empty.
-    """
-
-    resource_manager_tags: MutableMapping[str, str] = proto.MapField(
-        proto.STRING,
-        proto.STRING,
-        number=377671164,
     )
 
 
@@ -45313,62 +45023,6 @@ class GetHealthRegionBackendServiceRequest(proto.Message):
         proto.MESSAGE,
         number=112951123,
         message="ResourceGroupReference",
-    )
-
-
-class GetHealthRegionCompositeHealthCheckRequest(proto.Message):
-    r"""A request message for RegionCompositeHealthChecks.GetHealth.
-    See the method description for details.
-
-    Attributes:
-        composite_health_check (str):
-            Name of the CompositeHealthCheck resource to
-            get health for.
-        project (str):
-            Name of the project scoping this request.
-        region (str):
-            Name of the region scoping this request.
-    """
-
-    composite_health_check: str = proto.Field(
-        proto.STRING,
-        number=466984989,
-    )
-    project: str = proto.Field(
-        proto.STRING,
-        number=227560217,
-    )
-    region: str = proto.Field(
-        proto.STRING,
-        number=138946292,
-    )
-
-
-class GetHealthRegionHealthSourceRequest(proto.Message):
-    r"""A request message for RegionHealthSources.GetHealth. See the
-    method description for details.
-
-    Attributes:
-        health_source (str):
-            Name of the HealthSource resource to get
-            health for.
-        project (str):
-            Name of the project scoping this request.
-        region (str):
-            Name of the region scoping this request.
-    """
-
-    health_source: str = proto.Field(
-        proto.STRING,
-        number=376521566,
-    )
-    project: str = proto.Field(
-        proto.STRING,
-        number=227560217,
-    )
-    region: str = proto.Field(
-        proto.STRING,
-        number=138946292,
     )
 
 
@@ -51972,7 +51626,6 @@ class GuestOsFeature(proto.Message):
                - TDX_CAPABLE
                - IDPF
                - SNP_SVSM_CAPABLE
-               - CCA_CAPABLE
 
             For more information, see Enabling guest operating system
             features. Check the Type enum for the list of possible
@@ -51999,7 +51652,6 @@ class GuestOsFeature(proto.Message):
            - TDX_CAPABLE
            - IDPF
            - SNP_SVSM_CAPABLE
-           - CCA_CAPABLE
 
         For more information, see Enabling guest operating system features.
 
@@ -54277,67 +53929,6 @@ class HealthSourceAggregatedList(proto.Message):
     )
 
 
-class HealthSourceHealth(proto.Message):
-    r"""Response message for RegionHealthSources.GetHealth
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        health_state (str):
-            Health state of the HealthSource.
-            Check the HealthState enum for the list of
-            possible values.
-
-            This field is a member of `oneof`_ ``_health_state``.
-        kind (str):
-            Output only. [Output Only] Type of resource.
-            Alwayscompute#healthSourceHealth for the health of health
-            sources.
-
-            This field is a member of `oneof`_ ``_kind``.
-        sources (MutableSequence[google.cloud.compute_v1beta.types.HealthSourcesGetHealthResponseSourceInfo]):
-            Health state details of the sources.
-    """
-
-    class HealthState(proto.Enum):
-        r"""Health state of the HealthSource.
-
-        Values:
-            UNDEFINED_HEALTH_STATE (0):
-                A value indicating that the enum field is not
-                set.
-            HEALTHY (439801213):
-                No description available.
-            UNHEALTHY (462118084):
-                No description available.
-            UNKNOWN (433141802):
-                No description available.
-        """
-
-        UNDEFINED_HEALTH_STATE = 0
-        HEALTHY = 439801213
-        UNHEALTHY = 462118084
-        UNKNOWN = 433141802
-
-    health_state: str = proto.Field(
-        proto.STRING,
-        number=324007150,
-        optional=True,
-    )
-    kind: str = proto.Field(
-        proto.STRING,
-        number=3292052,
-        optional=True,
-    )
-    sources: MutableSequence["HealthSourcesGetHealthResponseSourceInfo"] = (
-        proto.RepeatedField(
-            proto.MESSAGE,
-            number=125606840,
-            message="HealthSourcesGetHealthResponseSourceInfo",
-        )
-    )
-
-
 class HealthSourceList(proto.Message):
     r"""
 
@@ -54409,89 +54000,6 @@ class HealthSourceList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
-    )
-
-
-class HealthSourcesGetHealthResponseSourceInfo(proto.Message):
-    r"""
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        backends (MutableSequence[google.cloud.compute_v1beta.types.HealthSourcesGetHealthResponseSourceInfoBackendInfo]):
-            Represents an instance group or network endpoint group
-            behind the source backend service. Only used if the
-            sourceType of the regionHealthSource is BACKEND_SERVICE.
-        forwarding_rule (str):
-            Fully qualified URL of the forwarding rule
-            associated with the source resource if it is a
-            L4ILB backend service.
-
-            This field is a member of `oneof`_ ``_forwarding_rule``.
-        source (str):
-            Fully qualified URL of the associated source
-            resource. This is always a backend service URL.
-
-            This field is a member of `oneof`_ ``_source``.
-    """
-
-    backends: MutableSequence["HealthSourcesGetHealthResponseSourceInfoBackendInfo"] = (
-        proto.RepeatedField(
-            proto.MESSAGE,
-            number=510839903,
-            message="HealthSourcesGetHealthResponseSourceInfoBackendInfo",
-        )
-    )
-    forwarding_rule: str = proto.Field(
-        proto.STRING,
-        number=269964030,
-        optional=True,
-    )
-    source: str = proto.Field(
-        proto.STRING,
-        number=177235995,
-        optional=True,
-    )
-
-
-class HealthSourcesGetHealthResponseSourceInfoBackendInfo(proto.Message):
-    r"""
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        endpoint_count (int):
-            Total number of endpoints when determining
-            the health of the regionHealthSource.
-
-            This field is a member of `oneof`_ ``_endpoint_count``.
-        group (str):
-            Fully qualified URL of an instance group or
-            network endpoint group behind the source backend
-            service.
-
-            This field is a member of `oneof`_ ``_group``.
-        healthy_endpoint_count (int):
-            Number of endpoints considered healthy when
-            determining health of the regionHealthSource.
-
-            This field is a member of `oneof`_ ``_healthy_endpoint_count``.
-    """
-
-    endpoint_count: int = proto.Field(
-        proto.INT32,
-        number=486641125,
-        optional=True,
-    )
-    group: str = proto.Field(
-        proto.STRING,
-        number=98629247,
-        optional=True,
-    )
-    healthy_endpoint_count: int = proto.Field(
-        proto.INT32,
-        number=291284167,
-        optional=True,
     )
 
 
@@ -55688,11 +55196,8 @@ class HttpRouteAction(proto.Message):
 
     Attributes:
         cache_policy (google.cloud.compute_v1beta.types.CachePolicy):
-            Specifies the cache policy configuration for matched
-            traffic. Available only for Global ``EXTERNAL_MANAGED`` load
-            balancer schemes. At least one property must be specified.
-            This policy cannot be specified if any target backend has
-            Identity-Aware Proxy enabled.
+            Cache policy for this URL Map’s route. Available only for
+            Global EXTERNAL_MANAGED load balancer schemes.
 
             This field is a member of `oneof`_ ``_cache_policy``.
         cors_policy (google.cloud.compute_v1beta.types.CorsPolicy):
@@ -63910,15 +63415,14 @@ class InstanceGroupManager(proto.Message):
 
             This field is a member of `oneof`_ ``_base_instance_name``.
         creation_timestamp (str):
-            Output only. The creation timestamp for this
+            Output only. [Output Only] The creation timestamp for this
             managed instance group inRFC3339 text format.
 
             This field is a member of `oneof`_ ``_creation_timestamp``.
         current_actions (google.cloud.compute_v1beta.types.InstanceGroupManagerActionsSummary):
-            Output only. The list of instance actions and
-            the number of instances in this managed instance
-            group that are scheduled for each of those
-            actions.
+            Output only. [Output Only] The list of instance actions and
+            the number of instances in this managed instance group that
+            are scheduled for each of those actions.
 
             This field is a member of `oneof`_ ``_current_actions``.
         description (str):
@@ -63952,9 +63456,8 @@ class InstanceGroupManager(proto.Message):
 
             This field is a member of `oneof`_ ``_fingerprint``.
         id (int):
-            Output only. A unique identifier for this
-            resource type. The server generates this
-            identifier.
+            Output only. [Output Only] A unique identifier for this
+            resource type. The server generates this identifier.
 
             This field is a member of `oneof`_ ``_id``.
         instance_flexibility_policy (google.cloud.compute_v1beta.types.InstanceGroupManagerInstanceFlexibilityPolicy):
@@ -63965,7 +63468,7 @@ class InstanceGroupManager(proto.Message):
 
             This field is a member of `oneof`_ ``_instance_flexibility_policy``.
         instance_group (str):
-            Output only. The URL of the Instance Group
+            Output only. [Output Only] The URL of the Instance Group
             resource.
 
             This field is a member of `oneof`_ ``_instance_group``.
@@ -63986,9 +63489,9 @@ class InstanceGroupManager(proto.Message):
 
             This field is a member of `oneof`_ ``_instance_template``.
         kind (str):
-            Output only. The resource type, which is
-            alwayscompute#instanceGroupManager for managed
-            instance groups.
+            Output only. [Output Only] The resource type, which is
+            alwayscompute#instanceGroupManager for managed instance
+            groups.
 
             This field is a member of `oneof`_ ``_kind``.
         list_managed_instances_results (str):
@@ -64030,16 +63533,16 @@ class InstanceGroupManager(proto.Message):
 
             This field is a member of `oneof`_ ``_resource_policies``.
         satisfies_pzi (bool):
-            Output only. Reserved for future use.
+            Output only. [Output Only] Reserved for future use.
 
             This field is a member of `oneof`_ ``_satisfies_pzi``.
         satisfies_pzs (bool):
-            Output only. Reserved for future use.
+            Output only. [Output Only] Reserved for future use.
 
             This field is a member of `oneof`_ ``_satisfies_pzs``.
         self_link (str):
-            Output only. The URL for this managed
-            instance group. The server defines this URL.
+            Output only. [Output Only] The URL for this managed instance
+            group. The server defines this URL.
 
             This field is a member of `oneof`_ ``_self_link``.
         service_account (str):
@@ -64064,7 +63567,7 @@ class InstanceGroupManager(proto.Message):
 
             This field is a member of `oneof`_ ``_stateful_policy``.
         status (google.cloud.compute_v1beta.types.InstanceGroupManagerStatus):
-            Output only. The status of this managed
+            Output only. [Output Only] The status of this managed
             instance group.
 
             This field is a member of `oneof`_ ``_status``.
@@ -64130,9 +63633,8 @@ class InstanceGroupManager(proto.Message):
             will be applied to all remaining instances. For
             more information, read aboutcanary updates.
         zone (str):
-            Output only. The URL of azone
-            where the managed instance group is located (for
-            zonal resources).
+            Output only. [Output Only] The URL of azone where the
+            managed instance group is located (for zonal resources).
 
             This field is a member of `oneof`_ ``_zone``.
     """
@@ -64390,105 +63892,100 @@ class InstanceGroupManagerActionsSummary(proto.Message):
 
     Attributes:
         abandoning (int):
-            Output only. The total number of instances in
-            the managed instance group that are scheduled to
-            be abandoned. Abandoning an instance removes it
-            from the managed instance group without deleting
-            it.
+            Output only. [Output Only] The total number of instances in
+            the managed instance group that are scheduled to be
+            abandoned. Abandoning an instance removes it from the
+            managed instance group without deleting it.
 
             This field is a member of `oneof`_ ``_abandoning``.
         adopting (int):
-            Output only. The number of instances in the
-            managed instance group that are scheduled to be
-            adopted or are currently being adopted.
+            [Output Only] The number of instances in the managed
+            instance group that are scheduled to be adopted or are
+            currently being adopted.
 
             This field is a member of `oneof`_ ``_adopting``.
         creating (int):
-            Output only. The number of instances in the
-            managed instance group that are scheduled to be
-            created or are currently being created. If the
-            group fails to create any of these instances, it
-            tries again until it creates the instance
-            successfully.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that are scheduled to be created or
+            are currently being created. If the group fails to create
+            any of these instances, it tries again until it creates the
+            instance successfully.
 
-            If you have disabled creation retries, this
-            field will not be populated; instead, the
-            creatingWithoutRetries field will be populated.
+            If you have disabled creation retries, this field will not
+            be populated; instead, the creatingWithoutRetries field will
+            be populated.
 
             This field is a member of `oneof`_ ``_creating``.
         creating_without_retries (int):
-            Output only. The number of instances that the
-            managed instance group will attempt to create.
-            The group attempts to create each instance only
-            once. If the group fails to create any of these
-            instances, it decreases the group's targetSize
-            value accordingly.
+            Output only. [Output Only] The number of instances that the
+            managed instance group will attempt to create. The group
+            attempts to create each instance only once. If the group
+            fails to create any of these instances, it decreases the
+            group's targetSize value accordingly.
 
             This field is a member of `oneof`_ ``_creating_without_retries``.
         deleting (int):
-            Output only. The number of instances in the
-            managed instance group that are scheduled to be
-            deleted or are currently being deleted.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that are scheduled to be deleted or
+            are currently being deleted.
 
             This field is a member of `oneof`_ ``_deleting``.
         none (int):
-            Output only. The number of instances in the
-            managed instance group that are running and have
-            no scheduled actions.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that are running and have no
+            scheduled actions.
 
             This field is a member of `oneof`_ ``_none``.
         recreating (int):
-            Output only. The number of instances in the
-            managed instance group that are scheduled to be
-            recreated or are currently being being
-            recreated. Recreating an instance deletes the
-            existing root persistent disk and creates a new
-            disk from the image that is defined in the
-            instance template.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that are scheduled to be recreated or
+            are currently being being recreated. Recreating an instance
+            deletes the existing root persistent disk and creates a new
+            disk from the image that is defined in the instance
+            template.
 
             This field is a member of `oneof`_ ``_recreating``.
         refreshing (int):
-            Output only. The number of instances in the
-            managed instance group that are being
-            reconfigured with properties that do not require
-            a restart or a recreate action. For example,
-            setting or removing target pools for the
-            instance.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that are being reconfigured with
+            properties that do not require a restart or a recreate
+            action. For example, setting or removing target pools for
+            the instance.
 
             This field is a member of `oneof`_ ``_refreshing``.
         restarting (int):
-            Output only. The number of instances in the
-            managed instance group that are scheduled to be
-            restarted or are currently being restarted.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that are scheduled to be restarted or
+            are currently being restarted.
 
             This field is a member of `oneof`_ ``_restarting``.
         resuming (int):
-            Output only. The number of instances in the
-            managed instance group that are scheduled to be
-            resumed or are currently being resumed.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that are scheduled to be resumed or
+            are currently being resumed.
 
             This field is a member of `oneof`_ ``_resuming``.
         starting (int):
-            Output only. The number of instances in the
-            managed instance group that are scheduled to be
-            started or are currently being started.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that are scheduled to be started or
+            are currently being started.
 
             This field is a member of `oneof`_ ``_starting``.
         stopping (int):
-            Output only. The number of instances in the
-            managed instance group that are scheduled to be
-            stopped or are currently being stopped.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that are scheduled to be stopped or
+            are currently being stopped.
 
             This field is a member of `oneof`_ ``_stopping``.
         suspending (int):
-            Output only. The number of instances in the
-            managed instance group that are scheduled to be
-            suspended or are currently being suspended.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that are scheduled to be suspended or
+            are currently being suspended.
 
             This field is a member of `oneof`_ ``_suspending``.
         verifying (int):
-            Output only. The number of instances in the managed instance
-            group that are being verified. See the
+            Output only. [Output Only] The number of instances in the
+            managed instance group that are being verified. See the
             managedInstances[].currentAction property in the
             listManagedInstances method documentation.
 
@@ -65183,7 +64680,7 @@ class InstanceGroupManagerResizeRequest(proto.Message):
 
             This field is a member of `oneof`_ ``_count``.
         creation_timestamp (str):
-            Output only. The creation timestamp for this
+            Output only. [Output Only] The creation timestamp for this
             resize request inRFC3339 text format.
 
             This field is a member of `oneof`_ ``_creation_timestamp``.
@@ -65192,9 +64689,8 @@ class InstanceGroupManagerResizeRequest(proto.Message):
 
             This field is a member of `oneof`_ ``_description``.
         id (int):
-            Output only. A unique identifier for this
-            resource type. The server generates this
-            identifier.
+            Output only. [Output Only] A unique identifier for this
+            resource type. The server generates this identifier.
 
             This field is a member of `oneof`_ ``_id``.
         instances (MutableSequence[google.cloud.compute_v1beta.types.PerInstanceConfig]):
@@ -65204,9 +64700,9 @@ class InstanceGroupManagerResizeRequest(proto.Message):
             increased by this number. This field cannot be used together
             with 'resize_by'.
         kind (str):
-            Output only. The resource type, which is
-            alwayscompute#instanceGroupManagerResizeRequest
-            for resize requests.
+            Output only. [Output Only] The resource type, which is
+            alwayscompute#instanceGroupManagerResizeRequest for resize
+            requests.
 
             This field is a member of `oneof`_ ``_kind``.
         name (str):
@@ -65216,9 +64712,9 @@ class InstanceGroupManagerResizeRequest(proto.Message):
 
             This field is a member of `oneof`_ ``_name``.
         region (str):
-            Output only. The URL of a region
-            where the resize request is located. Populated
-            only for regional resize requests.
+            Output only. [Output Only] The URL of aregion where the
+            resize request is located. Populated only for regional
+            resize requests.
 
             This field is a member of `oneof`_ ``_region``.
         requested_run_duration (google.cloud.compute_v1beta.types.Duration):
@@ -65235,35 +64731,34 @@ class InstanceGroupManagerResizeRequest(proto.Message):
 
             This field is a member of `oneof`_ ``_resize_by``.
         self_link (str):
-            Output only. The URL for this resize request.
+            Output only. [Output Only] The URL for this resize request.
             The server defines this URL.
 
             This field is a member of `oneof`_ ``_self_link``.
         self_link_with_id (str):
-            Output only. Server-defined URL for this
+            Output only. [Output Only] Server-defined URL for this
             resource with the resource id.
 
             This field is a member of `oneof`_ ``_self_link_with_id``.
         state (str):
-            Output only. Current state of the request.
-            Check the State enum for the list of possible
-            values.
+            Output only. [Output only] Current state of the request.
+            Check the State enum for the list of possible values.
 
             This field is a member of `oneof`_ ``_state``.
         status (google.cloud.compute_v1beta.types.InstanceGroupManagerResizeRequestStatus):
-            Output only. Status of the request.
+            Output only. [Output only] Status of the request.
 
             This field is a member of `oneof`_ ``_status``.
         zone (str):
-            Output only. The URL of a zone
-            where the resize request is located. Populated
-            only for zonal resize requests.
+            Output only. [Output Only] The URL of azone where the resize
+            request is located. Populated only for zonal resize
+            requests.
 
             This field is a member of `oneof`_ ``_zone``.
     """
 
     class State(proto.Enum):
-        r"""Output only. Current state of the request.
+        r"""Output only. [Output only] Current state of the request.
 
         Values:
             UNDEFINED_STATE (0):
@@ -65391,26 +64886,25 @@ class InstanceGroupManagerResizeRequestStatus(proto.Message):
 
     Attributes:
         error (google.cloud.compute_v1beta.types.Error):
-            Output only. Fatal errors encountered during the queueing or
-            provisioning phases of the ResizeRequest that caused the
-            transition to the FAILED state. Contrary to the last_attempt
-            errors, this field is final and errors are never removed
-            from here, as the ResizeRequest is not going to retry.
+            Output only. [Output only] Fatal errors encountered during
+            the queueing or provisioning phases of the ResizeRequest
+            that caused the transition to the FAILED state. Contrary to
+            the last_attempt errors, this field is final and errors are
+            never removed from here, as the ResizeRequest is not going
+            to retry.
 
             This field is a member of `oneof`_ ``_error``.
         last_attempt (google.cloud.compute_v1beta.types.InstanceGroupManagerResizeRequestStatusLastAttempt):
-            Output only. Information about the last
-            attempt to fulfill the request. The value is
-            temporary since the ResizeRequest can retry, as
-            long as it's still active and the last attempt
-            value can either be cleared or replaced with a
-            different error. Since ResizeRequest retries
-            infrequently, the value may be stale and no
-            longer show an active problem. The value is
-            cleared when ResizeRequest transitions to the
-            final state (becomes inactive). If the final
-            state is FAILED the error describing it will be
-            stored in the "error" field only.
+            Output only. [Output only] Information about the last
+            attempt to fulfill the request. The value is temporary since
+            the ResizeRequest can retry, as long as it's still active
+            and the last attempt value can either be cleared or replaced
+            with a different error. Since ResizeRequest retries
+            infrequently, the value may be stale and no longer show an
+            active problem. The value is cleared when ResizeRequest
+            transitions to the final state (becomes inactive). If the
+            final state is FAILED the error describing it will be
+            storred in the "error" field only.
 
             This field is a member of `oneof`_ ``_last_attempt``.
     """
@@ -65622,53 +65116,49 @@ class InstanceGroupManagerStatus(proto.Message):
 
     Attributes:
         all_instances_config (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusAllInstancesConfig):
-            Output only. Status of all-instances
+            Output only. [Output only] Status of all-instances
             configuration on the group.
 
             This field is a member of `oneof`_ ``_all_instances_config``.
         applied_accelerator_topologies (MutableSequence[google.cloud.compute_v1beta.types.InstanceGroupManagerStatusAcceleratorTopology]):
-            Output only. The accelerator topology applied
-            to this MIG. Currently only one accelerator
-            topology is supported.
+            Output only. [Output Only] The accelerator topology applied
+            to this MIG. Currently only one accelerator topology is
+            supported.
         autoscaler (str):
-            Output only. The URL of theAutoscaler
-            that targets this instance group manager.
+            Output only. [Output Only] The URL of theAutoscaler that
+            targets this instance group manager.
 
             This field is a member of `oneof`_ ``_autoscaler``.
         bulk_instance_operation (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusBulkInstanceOperation):
-            Output only. The status of bulk instance
+            Output only. [Output Only] The status of bulk instance
             operation.
 
             This field is a member of `oneof`_ ``_bulk_instance_operation``.
         current_instance_statuses (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusInstanceStatusSummary):
-            Output only. The list of instance statuses
-            and the number of instances in this managed
-            instance group that have the status. Currently
-            only shown for TPU MIGs
+            Output only. [Output Only] The list of instance statuses and
+            the number of instances in this managed instance group that
+            have the status. Currently only shown for TPU MIGs
 
             This field is a member of `oneof`_ ``_current_instance_statuses``.
         is_stable (bool):
-            Output only. A bit indicating whether the
-            managed instance group is in a stable state. A
-            stable state means that: none of the instances
-            in the managed instance group is currently
-            undergoing any type of change (for example,
-            creation, restart, or deletion); no future
-            changes are scheduled for instances in the
-            managed instance group; and the managed instance
-            group itself is not being modified.
+            Output only. [Output Only] A bit indicating whether the
+            managed instance group is in a stable state. A stable state
+            means that: none of the instances in the managed instance
+            group is currently undergoing any type of change (for
+            example, creation, restart, or deletion); no future changes
+            are scheduled for instances in the managed instance group;
+            and the managed instance group itself is not being modified.
 
             This field is a member of `oneof`_ ``_is_stable``.
         stateful (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusStateful):
-            Output only. Stateful status of the given
+            Output only. [Output Only] Stateful status of the given
             Instance Group Manager.
 
             This field is a member of `oneof`_ ``_stateful``.
         version_target (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusVersionTarget):
-            Output only. A status of consistency of
-            Instances' versions with their target version
-            specified by version field on Instance Group
-            Manager.
+            Output only. [Output Only] A status of consistency of
+            Instances' versions with their target version specified by
+            version field on Instance Group Manager.
 
             This field is a member of `oneof`_ ``_version_target``.
     """
@@ -65733,26 +65223,26 @@ class InstanceGroupManagerStatusAcceleratorTopology(proto.Message):
 
     Attributes:
         accelerator_topology (str):
-            Output only. Topology in the format of:
-            "16x16", "4x4x4", etc. The value is the same as
-            configured in the WorkloadPolicy.
+            Output only. [Output Only] Topology in the format of:
+            "16x16", "4x4x4", etc. The value is the same as configured
+            in the WorkloadPolicy.
 
             This field is a member of `oneof`_ ``_accelerator_topology``.
         state (str):
-            Output only. The state of the accelerator
-            topology. Check the State enum for the list of
-            possible values.
+            Output only. [Output Only] The state of the accelerator
+            topology. Check the State enum for the list of possible
+            values.
 
             This field is a member of `oneof`_ ``_state``.
         state_details (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails):
-            Output only. The result of the latest
+            Output only. [Output Only] The result of the latest
             accelerator topology state check.
 
             This field is a member of `oneof`_ ``_state_details``.
     """
 
     class State(proto.Enum):
-        r"""Output only. The state of the accelerator topology.
+        r"""Output only. [Output Only] The state of the accelerator topology.
 
         Values:
             UNDEFINED_STATE (0):
@@ -65811,13 +65301,12 @@ class InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetai
 
     Attributes:
         error (google.cloud.compute_v1beta.types.Error):
-            Output only. Encountered errors.
+            Output only. [Output Only] Encountered errors.
 
             This field is a member of `oneof`_ ``_error``.
         timestamp (str):
-            Output only. Timestamp is shown only if there
-            is an error. The field has // RFC3339 //
-            text format.
+            Output only. [Output Only] Timestamp is shown only if there
+            is an error. The field has // RFC3339 // text format.
 
             This field is a member of `oneof`_ ``_timestamp``.
     """
@@ -65842,15 +65331,15 @@ class InstanceGroupManagerStatusAllInstancesConfig(proto.Message):
 
     Attributes:
         current_revision (str):
-            Output only. Current all-instances
-            configuration revision. This value is in RFC3339
-            text format.
+            Output only. [Output Only] Current all-instances
+            configuration revision. This value is in RFC3339 text
+            format.
 
             This field is a member of `oneof`_ ``_current_revision``.
         effective (bool):
-            Output only. A bit indicating whether this
-            configuration has been applied to all managed
-            instances in the group.
+            Output only. [Output Only] A bit indicating whether this
+            configuration has been applied to all managed instances in
+            the group.
 
             This field is a member of `oneof`_ ``_effective``.
     """
@@ -65876,12 +65365,12 @@ class InstanceGroupManagerStatusBulkInstanceOperation(proto.Message):
 
     Attributes:
         in_progress (bool):
-            Output only. Informs whether bulk instance
+            Output only. [Output Only] Informs whether bulk instance
             operation is in progress.
 
             This field is a member of `oneof`_ ``_in_progress``.
         last_progress_check (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck):
-            Output only. Information from the last
+            Output only. [Output Only] Information from the last
             progress check of bulk instance operation.
 
             This field is a member of `oneof`_ ``_last_progress_check``.
@@ -65907,14 +65396,14 @@ class InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck(proto.Mes
 
     Attributes:
         error (google.cloud.compute_v1beta.types.Error):
-            Output only. Errors encountered during bulk
+            Output only. [Output Only] Errors encountered during bulk
             instance operation.
 
             This field is a member of `oneof`_ ``_error``.
         timestamp (str):
-            Output only. Timestamp of the last progress
-            check of bulk instance operation. Timestamp is
-            in RFC3339 text format.
+            Output only. [Output Only] Timestamp of the last progress
+            check of bulk instance operation. Timestamp is in RFC3339
+            text format.
 
             This field is a member of `oneof`_ ``_timestamp``.
     """
@@ -65944,84 +65433,76 @@ class InstanceGroupManagerStatusInstanceStatusSummary(proto.Message):
 
     Attributes:
         deprovisioning (int):
-            Output only. The number of instances in the
-            managed instance group that have DEPROVISIONING
-            status.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have DEPROVISIONING status.
 
             This field is a member of `oneof`_ ``_deprovisioning``.
         non_existent (int):
-            Output only. The number of instances that
-            have not been created yet or have been deleted.
-            Includes only instances that would be shown in
-            the listManagedInstances method and not all
-            instances that have been deleted in the lifetime
-            of the MIG.
-            Does not include FlexStart instances that are
-            waiting for the resources availability, they are
+            Output only. [Output Only] The number of instances that have
+            not been created yet or have been deleted. Includes only
+            instances that would be shown in the listManagedInstances
+            method and not all instances that have been deleted in the
+            lifetime of the MIG. Does not include FlexStart instances
+            that are waiting for the resources availability, they are
             considered as 'pending'.
 
             This field is a member of `oneof`_ ``_non_existent``.
         pending (int):
-            Output only. The number of instances in the managed instance
-            group that have PENDING status, that is FlexStart instances
-            that are waiting for resources. Instances that do not exist
-            because of the other reasons are counted as 'non_existent'.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have PENDING status, that is
+            FlexStart instances that are waiting for resources.
+            Instances that do not exist because of the other reasons are
+            counted as 'non_existent'.
 
             This field is a member of `oneof`_ ``_pending``.
         pending_stop (int):
-            Output only. The number of instances in the managed instance
-            group that have PENDING_STOP status.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have PENDING_STOP status.
 
             This field is a member of `oneof`_ ``_pending_stop``.
         provisioning (int):
-            Output only. The number of instances in the
-            managed instance group that have PROVISIONING
-            status.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have PROVISIONING status.
 
             This field is a member of `oneof`_ ``_provisioning``.
         repairing (int):
-            Output only. The number of instances in the
-            managed instance group that have REPAIRING
-            status.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have REPAIRING status.
 
             This field is a member of `oneof`_ ``_repairing``.
         running (int):
-            Output only. The number of instances in the
+            Output only. [Output Only] The number of instances in the
             managed instance group that have RUNNING status.
 
             This field is a member of `oneof`_ ``_running``.
         staging (int):
-            Output only. The number of instances in the
+            Output only. [Output Only] The number of instances in the
             managed instance group that have STAGING status.
 
             This field is a member of `oneof`_ ``_staging``.
         stopped (int):
-            Output only. The number of instances in the
+            Output only. [Output Only] The number of instances in the
             managed instance group that have STOPPED status.
 
             This field is a member of `oneof`_ ``_stopped``.
         stopping (int):
-            Output only. The number of instances in the
-            managed instance group that have STOPPING
-            status.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have STOPPING status.
 
             This field is a member of `oneof`_ ``_stopping``.
         suspended (int):
-            Output only. The number of instances in the
-            managed instance group that have SUSPENDED
-            status.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have SUSPENDED status.
 
             This field is a member of `oneof`_ ``_suspended``.
         suspending (int):
-            Output only. The number of instances in the
-            managed instance group that have SUSPENDING
-            status.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have SUSPENDING status.
 
             This field is a member of `oneof`_ ``_suspending``.
         terminated (int):
-            Output only. The number of instances in the
-            managed instance group that have TERMINATED
-            status.
+            Output only. [Output Only] The number of instances in the
+            managed instance group that have TERMINATED status.
 
             This field is a member of `oneof`_ ``_terminated``.
     """
@@ -66100,30 +65581,28 @@ class InstanceGroupManagerStatusStateful(proto.Message):
 
     Attributes:
         has_stateful_config (bool):
-            Output only. A bit indicating whether the
-            managed instance group has stateful
-            configuration, that is, if you have configured
-            any items in a stateful policy or in
-            per-instance configs. The group might report
-            that it has no stateful configuration even when
-            there is still some preserved state on a managed
-            instance, for example, if you have deleted all
-            PICs but not yet applied those deletions.
+            Output only. [Output Only] A bit indicating whether the
+            managed instance group has stateful configuration, that is,
+            if you have configured any items in a stateful policy or in
+            per-instance configs. The group might report that it has no
+            stateful configuration even when there is still some
+            preserved state on a managed instance, for example, if you
+            have deleted all PICs but not yet applied those deletions.
 
             This field is a member of `oneof`_ ``_has_stateful_config``.
         is_stateful (bool):
-            Output only. A bit indicating whether the managed instance
-            group has stateful configuration, that is, if you have
-            configured any items in a stateful policy or in per-instance
-            configs. The group might report that it has no stateful
-            configuration even when there is still some preserved state
-            on a managed instance, for example, if you have deleted all
-            PICs but not yet applied those deletions. This field is
-            deprecated in favor of has_stateful_config.
+            Output only. [Output Only] A bit indicating whether the
+            managed instance group has stateful configuration, that is,
+            if you have configured any items in a stateful policy or in
+            per-instance configs. The group might report that it has no
+            stateful configuration even when there is still some
+            preserved state on a managed instance, for example, if you
+            have deleted all PICs but not yet applied those deletions.
+            This field is deprecated in favor of has_stateful_config.
 
             This field is a member of `oneof`_ ``_is_stateful``.
         per_instance_configs (google.cloud.compute_v1beta.types.InstanceGroupManagerStatusStatefulPerInstanceConfigs):
-            Output only. Status of per-instance
+            Output only. [Output Only] Status of per-instance
             configurations on the instances.
 
             This field is a member of `oneof`_ ``_per_instance_configs``.
@@ -66179,11 +65658,11 @@ class InstanceGroupManagerStatusVersionTarget(proto.Message):
 
     Attributes:
         is_reached (bool):
-            Output only. A bit indicating whether version
-            target has been reached in this managed instance
-            group, i.e. all instances are in their target
-            version. Instances' target version are specified
-            byversion field on Instance Group Manager.
+            Output only. [Output Only] A bit indicating whether version
+            target has been reached in this managed instance group, i.e.
+            all instances are in their target version. Instances' target
+            version are specified byversion field on Instance Group
+            Manager.
 
             This field is a member of `oneof`_ ``_is_reached``.
     """
@@ -66785,87 +66264,12 @@ class InstanceGroupManagersConfigureAcceleratorTopologiesRequest(proto.Message):
             The key is the hashed topology locus id. It can
             be obtained from the
             GetAvailableAcceleratorTopologies rpc.
-        accelerator_topology_configurations (MutableMapping[str, google.cloud.compute_v1beta.types.InstanceGroupManagersConfigureAcceleratorTopologiesRequestAcceleratorTopologyConfiguration]):
-            Map of accelerator topologies that should
-            have their state changed to the specified
-            configuration. The map key is the hashed
-            topology locus id. It can be obtained from the
-            GetAvailableAcceleratorTopologies rpc.
     """
 
     accelerator_topology_actions: MutableMapping[str, str] = proto.MapField(
         proto.STRING,
         proto.STRING,
         number=16520833,
-    )
-    accelerator_topology_configurations: MutableMapping[
-        str,
-        "InstanceGroupManagersConfigureAcceleratorTopologiesRequestAcceleratorTopologyConfiguration",
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=95019065,
-        message="InstanceGroupManagersConfigureAcceleratorTopologiesRequestAcceleratorTopologyConfiguration",
-    )
-
-
-class InstanceGroupManagersConfigureAcceleratorTopologiesRequestAcceleratorTopologyConfiguration(
-    proto.Message
-):
-    r"""Configuration for a single accelerator topology.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        action (str):
-            Check the Action enum for the list of
-            possible values.
-
-            This field is a member of `oneof`_ ``_action``.
-        external_id (str):
-            Identifier of the accelerator topology
-            assigned externally to differentiate who is the
-            owner of the topology. The format needs to
-            conform to RFC1035 and be unique. The uniqueness
-            is guaranteed by the requestor. If it is
-            provided on activating the sub-slice it will
-            have to be provided on deactivating as well.
-            This identifier is cleared on successful deform
-            of a sub-slice.
-
-            This field is a member of `oneof`_ ``_external_id``.
-    """
-
-    class Action(proto.Enum):
-        r"""
-
-        Values:
-            UNDEFINED_ACTION (0):
-                A value indicating that the enum field is not
-                set.
-            ACCELERATOR_TOPOLOGY_ACTION_UNSPECIFIED (78494314):
-                Default value. Should not be used.
-            ACTIVATE (200393971):
-                The accelerator topology is to be activated.
-            DEACTIVATE (98942068):
-                The accelerator topology is to be
-                deactivated.
-        """
-
-        UNDEFINED_ACTION = 0
-        ACCELERATOR_TOPOLOGY_ACTION_UNSPECIFIED = 78494314
-        ACTIVATE = 200393971
-        DEACTIVATE = 98942068
-
-    action: str = proto.Field(
-        proto.STRING,
-        number=187661878,
-        optional=True,
-    )
-    external_id: str = proto.Field(
-        proto.STRING,
-        number=457537039,
-        optional=True,
     )
 
 
@@ -67026,7 +66430,7 @@ class InstanceGroupManagersGetAvailableAcceleratorTopologiesResponseAcceleratorT
                 infrastructure unsuitable for forming a working
                 inter-chip connected group.
             UNKNOWN (433141802):
-                No description available.
+                No signal available
         """
 
         UNDEFINED_ACCELERATOR_TOPOLOGY_HEALTH = 0
@@ -67102,17 +66506,6 @@ class InstanceGroupManagersGetAvailableAcceleratorTopologiesResponseAcceleratorT
             Timestamp when the last error happened
 
             This field is a member of `oneof`_ ``_error_timestamp``.
-        external_id (str):
-            Identifier of the accelerator topology
-            assigned externally to differentiate who is the
-            owner of the topology. This is set in
-            ConfigureAcceleratorTopologies. If it is
-            provided on activating the sub-slice it will
-            have to be provided on deactivating as well.
-            This identifier is cleared on successful deform
-            of a sub-slice.
-
-            This field is a member of `oneof`_ ``_external_id``.
     """
 
     class CurrentState(proto.Enum):
@@ -67163,11 +66556,6 @@ class InstanceGroupManagersGetAvailableAcceleratorTopologiesResponseAcceleratorT
     error_timestamp: str = proto.Field(
         proto.STRING,
         number=219548575,
-        optional=True,
-    )
-    external_id: str = proto.Field(
-        proto.STRING,
-        number=457537039,
         optional=True,
     )
 
@@ -105820,11 +105208,6 @@ class NetworkAttachmentConnectedEndpoint(proto.Message):
             This field is a member of `oneof`_ ``_project_id_or_num``.
         secondary_ip_cidr_ranges (MutableSequence[str]):
             Alias IP ranges from the same subnetwork.
-        service_class_id (str):
-            The service class id of the producer service
-            to which the IP was assigned.
-
-            This field is a member of `oneof`_ ``_service_class_id``.
         status (str):
             The status of a connected endpoint to this
             network attachment. Check the Status enum for
@@ -105896,11 +105279,6 @@ class NetworkAttachmentConnectedEndpoint(proto.Message):
     secondary_ip_cidr_ranges: MutableSequence[str] = proto.RepeatedField(
         proto.STRING,
         number=117184788,
-    )
-    service_class_id: str = proto.Field(
-        proto.STRING,
-        number=422763404,
-        optional=True,
     )
     status: str = proto.Field(
         proto.STRING,
@@ -107765,14 +107143,6 @@ class NetworkInterface(proto.Message):
             empty if not specified by the users.
 
             This field is a member of `oneof`_ ``_queue_count``.
-        service_class_id (str):
-            Optional. Producer Service's Service class Id for the region
-            of this network interface. Can only be used with
-            network_attachment. It is not possible to use on its own
-            however, network_attachment can be used without
-            service_class_id.
-
-            This field is a member of `oneof`_ ``_service_class_id``.
         stack_type (str):
             The stack type for this network interface. To assign only
             IPv4 addresses, use IPV4_ONLY. To assign both IPv4 and IPv6
@@ -108005,11 +107375,6 @@ class NetworkInterface(proto.Message):
     queue_count: int = proto.Field(
         proto.INT32,
         number=503708769,
-        optional=True,
-    )
-    service_class_id: str = proto.Field(
-        proto.STRING,
-        number=422763404,
         optional=True,
     )
     stack_type: str = proto.Field(
@@ -123861,16 +123226,14 @@ class RawDisk(proto.Message):
 
             This field is a member of `oneof`_ ``_sha1_checksum``.
         source (str):
-            The full Google Cloud Storage URL or Artifact Registry path
-            where the raw disk image archive is stored. The following
-            are valid formats:
+            The full Google Cloud Storage URL where the raw disk image
+            archive is stored. The following are valid formats for the
+            URL:
 
             ::
 
                - https://storage.googleapis.com/bucket_name/image_archive_name
                - https://storage.googleapis.com/bucket_name/folder_name/image_archive_name
-               - projects/project/locations/location/repositories/repo/packages/package/versions/version_id
-               - projects/project/locations/location/repositories/repo/packages/package/versions/version_id@dirsum_sha256:hex_value
 
             In order to create an image, you must provide the full or
             partial URL of one of the following:
@@ -124452,35 +123815,6 @@ class RegionDiskTypeList(proto.Message):
         number=50704284,
         optional=True,
         message="Warning",
-    )
-
-
-class RegionDiskUpdateKmsKeyRequest(proto.Message):
-    r"""
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        kms_key_name (str):
-            Optional. The new KMS key to replace the current one on the
-            disk. If empty, the disk will be re-encrypted using the
-            primary version of the disk's current KMS key.
-
-            The KMS key can be provided in the following formats:
-
-            ::
-
-                 - projects/project_id/locations/location/keyRings/key_ring/cryptoKeys/key
-
-            Where project is the project ID or project number.
-
-            This field is a member of `oneof`_ ``_kms_key_name``.
-    """
-
-    kms_key_name: str = proto.Field(
-        proto.STRING,
-        number=484373913,
-        optional=True,
     )
 
 
@@ -125912,33 +125246,6 @@ class RegionSetPolicyRequest(proto.Message):
         number=91071794,
         optional=True,
         message="Policy",
-    )
-
-
-class RegionSnapshotUpdateKmsKeyRequest(proto.Message):
-    r"""
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        kms_key_name (str):
-            Optional. The new KMS key to replace the current one on the
-            snapshot. If empty, the snapshot will be re-encrypted using
-            the primary version of the snapshot's current KMS key.
-
-            The KMS key can be provided in the following formats:
-
-            ::
-
-                 - projects/project_id/locations/region/keyRings/region/cryptoKeys/key
-
-            This field is a member of `oneof`_ ``_kms_key_name``.
-    """
-
-    kms_key_name: str = proto.Field(
-        proto.STRING,
-        number=484373913,
-        optional=True,
     )
 
 
@@ -127502,11 +126809,6 @@ class Reservation(proto.Message):
             tied to a commitment.
 
             This field is a member of `oneof`_ ``_commitment``.
-        confidential_compute_type (str):
-            Check the ConfidentialComputeType enum for
-            the list of possible values.
-
-            This field is a member of `oneof`_ ``_confidential_compute_type``.
         creation_timestamp (str):
             Output only. [Output Only] Creation timestamp inRFC3339 text
             format.
@@ -127670,23 +126972,6 @@ class Reservation(proto.Message):
 
             This field is a member of `oneof`_ ``_zone``.
     """
-
-    class ConfidentialComputeType(proto.Enum):
-        r"""
-
-        Values:
-            UNDEFINED_CONFIDENTIAL_COMPUTE_TYPE (0):
-                A value indicating that the enum field is not
-                set.
-            CONFIDENTIAL_COMPUTE_TYPE_TDX (301241954):
-                Intel Trust Domain Extensions.
-            CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED (42227601):
-                No description available.
-        """
-
-        UNDEFINED_CONFIDENTIAL_COMPUTE_TYPE = 0
-        CONFIDENTIAL_COMPUTE_TYPE_TDX = 301241954
-        CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED = 42227601
 
     class DeploymentType(proto.Enum):
         r"""Specifies the deployment strategy for this reservation.
@@ -127868,11 +127153,6 @@ class Reservation(proto.Message):
     commitment: str = proto.Field(
         proto.STRING,
         number=482134805,
-        optional=True,
-    )
-    confidential_compute_type: str = proto.Field(
-        proto.STRING,
-        number=386447257,
         optional=True,
     )
     creation_timestamp: str = proto.Field(
@@ -133327,10 +132607,6 @@ class RolloutWaveDetailsOrchestratedWaveDetails(proto.Message):
             Output only. Resources failed.
 
             This field is a member of `oneof`_ ``_failed_resources_count``.
-        location_status (MutableMapping[str, google.cloud.compute_v1beta.types.RolloutWaveDetailsOrchestratedWaveDetailsLocationStatus]):
-            Output only. Status of each location in the
-            wave. Map keys (locations) must be specified
-            like "us-east1" or "asia-west1-a".
     """
 
     completed_resources_count: int = proto.Field(
@@ -133350,65 +132626,6 @@ class RolloutWaveDetailsOrchestratedWaveDetails(proto.Message):
     failed_resources_count: int = proto.Field(
         proto.INT64,
         number=391795315,
-        optional=True,
-    )
-    location_status: MutableMapping[
-        str, "RolloutWaveDetailsOrchestratedWaveDetailsLocationStatus"
-    ] = proto.MapField(
-        proto.STRING,
-        proto.MESSAGE,
-        number=19007420,
-        message="RolloutWaveDetailsOrchestratedWaveDetailsLocationStatus",
-    )
-
-
-class RolloutWaveDetailsOrchestratedWaveDetailsLocationStatus(proto.Message):
-    r"""Represents the status of a location in a wave.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        state (str):
-            Output only. Location state of the wave.
-            Check the State enum for the list of possible
-            values.
-
-            This field is a member of `oneof`_ ``_state``.
-    """
-
-    class State(proto.Enum):
-        r"""Output only. Location state of the wave.
-
-        Values:
-            UNDEFINED_STATE (0):
-                A value indicating that the enum field is not
-                set.
-            STATE_FAILED (50857931):
-                Work on the wave failed.
-            STATE_IN_PROGRESS (413162809):
-                Work on the wave is in progress.
-            STATE_PENDING (369985449):
-                Work on the wave is pending.
-            STATE_SKIPPED (515663170):
-                Work on the wave was canceled or skipped.
-            STATE_SUCCEEDED (466911219):
-                Work on the wave succeeded.
-            STATE_UNSPECIFIED (470755401):
-                Undefined default state. Should never be
-                exposed to users.
-        """
-
-        UNDEFINED_STATE = 0
-        STATE_FAILED = 50857931
-        STATE_IN_PROGRESS = 413162809
-        STATE_PENDING = 369985449
-        STATE_SKIPPED = 515663170
-        STATE_SUCCEEDED = 466911219
-        STATE_UNSPECIFIED = 470755401
-
-    state: str = proto.Field(
-        proto.STRING,
-        number=109757585,
         optional=True,
     )
 
@@ -148230,14 +147447,12 @@ class Snapshot(proto.Message):
             This field is a member of `oneof`_ ``_snapshot_encryption_key``.
         snapshot_group_id (str):
             Output only. [Output Only] The unique ID of the snapshot
-            group that this snapshot belongs to. The usage of snapshot
-            group feature is restricted.
+            group that this snapshot belongs to.
 
             This field is a member of `oneof`_ ``_snapshot_group_id``.
         snapshot_group_name (str):
             Output only. [Output only] The snapshot group that this
-            snapshot belongs to. The usage of snapshot group feature is
-            restricted.
+            snapshot belongs to.
 
             This field is a member of `oneof`_ ``_snapshot_group_name``.
         snapshot_type (str):
@@ -149276,33 +148491,6 @@ class SnapshotSettingsStorageLocationSettingsStorageLocationPreference(proto.Mes
     name: str = proto.Field(
         proto.STRING,
         number=3373707,
-        optional=True,
-    )
-
-
-class SnapshotUpdateKmsKeyRequest(proto.Message):
-    r"""
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        kms_key_name (str):
-            Optional. The new KMS key to replace the current one on the
-            snapshot. If empty, the snapshot will be re-encrypted using
-            the primary version of the snapshot's current KMS key.
-
-            The KMS key can be provided in the following formats:
-
-            ::
-
-                 - projects/project_id/locations/region/keyRings/key_ring/cryptoKeys/key
-
-            This field is a member of `oneof`_ ``_kms_key_name``.
-    """
-
-    kms_key_name: str = proto.Field(
-        proto.STRING,
-        number=484373913,
         optional=True,
     )
 
@@ -162129,264 +161317,6 @@ class UpdateInstanceRequest(proto.Message):
     )
 
 
-class UpdateKmsKeyDiskRequest(proto.Message):
-    r"""A request message for Disks.UpdateKmsKey. See the method
-    description for details.
-
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        disk (str):
-            Name of the Disk resource, should conform to
-            RFC1035.
-        disk_update_kms_key_request_resource (google.cloud.compute_v1beta.types.DiskUpdateKmsKeyRequest):
-            The body resource for this request
-        project (str):
-            Project ID for this request.
-        request_id (str):
-            An optional request ID to identify requests.
-            Specify a unique request ID so that if you must
-            retry your request, the server will know to
-            ignore the request if it has already been
-            completed.
-
-            For example, consider a situation where you make
-            an initial request and the request times out. If
-            you make the request again with the same request
-            ID, the server can check if original operation
-            with the same request ID was received, and if
-            so, will ignore the second request. This
-            prevents clients from accidentally creating
-            duplicate commitments.
-
-            The request ID must be
-            a valid UUID with the exception that zero UUID
-            is not supported
-            (00000000-0000-0000-0000-000000000000).
-
-            This field is a member of `oneof`_ ``_request_id``.
-        zone (str):
-            The name of the zone for this request.
-    """
-
-    disk: str = proto.Field(
-        proto.STRING,
-        number=3083677,
-    )
-    disk_update_kms_key_request_resource: "DiskUpdateKmsKeyRequest" = proto.Field(
-        proto.MESSAGE,
-        number=178025952,
-        message="DiskUpdateKmsKeyRequest",
-    )
-    project: str = proto.Field(
-        proto.STRING,
-        number=227560217,
-    )
-    request_id: str = proto.Field(
-        proto.STRING,
-        number=37109963,
-        optional=True,
-    )
-    zone: str = proto.Field(
-        proto.STRING,
-        number=3744684,
-    )
-
-
-class UpdateKmsKeyRegionDiskRequest(proto.Message):
-    r"""A request message for RegionDisks.UpdateKmsKey. See the
-    method description for details.
-
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        disk (str):
-            Name of the Disk resource, should conform to
-            RFC1035.
-        project (str):
-            Project ID for this request.
-        region (str):
-            The name of the region for this request.
-        region_disk_update_kms_key_request_resource (google.cloud.compute_v1beta.types.RegionDiskUpdateKmsKeyRequest):
-            The body resource for this request
-        request_id (str):
-            An optional request ID to identify requests.
-            Specify a unique request ID so that if you must
-            retry your request, the server will know to
-            ignore the request if it has already been
-            completed.
-
-            For example, consider a situation where you make
-            an initial request and the request times out. If
-            you make the request again with the same request
-            ID, the server can check if original operation
-            with the same request ID was received, and if
-            so, will ignore the second request. This
-            prevents clients from accidentally creating
-            duplicate commitments.
-
-            The request ID must be
-            a valid UUID with the exception that zero UUID
-            is not supported
-            (00000000-0000-0000-0000-000000000000).
-
-            This field is a member of `oneof`_ ``_request_id``.
-    """
-
-    disk: str = proto.Field(
-        proto.STRING,
-        number=3083677,
-    )
-    project: str = proto.Field(
-        proto.STRING,
-        number=227560217,
-    )
-    region: str = proto.Field(
-        proto.STRING,
-        number=138946292,
-    )
-    region_disk_update_kms_key_request_resource: "RegionDiskUpdateKmsKeyRequest" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=10015819,
-            message="RegionDiskUpdateKmsKeyRequest",
-        )
-    )
-    request_id: str = proto.Field(
-        proto.STRING,
-        number=37109963,
-        optional=True,
-    )
-
-
-class UpdateKmsKeyRegionSnapshotRequest(proto.Message):
-    r"""A request message for RegionSnapshots.UpdateKmsKey. See the
-    method description for details.
-
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        project (str):
-            Project ID for this request.
-        region (str):
-            Name of the region for this request.
-        region_snapshot_update_kms_key_request_resource (google.cloud.compute_v1beta.types.RegionSnapshotUpdateKmsKeyRequest):
-            The body resource for this request
-        request_id (str):
-            An optional request ID to identify requests.
-            Specify a unique request ID so that if you must
-            retry your request, the server will know to
-            ignore the request if it has already been
-            completed.
-
-            For example, consider a situation where you make
-            an initial request and the request times out. If
-            you make the request again with the same request
-            ID, the server can check if original operation
-            with the same request ID was received, and if
-            so, will ignore the second request. This
-            prevents clients from accidentally creating
-            duplicate commitments.
-
-            The request ID must be
-            a valid UUID with the exception that zero UUID
-            is not supported
-            (00000000-0000-0000-0000-000000000000).
-
-            This field is a member of `oneof`_ ``_request_id``.
-        snapshot (str):
-            Name of the snapshot resource to update.
-            Should conform to RFC1035.
-    """
-
-    project: str = proto.Field(
-        proto.STRING,
-        number=227560217,
-    )
-    region: str = proto.Field(
-        proto.STRING,
-        number=138946292,
-    )
-    region_snapshot_update_kms_key_request_resource: "RegionSnapshotUpdateKmsKeyRequest" = proto.Field(
-        proto.MESSAGE,
-        number=279384818,
-        message="RegionSnapshotUpdateKmsKeyRequest",
-    )
-    request_id: str = proto.Field(
-        proto.STRING,
-        number=37109963,
-        optional=True,
-    )
-    snapshot: str = proto.Field(
-        proto.STRING,
-        number=284874180,
-    )
-
-
-class UpdateKmsKeySnapshotRequest(proto.Message):
-    r"""A request message for Snapshots.UpdateKmsKey. See the method
-    description for details.
-
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        project (str):
-            Project ID for this request.
-        request_id (str):
-            An optional request ID to identify requests.
-            Specify a unique request ID so that if you must
-            retry your request, the server will know to
-            ignore the request if it has already been
-            completed.
-
-            For example, consider a situation where you make
-            an initial request and the request times out. If
-            you make the request again with the same request
-            ID, the server can check if original operation
-            with the same request ID was received, and if
-            so, will ignore the second request. This
-            prevents clients from accidentally creating
-            duplicate commitments.
-
-            The request ID must be
-            a valid UUID with the exception that zero UUID
-            is not supported
-            (00000000-0000-0000-0000-000000000000).
-
-            This field is a member of `oneof`_ ``_request_id``.
-        snapshot (str):
-            Name of the snapshot resource to update.
-            Should conform to RFC1035.
-        snapshot_update_kms_key_request_resource (google.cloud.compute_v1beta.types.SnapshotUpdateKmsKeyRequest):
-            The body resource for this request
-    """
-
-    project: str = proto.Field(
-        proto.STRING,
-        number=227560217,
-    )
-    request_id: str = proto.Field(
-        proto.STRING,
-        number=37109963,
-        optional=True,
-    )
-    snapshot: str = proto.Field(
-        proto.STRING,
-        number=284874180,
-    )
-    snapshot_update_kms_key_request_resource: "SnapshotUpdateKmsKeyRequest" = (
-        proto.Field(
-            proto.MESSAGE,
-            number=103145991,
-            message="SnapshotUpdateKmsKeyRequest",
-        )
-    )
-
-
 class UpdateLicenseRequest(proto.Message):
     r"""A request message for Licenses.Update. See the method
     description for details.
@@ -164183,10 +163113,6 @@ class UrlMap(proto.Message):
             [Output Only] Server-defined URL for the resource.
 
             This field is a member of `oneof`_ ``_self_link``.
-        status (google.cloud.compute_v1beta.types.UrlMapStatus):
-            Output only. [Output Only] The status of the URL map.
-
-            This field is a member of `oneof`_ ``_status``.
         tests (MutableSequence[google.cloud.compute_v1beta.types.UrlMapTest]):
             The list of expected URL mapping tests.
             Request to update theUrlMap succeeds only if all
@@ -164277,12 +163203,6 @@ class UrlMap(proto.Message):
         number=456214797,
         optional=True,
     )
-    status: "UrlMapStatus" = proto.Field(
-        proto.MESSAGE,
-        number=181260274,
-        optional=True,
-        message="UrlMapStatus",
-    )
     tests: MutableSequence["UrlMapTest"] = proto.RepeatedField(
         proto.MESSAGE,
         number=110251553,
@@ -164364,36 +163284,6 @@ class UrlMapList(proto.Message):
     )
 
 
-class UrlMapQuotaUsage(proto.Message):
-    r"""Message representing the quota usage for a UrlMap.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        forwarding_rules (int):
-            Output only. The number of forwarding rules
-            that uses this UrlMap.
-
-            This field is a member of `oneof`_ ``_forwarding_rules``.
-        units (int):
-            Output only. The number of quota units
-            calculated for this UrlMap.
-
-            This field is a member of `oneof`_ ``_units``.
-    """
-
-    forwarding_rules: int = proto.Field(
-        proto.INT32,
-        number=315821365,
-        optional=True,
-    )
-    units: int = proto.Field(
-        proto.INT64,
-        number=111433583,
-        optional=True,
-    )
-
-
 class UrlMapReference(proto.Message):
     r"""
 
@@ -164409,27 +163299,6 @@ class UrlMapReference(proto.Message):
         proto.STRING,
         number=367020684,
         optional=True,
-    )
-
-
-class UrlMapStatus(proto.Message):
-    r"""[Output Only] The status of the URL map.
-
-    .. _oneof: https://proto-plus-python.readthedocs.io/en/stable/fields.html#oneofs-mutually-exclusive-fields
-
-    Attributes:
-        quota_usage (google.cloud.compute_v1beta.types.UrlMapQuotaUsage):
-            Output only. Summary of quota usage for given
-            UrlMap.
-
-            This field is a member of `oneof`_ ``_quota_usage``.
-    """
-
-    quota_usage: "UrlMapQuotaUsage" = proto.Field(
-        proto.MESSAGE,
-        number=238511386,
-        optional=True,
-        message="UrlMapQuotaUsage",
     )
 
 
@@ -164579,11 +163448,6 @@ class UrlMapValidationResult(proto.Message):
             reasons.
 
             This field is a member of `oneof`_ ``_load_succeeded``.
-        quota_usage (google.cloud.compute_v1beta.types.UrlMapQuotaUsage):
-            Output only. Summary of quota usage for given
-            UrlMap.
-
-            This field is a member of `oneof`_ ``_quota_usage``.
         test_failures (MutableSequence[google.cloud.compute_v1beta.types.TestFailure]):
 
         test_passed (bool):
@@ -164602,12 +163466,6 @@ class UrlMapValidationResult(proto.Message):
         proto.BOOL,
         number=128326216,
         optional=True,
-    )
-    quota_usage: "UrlMapQuotaUsage" = proto.Field(
-        proto.MESSAGE,
-        number=238511386,
-        optional=True,
-        message="UrlMapQuotaUsage",
     )
     test_failures: MutableSequence["TestFailure"] = proto.RepeatedField(
         proto.MESSAGE,
