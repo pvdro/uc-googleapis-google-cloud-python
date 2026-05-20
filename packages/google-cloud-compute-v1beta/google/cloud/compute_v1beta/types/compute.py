@@ -129637,6 +129637,10 @@ class ReservationAffinity(proto.Message):
                 set.
             ANY_RESERVATION (200008121):
                 Consume any allocation available.
+            ANY_RESERVATION_THEN_FAIL (236541178):
+                Consume any reservation available, but fail
+                if no reservation is available. Will not consume
+                from the on-demand pool.
             NO_RESERVATION (169322030):
                 Do not consume from any allocated capacity.
             SPECIFIC_RESERVATION (229889055):
@@ -129661,6 +129665,7 @@ class ReservationAffinity(proto.Message):
 
         UNDEFINED_CONSUME_RESERVATION_TYPE = 0
         ANY_RESERVATION = 200008121
+        ANY_RESERVATION_THEN_FAIL = 236541178
         NO_RESERVATION = 169322030
         SPECIFIC_RESERVATION = 229889055
         SPECIFIC_THEN_ANY_RESERVATION = 37025924
